@@ -14,7 +14,7 @@ const AIConversations = (() => {
     if (typeof v !== "string" || !v.length || v.length > max)
       throw Error("对话文字长度无效");
   }
-  function validate(value) {
+  function assertValid(value) {
     exact(value, [
       "kind",
       "schemaVersion",
@@ -62,23 +62,56 @@ const AIConversations = (() => {
       }
     }
     if (!ids.has(value.activeId)) throw Error("当前对话不存在");
-    if (JSON.stringify(value).length > 4 * 1024 * 1024)
+  }
+  function checkSize(value) {
+    const raw = JSON.stringify(value);
+    if (raw.length > 4 * 1024 * 1024)
       throw Error("对话库已满，请先导出并删除不需要的对话");
-    return clone(value);
+    return raw;
+  }
+  function copyLibrary(value) {
+    return {
+      kind: value.kind,
+      schemaVersion: value.schemaVersion,
+      revision: value.revision,
+      activeId: value.activeId,
+      conversations: value.conversations.map((c) => ({
+        id: c.id,
+        title: c.title,
+        createdAt: c.createdAt,
+        messages: c.messages.map((m) => ({
+          id: m.id,
+          role: m.role,
+          text: m.text,
+          channel: m.channel,
+          complete: m.complete,
+        })),
+      })),
+    };
+  }
+  function validate(value) {
+    assertValid(value);
+    return JSON.parse(checkSize(value));
   }
   function create({ id, time }) {
-    return validate({
+    const next = {
       kind: "godpower.ai.conversations",
       schemaVersion: 1,
       revision: 0,
       activeId: id,
       conversations: [{ id, title: "新对话", createdAt: time, messages: [] }],
-    });
+    };
+    assertValid(next);
+    checkSize(next);
+    return next;
   }
   function change(lib, fn) {
-    const next = validate(lib);
+    assertValid(lib);
+    const next = copyLibrary(lib);
     fn(next);
-    return validate(next);
+    assertValid(next);
+    checkSize(next);
+    return next;
   }
   function find(lib, id) {
     const c = lib.conversations.find((c) => c.id === id);
@@ -125,7 +158,8 @@ const AIConversations = (() => {
     });
   }
   function context(lib, id) {
-    const source = find(validate(lib), id).messages.filter(
+    assertValid(lib);
+    const source = find(lib, id).messages.filter(
       (m) =>
         m.channel === "model" &&
         m.complete &&

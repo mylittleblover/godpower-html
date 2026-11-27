@@ -27,7 +27,7 @@
   gap: 6px;
   overflow: visible;
   min-width: 0;
-  will-change: transform;
+  contain: style;
   transition:
     transform var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
@@ -47,6 +47,17 @@
   box-shadow: none;
 }
 
+.group-row-card:is(
+  .card-use-fx,
+  .card-hit-fx,
+  .card-defend-fx,
+  .card-heal-fx,
+  .anim-win,
+  .anim-loss
+) {
+  will-change: transform;
+}
+
 .group-row-card.card-use-fx,
 .group-row-card.card-hit-fx,
 .group-row-card.card-defend-fx,
@@ -57,6 +68,9 @@
 }
 
 .group-row-card.anim-win {
+  border-top-color: var(--animal-warning-color, #f5c31c);
+  border-right-color: var(--animal-warning-color, #f5c31c);
+  border-bottom-color: var(--animal-warning-color, #f5c31c);
   animation: goldShimmer 1s
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
 }
@@ -69,18 +83,12 @@
 @keyframes goldShimmer {
   0% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(245, 195, 28, 0);
   }
   30% {
     transform: scale(1.018);
-    border-top-color: var(--animal-warning-color, #f5c31c);
-    border-right-color: var(--animal-warning-color, #f5c31c);
-    border-bottom-color: var(--animal-warning-color, #f5c31c);
-    box-shadow: 0 0 0 4px rgba(245, 195, 28, 0.36);
   }
   100% {
     transform: scale(1);
-    box-shadow: none;
   }
 }
 
@@ -708,8 +716,15 @@ body.items-disabled .item-slots {
   gap: 4px;
   flex-shrink: 0;
   box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
 .allin-toggle-btn .ui-icon {

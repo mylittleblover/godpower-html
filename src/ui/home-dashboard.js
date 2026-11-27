@@ -467,23 +467,29 @@
   }
 
   function bindLegacyNodes(grid) {
+    const kpiCards = [...grid.querySelectorAll(".gp-kpi")];
+    const kpiTypeById = new Map();
     for (const [typeId, selector] of TYPES) {
       if (selector.startsWith("#w")) {
-        const valueId = selector.slice(1);
-        const node = [...grid.querySelectorAll(".gp-kpi")].find((card) =>
-          card.querySelector(`#${valueId}`),
-        );
-        if (node) node.dataset.homeCardType = typeId;
+        kpiTypeById.set(selector.slice(1), typeId);
         continue;
       }
       const node = grid.querySelector(selector);
       if (node) node.dataset.homeCardType = typeId;
     }
-    grid.querySelectorAll(".gp-kpi").forEach((node) => {
-      const value = node.querySelector("strong")?.id;
-      const match = TYPES.find(([, selector]) => selector === `#${value}`);
-      if (match) node.dataset.homeCardType = match[0];
-    });
+    for (const node of kpiCards) {
+      const strongId = node.querySelector("strong")?.id;
+      if (strongId && kpiTypeById.has(strongId)) {
+        node.dataset.homeCardType = kpiTypeById.get(strongId);
+        continue;
+      }
+      for (const [valueId, typeId] of kpiTypeById) {
+        if (node.querySelector(`#${valueId}`)) {
+          node.dataset.homeCardType = typeId;
+          break;
+        }
+      }
+    }
     const daily = grid.querySelector("#uiDailyGrid");
     if (daily && daily.dataset.dailyRevision !== dailyRevision) {
       dailyRevision = daily.dataset.dailyRevision;
@@ -518,7 +524,7 @@
     const byType = new Map(
       validated.instances.map((instance) => [instance.typeId, instance]),
     );
-    grid.querySelectorAll("[data-home-card-type]").forEach((node) => {
+    grid.querySelectorAll("[data-home-card-type]").forEach((node, index) => {
       node.setAttribute(
         "aria-label",
         TITLES[node.dataset.homeCardType] || "首页卡片",
@@ -534,7 +540,7 @@
       node.style.gridRow = `${y + 1} / span ${h}`;
       node.style.setProperty(
         "--home-enter-delay",
-        `${Math.min(440, [...grid.querySelectorAll("[data-home-card-type]")].indexOf(node) * 45)}ms`,
+        `${Math.min(440, index * 45)}ms`,
       );
       node.classList.add("gp-reveal");
       node.hidden = !instance.visible;
@@ -598,7 +604,6 @@
     const daily = grid.querySelector("#uiDailyGrid");
     if (daily)
       observer.observe(daily, {
-        subtree: true,
         childList: true,
       });
   }

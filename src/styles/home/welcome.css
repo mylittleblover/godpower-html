@@ -605,14 +605,8 @@
   left: 20px;
   right: 20px;
   bottom: 0;
-  height: 1px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--animal-border-color, #d4c4a8) 0,
-    var(--animal-border-color, #d4c4a8) 6px,
-    transparent 6px,
-    transparent 12px
-  );
+  height: 0;
+  border-bottom: 1px dashed var(--animal-border-color-light, #e8e2d6);
 }
 
 #view-welcome .gp-panel-title > div {
@@ -753,14 +747,8 @@
   left: 20px;
   right: 20px;
   bottom: 0;
-  height: 1px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--animal-bg-color-secondary, #f0e8d8) 0,
-    var(--animal-bg-color-secondary, #f0e8d8) 6px,
-    transparent 6px,
-    transparent 12px
-  );
+  height: 0;
+  border-bottom: 1px dashed var(--animal-border-color-light, #e8e2d6);
   pointer-events: none;
   transition: opacity var(--animal-motion-duration-fast, 0.15s)
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
@@ -1052,14 +1040,8 @@
   left: 8px;
   right: 8px;
   bottom: 0;
-  height: 1px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--animal-bg-color-secondary, #f0e8d8) 0,
-    var(--animal-bg-color-secondary, #f0e8d8) 6px,
-    transparent 6px,
-    transparent 12px
-  );
+  height: 0;
+  border-bottom: 1px dashed var(--animal-border-color-light, #e8e2d6);
   pointer-events: none;
 }
 
@@ -1989,10 +1971,13 @@
   z-index: 2;
   box-shadow: 0 2px 6px rgba(61, 52, 40, 0.14);
   transform: translateX(var(--gp-slide, 0px));
-  will-change: transform;
   pointer-events: none;
   transition: transform var(--animal-motion-duration-base, 0.25s)
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.gp-slider.dragging .gp-slider-knob {
+  will-change: transform;
 }
 
 .gp-slider.dragging .gp-slider-knob,

@@ -69,8 +69,6 @@ const AnswerCommands = (() => {
       { recordHistory: false },
     );
     if (!committed) return false;
-    renderGrid();
-    renderDashboard();
     showToast(`已选 ${opt}`);
     return true;
   }
@@ -104,8 +102,6 @@ const AnswerCommands = (() => {
     ) {
       bgmTransitionBattleToThinking();
     }
-    renderGrid();
-    renderDashboard();
     showToast(targetState ? "已全All" : "已取消");
     return true;
   }
@@ -162,7 +158,6 @@ const AnswerCommands = (() => {
     const result = await classroomCommands.whenIdle();
     if (!result.ok) return false;
     playSound("ui_click");
-    renderControls();
     return true;
   }
   return { select, toggleAllIn, correct, batchSelect, batchToggleAllIn };

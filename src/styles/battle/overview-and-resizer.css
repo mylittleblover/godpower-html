@@ -251,8 +251,15 @@
   color: var(--animal-text-color, #794f27);
   box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
 .batch-opt-btn:hover {
@@ -292,8 +299,15 @@
   color: var(--animal-text-color, #794f27);
   box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
 .batch-allin-btn:hover {

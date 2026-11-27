@@ -94,6 +94,12 @@
       });
       const api = {
         get: (store, key) => request(tx.objectStore(store).get(key)),
+        getKey: (store, key) => {
+          const objectStore = tx.objectStore(store);
+          return typeof objectStore.getKey === "function"
+            ? request(objectStore.getKey(key))
+            : request(objectStore.get(key));
+        },
         put: (store, key, value) =>
           request(tx.objectStore(store).put(value, key)),
       };
@@ -168,12 +174,22 @@
         for (const doc of documents)
           if (await api.get("documents", doc.saveId))
             throw failure("SAVE_ALREADY_EXISTS");
-        for (const asset of assets)
-          await api.put("assets", asset.resourceId, asset);
+        if (assets.length)
+          await Promise.all(
+            assets.map((asset) => api.put("assets", asset.resourceId, asset)),
+          );
+        const importedAssetIds = new Set(assets.map((a) => a.resourceId));
         for (const doc of documents) {
-          for (const id of doc.assetReferences)
-            if (!(await api.get("assets", id)))
-              throw failure("MISSING_ASSET", id);
+          const missingCheck = doc.assetReferences.filter(
+            (id) => !importedAssetIds.has(id),
+          );
+          if (missingCheck.length) {
+            const found = await Promise.all(
+              missingCheck.map((id) => api.getKey("assets", id)),
+            );
+            for (let i = 0; i < missingCheck.length; i++)
+              if (!found[i]) throw failure("MISSING_ASSET", missingCheck[i]);
+          }
           await api.put("documents", doc.saveId, doc);
           index.entries.push(entry(doc));
         }
@@ -234,14 +250,20 @@
         saveId,
         expectedRevision,
         saveDoc,
-        { expectedGeneration, assets: inputAssets = [], owned = false } = {},
+        {
+          expectedGeneration,
+          assets: inputAssets = [],
+          owned = false,
+          validated = false,
+        } = {},
       ) => {
         let preparedAssets;
         try {
           if (!owned) saveDoc = copy(saveDoc);
-          preparedAssets = await root.SaveMigration.validateAssets(
-            copy(inputAssets),
-          );
+          preparedAssets =
+            Array.isArray(inputAssets) && inputAssets.length === 0
+              ? []
+              : await root.SaveMigration.validateAssets(copy(inputAssets));
         } catch (error) {
           return { ok: false, code: "INVALID_ASSET", message: error.message };
         }
@@ -259,29 +281,50 @@
               throw failure("REVISION_CONFLICT");
             if (
               saveDoc.saveId !== saveId ||
-              saveDoc.revision !== expectedRevision
+              saveDoc.revision !== expectedRevision ||
+              !Number.isSafeInteger(expectedRevision + 1) ||
+              expectedRevision + 1 < 1
             )
               throw failure("INVALID_REVISION");
-            const doc = root.SaveSchema.assertV2({
+            const nextDoc = {
               ...saveDoc,
               revision: expectedRevision + 1,
               updatedAt: new Date().toISOString(),
-            });
-            for (const asset of preparedAssets)
-              await api.put("assets", asset.resourceId, {
-                ...asset,
-                raw: new Blob(
-                  [
-                    Uint8Array.from(atob(asset.dataBase64), (c) =>
-                      c.charCodeAt(0),
+            };
+            const doc =
+              owned && validated ? nextDoc : root.SaveSchema.assertV2(nextDoc);
+            if (preparedAssets.length) {
+              await Promise.all(
+                preparedAssets.map((asset) =>
+                  api.put("assets", asset.resourceId, {
+                    ...asset,
+                    raw: new Blob(
+                      [
+                        Uint8Array.from(atob(asset.dataBase64), (c) =>
+                          c.charCodeAt(0),
+                        ),
+                      ],
+                      { type: asset.mimeType },
                     ),
-                  ],
-                  { type: asset.mimeType },
+                  }),
                 ),
-              });
-            for (const id of doc.assetReferences)
-              if (!(await api.get("assets", id)))
-                throw failure("MISSING_ASSET", id);
+              );
+            }
+            const knownAssets = new Set(
+              Array.isArray(old.assetReferences) ? old.assetReferences : [],
+            );
+            for (const asset of preparedAssets)
+              knownAssets.add(asset.resourceId);
+            const refsToCheck = doc.assetReferences.filter(
+              (id) => !knownAssets.has(id),
+            );
+            if (refsToCheck.length) {
+              const found = await Promise.all(
+                refsToCheck.map((id) => api.getKey("assets", id)),
+              );
+              for (let i = 0; i < refsToCheck.length; i++)
+                if (!found[i]) throw failure("MISSING_ASSET", refsToCheck[i]);
+            }
             await api.put("documents", saveId, doc);
             index.entries = index.entries.map((e) =>
               e.saveId === saveId ? entry(doc) : e,

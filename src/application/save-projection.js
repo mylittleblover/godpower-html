@@ -80,8 +80,28 @@
     }
     return runtime;
   }
-  async function projectRuntime(input, payload, owned) {
-    const current = root.SaveSchema.assertV2(input),
+  async function projectRuntime(
+    input,
+    payload,
+    owned,
+    { trustedCurrent = false } = {},
+  ) {
+    const trusted =
+      owned &&
+      trustedCurrent &&
+      !!input &&
+      typeof input === "object" &&
+      input.kind === "godpower.save" &&
+      input.schemaVersion === 2 &&
+      !!input.roster &&
+      typeof input.roster === "object" &&
+      !!input.match &&
+      typeof input.match === "object" &&
+      !!input.match.season &&
+      typeof input.match.season === "object" &&
+      Array.isArray(input.archives) &&
+      Array.isArray(input.assetReferences);
+    const current = trusted ? input : root.SaveSchema.assertV2(input),
       snapshot = owned ? payload : copy(payload);
     // Runtime saves already have stable identities and resource references.
     // Full old-file migration is an import operation, never an every-click operation.
@@ -217,7 +237,7 @@
       if (r.avatarResourceId) refsSet.add(r.avatarResourceId);
     const document = {
       ...current,
-      archives: copy(current.archives),
+      archives: owned ? current.archives : copy(current.archives),
       roster,
       match: replacement.match,
       achievements: replacement.achievements,
@@ -228,7 +248,9 @@
       current.match.pendingSettlement &&
       current.match.season.seasonId === document.match.season.seasonId
     )
-      document.match.pendingSettlement = copy(current.match.pendingSettlement);
+      document.match.pendingSettlement = owned
+        ? current.match.pendingSettlement
+        : copy(current.match.pendingSettlement);
     for (const group of document.match.groups) {
       if (
         typeof group.avatarResourceId === "string" &&
@@ -260,7 +282,10 @@
     if (copiedHistory) document.match.history = copiedHistory;
     delete document.match.extensions.rosterSnapshot;
     return {
-      document: root.SaveSchema.assertV2(document),
+      document: root.SaveSchema.assertV2(
+        document,
+        trusted ? { trustedArchives: current.archives } : null,
+      ),
       assets: [],
       appPreferences,
     };
@@ -270,6 +295,7 @@
     fromRuntime: (input, payload) => projectRuntime(input, payload, false),
     // Internal ownership-transfer port: SaveSession supplies its private draft,
     // SaveManager supplies a private payload. Neither may be reused after this call.
-    fromOwnedRuntime: (input, payload) => projectRuntime(input, payload, true),
+    fromOwnedRuntime: (input, payload, options) =>
+      projectRuntime(input, payload, true, options),
   });
 })(globalThis);

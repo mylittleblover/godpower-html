@@ -139,7 +139,6 @@ showItemUseFx = function (key, casterId = null, targetText = "") {
 /* 设置页重做：
    公共事件音效仅留下抽取三件套 + 防御成功；
    下面单独列出 26 个道具，每一个都可独立试听 / 上传 / 还原。 */
-const itemFxSoundMarkupCache = new WeakMap();
 const itemFxSoundSigCache = new WeakMap();
 function renderItemFxSoundListV26() {
   const box = document.getElementById("itemFxSoundListV26");
@@ -155,7 +154,10 @@ function renderItemFxSoundListV26() {
   const slotSig = (id) => {
     const vars = customFxVariants[id];
     const customIcon = state?.itemGlobal?.customIcons?.[id.slice(5)];
-    return `${id}:${customFxBuffers[id] ? 1 : 0}:${hasSound("fx_" + id) ? 1 : 0}:${Array.isArray(vars) ? vars.map((v) => `${v?.id || ""}:${v?.name || ""}`).join(",") : ""}:${customIcon ? customIcon.length : 0}`;
+    const customTag = customIcon
+      ? `${customIcon.length}:${customIcon.slice(-16)}`
+      : "0";
+    return `${id}:${customFxBuffers[id] ? 1 : 0}:${hasSound("fx_" + id) ? 1 : 0}:${Array.isArray(vars) ? vars.map((v) => `${v?.id || ""}:${v?.name || ""}`).join(",") : ""}:${customTag}`;
   };
   const sigParts = [ITEM_KEYS.length];
   for (let i = 0; i < common.length; i++) sigParts.push(slotSig(common[i].id));
@@ -194,7 +196,7 @@ function renderItemFxSoundListV26() {
     </div>`;
   };
 
-  const markup = `
+  box.innerHTML = `
     <div class="audio-head">
       <b>公共道具事件</b>
       <span>抽取过程与统一防御提示</span>
@@ -213,11 +215,6 @@ function renderItemFxSoundListV26() {
       }).join("")}
     </div>
   `;
-  const previous = itemFxSoundMarkupCache.get(box);
-  if (previous?.markup === markup && previous.firstChild === box.firstChild)
-    return;
-  box.innerHTML = markup;
-  itemFxSoundMarkupCache.set(box, { markup, firstChild: box.firstChild });
   itemFxSoundSigCache.set(box, { sig: listSig, firstChild: box.firstChild });
 }
 

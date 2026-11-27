@@ -37,8 +37,12 @@ function flashBomb(id) {
 
 function startBulletTimer() {
   if (bulletTimer) clearInterval(bulletTimer);
+  let bulletTickCount = 0;
+  let bulletDirty = false;
   bulletTimer = setInterval(() => {
     let any = false;
+    let finishedAny = false;
+    const scoredGroups = [];
     ensureItemState();
     state.groups.forEach((g) => {
       if (!g.itemEffect || g.itemEffect.type !== "bullet") return;
@@ -48,23 +52,64 @@ function startBulletTimer() {
         const ix = g.inventory.findIndex((x) => x.key === "bullet");
         if (ix >= 0) g.inventory.splice(ix, 1);
         g.itemEffect = null;
+        finishedAny = true;
         showToast(`${g.name} 的炮弹刺客追击完成`);
         return;
       }
       if (eligibleForItems(g)) {
         g.score += 1;
         g.displayScore = g.score;
+        scoredGroups.push(g);
       }
     });
     if (!any) {
+      if (bulletDirty) {
+        bulletDirty = false;
+        saveState();
+        renderGrid();
+        renderChart();
+        renderDashboard();
+      }
       clearInterval(bulletTimer);
       bulletTimer = null;
       return;
     }
-    saveState();
-    renderGrid();
-    renderChart();
-    renderDashboard();
+    if (typeof document === "undefined") {
+      saveState();
+      renderGrid();
+      renderChart();
+      renderDashboard();
+      return;
+    }
+    let allDomUpdated = scoredGroups.length > 0;
+    for (let i = 0; i < scoredGroups.length; i++) {
+      const g = scoredGroups[i];
+      const scoreEl = document.getElementById("score-val-" + g.id);
+      if (scoreEl) {
+        scoreEl.textContent = `${g.score}分`;
+      } else {
+        allDomUpdated = false;
+      }
+    }
+    bulletTickCount++;
+    bulletDirty = true;
+    if (finishedAny) {
+      bulletDirty = false;
+      saveState();
+      renderGrid();
+      renderChart();
+      renderDashboard();
+      return;
+    }
+    if (!allDomUpdated) {
+      renderGrid();
+    }
+    if (bulletTickCount % 5 === 0) {
+      bulletDirty = false;
+      saveState();
+      renderChart();
+      renderDashboard();
+    }
   }, 350);
 }
 function startBlooperClock() {

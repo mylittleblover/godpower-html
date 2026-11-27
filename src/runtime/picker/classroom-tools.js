@@ -44,6 +44,72 @@ const BUILTIN_ITEM_ICONS_V2121 = {
   boomerang_flower: "@@RESOURCE:asset-025.txt@@",
 };
 const BUILTIN_ITEM_BOX_V2121 = "@@RESOURCE:asset-026.txt@@";
+const ITEM_ICON_BLOB_MAX = 96;
+const itemIconBlobUrlCache = new Map();
+const BUILTIN_ICON_VALUES_V2121 = new Set([
+  ...Object.values(BUILTIN_ITEM_ICONS_V2121),
+  BUILTIN_ITEM_BOX_V2121,
+]);
+function itemIconDisplayUrl(raw) {
+  if (
+    typeof raw !== "string" ||
+    raw.length <= 4096 ||
+    !raw.startsWith("data:image/") ||
+    typeof document === "undefined" ||
+    typeof URL === "undefined" ||
+    typeof URL.createObjectURL !== "function" ||
+    typeof Blob === "undefined" ||
+    typeof atob !== "function"
+  ) {
+    return raw;
+  }
+  const cached = itemIconBlobUrlCache.get(raw);
+  if (cached) {
+    itemIconBlobUrlCache.delete(raw);
+    itemIconBlobUrlCache.set(raw, cached);
+    return cached;
+  }
+  const comma = raw.indexOf(",");
+  if (comma < 0) return raw;
+  const header = raw.slice(5, comma);
+  if (!header.endsWith(";base64")) return raw;
+  const mime = header.slice(0, -7) || "application/octet-stream";
+  try {
+    const bin = atob(raw.slice(comma + 1));
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    if (itemIconBlobUrlCache.size >= ITEM_ICON_BLOB_MAX) {
+      let evicted = false;
+      for (const [evictRaw, evictUrl] of itemIconBlobUrlCache) {
+        if (!BUILTIN_ICON_VALUES_V2121.has(evictRaw)) {
+          itemIconBlobUrlCache.delete(evictRaw);
+          try {
+            URL.revokeObjectURL?.(evictUrl);
+          } catch (_) {}
+          evicted = true;
+          break;
+        }
+      }
+      if (!evicted) {
+        const oldest = itemIconBlobUrlCache.entries().next().value;
+        if (oldest) {
+          itemIconBlobUrlCache.delete(oldest[0]);
+          if (!BUILTIN_ICON_VALUES_V2121.has(oldest[0])) {
+            try {
+              URL.revokeObjectURL?.(oldest[1]);
+            } catch (_) {}
+          }
+        }
+      }
+    }
+    itemIconBlobUrlCache.set(raw, url);
+    return url;
+  } catch (_) {
+    return raw;
+  }
+}
 const itemIconPresentationCache = new Map();
 function itemIconPresentation(key) {
   const d = ITEM_DEFS[key],
@@ -68,10 +134,22 @@ function itemIconPresentation(key) {
   }
   return entry;
 }
+function itemIconDisplaySrc(key) {
+  const entry = itemIconPresentation(key);
+  if (!entry.src) return "";
+  if (entry.displaySrc === undefined) {
+    entry.displaySrc = itemIconDisplayUrl(entry.src);
+  }
+  return entry.displaySrc;
+}
 function itemVisual(key, cls = "") {
   const entry = itemIconPresentation(key);
   if (!entry.src) return ITEM_DEFS[key].icon;
-  if (entry.escapedSrc === undefined) entry.escapedSrc = escapeHtml(entry.src);
+  if (entry.displaySrc === undefined) {
+    entry.displaySrc = itemIconDisplayUrl(entry.src);
+  }
+  if (entry.escapedSrc === undefined)
+    entry.escapedSrc = escapeHtml(entry.displaySrc);
   if (entry.escapedName === undefined)
     entry.escapedName = escapeHtml(entry.name);
   return `<img class="${escapeHtml(cls)}" src="${entry.escapedSrc}" alt="${entry.escapedName}">`;
@@ -81,9 +159,9 @@ function itemIconDataUrl(key) {
   return itemIconPresentation(key).src || "";
 }
 function itemBoxVisualV2121(cls = "") {
-  return BUILTIN_ITEM_BOX_V2121
-    ? `<img class="${cls}" src="${BUILTIN_ITEM_BOX_V2121}" alt="道具箱">`
-    : "❔";
+  if (!BUILTIN_ITEM_BOX_V2121) return "❔";
+  const src = itemIconDisplayUrl(BUILTIN_ITEM_BOX_V2121);
+  return `<img class="${escapeHtml(cls)}" src="${escapeHtml(src)}" alt="道具箱">`;
 }
 function setPickerInfoTab(tab) {
   pickerInfoTab = tab;

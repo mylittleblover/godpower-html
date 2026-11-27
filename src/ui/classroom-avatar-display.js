@@ -10,6 +10,8 @@
   let generation = 0;
   const ownGroupAvatars = new Map();
   let saveIndexPending = null;
+  let idleWarmupHandle = null;
+  let idleWarmupUsingRic = false;
 
   function currentContext() {
     try {
@@ -29,7 +31,17 @@
     }
   }
 
+  function cancelIdleWarmup() {
+    if (idleWarmupHandle === null) return;
+    if (idleWarmupUsingRic && typeof root.cancelIdleCallback === "function")
+      root.cancelIdleCallback(idleWarmupHandle);
+    else root.clearTimeout(idleWarmupHandle);
+    idleWarmupHandle = null;
+    idleWarmupUsingRic = false;
+  }
+
   function clearUrls() {
+    cancelIdleWarmup();
     for (const url of urls.values()) root.URL.revokeObjectURL(url);
     urls.clear();
     compactImages.clear();
@@ -84,6 +96,76 @@
     return pending;
   }
 
+  function ensureCompactUrls() {
+    const pending = [];
+    for (const url of urls.values()) {
+      const existing = compactImages.get(url);
+      if (typeof existing === "string") continue;
+      pending.push(existing || compactImage(url));
+    }
+    return pending.length ? Promise.all(pending) : Promise.resolve();
+  }
+
+  function scheduleIdleWarmup(localGeneration) {
+    if (root.godpowerDesktop?.role !== "main") return;
+    cancelIdleWarmup();
+    const pendingUrls = [...urls.values()].filter(
+      (url) => !compactImages.has(url),
+    );
+    const pendingGroups = Array.isArray(globalThis.state?.groups)
+      ? globalThis.state.groups.slice()
+      : [];
+    let urlCursor = 0;
+    let groupCursor = 0;
+    const runChunk = (deadline) => {
+      idleWarmupHandle = null;
+      idleWarmupUsingRic = false;
+      if (localGeneration !== generation) return;
+      let budget = 2;
+      while (
+        budget > 0 &&
+        urlCursor < pendingUrls.length &&
+        (!deadline || deadline.timeRemaining() > 4)
+      ) {
+        const url = pendingUrls[urlCursor++];
+        if (!compactImages.has(url)) {
+          void compactImage(url);
+          budget--;
+        }
+      }
+      while (
+        budget > 0 &&
+        urlCursor >= pendingUrls.length &&
+        groupCursor < pendingGroups.length &&
+        (!deadline || deadline.timeRemaining() > 4)
+      ) {
+        const group = pendingGroups[groupCursor++];
+        if (group?.groupUid && !compactGroups.has(group.groupUid)) {
+          void groupDataUrl(group);
+          budget--;
+        }
+      }
+      if (
+        localGeneration === generation &&
+        (urlCursor < pendingUrls.length || groupCursor < pendingGroups.length)
+      ) {
+        enqueue();
+      }
+    };
+    const enqueue = () => {
+      if (typeof root.requestIdleCallback === "function") {
+        idleWarmupUsingRic = true;
+        idleWarmupHandle = root.requestIdleCallback(runChunk, {
+          timeout: 1500,
+        });
+      } else {
+        idleWarmupUsingRic = false;
+        idleWarmupHandle = root.setTimeout(() => runChunk(null), 60);
+      }
+    };
+    if (pendingUrls.length || pendingGroups.length) enqueue();
+  }
+
   async function readSaveIndex() {
     const context = root.SaveManager.rosterContext();
     if (!context) return;
@@ -134,8 +216,7 @@
           }
         }),
       );
-      if (localGeneration === generation)
-        await Promise.all([...urls.values()].map(compactImage));
+      if (localGeneration === generation) scheduleIdleWarmup(localGeneration);
     })();
     return saveIndexPending;
   }
@@ -217,7 +298,7 @@
         }
       }),
     );
-    await Promise.all([...urls.values()].map(compactImage));
+    if (indexGeneration === generation) scheduleIdleWarmup(indexGeneration);
   }
 
   function studentUrl(group, name, memberIndex = 0) {
@@ -283,6 +364,15 @@
     const images = groupUrls(group);
     if (!images.length) return "";
     const imageGeneration = generation;
+    if (images.length === 1) {
+      const pendingSingle = compactImage(images[0]);
+      compactGroups.set(group.groupUid, pendingSingle);
+      pendingSingle.then((value) => {
+        if (imageGeneration === generation)
+          compactGroups.set(group.groupUid, value);
+      });
+      return pendingSingle;
+    }
     const pending = (async () => {
       const sources = await Promise.all(
         images.map(async (url) => {
@@ -336,17 +426,28 @@
 
   function studentDataUrl(group, name, occurrence = 0) {
     const url = studentUrl(group, name, occurrence);
-    const value = url ? compactImages.get(url) : "";
-    return typeof value === "string" ? value : "";
+    if (!url) return "";
+    const value = compactImages.get(url);
+    if (typeof value === "string") return value;
+    if (!value) void compactImage(url);
+    return "";
   }
 
   function ownGroupDataUrlCached(group) {
-    const value = compactImages.get(ownGroupUrl(group));
-    return typeof value === "string" ? value : "";
+    const url = ownGroupUrl(group);
+    if (!url) return "";
+    const value = compactImages.get(url);
+    if (typeof value === "string") return value;
+    if (!value) void compactImage(url);
+    return "";
   }
   function groupDataUrlCached(group) {
-    const value = compactGroups.get(group?.groupUid);
-    return typeof value === "string" ? value : "";
+    const uid = group?.groupUid;
+    if (!uid) return "";
+    const value = compactGroups.get(uid);
+    if (typeof value === "string") return value;
+    if (!value && groupUrls(group).length) void groupDataUrl(group);
+    return "";
   }
 
   function decorateGroupCards(groups) {
@@ -454,13 +555,10 @@
 
   root.ClassroomAvatarDisplay = Object.freeze({
     async prepare(groups = []) {
-      return readIndex()
-        .then(() => {
-          return Promise.all(groups.map(groupDataUrl));
-        })
-        .then(() => {
-          decorateGroupCards(groups);
-        });
+      await readIndex();
+      await ensureCompactUrls();
+      await Promise.all(groups.map(groupDataUrl));
+      decorateGroupCards(groups);
     },
     decorateGroupCards,
     groupUrls,
@@ -471,6 +569,7 @@
     groupDataUrlCached,
     renderRaffleReel,
     studentDataUrl,
+    studentDataUrlCached: studentDataUrl,
     studentUrl,
   });
 })(globalThis);

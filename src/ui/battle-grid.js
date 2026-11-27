@@ -42,6 +42,7 @@ function buildBattleCardFastKey(g, badge, globalCardKey, editingThisCard) {
   ].join("\x1e");
 }
 let lastBattleRankDecorateSig = "";
+let battleGridFlipSettleTimer = null;
 function renderBattleGridCards() {
   const grid = document.getElementById("groupList");
   if (!grid) return 0;
@@ -66,10 +67,11 @@ function renderBattleGridCards() {
   }
 
   const ordered = desiredGroupsV213();
-  const orderActuallyChanged =
-    animateReorder &&
-    oldOrderIds.length === ordered.length &&
+  const domOrderChanged =
+    oldOrderIds.length !== ordered.length ||
     ordered.some((g, i) => String(g.id) !== oldOrderIds[i]);
+  const orderActuallyChanged =
+    animateReorder && oldOrderIds.length === ordered.length && domOrderChanged;
 
   const oldRects = new Map();
   if (orderActuallyChanged)
@@ -130,11 +132,8 @@ function renderBattleGridCards() {
     const keyId = String(g.id),
       previous = oldCards.get(keyId),
       cache = previous && battleCardRenderState.get(previous);
-    if (
-      !orderActuallyChanged &&
-      cache?.group === g &&
-      cache.fastKey === fastKey
-    ) {
+    // Reuse unchanged card DOM nodes even during reorders; only move them in #groupList.
+    if (cache?.group === g && cache.fastKey === fastKey) {
       cards.push(previous);
       cardById.set(keyId, previous);
       return;
@@ -175,7 +174,7 @@ function renderBattleGridCards() {
   if (
     changedGroups.length ||
     grid.children.length !== cards.length ||
-    orderActuallyChanged
+    domOrderChanged
   ) {
     const retained = new Set(cards);
     for (const card of [...grid.children])
@@ -192,6 +191,7 @@ function renderBattleGridCards() {
   } catch (e) {
     console.warn("enhance item cards", e);
   }
+  const scoreRestorePairs = [];
   changedGroups.forEach((g) => {
     const card = cardById.get(String(g.id));
     if (!card) return;
@@ -234,10 +234,22 @@ function renderBattleGridCards() {
       card.appendChild(a);
     });
     if (typeof BattleMotion !== "undefined") BattleMotion.restore(card, g.id);
-    globalThis.ScoreCardMotion?.restore(card, g.id);
+    scoreRestorePairs.push({ card, id: g.id });
   });
   if (changedGroups.length && typeof ClassroomAvatarDisplay !== "undefined")
     ClassroomAvatarDisplay.decorateGroupCards(changedGroups);
+  if (scoreRestorePairs.length && globalThis.ScoreCardMotion) {
+    if (typeof globalThis.ScoreCardMotion.restoreBatch === "function") {
+      globalThis.ScoreCardMotion.restoreBatch(scoreRestorePairs);
+    } else {
+      for (let i = 0; i < scoreRestorePairs.length; i++) {
+        globalThis.ScoreCardMotion.restore(
+          scoreRestorePairs[i].card,
+          scoreRestorePairs[i].id,
+        );
+      }
+    }
+  }
 
   if (state.editingScoreId != null) {
     const input = document.getElementById(
@@ -250,50 +262,68 @@ function renderBattleGridCards() {
   }
 
   /* FLIP：旧位置 → 新位置。
-     V2.17.20：恢复稳定的 transform FLIP，只把时长改为 0.75s。
-     Codex 版本改成 CSS individual translate 后，和多次 renderGrid / 清理时序组合会
-     出现跳动、回弹或直接没有位移动画。 */
+     纯 READ 阶段先收集全部位移，再纯 WRITE 施加起点 transform，
+     用单次 offsetWidth + 单次 rAF + 单次批量 settle timer 消除逐卡片 layout thrashing。 */
   const moved = [];
-  if (rankReorderAnimationV21723 || (orderActuallyChanged && v213ForceRankSort))
-    grid.querySelectorAll(".group-row-card[data-group-id]").forEach((card) => {
-      const old = oldRects.get(String(card.dataset.groupId));
-      if (!old) return;
+  if (
+    rankReorderAnimationV21723 ||
+    (orderActuallyChanged && v213ForceRankSort)
+  ) {
+    const deltas = [];
+    for (let i = 0; i < grid.children.length; i++) {
+      const card = grid.children[i];
+      const gid = card.dataset?.groupId;
+      if (!gid) continue;
+      const old = oldRects.get(String(gid));
+      if (!old) continue;
       const now = card.getBoundingClientRect();
       const dx = old.left - now.left,
         dy = old.top - now.top;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      deltas.push({ card, dx, dy });
+    }
+    for (let i = 0; i < deltas.length; i++) {
+      const { card, dx, dy } = deltas[i];
       /* 先瞬间放回旧位置。最终主题存在 !important transition，所以这里也用 important。 */
       card.style.setProperty("transition", "none", "important");
       card.style.transform = `translate(${dx}px,${dy}px)`;
       moved.push(card);
-    });
+    }
+  }
 
   if (moved.length) {
-    /* 提交起点，再隔两帧启动动画，避免浏览器把起点/终点合并。 */
-    moved.forEach((card) => void card.offsetWidth);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() =>
-        moved.forEach((card) => {
-          card.style.setProperty(
-            "transition",
-            `transform ${V213_CARD_REORDER_MS}ms cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .35s ease`,
-            "important",
-          );
-          card.style.transform = "translate(0px,0px)";
-
-          setTimeout(() => {
-            /* 在“0 位移”状态下无动画清理内联 transform，避免清理动作被识别成第二段动画。 */
-            card.style.setProperty("transition", "none", "important");
-            card.style.removeProperty("transform");
-            void card.offsetWidth;
-            requestAnimationFrame(() =>
-              card.style.removeProperty("transition"),
-            );
-          }, V213_CARD_REORDER_SETTLE_MS);
-        }),
-      ),
-    );
+    if (battleGridFlipSettleTimer) {
+      clearTimeout(battleGridFlipSettleTimer);
+      battleGridFlipSettleTimer = null;
+    }
+    /* 单次强制回流提交全部起点，再在一帧后批量启动过渡。 */
+    void grid.offsetWidth;
+    requestAnimationFrame(() => {
+      for (let i = 0; i < moved.length; i++) {
+        const card = moved[i];
+        card.style.setProperty(
+          "transition",
+          `transform ${V213_CARD_REORDER_MS}ms cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .35s ease`,
+          "important",
+        );
+        card.style.transform = "translate(0px,0px)";
+      }
+      battleGridFlipSettleTimer = setTimeout(() => {
+        battleGridFlipSettleTimer = null;
+        /* 在“0 位移”状态下批量无动画清理内联 transform，单次回流后再恢复 transition。 */
+        for (let i = 0; i < moved.length; i++) {
+          const card = moved[i];
+          card.style.setProperty("transition", "none", "important");
+          card.style.removeProperty("transform");
+        }
+        void grid.offsetWidth;
+        requestAnimationFrame(() => {
+          for (let i = 0; i < moved.length; i++) {
+            moved[i].style.removeProperty("transition");
+          }
+        });
+      }, V213_CARD_REORDER_SETTLE_MS);
+    });
   }
   return changedGroups.length;
 }

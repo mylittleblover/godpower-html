@@ -213,7 +213,7 @@ const BattleMotion = (() => {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) clear();
   });
-  return {
+  const api = {
     preview,
     show,
     restore,
@@ -254,10 +254,13 @@ const BattleMotion = (() => {
         );
       }
     },
-    fadeDraw: (node) => {
+    fadeDraw: (node, preReadOpacity) => {
+      const opacity =
+        preReadOpacity !== undefined
+          ? preReadOpacity
+          : getComputedStyle(node).opacity;
       node.dataset.fading = "true";
       node.parentElement?.classList.add("bm-draw-fading");
-      const opacity = getComputedStyle(node).opacity;
       node.getAnimations().forEach((a) => a.cancel());
       node.style.setProperty("animation", "none", "important");
       if (enabled())
@@ -268,9 +271,23 @@ const BattleMotion = (() => {
         });
       else node.style.opacity = "0";
     },
+    fadeDraws: (nodes) => {
+      const list = Array.from(nodes || []).filter(Boolean);
+      if (!list.length) return;
+      // Pure READ pass: sample computed opacity across all overlays before adding bm-draw-fading.
+      const opacities = new Array(list.length);
+      for (let i = 0; i < list.length; i++) {
+        opacities[i] = getComputedStyle(list[i]).opacity;
+      }
+      // Pure WRITE pass: invoke api.fadeDraw so external hooks on BattleMotion.fadeDraw stay intact.
+      for (let i = 0; i < list.length; i++) {
+        api.fadeDraw(list[i], opacities[i]);
+      }
+    },
     releaseDraw: (id, node) => {
       if (draws.get(String(id)) === node) draws.delete(String(id));
     },
     activeCount: () => sessions.size,
   };
+  return api;
 })();

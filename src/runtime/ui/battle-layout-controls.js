@@ -51,10 +51,23 @@ function initResizerDrag() {
 
   let startY = 0;
   let startH = 0;
+  let pendingH = null;
+  let dragRafId = null;
+
+  const flushDragHeight = () => {
+    dragRafId = null;
+    if (pendingH === null) return;
+    const h = pendingH;
+    pendingH = null;
+    const nextHeight = `${h}px`;
+    if (dock.style.height !== nextHeight) dock.style.height = nextHeight;
+    state.resizerHeight = h;
+  };
 
   handle.onpointerdown = (e) => {
     startY = e.clientY;
     startH = dock.offsetHeight;
+    pendingH = null;
     handle.setPointerCapture(e.pointerId);
     e.preventDefault();
   };
@@ -62,16 +75,33 @@ function initResizerDrag() {
   handle.onpointermove = (e) => {
     if (!handle.hasPointerCapture(e.pointerId)) return;
     const deltaY = e.clientY - startY;
-    const newH = Math.max(28, Math.min(600, startH + deltaY));
-    dock.style.height = `${newH}px`;
-    state.resizerHeight = newH;
+    pendingH = Math.max(28, Math.min(600, startH + deltaY));
+    if (dragRafId === null) {
+      dragRafId = requestAnimationFrame(flushDragHeight);
+    }
   };
 
   handle.onpointerup = (e) => {
     if (handle.hasPointerCapture(e.pointerId)) {
+      if (dragRafId !== null) {
+        cancelAnimationFrame(dragRafId);
+        dragRafId = null;
+      }
+      flushDragHeight();
       handle.releasePointerCapture(e.pointerId);
       saveState();
       showToast(`垫片高度已锁定: ${state.resizerHeight}px`);
+    }
+  };
+
+  handle.onpointercancel = (e) => {
+    if (dragRafId !== null) {
+      cancelAnimationFrame(dragRafId);
+      dragRafId = null;
+    }
+    flushDragHeight();
+    if (handle.hasPointerCapture(e.pointerId)) {
+      handle.releasePointerCapture(e.pointerId);
     }
   };
 }

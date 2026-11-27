@@ -115,7 +115,7 @@ function renderQuickPersonListV218() {
     ? list
         .map(
           (s) => `
-    <button class="quick-person-entry ${qpStateV218.selected.has(s.key) ? "selected" : ""}" onclick="toggleQuickPersonV218('${escapeHtml(s.key).replace(/'/g, "&#39;")}')">
+    <button class="quick-person-entry ${qpStateV218.selected.has(s.key) ? "selected" : ""}" data-qp-key="${escapeHtml(s.key)}" onclick="toggleQuickPersonV218('${escapeHtml(s.key).replace(/'/g, "&#39;")}',this)">
       ${s.p.number != null ? `<span class="student-no" style="background:${s.group.color}">${escapeHtml(s.p.numberText)}</span>` : '<span class="student-no" style="background:var(--animal-text-color-muted-aa, #725d42)">—</span>'}
       <span class="student-name">${escapeHtml(s.p.name)}</span>
       <span class="quick-person-group" title="${escapeHtml(s.group.name)}">${escapeHtml(s.group.name)}</span>
@@ -126,11 +126,31 @@ function renderQuickPersonListV218() {
   const c = document.getElementById("qpSelectedCountV218");
   if (c) c.textContent = `已选择 ${qpStateV218.selected.size} 人`;
 }
-function toggleQuickPersonV218(key) {
-  qpStateV218.selected.has(key)
-    ? qpStateV218.selected.delete(key)
-    : qpStateV218.selected.add(key);
-  renderQuickPersonListV218();
+function toggleQuickPersonV218(key, btnEl = null) {
+  let isSelected;
+  if (qpStateV218.selected.has(key)) {
+    qpStateV218.selected.delete(key);
+    isSelected = false;
+  } else {
+    qpStateV218.selected.add(key);
+    isSelected = true;
+  }
+  let targetBtn = btnEl;
+  if (!targetBtn) {
+    const box = document.getElementById("quickPersonListV218");
+    if (box) {
+      const buttons = box.querySelectorAll(".quick-person-entry");
+      for (let i = 0; i < buttons.length; i++) {
+        if (buttons[i].dataset.qpKey === key) {
+          targetBtn = buttons[i];
+          break;
+        }
+      }
+    }
+  }
+  if (targetBtn) targetBtn.classList.toggle("selected", isSelected);
+  const c = document.getElementById("qpSelectedCountV218");
+  if (c) c.textContent = `已选择 ${qpStateV218.selected.size} 人`;
 }
 function applyQuickPersonScoreV218(points) {
   if (state.isLocked) {

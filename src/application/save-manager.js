@@ -189,14 +189,21 @@
   async function persist(payload, { owned = false } = {}) {
     const token = session.token(),
       snapshot = owned ? payload : SaveSchema.clone(payload);
-    const assets = [...pendingAssets.values()]
-      .filter(
-        (a) => a.saveId === token.saveId && a.generation === token.generation,
-      )
-      .map((a) => a.asset);
+    const assets = pendingAssets.size
+      ? [...pendingAssets.values()]
+          .filter(
+            (a) =>
+              a.saveId === token.saveId && a.generation === token.generation,
+          )
+          .map((a) => a.asset)
+      : [];
+    let previousRosterRevision = null;
     const result = await session.update(
       async (doc) => {
-        const projected = await SaveProjection.fromOwnedRuntime(doc, snapshot);
+        previousRosterRevision = doc.roster.revision;
+        const projected = await SaveProjection.fromOwnedRuntime(doc, snapshot, {
+          trustedCurrent: true,
+        });
         if (
           doc.match.pendingSettlement &&
           doc.match.season.seasonId === projected.document.match.season.seasonId
@@ -210,11 +217,18 @@
         }
         return {
           ...projected,
-          assets: [
-            ...new Map(
-              [...projected.assets, ...assets].map((a) => [a.resourceId, a]),
-            ).values(),
-          ],
+          validated: true,
+          assets:
+            projected.assets.length || assets.length
+              ? [
+                  ...new Map(
+                    [...projected.assets, ...assets].map((a) => [
+                      a.resourceId,
+                      a,
+                    ]),
+                  ).values(),
+                ]
+              : [],
         };
       },
       { token, cloneCurrent: false },
@@ -225,7 +239,10 @@
     }
     if (
       session.token().saveId === token.saveId &&
-      session.token().generation === token.generation
+      session.token().generation === token.generation &&
+      (result.document.roster.revision !== previousRosterRevision ||
+        !state.rosterSnapshot ||
+        state.rosterSnapshot.revision !== result.document.roster.revision)
     )
       if (
         JSON.stringify(state.rosterSnapshot) ===
@@ -234,11 +251,8 @@
         state.rosterSnapshot = SaveSchema.clone(result.document.roster);
     for (const asset of assets)
       pendingAssets.delete(token.saveId + ":" + asset.resourceId);
-    const values = Object.assign(
-      {},
-      preferences.values,
-      ...SaveSchema.appPreferenceKeys.map((k) => ({ [k]: snapshot[k] })),
-    );
+    const values = { ...preferences.values };
+    for (const k of SaveSchema.appPreferenceKeys) values[k] = snapshot[k];
     const prefResult = await persistPreferences(values);
     // The versioned vault ACK is authoritative. Do not re-serialize and
     // synchronously mirror the entire history into a superseded save format.
@@ -434,7 +448,19 @@
         ? { saveId: currentStatus.saveId, generation: currentStatus.generation }
         : null),
     snapshot: () => session?.snapshot() || null,
+    archivesSummary: () =>
+      session?.archivesSummary() || {
+        saveId: null,
+        revision: 0,
+        count: 0,
+        latestId: null,
+        latestTitle: "",
+        latestChampion: "",
+        latestTime: "",
+        ids: [],
+      },
     archivesView: () => session?.archivesView() || [],
+    rosterRevision: () => (session ? session.rosterRevision() : null),
     rosterContext: () => session?.rosterContext() || null,
     rosterView: () => session?.rosterView() || null,
     status: () => ({ ...currentStatus, legacyRosterMessage }),

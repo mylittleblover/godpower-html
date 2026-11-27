@@ -3,6 +3,7 @@
   height: 100%;
   overflow: auto;
   padding: 0;
+  contain: layout style;
 }
 .gameplay-page-shell {
   width: 100%;
@@ -801,6 +802,9 @@
   border: 2px solid var(--animal-border-color-light, #e2d6bd);
   border-radius: 20px;
   box-shadow: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 168px;
+  contain: layout style paint;
   transition:
     transform 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
     border-color 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));

@@ -34,8 +34,6 @@
   transition:
     opacity var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    filter var(--animal-motion-duration-base, 0.25s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
     transform var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
     border-color var(--animal-motion-duration-base, 0.25s)
@@ -63,7 +61,6 @@
   border: 1.5px solid #82d5bb;
 }
 .queue-secondary-card {
-  filter: saturate(0.78);
   border: 1.5px dashed var(--animal-border-color, #c4b89e);
   background: var(--animal-bg-color-secondary, #f0e8d8);
   box-shadow: none;
@@ -125,7 +122,6 @@
 }
 .item-slot.queue-secondary-slot {
   opacity: 0.68;
-  filter: saturate(0.72);
   border-style: dashed;
   border-color: var(--animal-border-color, #c4b89e);
   background: var(--animal-bg-color-content, #f7f3df);
@@ -137,7 +133,6 @@
 }
 .item-slot.queue-persistent-active {
   opacity: 1;
-  filter: none;
 }
 .queue-empty-plus {
   opacity: 0.55;

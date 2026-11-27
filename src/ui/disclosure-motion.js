@@ -32,25 +32,26 @@ const GodPowerDisclosureMotion = Object.freeze({
         if (!canAnimate()) return;
         event.preventDefault();
         const preferences = getPreferences();
-        const nextOpen = !(
-          disclosureMotions.get(details)?.open ?? details.open
-        );
+        const existing = disclosureMotions.get(details);
+        const nextOpen = !(existing ? existing.open : details.open);
         const from = details.getBoundingClientRect().height;
-        settleDisclosure(details);
+        if (existing) settleDisclosure(details);
         const overflow = details.style.overflow;
-        details.open = false;
-        const collapsed = details.getBoundingClientRect().height;
-        details.open = true;
-        const expanded = details.getBoundingClientRect().height;
+        let to;
+        if (nextOpen) {
+          details.open = true;
+          to = details.getBoundingClientRect().height;
+        } else {
+          details.open = false;
+          to = details.getBoundingClientRect().height;
+          details.open = true;
+        }
         details.style.overflow = "clip";
         const entry = { open: nextOpen, overflow, animation: null };
         disclosureMotions.set(details, entry);
         entry.animation = animate(
           details,
-          [
-            { height: from + "px" },
-            { height: (nextOpen ? expanded : collapsed) + "px" },
-          ],
+          [{ height: from + "px" }, { height: to + "px" }],
           {
             duration:
               (preferences.motion === "simple" ? 140 : 280) / preferences.speed,

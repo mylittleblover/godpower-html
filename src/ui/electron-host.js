@@ -62,6 +62,7 @@
   });
   const completed = new Map();
   let last = "",
+    lastPollFingerprint = "",
     timer,
     soundedReveal = null;
 
@@ -69,7 +70,76 @@
      the floating window only sends a gesture with its selection token. */
   const hand = globalThis.ClassroomHandSession;
 
+  const pollFingerprint = () => {
+    const groups = state?.groups || [];
+    let groupSig = String(groups.length);
+    for (let i = 0; i < groups.length; i++) {
+      const g = groups[i];
+      groupSig += `|${g.id}:${g.groupNo || i + 1}:${g.name}:${g.color}:${g.members?.length || 0}:${g.score}:${g.inventory?.length || 0}:${g.inventory?.[0]?.key || ""}`;
+    }
+    const picker = state?.picker || {};
+    const pre = picker.preselectedGroupIds;
+    const preSig = pre?.length ? pre.join(",") : "";
+    const hist = state?.itemGlobal?.pickerHistory;
+    const histLen = hist?.length || 0;
+    const histLast = histLen ? hist[histLen - 1] : null;
+    const saveCtx = globalThis.SaveManager?.context?.();
+    const saveStatus = globalThis.SaveManager?.status?.();
+    const chosen =
+      typeof slotEngine !== "undefined" ? slotEngine.chosenResult : null;
+    const chosenSig = chosen
+      ? `${chosen.id ?? chosen.group?.id ?? ""}:${chosen.memberName ?? ""}:${chosen.memberIndex ?? ""}`
+      : "";
+    const spinning =
+      typeof slotEngine !== "undefined" ? (slotEngine.isSpinning ? 1 : 0) : 0;
+    const settling = window.GodpowerPicker?.isSettling?.() ? 1 : 0;
+    const handSnap = hand?.getSnapshot?.() || null;
+    let avatarSig = "";
+    if (handSnap?.groupId != null) {
+      const hg = groups.find((g) => g.id === handSnap.groupId);
+      if (hg && globalThis.ClassroomAvatarDisplay) {
+        avatarSig += `h:${globalThis.ClassroomAvatarDisplay.ownGroupDataUrlCached(hg).length}:${globalThis.ClassroomAvatarDisplay.groupDataUrlCached(hg).length}`;
+      }
+    }
+    if (chosen && globalThis.ClassroomAvatarDisplay) {
+      const cg = picker.mode === "group" ? chosen : chosen.group;
+      if (cg) {
+        const avLen =
+          picker.mode === "group"
+            ? globalThis.ClassroomAvatarDisplay.groupDataUrlCached(cg).length
+            : globalThis.ClassroomAvatarDisplay.studentDataUrl(
+                cg,
+                chosen.memberName,
+                chosen.memberIndex,
+              ).length;
+        avatarSig += `|p:${avLen}:${globalThis.ClassroomAvatarDisplay.ownGroupDataUrlCached(cg).length}`;
+      }
+    }
+    const handSig = handSnap
+      ? `${handSnap.phase}:${handSnap.selectionId || ""}:${handSnap.groupId ?? ""}:${handSnap.busy ? 1 : 0}:${handSnap.correct}:${handSnap.rewardComplete ? 1 : 0}:${handSnap.itemRewarded ? 1 : 0}:${handSnap.inventoryCount}:${handSnap.canScore ? 1 : 0}:${handSnap.canDraw ? 1 : 0}:${handSnap.canUse ? 1 : 0}:${handSnap.mainItemName || ""}:${handSnap.itemName || ""}`
+      : "";
+    const fb =
+      typeof ClassroomFeedback !== "undefined"
+        ? ClassroomFeedback.getOptions?.()
+        : null;
+    const prefs =
+      typeof DesktopUI !== "undefined" ? DesktopUI.getPreferences?.() : null;
+    const theme = window.GodpowerTheme?.get?.() || "classic";
+    const extFx = window.GodpowerPicker?.effectsAllowed?.() ? 1 : 0;
+    return (
+      `${theme}#${state?.isLocked ? 1 : 0}#${window.classroomUnsavedChanges ? 1 : 0}` +
+      `#${saveCtx?.saveId || ""}:${saveCtx?.generation || ""}:${saveStatus?.revision || ""}` +
+      `#${picker.mode || ""}:${picker.antiRepeat ? 1 : 0}:${preSig}` +
+      `#${spinning}:${settling}:${chosenSig}` +
+      `#${histLen}:${histLast?.time || ""}:${histLast?.text || ""}` +
+      `#${fb?.pickEffects ? 1 : 0}:${fb?.duration || ""}:${fb?.slots?.join?.(",") || ""}:${extFx}` +
+      `#${prefs?.motion || ""}:${prefs?.systemMotion ? 1 : 0}` +
+      `#${avatarSig}#${handSig}#${groupSig}`
+    );
+  };
+
   const publish = () => {
+    lastPollFingerprint = pollFingerprint();
     const snapshot = GodpowerPicker.getSnapshot(),
       handSnapshot = hand?.getSnapshot() || null;
     const drawnItemKey = handSnapshot?.itemName
@@ -210,8 +280,17 @@
       button.textContent = "独立点名悬浮窗";
       button.addEventListener("click", () => desktop.openPicker());
       document.querySelector("#pickerModal .picker-left")?.append(button);
+      const pollPublish = () => {
+        if (typeof slotEngine !== "undefined" && slotEngine.isSpinning) {
+          publish();
+          return;
+        }
+        const fp = pollFingerprint();
+        if (fp === lastPollFingerprint) return;
+        publish();
+      };
       GodpowerPicker.subscribe(publish);
-      timer = setInterval(publish, 350);
+      timer = setInterval(pollPublish, 350);
       publish();
       desktop.ready();
     },

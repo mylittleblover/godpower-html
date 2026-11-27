@@ -18,7 +18,16 @@ html {
   max-width: 100%;
   min-height: 100%;
   overflow-x: clip;
-  background-color: var(--animal-bg-color);
+  background-color: var(--animal-bg-color, #f8f8f0);
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  contain: strict;
   background-image:
     var(--ui-wall-veil), var(--ui-wall),
     radial-gradient(circle, rgba(196, 184, 158, 0.16) 1.4px, transparent 1.4px),
@@ -34,7 +43,6 @@ html {
     0 0,
     7px 7px;
   background-repeat: no-repeat, no-repeat, repeat, repeat;
-  background-attachment: fixed, fixed, fixed, fixed;
 }
 
 body {

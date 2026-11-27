@@ -88,9 +88,12 @@ function bindDockHumorV2185(el, key) {
   el.dataset.humorBoundV2185 = "1";
   el.removeAttribute("title");
   el.addEventListener("mouseenter", () => {
-    const tip = ensureDockHumorTipV2185();
-    tip.innerHTML = `<b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.copy)}</span>`;
     const r = el.getBoundingClientRect();
+    const tip = ensureDockHumorTipV2185();
+    if (tip.dataset.humorKey !== key) {
+      tip.dataset.humorKey = key;
+      tip.innerHTML = `<b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.copy)}</span>`;
+    }
     tip.style.left = "0px";
     tip.style.top = "0px";
     tip.classList.add("show");

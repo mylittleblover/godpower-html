@@ -43,6 +43,9 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 84px;
+  contain: layout style paint;
   transition:
     transform var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),

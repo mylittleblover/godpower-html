@@ -148,25 +148,33 @@ const _v2120EnhanceItemCards = enhanceItemCards;
 const queueMainVisualCacheV2120 = new Map();
 function applyQueueCardItemsV2120(g, card) {
   if (!card) return;
-  card.classList.remove(
-    "item-def-green",
-    "item-def-red",
-    "item-def-yellow",
-    "item-def-orange",
-    "effect-star",
-    "effect-mega",
-    "effect-power",
-    "effect-bullet",
-    "effect-boo",
-    "effect-ice",
-  );
   const main = g.inventory?.[0];
-  if (main && ITEM_DEFS[main.key]?.def)
-    card.classList.add("item-def-" + ITEM_DEFS[main.key].def);
-  if (g.itemEffect?.type) card.classList.add("effect-" + g.itemEffect.type);
-  if (g.itemEffect?.iceLock || CompetitionEffects.has(g, "freeze"))
-    card.classList.add("effect-ice");
-  if (g.booShield > 0) card.classList.add("effect-boo");
+  const defColor =
+    main && ITEM_DEFS[main.key]?.def ? ITEM_DEFS[main.key].def : "";
+  const efType = g.itemEffect?.type || "";
+  const isIce =
+    g.itemEffect?.iceLock || CompetitionEffects.has(g, "freeze") ? 1 : 0;
+  const isBoo = g.booShield > 0 ? 1 : 0;
+  const auraSig = `${defColor}|${efType}|${isIce}|${isBoo}`;
+  if (card.dataset.queueAuraSig !== auraSig) {
+    card.dataset.queueAuraSig = auraSig;
+    card.classList.remove(
+      "item-def-green",
+      "item-def-red",
+      "item-def-yellow",
+      "item-def-orange",
+      "effect-star",
+      "effect-mega",
+      "effect-power",
+      "effect-bullet",
+      "effect-boo",
+      "effect-ice",
+    );
+    if (defColor) card.classList.add("item-def-" + defColor);
+    if (efType) card.classList.add("effect-" + efType);
+    if (isIce) card.classList.add("effect-ice");
+    if (isBoo) card.classList.add("effect-boo");
+  }
 
   if (!card.querySelector(".item-slots")) {
     const head = card.querySelector(".card-header-row");
@@ -192,9 +200,11 @@ function applyQueueCardItemsV2120(g, card) {
     }
   }
 
-  const slots = card.querySelectorAll(".item-slot");
+  let mainSlot = null;
   if (card.dataset.queueSlotSig !== slotSig) {
     card.dataset.queueSlotSig = slotSig;
+    const slots = card.querySelectorAll(".item-slot");
+    mainSlot = slots[0] || null;
     for (let i = 0; i < 3; i++) {
       const slot = slots[i];
       if (!slot) continue;
@@ -214,9 +224,12 @@ function applyQueueCardItemsV2120(g, card) {
 
   const currentMain = main ? `${main.key}:${main.acquiredAt || 0}` : "";
   const prev = queueMainVisualCacheV2120.get(g.id);
-  if (prev !== undefined && prev !== currentMain && currentMain && slots[0]) {
-    slots[0].classList.add("queue-promoted");
-    setTimeout(() => slots[0]?.classList.remove("queue-promoted"), 1150);
+  if (prev !== undefined && prev !== currentMain && currentMain) {
+    const slot0 = mainSlot || card.querySelector(".item-slot");
+    if (slot0) {
+      slot0.classList.add("queue-promoted");
+      setTimeout(() => slot0.classList.remove("queue-promoted"), 1150);
+    }
   }
   queueMainVisualCacheV2120.set(g.id, currentMain);
 }
@@ -260,6 +273,21 @@ handUseNewItem = function () {
 window.addEventListener("DOMContentLoaded", () =>
   setTimeout(() => {
     try {
+      const grid = document.getElementById("groupList");
+      if (
+        grid &&
+        Array.isArray(state?.groups) &&
+        grid.children.length === state.groups.length
+      ) {
+        let upToDate = true;
+        for (let i = 0; i < grid.children.length; i++) {
+          if (grid.children[i].dataset?.queueSlotSig === undefined) {
+            upToDate = false;
+            break;
+          }
+        }
+        if (upToDate) return;
+      }
       renderAll();
     } catch (e) {}
   }, 220),

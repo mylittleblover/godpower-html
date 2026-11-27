@@ -20,8 +20,13 @@
   color: var(--animal-text-color-body, #725d42);
   font-weight: 800;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .legacy-settings-tabs button.active {
   background: #0cc0b5;

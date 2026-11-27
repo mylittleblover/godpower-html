@@ -461,12 +461,7 @@ input[type="checkbox"]:not(#view-settings input[type="checkbox"]):not(
   background: var(--animal-mask-bg);
 }
 
-body:has(.modal-overlay.active:not([data-external-picker])),
-body:has(.score-modal-backdrop.active),
-body:has(.item-modal-backdrop.active),
-body:has(.classroom-backdrop.active),
-body:has(.about-backdrop.active),
-body:has(.member-search-backdrop.active) {
+body[data-modal-open="true"] {
   overflow: hidden;
 }
 

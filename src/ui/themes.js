@@ -143,7 +143,7 @@ window.GodpowerTheme = (() => {
   }
   function icon(name, fallback) {
     const innerMarkup = resolveMarkup(name, fallback);
-    return `<svg class="ui-icon" data-theme-icon="${name}" viewBox="0 0 48 48" fill="none" stroke="#794f27" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${innerMarkup}</svg>`;
+    return `<svg class="ui-icon" data-theme-icon="${name}" data-applied-theme="${theme}" viewBox="0 0 48 48" fill="none" stroke="#794f27" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${innerMarkup}</svg>`;
   }
   function name() {
     return names[theme];

@@ -104,8 +104,13 @@
   color: var(--animal-text-color, #794f27);
   padding: 8px 14px;
   font-weight: 600;
-  transition: all var(--animal-motion-duration-base, 0.25s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .save-workspace input:not([type="checkbox"]):not([type="color"]):hover,
 .save-workspace select:hover {
@@ -450,8 +455,7 @@
   overflow: visible;
 }
 .ui-transfer-dialog::backdrop {
-  background: rgba(61, 52, 40, 0.38);
-  backdrop-filter: blur(4px);
+  background: rgba(61, 52, 40, 0.52);
 }
 .ui-transfer-surface {
   padding: 24px;

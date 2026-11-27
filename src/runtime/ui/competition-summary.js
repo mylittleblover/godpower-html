@@ -1,9 +1,11 @@
 let lastQuickBatchActive = null;
 let lastHeaderStatsSig = "";
 let lastChartSig = "";
-let lastDashboardSig = "";
+let lastPodiumSig = "";
+let lastMetricsSig = "";
 let lastLockControlState = null;
 let lastRenderControlsSig = "";
+const chartRowCacheByWrapper = new WeakMap();
 
 function updateQuickBatchBar() {
   const bar = document.getElementById("quickBatchBar");
@@ -65,28 +67,53 @@ function renderChart() {
   const nextHeight = sorted.length * rowHeight + "px";
   if (wrapper.style.height !== nextHeight) wrapper.style.height = nextHeight;
 
-  const maxScore = Math.max(
-    ...sorted.map((g) =>
-      g.displayScore !== undefined ? g.displayScore : g.score,
-    ),
-    10,
-  );
+  let maxScore = 10;
+  for (let i = 0; i < sorted.length; i++) {
+    const sc =
+      sorted[i].displayScore !== undefined
+        ? sorted[i].displayScore
+        : sorted[i].score;
+    if (sc > maxScore) maxScore = sc;
+  }
 
-  const existingRows = Array.from(wrapper.querySelectorAll(".chart-row"));
-  const currentIds = new Set(sorted.map((g) => g.id.toString()));
-
-  existingRows.forEach((r) => {
-    if (!currentIds.has(r.getAttribute("data-id"))) {
-      r.remove();
+  let rowMap = chartRowCacheByWrapper.get(wrapper);
+  if (!rowMap) {
+    rowMap = new Map();
+    chartRowCacheByWrapper.set(wrapper, rowMap);
+    const existing = wrapper.querySelectorAll(".chart-row");
+    for (let i = 0; i < existing.length; i++) {
+      const r = existing[i];
+      const rid = r.getAttribute("data-id");
+      if (rid) {
+        rowMap.set(rid, {
+          row: r,
+          rankEl: r.querySelector(".chart-rank"),
+          nameEl: r.querySelector(".chart-name"),
+          scoreEl: r.querySelector(".chart-score"),
+          barEl: r.querySelector(".chart-bar"),
+        });
+      }
     }
-  });
+  }
 
-  sorted.forEach((g, rankIndex) => {
-    let row = wrapper.querySelector(`.chart-row[data-id="${g.id}"]`);
-    if (!row) {
-      row = document.createElement("div");
+  const currentIds = new Set();
+  for (let i = 0; i < sorted.length; i++) currentIds.add(String(sorted[i].id));
+
+  for (const [rid, entry] of rowMap) {
+    if (!currentIds.has(rid) || entry.row.parentElement !== wrapper) {
+      if (entry.row.parentElement === wrapper) entry.row.remove();
+      rowMap.delete(rid);
+    }
+  }
+
+  for (let rankIndex = 0; rankIndex < sorted.length; rankIndex++) {
+    const g = sorted[rankIndex];
+    const gid = String(g.id);
+    let entry = rowMap.get(gid);
+    if (!entry) {
+      const row = document.createElement("div");
       row.className = "chart-row";
-      row.setAttribute("data-id", g.id);
+      row.setAttribute("data-id", gid);
       row.innerHTML = `
         <div class="chart-rank">${rankIndex + 1}</div>
         <div class="chart-name">${escapeHtml(g.name)}</div>
@@ -96,33 +123,55 @@ function renderChart() {
         <div class="chart-score">0分</div>
       `;
       wrapper.appendChild(row);
+      entry = {
+        row,
+        rankEl: row.querySelector(".chart-rank"),
+        nameEl: row.querySelector(".chart-name"),
+        scoreEl: row.querySelector(".chart-score"),
+        barEl: row.querySelector(".chart-bar"),
+      };
+      rowMap.set(gid, entry);
     }
 
-    row.style.transform = `translateY(${rankIndex * rowHeight}px)`;
+    const nextTransform = `translateY(${rankIndex * rowHeight}px)`;
+    if (entry.row.style.transform !== nextTransform) {
+      entry.row.style.transform = nextTransform;
+    }
 
-    const rankEl = row.querySelector(".chart-rank");
-    if (rankEl) rankEl.textContent = rankIndex + 1;
+    const rankText = String(rankIndex + 1);
+    if (entry.rankEl && entry.rankEl.textContent !== rankText) {
+      entry.rankEl.textContent = rankText;
+    }
 
-    const nameEl = row.querySelector(".chart-name");
-    if (nameEl) {
-      nameEl.textContent = g.name;
-      nameEl.title = g.name;
+    if (entry.nameEl && entry.nameEl.textContent !== g.name) {
+      entry.nameEl.textContent = g.name;
+      entry.nameEl.title = g.name;
     }
 
     const curScore = g.displayScore !== undefined ? g.displayScore : g.score;
-    const scoreEl = row.querySelector(".chart-score");
-    if (scoreEl) {
-      scoreEl.textContent = `${formatChartScoreV294(curScore)}分`;
-      scoreEl.title = `${curScore}分`;
+    if (entry.scoreEl) {
+      const scoreText = `${formatChartScoreV294(curScore)}分`;
+      const scoreTitle = `${curScore}分`;
+      if (entry.scoreEl.textContent !== scoreText) {
+        entry.scoreEl.textContent = scoreText;
+      }
+      if (entry.scoreEl.title !== scoreTitle) {
+        entry.scoreEl.title = scoreTitle;
+      }
     }
 
-    const barEl = row.querySelector(".chart-bar");
-    if (barEl) {
+    if (entry.barEl) {
       const percent = Math.max(2, (curScore / maxScore) * 100);
-      barEl.style.width = `${percent}%`;
-      barEl.style.backgroundColor = g.color;
+      const nextWidth = `${percent}%`;
+      if (entry.barEl.style.width !== nextWidth) {
+        entry.barEl.style.width = nextWidth;
+      }
+      if (entry.lastColor !== g.color) {
+        entry.lastColor = g.color;
+        entry.barEl.style.backgroundColor = g.color;
+      }
     }
-  });
+  }
 }
 
 function renderDashboard() {
@@ -146,30 +195,15 @@ function renderDashboard() {
   const getScoreText = (g) =>
     g ? (g.displayScore !== undefined ? g.displayScore : g.score) : 0;
 
-  const totalGroups = state.groups.length;
-  let answeredGroups = 0;
-  let allInGroups = 0;
-  let totalScore = 0;
-  for (let i = 0; i < totalGroups; i++) {
-    const g = state.groups[i];
-    if (g.selectedOpt) answeredGroups++;
-    if (g.allIn) allInGroups++;
-    totalScore += Number(getScoreText(g)) || 0;
-  }
-  const avgScore = totalGroups > 0 ? (totalScore / totalGroups).toFixed(1) : 0;
-  const dashSig = [
+  const podiumSig = [
     top1 ? `${top1.id}:${top1.name}:${top1.color}:${getScoreText(top1)}` : "",
     top2 ? `${top2.id}:${top2.name}:${top2.color}:${getScoreText(top2)}` : "",
     top3 ? `${top3.id}:${top3.name}:${top3.color}:${getScoreText(top3)}` : "",
-    answeredGroups,
-    totalGroups,
-    allInGroups,
-    avgScore,
   ].join("|");
-  if (dashSig === lastDashboardSig && podiumDeck.childElementCount > 0) return;
-  lastDashboardSig = dashSig;
 
-  podiumDeck.innerHTML = `
+  if (podiumSig !== lastPodiumSig || podiumDeck.childElementCount === 0) {
+    lastPodiumSig = podiumSig;
+    podiumDeck.innerHTML = `
     <div class="podium-col rank-2">
       <span class="podium-badge" style="color: var(--animal-text-color-muted-aa, #725d42);">第 2 名</span>
       <span class="podium-name">${top2 ? escapeHtml(top2.name) : "-"}</span>
@@ -186,11 +220,29 @@ function renderDashboard() {
       <span class="podium-score" style="color: ${top3 ? top3.color : "var(--animal-text-color-muted-aa, #725d42)"};">${getScoreText(top3)}分</span>
     </div>
   `;
+  }
 
-  document.getElementById("metricAnswered").innerText =
-    `${answeredGroups} / ${totalGroups} 组`;
-  document.getElementById("metricAllIn").innerText = `${allInGroups} 组`;
-  document.getElementById("metricAvg").innerText = `${avgScore} 分`;
+  const totalGroups = state.groups.length;
+  let answeredGroups = 0;
+  let allInGroups = 0;
+  let totalScore = 0;
+  for (let i = 0; i < totalGroups; i++) {
+    const g = state.groups[i];
+    if (g.selectedOpt) answeredGroups++;
+    if (g.allIn) allInGroups++;
+    totalScore += Number(getScoreText(g)) || 0;
+  }
+  const avgScore = totalGroups > 0 ? (totalScore / totalGroups).toFixed(1) : 0;
+  const metricsSig = `${answeredGroups}|${totalGroups}|${allInGroups}|${avgScore}`;
+  if (metricsSig !== lastMetricsSig) {
+    lastMetricsSig = metricsSig;
+    const answeredEl = document.getElementById("metricAnswered");
+    const allInEl = document.getElementById("metricAllIn");
+    const avgEl = document.getElementById("metricAvg");
+    if (answeredEl) answeredEl.textContent = `${answeredGroups} / ${totalGroups} 组`;
+    if (allInEl) allInEl.textContent = `${allInGroups} 组`;
+    if (avgEl) avgEl.textContent = `${avgScore} 分`;
+  }
 }
 
 function renderLockStatus() {
@@ -239,30 +291,30 @@ function renderControls() {
   const forceBtn = document.getElementById("btnForceEnd");
 
   if (!state.roundActive && !state.evaluated) {
-    statusBadge.innerText = "答题未开始";
+    statusBadge.textContent = "答题未开始";
     statusBadge.className = "status-badge";
 
-    mainActionBtn.innerText = "开始答题";
+    mainActionBtn.textContent = "开始答题";
     mainActionBtn.className = "btn btn-primary";
     mainActionBtn.classList.remove("locked-disabled");
 
     nextBtn.classList.add("locked-disabled");
     forceBtn.classList.add("locked-disabled");
   } else if (state.roundActive && !state.evaluated) {
-    statusBadge.innerText = "答题进行中...";
+    statusBadge.textContent = "答题进行中...";
     statusBadge.className = "status-badge active";
 
-    mainActionBtn.innerText = "判定结算";
+    mainActionBtn.textContent = "判定结算";
     mainActionBtn.className = "btn btn-primary";
     mainActionBtn.classList.remove("locked-disabled");
 
     nextBtn.classList.add("locked-disabled");
     forceBtn.classList.remove("locked-disabled");
   } else {
-    statusBadge.innerText = "答题已结束";
+    statusBadge.textContent = "答题已结束";
     statusBadge.className = "status-badge done";
 
-    mainActionBtn.innerText = "判定结算";
+    mainActionBtn.textContent = "判定结算";
     mainActionBtn.className = "btn btn-primary";
     mainActionBtn.classList.add("locked-disabled");
 
@@ -272,7 +324,8 @@ function renderControls() {
 
   const btns = document.querySelectorAll(".ans-btn");
   btns.forEach((btn) => {
-    if (btn.innerText === state.correctAns) btn.classList.add("selected");
+    if (btn.textContent.trim() === state.correctAns)
+      btn.classList.add("selected");
     else btn.classList.remove("selected");
   });
   updateQuickBatchBar();

@@ -3,14 +3,12 @@
 .group-row-card .allin-toggle-btn.round-action-locked {
   opacity: 0.5;
   cursor: not-allowed;
-  filter: saturate(0.6);
 }
 
 .group-row-card .battle-main-item.round-item-locked,
 .group-row-card .item-slot.round-item-locked {
   opacity: 0.5;
   cursor: not-allowed;
-  filter: saturate(0.6);
 }
 
 .group-row-card .battle-main-item.round-item-locked::after {

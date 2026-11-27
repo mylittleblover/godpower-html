@@ -72,8 +72,25 @@
       snapshot: () => clone(current),
       rosterContext: () => ({
         ...token(),
+        revision: current.revision,
+        name: current.name,
         rosterRevision: current.roster.revision,
       }),
+      rosterRevision: () => current.roster.revision,
+      archivesSummary: () => {
+        const list = current.archives || [];
+        const first = list[0] || null;
+        return {
+          saveId: current.saveId,
+          revision: current.revision,
+          count: list.length,
+          latestId: first ? (first.id ?? null) : null,
+          latestTitle: first?.title || "",
+          latestChampion: first?.champion || "",
+          latestTime: first?.time || "",
+          ids: list.map((a) => a.id),
+        };
+      },
       archivesView: () => clone(current.archives),
       rosterView: () => ({
         saveId: current.saveId,
@@ -106,7 +123,10 @@
             cloneCurrent ? clone(current) : current,
           );
           if (!matches(requested)) return reject("GENERATION_CONFLICT");
-          const doc = root.SaveSchema.assertV2(prepared.document);
+          const doc =
+            prepared.validated === true && !cloneCurrent
+              ? prepared.document
+              : root.SaveSchema.assertV2(prepared.document);
           if (
             doc.saveId !== current.saveId ||
             doc.revision !== current.revision
@@ -120,6 +140,7 @@
               expectedGeneration: index.generation,
               assets: prepared.assets || [],
               owned: true,
+              validated: true,
             },
           );
           if (!result?.ok) {

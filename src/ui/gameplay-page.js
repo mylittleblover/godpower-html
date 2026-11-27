@@ -5,6 +5,7 @@
     bound = false,
     lastBaseSig = "",
     lastRulesSig = "",
+    lastEventsSig = "",
     lastAchSig = "";
   let cachedRulesEl = null,
     cachedEventsEl = null,
@@ -127,6 +128,7 @@
   function filter() {
     const host = document.getElementById("gameplayContent");
     if (!host) return;
+    ensureTabSection(host, tab);
     const query = (document.getElementById("gameplaySearch")?.value || "")
       .trim()
       .toLocaleLowerCase();
@@ -360,37 +362,27 @@
     return [...ids].sort().join(",");
   }
 
-  function render() {
-    const host = document.getElementById("gameplayContent");
-    if (!host) return;
-    const themeId =
-      typeof GodpowerTheme !== "undefined"
-        ? GodpowerTheme.current?.() || ""
-        : "";
-    const iconsSig = customIconsSig();
-    const baseSig = `${themeId}|${typeof ITEM_KEYS !== "undefined" ? ITEM_KEYS.length : 0}|${iconsSig}`;
+  function currentThemeId() {
+    return typeof GodpowerTheme !== "undefined"
+      ? GodpowerTheme.get?.() || ""
+      : "";
+  }
+
+  function currentRulesSig(themeId) {
     const currentCfg =
       typeof getMkwDrawConfig === "function"
         ? getMkwDrawConfig()
         : typeof ItemDrawPolicy !== "undefined"
           ? ItemDrawPolicy.defaultConfig()
           : { mode: "", switchPreset: "" };
-    const rulesSig = `${themeId}|${currentCfg.mode}|${currentCfg.switchPreset}`;
-    const achSig = `${themeId}|${achievementUnlockedSig()}`;
+    return `${themeId}|${currentCfg.mode}|${currentCfg.switchPreset}`;
+  }
 
-    const baseInvalid =
-      baseSig !== lastBaseSig || !host.querySelector(".item-reference-list");
-    if (baseInvalid) {
-      lastBaseSig = baseSig;
-      host.innerHTML = itemReferenceMarkup();
-      cachedRulesEl = buildRulesSection();
-      cachedEventsEl = buildEventsSection();
-      cachedAchEl = buildAchievementsSection();
-      lastRulesSig = rulesSig;
-      lastAchSig = achSig;
-      host.prepend(cachedRulesEl);
-      host.append(cachedEventsEl, cachedAchEl);
-    } else {
+  function ensureTabSection(host, targetTab) {
+    if (!host) return;
+    const themeId = currentThemeId();
+    if (targetTab === "rules") {
+      const rulesSig = currentRulesSig(themeId);
       if (rulesSig !== lastRulesSig || !cachedRulesEl?.isConnected) {
         lastRulesSig = rulesSig;
         const nextRules = buildRulesSection();
@@ -398,6 +390,17 @@
         else host.prepend(nextRules);
         cachedRulesEl = nextRules;
       }
+    } else if (targetTab === "events") {
+      const eventsSig = `${themeId}|${typeof RandomEvents !== "undefined" ? RandomEvents.CATALOG.length : 0}`;
+      if (eventsSig !== lastEventsSig || !cachedEventsEl?.isConnected) {
+        lastEventsSig = eventsSig;
+        const nextEvents = buildEventsSection();
+        if (cachedEventsEl?.isConnected) cachedEventsEl.replaceWith(nextEvents);
+        else host.append(nextEvents);
+        cachedEventsEl = nextEvents;
+      }
+    } else if (targetTab === "achievements") {
+      const achSig = `${themeId}|${achievementUnlockedSig()}`;
       if (achSig !== lastAchSig || !cachedAchEl?.isConnected) {
         lastAchSig = achSig;
         const nextAch = buildAchievementsSection();
@@ -405,6 +408,27 @@
         else host.append(nextAch);
         cachedAchEl = nextAch;
       }
+    }
+  }
+
+  function render() {
+    const host = document.getElementById("gameplayContent");
+    if (!host) return;
+    const themeId = currentThemeId();
+    const iconsSig = customIconsSig();
+    const baseSig = `${themeId}|${typeof ITEM_KEYS !== "undefined" ? ITEM_KEYS.length : 0}|${iconsSig}`;
+
+    const baseInvalid =
+      baseSig !== lastBaseSig || !host.querySelector(".item-reference-list");
+    if (baseInvalid) {
+      lastBaseSig = baseSig;
+      host.innerHTML = itemReferenceMarkup();
+      cachedRulesEl = null;
+      cachedEventsEl = null;
+      cachedAchEl = null;
+      lastRulesSig = "";
+      lastEventsSig = "";
+      lastAchSig = "";
     }
     const countEl = document.querySelector("[data-gameplay-items-count]");
     if (countEl && typeof ITEM_KEYS !== "undefined")
@@ -432,7 +456,9 @@
 
   function openTab(nextTab) {
     if (nextTab) tab = nextTab;
-    filter();
+    const host = document.getElementById("gameplayContent");
+    if (host && !host.querySelector(".item-reference-list")) render();
+    else filter();
   }
 
   function open() {

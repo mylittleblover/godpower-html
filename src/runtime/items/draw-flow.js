@@ -124,6 +124,11 @@ function globalItemDraw() {
       o.className = "card-item-roulette";
       o.innerHTML =
         '<div class="r-icon">❔</div><div class="r-name">道具抽取中</div><div class="r-hint">ITEM ROULETTE</div>';
+      if (typeof o.querySelector === "function") {
+        o._rIcon = o.querySelector(".r-icon");
+        o._rName = o.querySelector(".r-name");
+        o._rHint = o.querySelector(".r-hint");
+      }
       c.appendChild(o);
       overlays.set(g.id, o);
       BattleMotion.trackDraw(g.id, o);
@@ -139,13 +144,27 @@ function globalItemDraw() {
     /* 约 55ms -> 145ms，仍保留“先快后慢”，但不磨课堂时间。 */
     const interval = 55 + 90 * Math.pow(t, 2.1);
 
-    eligible.forEach((g) => {
+    const due = [];
+    for (let i = 0; i < eligible.length; i++) {
+      const g = eligible[i];
       const prev = lastUpdate.get(g.id) || 0;
       if (now - prev >= interval) {
         lastUpdate.set(g.id, now);
-        updateCardRouletteVisual(overlays.get(g.id), roulettePreviewPickV282());
+        due.push({
+          node: overlays.get(g.id),
+          key: roulettePreviewPickV282(),
+        });
       }
-    });
+    }
+    if (due.length) {
+      if (typeof updateCardRouletteVisualBatch === "function") {
+        updateCardRouletteVisualBatch(due, document.getElementById("groupList"));
+      } else {
+        for (let i = 0; i < due.length; i++) {
+          updateCardRouletteVisual(due[i].node, due[i].key);
+        }
+      }
+    }
 
     if (t < 1) {
       requestAnimationFrame(frame);
@@ -157,26 +176,49 @@ function globalItemDraw() {
   }
 
   function presentCommittedAwards() {
-    for (const { id, key } of awards) {
+    const revealUpdates = [];
+    for (let i = 0; i < awards.length; i++) {
+      const { id, key } = awards[i];
       const node = overlays.get(id);
       if (!node) continue;
-      updateCardRouletteVisual(node, key);
-      node.classList.add("reveal");
-      const hint = node.querySelector(".r-hint");
-      if (hint) hint.textContent = "获得道具";
+      revealUpdates.push({ node, key });
+    }
+    if (revealUpdates.length) {
+      if (typeof updateCardRouletteVisualBatch === "function") {
+        updateCardRouletteVisualBatch(
+          revealUpdates,
+          document.getElementById("groupList"),
+        );
+      } else {
+        for (let i = 0; i < revealUpdates.length; i++) {
+          updateCardRouletteVisual(revealUpdates[i].node, revealUpdates[i].key);
+        }
+      }
+      for (let i = 0; i < revealUpdates.length; i++) {
+        const node = revealUpdates[i].node;
+        node.classList.add("reveal");
+        const hint = node._rHint || node.querySelector(".r-hint");
+        if (hint) hint.textContent = "获得道具";
+      }
     }
     // Refresh awarded slots underneath the still-visible reveal overlay.
     renderGrid();
 
     setTimeout(() => {
       if (!isCurrent()) return;
-      overlays.forEach((node, id) => {
-        BattleMotion.fadeDraw(node);
-        setTimeout(() => {
-          if (!isCurrent()) return;
-          removeOverlay(id, node);
-        }, ITEM_DRAW_FADE_V21712 + 20);
-      });
+      const entries = Array.from(overlays.entries());
+      const nodes = entries.map(([, node]) => node);
+      if (typeof BattleMotion.fadeDraws === "function") {
+        BattleMotion.fadeDraws(nodes);
+      } else {
+        nodes.forEach((node) => BattleMotion.fadeDraw(node));
+      }
+      setTimeout(() => {
+        if (!isCurrent()) return;
+        for (let i = 0; i < entries.length; i++) {
+          removeOverlay(entries[i][0], entries[i][1]);
+        }
+      }, ITEM_DRAW_FADE_V21712 + 20);
 
       setTimeout(() => {
         if (!isCurrent()) return;

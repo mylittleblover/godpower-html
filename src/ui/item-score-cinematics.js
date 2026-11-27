@@ -145,6 +145,8 @@ globalThis.ScoreCardMotion = (() => {
   function remove(session) {
     session.nodes?.forEach((n) => n.remove());
     session.hidden?.classList.remove("score-motion-hidden");
+    session.nodes = null;
+    session.hidden = null;
   }
   function measure(card) {
     const score = card?.querySelector(".row-score");
@@ -314,6 +316,26 @@ globalThis.ScoreCardMotion = (() => {
     const session = sessions.get(String(id));
     if (session) mount(session, card);
   }
+  function restoreBatch(pairs) {
+    if (!Array.isArray(pairs) || !pairs.length || !sessions.size) return;
+    const active = [];
+    for (let i = 0; i < pairs.length; i++) {
+      const pair = pairs[i];
+      const session = pair && sessions.get(String(pair.id));
+      if (session && pair.card) active.push({ session, card: pair.card });
+    }
+    if (!active.length) return;
+    for (let i = 0; i < active.length; i++) remove(active[i].session);
+    // Pure READ pass: measure all card/score rects before mounting overlays.
+    const measured = new Array(active.length);
+    for (let i = 0; i < active.length; i++) {
+      measured[i] = measure(active[i].card);
+    }
+    // Pure WRITE pass: mount overlays with pre-measured offsets.
+    for (let i = 0; i < active.length; i++) {
+      mount(active[i].session, active[i].card, measured[i]);
+    }
+  }
   function cancel() {
     for (const session of [...sessions.values()]) {
       clearTimeout(session.timer);
@@ -323,5 +345,5 @@ globalThis.ScoreCardMotion = (() => {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) cancel();
   });
-  return { play, restore, cancel };
+  return { play, restore, restoreBatch, measure, mount, cancel };
 })();

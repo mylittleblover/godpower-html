@@ -188,10 +188,26 @@
       .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
       .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
   }
+  const COLOR_CACHE_MAX = 256;
+  const FALLBACK_COLOR_PAIR = Object.freeze({
+    background: "#607773",
+    foreground: "#FFFFFF",
+  });
+  const badgeColorCache = new Map();
+  const crestColorCache = new Map();
+  function cacheColorPair(cache, key, pair) {
+    if (cache.size >= COLOR_CACHE_MAX) {
+      const oldest = cache.keys().next().value;
+      if (oldest !== undefined) cache.delete(oldest);
+    }
+    const frozen = Object.freeze(pair);
+    cache.set(key, frozen);
+    return frozen;
+  }
   // Shared badge and score display palette; source group colors remain unchanged.
   function paintColors(color, threshold) {
     const raw = normalizeHex(color);
-    if (!raw) return { background: "#607773", foreground: "#FFFFFF" };
+    if (!raw) return FALLBACK_COLOR_PAIR;
     const light = hexLuminance(raw);
     const contrast = (ink) => {
       const l = hexLuminance(ink.slice(1));
@@ -209,11 +225,22 @@
   // Crest palette calibrates mid-dark colors so white numbers stay crisp (>= 5.4:1).
   function crestColors(color) {
     const raw = normalizeHex(color);
-    if (!raw) return { background: "#607773", foreground: "#FFFFFF" };
+    if (!raw) return FALLBACK_COLOR_PAIR;
+    const cached = crestColorCache.get(raw);
+    if (cached) return cached;
     const light = hexLuminance(raw);
-    if (light > 0.48) return { background: "#" + raw, foreground: "#0B1C19" };
-    if (1.05 / (light + 0.05) >= 5.4)
-      return { background: "#" + raw, foreground: "#FFFFFF" };
+    if (light > 0.48) {
+      return cacheColorPair(crestColorCache, raw, {
+        background: "#" + raw,
+        foreground: "#0B1C19",
+      });
+    }
+    if (1.05 / (light + 0.05) >= 5.4) {
+      return cacheColorPair(crestColorCache, raw, {
+        background: "#" + raw,
+        foreground: "#FFFFFF",
+      });
+    }
     const rgb = raw.match(/../g).map((v) => parseInt(v, 16));
     const mix = (t) =>
       rgb
@@ -231,7 +258,10 @@
         hi = mid;
       } else lo = mid;
     }
-    return { background: "#" + best, foreground: "#FFFFFF" };
+    return cacheColorPair(crestColorCache, raw, {
+      background: "#" + best,
+      foreground: "#FFFFFF",
+    });
   }
 
   const HTML_ESCAPES = Object.freeze({
@@ -245,7 +275,11 @@
     return String(value ?? "").replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
   }
   function badgeColors(color) {
-    return paintColors(color, 0.45);
+    const raw = normalizeHex(color);
+    if (!raw) return FALLBACK_COLOR_PAIR;
+    const cached = badgeColorCache.get(raw);
+    if (cached) return cached;
+    return cacheColorPair(badgeColorCache, raw, paintColors(raw, 0.45));
   }
   root.GodpowerUIModel = {
     examples,

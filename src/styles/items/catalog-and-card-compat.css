@@ -20,6 +20,9 @@
   border-radius: 20px;
   background: var(--ui-panel, #fffdf7);
   box-shadow: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+  contain: layout style paint;
   transition:
     transform var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
@@ -104,7 +107,6 @@
   gap: 5px;
   min-height: 92px;
   overflow: visible;
-  will-change: transform;
 }
 .battle-card .card-header-row {
   display: grid;

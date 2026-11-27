@@ -13,30 +13,43 @@
     focusBeforeIntro = null;
   let frame = null,
     cruiseTimer = null,
+    cruiseResumeTimer = null,
     cruiseTime = null,
     cruisePosition = null,
     cachedCruisePeriod = 0,
     lastRepeatsKey = "",
-    pauseUntil = 0;
+    pauseUntil = 0,
+    resizeTimer = null;
   let trackHovered = false,
     trackFocused = false,
     draggingTrack = false;
   let rankSignature = "",
     feedSignature = "";
+  let cachedPrefs = null,
+    reducedMotion = reduceMotion.matches,
+    trackEl = null,
+    cruiseToggleEl = null,
+    cruiseStatusEl = null;
   const background = new Map(),
     animations = new Set();
   const esc = GodpowerUIModel.escapeHtml;
-  const preferences = () =>
-    (typeof DesktopUI !== "undefined" ? DesktopUI.getPreferences() : null) || {
+  const refreshPreferences = () => {
+    cachedPrefs = (typeof DesktopUI !== "undefined"
+      ? DesktopUI.getPreferences()
+      : null) || {
       motion: "full",
       speed: 1,
       systemMotion: true,
       pageMotion: true,
       groupCruise: true,
     };
-  const canAnimate = () =>
-    preferences().motion !== "off" &&
-    !(preferences().systemMotion && reduceMotion.matches);
+    return cachedPrefs;
+  };
+  const preferences = () => cachedPrefs || refreshPreferences();
+  const canAnimate = () => {
+    const prefs = preferences();
+    return prefs.motion !== "off" && !(prefs.systemMotion && reducedMotion);
+  };
   const realGroups = () => (Array.isArray(state.groups) ? state.groups : []);
   const score = (g) => Number(g.score) || 0;
   function setText(id, value) {
@@ -127,18 +140,31 @@
     }
     syncCruise();
   }
+  function clearCruiseResumeTimer() {
+    if (cruiseResumeTimer !== null) {
+      clearTimeout(cruiseResumeTimer);
+      cruiseResumeTimer = null;
+    }
+  }
   function stopCruise() {
-    cancelAnimationFrame(cruiseTimer);
-    cruiseTimer = null;
+    if (cruiseTimer !== null) {
+      cancelAnimationFrame(cruiseTimer);
+      cruiseTimer = null;
+    }
+    clearCruiseResumeTimer();
     cruiseTime = null;
     cruisePosition = null;
+    const track = trackEl || (trackEl = $("uiGroupTrack"));
+    if (track && track.dataset.cruising) delete track.dataset.cruising;
   }
   function cruiseAllowed() {
-    const track = $("uiGroupTrack");
+    const track = trackEl || (trackEl = $("uiGroupTrack"));
+    const prefs = preferences();
     return !!(
       started &&
-      preferences().groupCruise &&
-      canAnimate() &&
+      prefs.groupCruise &&
+      prefs.motion !== "off" &&
+      !(prefs.systemMotion && reducedMotion) &&
       introFinished &&
       !document.hidden &&
       currentView === "welcome" &&
@@ -151,28 +177,67 @@
   }
   function syncCruise() {
     if (!started) return;
-    if (currentView === "welcome" && !document.hidden) syncRepeats();
+    refreshPreferences();
+    reducedMotion = reduceMotion.matches;
+    const visibleOnWelcome = currentView === "welcome" && !document.hidden;
+    if (visibleOnWelcome) syncRepeats();
     const enabled = !!preferences().groupCruise;
-    setText("gpCruiseToggle", enabled ? "暂停自动巡航" : "开启自动巡航");
-    $("gpCruiseToggle").setAttribute("aria-pressed", String(enabled));
-    setText(
-      "gpCruiseStatus",
-      enabled ? (cruiseAllowed() ? "自动巡航" : "巡航暂停") : "手动浏览",
-    );
-    if (!cruiseAllowed()) {
+    const toggle = cruiseToggleEl || (cruiseToggleEl = $("gpCruiseToggle"));
+    const status = cruiseStatusEl || (cruiseStatusEl = $("gpCruiseStatus"));
+    if (toggle) {
+      const nextText = enabled ? "暂停自动巡航" : "开启自动巡航";
+      if (toggle.textContent !== nextText) toggle.textContent = nextText;
+      toggle.setAttribute("aria-pressed", String(enabled));
+    }
+    const allowed = visibleOnWelcome && cruiseAllowed();
+    const pauseRemaining = pauseUntil - Date.now();
+    if (status) {
+      const statusText = enabled
+        ? allowed && pauseRemaining <= 0
+          ? "自动巡航"
+          : "巡航暂停"
+        : "手动浏览";
+      if (status.textContent !== statusText) status.textContent = statusText;
+    }
+    if (!allowed) {
       stopCruise();
       return;
     }
+    if (pauseRemaining > 0) {
+      if (cruiseTimer !== null) {
+        cancelAnimationFrame(cruiseTimer);
+        cruiseTimer = null;
+      }
+      cruiseTime = null;
+      cruisePosition = null;
+      const track = trackEl || (trackEl = $("uiGroupTrack"));
+      if (track && track.dataset.cruising) delete track.dataset.cruising;
+      clearCruiseResumeTimer();
+      cruiseResumeTimer = setTimeout(() => {
+        cruiseResumeTimer = null;
+        syncCruise();
+      }, pauseRemaining);
+      return;
+    }
+    clearCruiseResumeTimer();
     if (cruiseTimer !== null) return;
-    const track = $("uiGroupTrack");
+    const track = trackEl || (trackEl = $("uiGroupTrack"));
+    if (!track) return;
+    track.dataset.cruising = "true";
+    const nextArrow = $("uiGroupNext");
+    if (nextArrow) nextArrow.disabled = false;
     function tick(now) {
       cruiseTimer = null;
       if (!cruiseAllowed()) {
         stopCruise();
         return;
       }
+      if (pauseUntil > Date.now()) {
+        syncCruise();
+        return;
+      }
       const period = cachedCruisePeriod;
-      if (Date.now() >= pauseUntil && period > 0) {
+      if (period > 0) {
         if (
           cruisePosition === null ||
           Math.abs(track.scrollLeft - cruisePosition) > 2
@@ -267,11 +332,13 @@
       syncCruise();
     });
     window.addEventListener("pointerup", () => {
+      if (!draggingTrack) return;
       draggingTrack = false;
       pauseUntil = Date.now() + 2300;
       syncCruise();
     });
     window.addEventListener("pointercancel", () => {
+      if (!draggingTrack) return;
       draggingTrack = false;
       syncCruise();
     });
@@ -601,6 +668,8 @@
     );
   }
   function preferencesChanged() {
+    refreshPreferences();
+    reducedMotion = reduceMotion.matches;
     document.body.dataset.welcomeMotion = canAnimate()
       ? preferences().motion
       : "off";
@@ -617,6 +686,9 @@
   function init() {
     if (started) return;
     started = true;
+    trackEl = $("uiGroupTrack");
+    cruiseToggleEl = $("gpCruiseToggle");
+    cruiseStatusEl = $("gpCruiseStatus");
     const logo = $("gpIntroLogo").querySelector("svg"),
       favicon = document.querySelector('link[rel="icon"]');
     if (logo && favicon)
@@ -636,7 +708,7 @@
         resetPointer();
         drawSlide(0);
       }
-      draggingTrack = false;
+      if (draggingTrack) draggingTrack = false;
       syncCruise();
     });
     window.addEventListener("resize", () => {
@@ -645,10 +717,18 @@
         resetPointer();
         drawSlide(0);
       }
-      lastRepeatsKey = "";
-      syncCruise();
+      if (resizeTimer !== null) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeTimer = null;
+        lastRepeatsKey = "";
+        syncCruise();
+      }, 120);
     });
     window.addEventListener("pagehide", () => {
+      if (resizeTimer !== null) {
+        clearTimeout(resizeTimer);
+        resizeTimer = null;
+      }
       stopCruise();
       settleEntrance?.();
     });

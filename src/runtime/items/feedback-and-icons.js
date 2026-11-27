@@ -84,18 +84,69 @@ handleItemIconUpload = function (e) {
   });
 };
 
+function applyCardRouletteIconContent(icon, key) {
+  const def = ITEM_DEFS[key];
+  if (!icon || !def) return;
+  const src =
+    typeof itemIconDisplaySrc === "function" ? itemIconDisplaySrc(key) : "";
+  if (src) {
+    const existing = icon.firstElementChild;
+    if (
+      existing &&
+      existing.tagName === "IMG" &&
+      icon.childNodes.length === 1
+    ) {
+      if (existing.getAttribute("src") !== src) existing.src = src;
+      if (existing.alt !== def.name) existing.alt = def.name;
+      return;
+    }
+    const img = document.createElement("img");
+    img.className = "item-icon-img";
+    img.src = src;
+    img.alt = def.name;
+    icon.replaceChildren(img);
+    return;
+  }
+  icon.innerHTML = itemVisual(key);
+}
+
 /* 平滑更新一个卡片轮盘。 */
 function updateCardRouletteVisual(o, key) {
   if (!o || !key) return;
-  const icon = o.querySelector(".r-icon"),
-    name = o.querySelector(".r-name");
+  const icon = o._rIcon || (o._rIcon = o.querySelector(".r-icon")),
+    name = o._rName || (o._rName = o.querySelector(".r-name"));
   if (icon) {
     icon.classList.remove("roulette-swap");
     void icon.offsetWidth;
-    icon.innerHTML = itemVisual(key);
+    applyCardRouletteIconContent(icon, key);
     icon.classList.add("roulette-swap");
   }
   if (name) name.textContent = ITEM_DEFS[key].name;
+}
+
+/* 批量更新多张卡片轮盘：阶段 1 统一移除动画类并更新内容，单次回流后阶段 2 统一触发动画。 */
+function updateCardRouletteVisualBatch(updates, reflowRoot = null) {
+  if (!Array.isArray(updates) || !updates.length) return;
+  const icons = [];
+  for (let i = 0; i < updates.length; i++) {
+    const item = updates[i];
+    const o = item?.node;
+    const key = item?.key;
+    if (!o || !key) continue;
+    const icon = o._rIcon || (o._rIcon = o.querySelector(".r-icon"));
+    const name = o._rName || (o._rName = o.querySelector(".r-name"));
+    if (icon) {
+      icon.classList.remove("roulette-swap");
+      applyCardRouletteIconContent(icon, key);
+      icons.push(icon);
+    }
+    if (name && ITEM_DEFS[key]) name.textContent = ITEM_DEFS[key].name;
+  }
+  if (!icons.length) return;
+  void (reflowRoot || icons[0]).offsetWidth;
+  for (let i = 0; i < icons.length; i++) {
+    icons[i].classList.add("roulette-swap");
+  }
 }
 
 /* 全局道具抽取：卡片原位动画，先快后慢，最后自然定格。

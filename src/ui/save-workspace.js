@@ -6,7 +6,8 @@
     lastRoster = "",
     saveId = "",
     avatarTarget = null,
-    batchContext = null;
+    batchContext = null,
+    dirty = false;
   const urls = new Map();
   const SaveTransferProgress = (() => {
     let activeCount = 0,
@@ -163,8 +164,25 @@
     const id = type === "student" ? row.studentUid : row.groupUid;
     return `<button type="button" class="save-avatar-button" data-avatar-type="${type}" data-avatar-id="${E(id)}" aria-label="为${E(row.displayName || row.name)}设置头像">${row.avatarResourceId ? `<img data-asset="${E(row.avatarResourceId)}" alt="头像">` : `<span class="save-avatar-placeholder">${mdIcon("add", "＋")}<span>头像</span></span>`}</button>`;
   }
+  function isVisible() {
+    if (!mounted) return false;
+    if (typeof currentView === "string" && currentView !== "settings")
+      return false;
+    const panel = mounted.closest("[data-category-panel]");
+    if (panel && panel.hidden) return false;
+    return true;
+  }
+  function flush() {
+    if (!mounted || !isVisible()) return;
+    if (dirty || !lastRoster) return render();
+  }
   async function render() {
     if (!mounted) return;
+    if (!isVisible()) {
+      dirty = true;
+      return;
+    }
+    dirty = false;
     const doc = SaveManager.rosterView();
     const status = SaveManager.status();
     mounted.querySelector("[data-save-state]").textContent = doc
@@ -794,17 +812,26 @@
         render();
       }),
     );
-    root.addEventListener("godpower:save-status", render);
+    root.addEventListener("godpower:save-status", () => {
+      dirty = true;
+      if (isVisible()) void render();
+    });
     root.addEventListener("godpower:save-library-changed", () => {
       lastRoster = "";
-      render();
+      dirty = true;
+      if (isVisible()) void render();
     });
     root.addEventListener("pagehide", revoke, { once: true });
-    SaveManager.ready().then(render);
+    SaveManager.ready().then(() => {
+      dirty = true;
+      if (isVisible()) void render();
+    });
     return mounted;
   }
   root.SaveWorkspace = Object.freeze({
     mount,
+    render,
+    flush,
     openMembers,
     setAvatarFiles,
     async clearAvatar(type, id) {
@@ -813,6 +840,7 @@
       );
       if (!result.ok || !result.persisted)
         throw Error(result.error || "头像未保存");
+      dirty = true;
       await render();
       return result;
     },

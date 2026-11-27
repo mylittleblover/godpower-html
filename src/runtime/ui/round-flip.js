@@ -21,51 +21,65 @@ let roundStateFlipTimerV21726 = null;
 function animateCardsFromSnapshotV21725(oldRects) {
   if (!(oldRects instanceof Map) || oldRects.size === 0) return;
 
-  const moved = [];
-  document
-    .querySelectorAll("#groupList .group-row-card[data-group-id]")
-    .forEach((card) => {
-      const old = oldRects.get(String(card.dataset.groupId));
-      if (!old) return;
+  const grid = document.getElementById("groupList");
+  const cards = grid
+    ? grid.querySelectorAll(".group-row-card[data-group-id]")
+    : document.querySelectorAll("#groupList .group-row-card[data-group-id]");
 
-      const now = card.getBoundingClientRect();
-      const dx = old.left - now.left;
-      const dy = old.top - now.top;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+  // Pure READ pass: measure all card positions before mutating styles.
+  const deltas = [];
+  for (let i = 0; i < cards.length; i++) {
+    const card = cards[i];
+    const old = oldRects.get(String(card.dataset.groupId));
+    if (!old) continue;
+    const now = card.getBoundingClientRect();
+    const dx = old.left - now.left;
+    const dy = old.top - now.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+    deltas.push({ card, dx, dy });
+  }
 
-      card.style.setProperty("transition", "none", "important");
-      card.style.transform = `translate(${dx}px,${dy}px)`;
-      moved.push(card);
-    });
+  if (!deltas.length) return;
 
-  if (!moved.length) return;
+  // Pure WRITE pass: apply initial transforms together.
+  const moved = new Array(deltas.length);
+  for (let i = 0; i < deltas.length; i++) {
+    const { card, dx, dy } = deltas[i];
+    card.style.setProperty("transition", "none", "important");
+    card.style.transform = `translate(${dx}px,${dy}px)`;
+    moved[i] = card;
+  }
 
   roundStateFlipBusyV21726 = true;
   if (roundStateFlipTimerV21726) clearTimeout(roundStateFlipTimerV21726);
 
-  moved.forEach((card) => void card.offsetWidth);
+  void (grid || moved[0]).offsetWidth;
 
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      moved.forEach((card) => {
-        card.style.setProperty(
-          "transition",
-          `transform 750ms cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .35s ease`,
-          "important",
-        );
-        card.style.transform = "translate(0px,0px)";
+  requestAnimationFrame(() => {
+    for (let i = 0; i < moved.length; i++) {
+      const card = moved[i];
+      card.style.setProperty(
+        "transition",
+        `transform 750ms cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .35s ease`,
+        "important",
+      );
+      card.style.transform = "translate(0px,0px)";
+    }
+
+    roundStateFlipTimerV21726 = setTimeout(() => {
+      for (let i = 0; i < moved.length; i++) {
+        const card = moved[i];
+        card.style.setProperty("transition", "none", "important");
+        card.style.removeProperty("transform");
+      }
+      void (grid || moved[0]).offsetWidth;
+      requestAnimationFrame(() => {
+        for (let i = 0; i < moved.length; i++) {
+          moved[i].style.removeProperty("transition");
+        }
       });
-
-      roundStateFlipTimerV21726 = setTimeout(() => {
-        moved.forEach((card) => {
-          card.style.setProperty("transition", "none", "important");
-          card.style.removeProperty("transform");
-          void card.offsetWidth;
-          requestAnimationFrame(() => card.style.removeProperty("transition"));
-        });
-        roundStateFlipBusyV21726 = false;
-        roundStateFlipTimerV21726 = null;
-      }, 790);
-    }),
-  );
+      roundStateFlipBusyV21726 = false;
+      roundStateFlipTimerV21726 = null;
+    }, 790);
+  });
 }

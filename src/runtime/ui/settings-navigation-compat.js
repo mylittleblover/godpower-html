@@ -66,10 +66,6 @@ function rebuildSettingsV26() {
   hidden.style.display = "none";
   hidden.onchange = handleUiIconV26;
   document.body.appendChild(hidden);
-  installCommunismModeSetting();
-  renderUiIconManagerV26();
-  renderItemEncyclopedia();
-  renderItemFxSoundListV26();
   showSettingsV26("function");
 }
 function showSettingsV26(which) {
@@ -120,17 +116,16 @@ window.addEventListener("DOMContentLoaded", () => {
   if (sub) sub.textContent = "功能、音效与音乐、道具图标、学生名单及数据管理。";
   rebuildSettingsV26();
   applyUiIconsV26();
-  setTimeout(() => {
-    renderItemFxSoundListV26();
-    // Rendering settings is read-only; it must not rewrite a newly opened save.
-  }, 400);
 });
 
 /* ===== V2.7 iOS / 手机浏览器 visualViewport 自适应 ===== */
+let lastVisualViewportHeightV27 = -1;
 function syncVisualViewportV27() {
   const h =
     (window.visualViewport && window.visualViewport.height) ||
     window.innerHeight;
+  if (h === lastVisualViewportHeightV27) return;
+  lastVisualViewportHeightV27 = h;
   document.documentElement.style.setProperty("--vvh", h + "px");
 }
 syncVisualViewportV27();

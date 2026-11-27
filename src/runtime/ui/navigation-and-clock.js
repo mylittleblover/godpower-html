@@ -108,27 +108,76 @@ function getWelcomeTrackKey() {
 /* ---------- 欢迎界面 ---------- */
 const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
 let welcomeClockTimer = null;
-
-function startWelcomeClock() {
-  if (welcomeClockTimer) return;
-  updateWelcomeClock();
-  welcomeClockTimer = setInterval(updateWelcomeClock, 1000);
-}
+let blooperExpiryTimer = null;
+let blooperExpiryTarget = 0;
+let welcomeVisibilityBound = false;
 
 let lastWelcomeClockText = "";
 let lastWelcomeDateText = "";
 let lastWelcomeGreetingText = "";
 let lastWelcomePodiumSig = "";
+let lastWelcomeRenderSig = "";
+let lastWelcomeClockDayKey = -1;
 
-function updateWelcomeClock() {
-  updateHeaderStats();
-  if (typeof currentView === "string" && currentView !== "welcome") return;
-  if (typeof DesktopUI !== "undefined") DesktopUI.renderWelcome();
+function scheduleBlooperExpiryRefresh(nowMs = Date.now()) {
+  const until = Number(
+    typeof state !== "undefined" ? state?.itemGlobal?.blooperUntil || 0 : 0,
+  );
+  if (until > nowMs) {
+    if (blooperExpiryTarget !== until && typeof setTimeout === "function") {
+      if (blooperExpiryTimer) clearTimeout(blooperExpiryTimer);
+      blooperExpiryTarget = until;
+      const delay = Math.min(Math.max(20, until - nowMs + 30), 2147483647);
+      blooperExpiryTimer = setTimeout(() => {
+        blooperExpiryTimer = null;
+        blooperExpiryTarget = 0;
+        if (typeof applyBlooperMask === "function") applyBlooperMask();
+        updateHeaderStats();
+        if (typeof currentView === "string" && currentView === "welcome") {
+          renderWelcomePage();
+        }
+      }, delay);
+    }
+    return;
+  }
+  if (blooperExpiryTimer) {
+    clearTimeout(blooperExpiryTimer);
+    blooperExpiryTimer = null;
+    blooperExpiryTarget = 0;
+  }
+}
+
+function welcomeStateFingerprint(now) {
+  if (typeof state === "undefined" || !state) return null;
+  const nowMs = now.getTime();
+  const mask = Number(state.itemGlobal?.blooperUntil || 0) > nowMs ? 1 : 0;
+  const dayKey =
+    now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  const theme =
+    typeof GodpowerTheme !== "undefined" &&
+    typeof GodpowerTheme.current === "function"
+      ? GodpowerTheme.current() || ""
+      : "";
+  const histLen =
+    typeof historyStack !== "undefined" && Array.isArray(historyStack)
+      ? historyStack.length
+      : 0;
+  const groups = Array.isArray(state.groups) ? state.groups : [];
+  let sig = `${mask}|${dayKey}|${theme}|${state.roundActive ? 1 : 0}|${state.evaluated ? 1 : 0}|${state.correctAns || ""}|${state.hasStartedOnce ? 1 : 0}|${state.itemGlobal?.totalDraws || 0}|${state.itemGlobal?.pkTotal || 0}|${state.itemGlobal?.handRaiseTotal || 0}|${histLen}|${groups.length}`;
+  for (let i = 0; i < groups.length; i++) {
+    const g = groups[i];
+    const main = g.inventory?.[0];
+    const ef = g.itemEffect;
+    sig += `|${g.id}:${g.groupNo || 0}:${g.name}:${g.score}:${g.color}:${g.booShield || 0}:${g.booRoundsLeftV218 || 0}:${g.inventory?.length || 0}:${main ? main.key : ""}:${ef?.type || ""}:${ef?.iceLock || 0}:${ef?.featherDodge || 0}`;
+  }
+  return sig;
+}
+
+function updateWelcomeClockDom(now) {
   const clock = document.getElementById("welcomeClock");
   const date = document.getElementById("welcomeDate");
   const greeting = document.getElementById("welcomeGreeting");
   if (!clock && !date && !greeting) return;
-  const now = new Date();
   if (clock) {
     const nextClock =
       String(now.getHours()).padStart(2, "0") +
@@ -178,7 +227,61 @@ function updateWelcomeClock() {
   }
 }
 
+function tickWelcomeClock() {
+  if (typeof document !== "undefined" && document.hidden) return;
+  const now = new Date();
+  scheduleBlooperExpiryRefresh(now.getTime());
+  if (typeof currentView === "string" && currentView !== "welcome") return;
+  updateWelcomeClockDom(now);
+  const dayKey =
+    now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  if (lastWelcomeClockDayKey !== -1 && dayKey !== lastWelcomeClockDayKey) {
+    lastWelcomeClockDayKey = dayKey;
+    renderWelcomePage();
+  } else {
+    lastWelcomeClockDayKey = dayKey;
+  }
+}
+
+function startWelcomeClock() {
+  if (welcomeClockTimer) return;
+  updateWelcomeClock();
+  welcomeClockTimer = setInterval(tickWelcomeClock, 1000);
+  if (
+    !welcomeVisibilityBound &&
+    typeof document !== "undefined" &&
+    typeof document.addEventListener === "function"
+  ) {
+    welcomeVisibilityBound = true;
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateWelcomeClock();
+    });
+  }
+}
+
+function updateWelcomeClock() {
+  const now = new Date();
+  scheduleBlooperExpiryRefresh(now.getTime());
+  updateHeaderStats();
+  if (typeof currentView === "string" && currentView !== "welcome") return;
+  if (typeof document !== "undefined" && document.hidden) return;
+  updateWelcomeClockDom(now);
+  lastWelcomeClockDayKey =
+    now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  const sig = welcomeStateFingerprint(now);
+  if (sig === null || sig !== lastWelcomeRenderSig) {
+    if (sig !== null) lastWelcomeRenderSig = sig;
+    if (typeof DesktopUI !== "undefined") DesktopUI.renderWelcome();
+  }
+}
+
 function renderWelcomePage() {
+  const now = new Date();
+  scheduleBlooperExpiryRefresh(now.getTime());
+  if (typeof currentView === "string" && currentView === "welcome") {
+    const sig = welcomeStateFingerprint(now);
+    if (sig !== null) lastWelcomeRenderSig = sig;
+  }
   if (typeof DesktopUI !== "undefined") DesktopUI.renderWelcome();
   const wrap = document.getElementById("welcomePodiumDeck");
   if (

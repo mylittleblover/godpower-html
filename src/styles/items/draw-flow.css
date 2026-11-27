@@ -13,8 +13,7 @@
 .group-row-card.item-draw-spinning .card-item-roulette .r-icon {
   transition:
     transform 0.055s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    opacity 0.05s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    filter 0.06s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    opacity 0.05s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .card-item-roulette .r-icon.roulette-swap {
   animation-duration: 0.065s;

@@ -308,18 +308,36 @@ async function startSlotSpin() {
     }
   }
 
+  const reelGrpFrame = document.getElementById("reelFrameGroup");
   const reelGrpText = document.getElementById("reelTextGroup");
   if (reelGrpText) {
     slotEngine.timerGroup = setInterval(() => {
-      const randomGrp = reelGrps[Math.floor(Math.random() * reelGrps.length)];
+      const idx = Math.floor(Math.random() * reelGrps.length);
+      slotEngine.previewGroupIndex = idx;
+      if (
+        state.picker.mode === "individual" ||
+        reelGrpFrame?.querySelector(".cf-live-reel")
+      )
+        return;
+      const randomGrp = reelGrps[idx];
       window.ClassroomAvatarDisplay?.renderRaffleReel(reelGrpText, randomGrp);
+      if (typeof window.ClassroomAvatarDisplay === "undefined")
+        reelGrpText.textContent = randomGrp.name;
     }, 70);
   }
 
+  const reelStuFrame = document.getElementById("reelFrameStudent");
   const reelStuText = document.getElementById("reelTextStudent");
   if (reelStuText) {
     slotEngine.timerStudent = setInterval(() => {
-      const randomStu = reelStus[Math.floor(Math.random() * reelStus.length)];
+      const idx = Math.floor(Math.random() * reelStus.length);
+      slotEngine.previewStudentIndex = idx;
+      if (
+        state.picker.mode === "group" ||
+        reelStuFrame?.querySelector(".cf-live-reel")
+      )
+        return;
+      const randomStu = reelStus[idx];
       window.ClassroomAvatarDisplay?.renderRaffleReel(
         reelStuText,
         randomStu.group,

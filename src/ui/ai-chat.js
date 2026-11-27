@@ -100,12 +100,37 @@ const AIChat = (() => {
       list.append(b);
     }
   }
+  function createMessageNode(role, text, id) {
+    const entry = document.createElement("article");
+    entry.className = "ai-message";
+    entry.dataset.role = role;
+    entry.dataset.messageId = id;
+    const label = document.createElement("small");
+    label.textContent =
+      role === "user" ? "你" : role === "assistant" ? "课堂助手" : "操作回执";
+    const body = document.createElement("p");
+    body.textContent = text;
+    entry.append(label, body);
+    return entry;
+  }
   function renderConversation() {
-    $("#aiMessages").replaceChildren();
+    const host = $("#aiMessages");
     const c = activeConversation();
     $("#aiConversationTitle").value = c.title;
-    for (const m of c.messages)
-      message(m.role, m.text, { restore: true, id: m.id });
+    const visible = c.messages.length > 60 ? c.messages.slice(-60) : c.messages;
+    const fragment = document.createDocumentFragment();
+    let lastEntry = null;
+    for (const m of visible) {
+      lastEntry = createMessageNode(
+        m.role,
+        m.text,
+        m.id || crypto.randomUUID(),
+      );
+      fragment.append(lastEntry);
+    }
+    host.replaceChildren(fragment);
+    if (lastEntry && currentView === "ai")
+      lastEntry.scrollIntoView({ block: "nearest" });
     conversationList();
     $("#aiPrompt").value = "";
     $("#aiShareHistory").checked = false;
@@ -162,19 +187,10 @@ const AIChat = (() => {
       }
     }
 
-    const entry = document.createElement("article");
-    entry.className = "ai-message";
-    entry.dataset.role = role;
-    entry.dataset.messageId = id;
-    const label = document.createElement("small");
-    label.textContent =
-      role === "user" ? "你" : role === "assistant" ? "课堂助手" : "操作回执";
-    const body = document.createElement("p");
-    body.textContent = text;
-    entry.append(label, body);
-    $("#aiMessages").append(entry);
-    while ($("#aiMessages").children.length > 60)
-      $("#aiMessages").firstElementChild.remove();
+    const entry = createMessageNode(role, text, id);
+    const host = $("#aiMessages");
+    host.append(entry);
+    while (host.children.length > 60) host.firstElementChild.remove();
     if (currentView === "ai") {
       entry.scrollIntoView({ block: "nearest" });
       const p = DesktopUI.getPreferences();

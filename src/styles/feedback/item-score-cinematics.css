@@ -79,7 +79,7 @@
   width: min(23vw, 280px);
   height: min(27vh, 280px);
   object-fit: contain;
-  filter: drop-shadow(0 8px 28px rgba(247, 205, 103, 0.35));
+  filter: drop-shadow(0 4px 12px rgba(247, 205, 103, 0.35));
 }
 .hic-group-avatar {
   display: block;
@@ -145,6 +145,7 @@
   border-radius: inherit;
   z-index: 35;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 .score-card-number {
   position: absolute;
@@ -169,6 +170,7 @@
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   white-space: nowrap;
+  will-change: transform, opacity;
 }
 .score-card-number small {
   display: block;

@@ -12,6 +12,38 @@ function buildClassroomBackupForSave() {
     cloneHistory: false,
   });
 }
+function copyCustomIconsShallow(srcIcons) {
+  if (srcIcons && typeof srcIcons === "object" && !Array.isArray(srcIcons)) {
+    const out = {};
+    for (const key in srcIcons) {
+      if (!Object.hasOwn(srcIcons, key)) continue;
+      const value = srcIcons[key];
+      if (value === undefined) continue;
+      out[key] = typeof value === "string" ? value : clone(value);
+    }
+    return out;
+  }
+  return clone(srcIcons);
+}
+function cloneItemGlobalWithoutLargeIconCopy(itemGlobal) {
+  if (
+    !itemGlobal ||
+    typeof itemGlobal !== "object" ||
+    Array.isArray(itemGlobal) ||
+    !Object.hasOwn(itemGlobal, "customIcons")
+  )
+    return clone(itemGlobal);
+  const srcIcons = itemGlobal.customIcons;
+  const placeholder = {};
+  for (const key in itemGlobal) {
+    if (!Object.hasOwn(itemGlobal, key)) continue;
+    placeholder[key] = key === "customIcons" ? null : itemGlobal[key];
+  }
+  const cloned = clone(placeholder);
+  if (srcIcons === undefined) delete cloned.customIcons;
+  else cloned.customIcons = copyCustomIconsShallow(srcIcons);
+  return cloned;
+}
 // The owned path consumes the command's private snapshot, never live classroom data.
 function projectClassroomBackup(
   source,
@@ -29,7 +61,7 @@ function projectClassroomBackup(
     picker: owned ? source.picker : clone(source.picker),
     itemGlobal: owned
       ? source.itemGlobal || {}
-      : clone(source.itemGlobal || {}),
+      : cloneItemGlobalWithoutLargeIconCopy(source.itemGlobal || {}),
     ...(source.randomEvents
       ? {
           randomEvents: owned
@@ -71,8 +103,27 @@ function projectClassroomBackup(
   };
 }
 function captureClassroomCommandSnapshot() {
-  const captured = clone(state),
-    history = historyStack.slice();
+  const itemGlobal = state.itemGlobal;
+  const hasCustomIcons =
+    itemGlobal &&
+    typeof itemGlobal === "object" &&
+    !Array.isArray(itemGlobal) &&
+    Object.hasOwn(itemGlobal, "customIcons");
+  let captured;
+  if (hasCustomIcons) {
+    const srcIcons = itemGlobal.customIcons;
+    const placeholder = {};
+    for (const key in itemGlobal) {
+      if (!Object.hasOwn(itemGlobal, key)) continue;
+      placeholder[key] = key === "customIcons" ? null : itemGlobal[key];
+    }
+    captured = clone({ ...state, itemGlobal: placeholder });
+    if (srcIcons === undefined) delete captured.itemGlobal.customIcons;
+    else captured.itemGlobal.customIcons = copyCustomIconsShallow(srcIcons);
+  } else {
+    captured = clone(state);
+  }
+  const history = historyStack.slice();
   let backup;
   const snapshot = {
     state: captured,
@@ -90,8 +141,18 @@ function captureClassroomCommandSnapshot() {
 }
 
 function applyClassroomBackup(raw) {
-  Reliability.validateBackup(raw);
-  const data = Reliability.validateBackup(SchemaMigrations.migrateBackup(raw));
+  const alreadyCurrentVersion =
+    raw &&
+    typeof raw === "object" &&
+    !Array.isArray(raw) &&
+    raw.schemaVersion === Reliability.schemaVersion;
+  let data;
+  if (alreadyCurrentVersion) {
+    data = Reliability.validateBackup(raw);
+  } else {
+    Reliability.validateBackup(raw);
+    data = Reliability.validateBackup(SchemaMigrations.migrateBackup(raw));
+  }
   window.GodpowerPicker?.invalidate();
   state.seasonId = StableIdentity.isValidSeasonId(data.seasonId)
     ? data.seasonId
@@ -112,16 +173,18 @@ function applyClassroomBackup(raw) {
         : "individual",
       antiRepeat: p.antiRepeat !== false,
       pickedStudentKeys: Array.isArray(p.pickedStudentKeys)
-        ? p.pickedStudentKeys
+        ? p.pickedStudentKeys.slice()
         : [],
-      pickedGroupIds: Array.isArray(p.pickedGroupIds) ? p.pickedGroupIds : [],
+      pickedGroupIds: Array.isArray(p.pickedGroupIds)
+        ? p.pickedGroupIds.slice()
+        : [],
       preselectedGroupIds: Array.isArray(p.preselectedGroupIds)
-        ? p.preselectedGroupIds
+        ? p.preselectedGroupIds.slice()
         : [],
     };
   }
   if (data.itemGlobal) {
-    state.itemGlobal = clone(data.itemGlobal);
+    state.itemGlobal = cloneItemGlobalWithoutLargeIconCopy(data.itemGlobal);
     for (const k of ["blooperUntil", "totalDraws", "handRaiseTotal", "pkTotal"])
       state.itemGlobal[k] = Reliability.count(state.itemGlobal[k]);
     for (const k of ["pickerHistory", "handRaiseHistory"])
@@ -151,7 +214,7 @@ function applyClassroomBackup(raw) {
     state.correctAns = ["A", "B", "C", "D"].includes(r.correctAns)
       ? r.correctAns
       : "";
-    state.lastRoundAllIn = r.lastRoundAllIn || null;
+    state.lastRoundAllIn = r.lastRoundAllIn ? clone(r.lastRoundAllIn) : null;
   } else {
     // Unversioned V2 backups have no round metadata. Resume as an idle classroom.
     state.roundActive = false;
@@ -180,10 +243,12 @@ function applyClassroomBackup(raw) {
     state.columnMode = data.columnMode;
   if (typeof data.firstHandDrawPending === "boolean")
     firstHandDrawPendingV218 = data.firstHandDrawPending;
-  if (Array.isArray(data.history))
-    historyStack = data.history
+  if (Array.isArray(data.history)) {
+    const slice = data.history
       .filter((h) => h && Array.isArray(h.groups))
       .slice(-MAX_HISTORY);
+    historyStack = alreadyCurrentVersion ? slice.map(clone) : slice;
+  }
   ensureV2State();
   ensureGroupNumbersV213(false);
 }
@@ -233,7 +298,24 @@ function importClassroomData(data) {
   }
 }
 function itemCommandSnapshot() {
-  return JSON.stringify({ groups: state.groups, itemGlobal: state.itemGlobal });
+  const itemGlobal = state.itemGlobal;
+  let globalWithoutIcons = itemGlobal;
+  if (
+    itemGlobal &&
+    typeof itemGlobal === "object" &&
+    !Array.isArray(itemGlobal) &&
+    Object.hasOwn(itemGlobal, "customIcons")
+  ) {
+    globalWithoutIcons = {};
+    for (const key in itemGlobal) {
+      if (key !== "customIcons" && Object.hasOwn(itemGlobal, key))
+        globalWithoutIcons[key] = itemGlobal[key];
+    }
+  }
+  return JSON.stringify({
+    groups: state.groups,
+    itemGlobal: globalWithoutIcons,
+  });
 }
 function refreshClassroomSaveWarning() {
   const warning = document.getElementById("classroomSaveWarning");
@@ -276,6 +358,7 @@ const classroomCommands = CommandLifecycle.create({
   restore: (before) => {
     // Imported/replaced state belongs to a newer classroom and must be preserved.
     if (state === before.identity) {
+      const liveCustomIcons = state.itemGlobal?.customIcons;
       const liveGroups = new Map(state.groups.map((g) => [g.id, g]));
       const restored = before.state;
       restored.groups = restored.groups.map((g) => {
@@ -287,6 +370,14 @@ const classroomCommands = CommandLifecycle.create({
       });
       Object.keys(state).forEach((k) => delete state[k]);
       Object.assign(state, restored);
+      if (
+        liveCustomIcons &&
+        state.itemGlobal &&
+        typeof state.itemGlobal === "object" &&
+        !Object.hasOwn(state.itemGlobal, "customIcons")
+      ) {
+        state.itemGlobal.customIcons = liveCustomIcons;
+      }
       historyStack = before.history;
     }
     cancelScoreAnimationAndSync();
@@ -325,7 +416,24 @@ Reliability.onDefenseInvalidation(() =>
 );
 function runClassroomCommand(description, operation, options) {
   if (!ClassroomWriteBarrier.allow()) return false;
-  return classroomCommands.run(description, operation, options);
+  return classroomCommands.run(
+    description,
+    (context) => {
+      const liveCustomIcons = state.itemGlobal?.customIcons;
+      const result = operation(context);
+      if (
+        result !== false &&
+        liveCustomIcons &&
+        state.itemGlobal &&
+        typeof state.itemGlobal === "object" &&
+        !Object.hasOwn(state.itemGlobal, "customIcons")
+      ) {
+        state.itemGlobal.customIcons = liveCustomIcons;
+      }
+      return result;
+    },
+    options,
+  );
 }
 function deferClassroomDefense(promise, apply, isCurrent) {
   if (classroomCommands.defer(promise, apply, isCurrent)) return;

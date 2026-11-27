@@ -150,6 +150,11 @@
   --cf-accent: #f7cd67;
   --cf-glow: #f5c31c;
 }
+#classroomShowcase[open] .cf-show-orbit,
+#classroomShowcase[open] .cf-show-copy,
+#classroomShowcase[open] .cf-show-particles i {
+  will-change: transform, opacity;
+}
 .cf-show-copy {
   position: relative;
   z-index: 1;
@@ -191,8 +196,8 @@
   border-radius: 28%;
   background: color-mix(in srgb, var(--cf-accent) 14%, #2a2118);
   box-shadow:
-    0 0 36px color-mix(in srgb, var(--cf-glow) 45%, transparent),
-    0 0 110px color-mix(in srgb, var(--cf-glow) 28%, transparent);
+    0 0 22px color-mix(in srgb, var(--cf-glow) 45%, transparent),
+    0 6px 24px color-mix(in srgb, var(--cf-glow) 28%, transparent);
   animation: cf-avatar-arrive 0.55s
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
@@ -231,7 +236,7 @@
   padding: 0;
   border: 0;
   overflow-wrap: anywhere;
-  text-shadow: 0 4px 36px color-mix(in srgb, var(--cf-glow) 50%, transparent);
+  text-shadow: 0 4px 14px color-mix(in srgb, var(--cf-glow) 50%, transparent);
 }
 .cf-show-eyebrow {
   color: var(--cf-accent);
@@ -282,8 +287,8 @@
   border-radius: 50%;
   border: 2px solid color-mix(in srgb, var(--cf-accent) 34%, transparent);
   box-shadow:
-    0 0 110px rgba(247, 205, 103, 0.14),
-    inset 0 0 100px rgba(25, 200, 185, 0.1);
+    0 0 28px rgba(247, 205, 103, 0.22),
+    inset 0 0 24px rgba(25, 200, 185, 0.16);
   pointer-events: none;
   animation: cf-orbit 1.4s
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
@@ -308,11 +313,10 @@
 }
 .cf-show-particles i {
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--cf-accent);
-  box-shadow: 0 0 14px var(--cf-glow);
+  background: color-mix(in srgb, var(--cf-accent) 82%, #fffdf7);
   animation: cf-spark 1.6s
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) var(--delay) both;
 }

@@ -2,6 +2,23 @@
 const HistorySnapshots = {
   capture(s, desc, time) {
     const copy = (value) => JSON.parse(JSON.stringify(value));
+    const itemGlobalSrc = s.itemGlobal;
+    let itemGlobal;
+    if (
+      itemGlobalSrc &&
+      typeof itemGlobalSrc === "object" &&
+      !Array.isArray(itemGlobalSrc) &&
+      Object.hasOwn(itemGlobalSrc, "customIcons")
+    ) {
+      const rest = {};
+      for (const key in itemGlobalSrc) {
+        if (key !== "customIcons" && Object.hasOwn(itemGlobalSrc, key))
+          rest[key] = itemGlobalSrc[key];
+      }
+      itemGlobal = copy(rest);
+    } else {
+      itemGlobal = copy(itemGlobalSrc);
+    }
     return {
       desc,
       time,
@@ -14,7 +31,7 @@ const HistorySnapshots = {
       roundActive: s.roundActive,
       hasStartedOnce: s.hasStartedOnce,
       lastRoundAllIn: s.lastRoundAllIn,
-      itemGlobal: copy(s.itemGlobal),
+      itemGlobal,
       ...(s.randomEvents ? { randomEvents: copy(s.randomEvents) } : {}),
       achievementLedger: copy(
         s.achievementLedger || { schemaVersion: 1, groups: {} },

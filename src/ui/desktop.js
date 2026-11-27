@@ -71,11 +71,18 @@ const DesktopUI = (() => {
       )
     );
   }
+  let cachedMotionEase = "";
   function motionEase() {
-    return getComputedStyle(document.documentElement)
-      .getPropertyValue("--motion-ease")
-      .trim();
+    if (!cachedMotionEase) {
+      cachedMotionEase = getComputedStyle(document.documentElement)
+        .getPropertyValue("--motion-ease")
+        .trim();
+    }
+    return cachedMotionEase;
   }
+  window.addEventListener("godpower:theme", () => {
+    cachedMotionEase = "";
+  });
   function animate(el, frames, options = {}) {
     if (!el || !canAnimate()) return;
     const a = el.animate(frames, {
@@ -206,6 +213,7 @@ const DesktopUI = (() => {
     }
     if (name === "gameplay") GameplayPage.render();
     if (name === "welcome") renderWelcome();
+    if (name === "archives") globalThis.AchievementArchiveUI?.flush?.();
     if (name === "settings") selectSettings(activeSettings, true);
   }
   function renderWelcome() {
@@ -237,9 +245,7 @@ const DesktopUI = (() => {
       "|" +
       mask +
       "|" +
-      (typeof GodpowerTheme !== "undefined"
-        ? GodpowerTheme.current?.() || ""
-        : "");
+      (typeof GodpowerTheme !== "undefined" ? GodpowerTheme.get?.() || "" : "");
     if (signature !== lastWelcome) {
       lastWelcome = signature;
       track.dataset.trackSignature =
@@ -295,15 +301,15 @@ const DesktopUI = (() => {
             (el.onclick = () =>
               openItemWindow(Number(el.dataset.group), "detail")),
         );
-      requestAnimationFrame(updateArrows);
+      requestAnimationFrame(() => updateArrows(true));
     }
     renderDaily();
     if (window.WelcomeV2 && typeof window.WelcomeV2.render === "function")
       window.WelcomeV2.render();
   }
-  function updateArrows() {
+  function updateArrows(force = false) {
     const t = $("#uiGroupTrack");
-    if (!t) return;
+    if (!t || (!force && t.dataset.cruising === "true")) return;
     const overflow = t.scrollWidth > t.clientWidth + 2;
     t.classList.toggle("ui-few", !overflow);
     $("#uiGroupPrev").disabled = !overflow || t.scrollLeft <= 1;
@@ -355,22 +361,31 @@ const DesktopUI = (() => {
   function renderDaily() {
     const host = $("#uiDailyGrid");
     if (!host) return;
-    const history = getSettlementHistory(),
-      signature =
-        M.dayIndex() +
-        JSON.stringify([
-          preferences.knowledge,
-          preferences.itemTip,
-          preferences.honors,
-          preferences.challenge,
-          preferences.subject,
-          dailyOffsets.knowledge,
-          dailyOffsets.challenges,
-        ]) +
-        JSON.stringify(history.map((x) => [x.title, x.champion, x.time])) +
-        Object.keys(ITEM_DEFS).length;
+    const useSummary =
+      globalThis.SaveManager?.enabled?.() &&
+      typeof SaveManager.archivesSummary === "function";
+    const archiveSig = useSummary
+      ? JSON.stringify(SaveManager.archivesSummary())
+      : null;
+    const history = useSummary ? null : getSettlementHistory();
+    const signature =
+      M.dayIndex() +
+      JSON.stringify([
+        preferences.knowledge,
+        preferences.itemTip,
+        preferences.honors,
+        preferences.challenge,
+        preferences.subject,
+        dailyOffsets.knowledge,
+        dailyOffsets.challenges,
+      ]) +
+      (archiveSig !== null
+        ? archiveSig
+        : JSON.stringify(history.map((x) => [x.title, x.champion, x.time]))) +
+      Object.keys(ITEM_DEFS).length;
     if (signature === dailySignature) return;
     dailySignature = signature;
+    const resolvedHistory = history ?? getSettlementHistory();
     const knowledge = M.daily(
         bank.knowledge.filter((x) => x.subject === preferences.subject),
         new Date(),
@@ -384,7 +399,7 @@ const DesktopUI = (() => {
       keys = Object.keys(ITEM_DEFS),
       key = M.daily(keys),
       item = ITEM_DEFS[key],
-      last = history[0],
+      last = resolvedHistory[0],
       winner = last?.groups?.[0];
     const quizKey = [
       M.dayIndex(),
@@ -400,7 +415,7 @@ const DesktopUI = (() => {
     if (preferences.itemTip)
       html += `<article class="ui-panel gp-daily-item"><span class="ui-eyebrow">今日道具小知识</span><div class="ui-item-tip-icon">${itemVisual(key)}</div><h3>${E(item.name)}</h3><p>${E(item.desc)}</p><p class="ui-muted">使用条件：以当前比赛的主要道具队列及规则引擎校验为准；冻结、模式和每题限制均保留。</p><details><summary>使用技巧与完整规则</summary><p>先确认主要道具及可用目标，再使用。次要道具需等待晋升。</p><button class="btn btn-sm btn-primary" onclick="openItemEncyclopedia()">${icon("book")}<span>打开实际道具百科</span></button></details></article>`;
     if (preferences.honors)
-      html += `<article class="ui-panel gp-daily-honors"><span class="ui-eyebrow">历史荣誉</span><h3>${E(last?.champion || winner?.name || "等待第一届冠军")}</h3><p>${winner ? E(winner.score) + " 分 · 最近归档冠军" : "每一届课堂，都值得被记住。"}</p><p class="ui-muted">已归档 ${history.length} 届</p><p class="ui-muted">${E(last?.title || "正式结算后在这里留下荣誉")}</p><button class="btn btn-sm btn-primary" onclick="switchView('archives')">${icon("trophy")}<span>走进封神榜</span></button></article>`;
+      html += `<article class="ui-panel gp-daily-honors"><span class="ui-eyebrow">历史荣誉</span><h3>${E(last?.champion || winner?.name || "等待第一届冠军")}</h3><p>${winner ? E(winner.score) + " 分 · 最近归档冠军" : "每一届课堂，都值得被记住。"}</p><p class="ui-muted">已归档 ${resolvedHistory.length} 届</p><p class="ui-muted">${E(last?.title || "正式结算后在这里留下荣誉")}</p><button class="btn btn-sm btn-primary" onclick="switchView('archives')">${icon("trophy")}<span>走进封神榜</span></button></article>`;
     if (preferences.challenge)
       html += `<article class="ui-panel gp-daily-challenge"><span class="ui-eyebrow">每日课堂挑战 · 不计比赛积分</span><h3>${E(quiz?.title || "本学科暂无挑战")}</h3>${quiz ? `<div class="ui-quiz-options">${quiz.options.map((o, i) => `<button data-quiz-answer="${i}" aria-pressed="false">${"ABCD"[i]} · ${E(o)}</button>`).join("")}</div><div class="ui-quiz-result" role="status"></div><div class="ui-source">${E(quiz.source)}</div><button class="btn btn-sm" id="uiNextChallenge" disabled><span>答对后下一题</span>${icon("arrow")}</button>` : '<p class="ui-muted">请在设置中导入对应学科的题目。</p>'}</article>`;
     host.innerHTML = html;
@@ -576,10 +591,13 @@ const DesktopUI = (() => {
   }
   let lastHistoryStackRefs = null,
     lastHistoryTailSig = "",
-    lastArchivesSig = "";
+    lastArchivesSig = "",
+    lastArchiveRecords = [],
+    archiveSearchTimer = null;
+  const historyCardCache = new WeakMap();
   function currentStateHistoryTailSig() {
     const groups = state.groups || [];
-    let sig = `${state.roundActive ? 1 : 0}|${state.evaluated ? 1 : 0}|${typeof GodpowerTheme !== "undefined" ? GodpowerTheme.current?.() || "" : ""}`;
+    let sig = `${state.roundActive ? 1 : 0}|${state.evaluated ? 1 : 0}|${typeof GodpowerTheme !== "undefined" ? GodpowerTheme.get?.() || "" : ""}`;
     for (let i = 0; i < groups.length; i++) {
       const g = groups[i];
       const inv = (g.inventory || [])
@@ -591,6 +609,42 @@ const DesktopUI = (() => {
       sig += `|${g.id}:${g.name}:${g.score}:${g.booShield || 0}:${g.booRoundsLeftV218 || 0}:${inv}:${fx}`;
     }
     return sig;
+  }
+  function renderHistoryCard(h, next, i, isLast, themeId, tailSig) {
+    let byNext = historyCardCache.get(h);
+    const cached = byNext?.get(next);
+    if (
+      cached &&
+      cached.isLast === isLast &&
+      cached.themeId === themeId &&
+      (!isLast || cached.tailSig === tailSig)
+    ) {
+      return cached.prefix + i + cached.suffix;
+    }
+    const diffs = M.differences(h, next),
+      [kind, glyph, label] = historyKind(h.desc),
+      changed = diffs.filter(
+        (d) =>
+          d.delta ||
+          d.added ||
+          d.removed ||
+          !sameInventoryItems(d.inventoryBefore, d.inventoryAfter) ||
+          !samePlainObjectDeep(d.effectsBefore, d.effectsAfter),
+      );
+    const prefix = `<article class="ui-panel ui-history" data-kind="${kind}"><details><summary><div><span class="ui-chip">${icon(glyph)} ${label}</span><h3>${E(h.desc || "未命名操作")}</h3><span class="ui-muted">${E(h.time || "未记录时间")} · ${E(changed.map((g) => g.name).join("、") || "未发现可比较的小组变动")}</span></div><span class="ui-chip">${isLast ? "最近操作前快照" : "查看快照"}</span></summary><div class="ui-snapshot-note">以下比较：此操作前快照 → ${isLast ? "当前状态" : "下一条操作前快照"}。${isLast ? "当前状态可能包含尚未记录的变化。" : "两次快照之间可能含未单独记录的操作。"}历史未保存的字段无法推断。</div><div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>小组</th><th>积分变化</th><th>名次</th><th>道具队列</th><th>持续状态</th></tr></thead><tbody>${diffs.map((d) => `<tr><td>${E(d.name)}${d.added ? "（新增）" : d.removed ? "（移除）" : ""}</td><td>${d.before ?? "—"} → ${d.after ?? "—"} <strong class="${d.delta > 0 ? "ui-positive" : d.delta < 0 ? "ui-negative" : ""}">${d.delta === null ? "" : `(${d.delta > 0 ? "+" : ""}${d.delta})`}</strong></td><td>${d.rankBefore ?? "—"} → ${d.rankAfter ?? "—"}</td><td>${E(inventory(d.inventoryBefore))} → ${E(inventory(d.inventoryAfter))}</td><td>${E(formatEffects(d.effectsBefore))} → ${E(formatEffects(d.effectsAfter))}</td></tr>`).join("")}</tbody></table></div><p class="ui-muted">答题状态：${h.roundActive ? "答题中" : "未答题"} → ${next.roundActive ? "答题中" : "未答题"}；已结算：${h.evaluated ? "是" : "否"} → ${next.evaluated ? "是" : "否"}。名次按快照积分顺序展示，不改变比赛排序。</p><button class="btn btn-danger" data-restore="`;
+    const suffix = `">${icon("undo")}<span>恢复此操作前的状态</span></button></details></article>`;
+    if (!byNext) {
+      byNext = new WeakMap();
+      historyCardCache.set(h, byNext);
+    }
+    byNext.set(next, {
+      isLast,
+      themeId,
+      tailSig: isLast ? tailSig : "",
+      prefix,
+      suffix,
+    });
+    return prefix + i + suffix;
   }
   function renderHistory() {
     if (!ready) return;
@@ -621,23 +675,23 @@ const DesktopUI = (() => {
       );
       return;
     }
-    host.innerHTML = historyStack
-      .map((h, i) => {
-        const next = historyStack[i + 1] || state,
-          diffs = M.differences(h, next),
-          [kind, glyph, label] = historyKind(h.desc),
-          changed = diffs.filter(
-            (d) =>
-              d.delta ||
-              d.added ||
-              d.removed ||
-              !sameInventoryItems(d.inventoryBefore, d.inventoryAfter) ||
-              !samePlainObjectDeep(d.effectsBefore, d.effectsAfter),
-          );
-        return `<article class="ui-panel ui-history" data-kind="${kind}"><details><summary><div><span class="ui-chip">${icon(glyph)} ${label}</span><h3>${E(h.desc || "未命名操作")}</h3><span class="ui-muted">${E(h.time || "未记录时间")} · ${E(changed.map((g) => g.name).join("、") || "未发现可比较的小组变动")}</span></div><span class="ui-chip">${i === historyStack.length - 1 ? "最近操作前快照" : "查看快照"}</span></summary><div class="ui-snapshot-note">以下比较：此操作前快照 → ${i === historyStack.length - 1 ? "当前状态" : "下一条操作前快照"}。${i === historyStack.length - 1 ? "当前状态可能包含尚未记录的变化。" : "两次快照之间可能含未单独记录的操作。"}历史未保存的字段无法推断。</div><div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>小组</th><th>积分变化</th><th>名次</th><th>道具队列</th><th>持续状态</th></tr></thead><tbody>${diffs.map((d) => `<tr><td>${E(d.name)}${d.added ? "（新增）" : d.removed ? "（移除）" : ""}</td><td>${d.before ?? "—"} → ${d.after ?? "—"} <strong class="${d.delta > 0 ? "ui-positive" : d.delta < 0 ? "ui-negative" : ""}">${d.delta === null ? "" : `(${d.delta > 0 ? "+" : ""}${d.delta})`}</strong></td><td>${d.rankBefore ?? "—"} → ${d.rankAfter ?? "—"}</td><td>${E(inventory(d.inventoryBefore))} → ${E(inventory(d.inventoryAfter))}</td><td>${E(formatEffects(d.effectsBefore))} → ${E(formatEffects(d.effectsAfter))}</td></tr>`).join("")}</tbody></table></div><p class="ui-muted">答题状态：${h.roundActive ? "答题中" : "未答题"} → ${next.roundActive ? "答题中" : "未答题"}；已结算：${h.evaluated ? "是" : "否"} → ${next.evaluated ? "是" : "否"}。名次按快照积分顺序展示，不改变比赛排序。</p><button class="btn btn-danger" data-restore="${i}">${icon("undo")}<span>恢复此操作前的状态</span></button></details></article>`;
-      })
-      .reverse()
-      .join("");
+    const themeId =
+      typeof GodpowerTheme !== "undefined" ? GodpowerTheme.get?.() || "" : "";
+    const parts = new Array(historyStack.length);
+    for (let i = historyStack.length - 1; i >= 0; i--) {
+      const h = historyStack[i];
+      const isLast = i === historyStack.length - 1;
+      const next = isLast ? state : historyStack[i + 1];
+      parts[historyStack.length - 1 - i] = renderHistoryCard(
+        h,
+        next,
+        i,
+        isLast,
+        themeId,
+        tailSig,
+      );
+    }
+    host.innerHTML = parts.join("");
     if (historyEntryPending && preferences.pageMotion) {
       historyEntryPending = false;
       host.querySelectorAll(".ui-history:nth-child(-n+8)").forEach((el, i) =>
@@ -655,31 +709,22 @@ const DesktopUI = (() => {
         ),
       );
     }
-    host.querySelectorAll("[data-restore]").forEach(
-      (b) =>
-        (b.onclick = async () => {
-          const index = Number(b.dataset.restore),
-            target = historyStack[index];
-          if (!target) return;
-          const ok = await themeConfirm(
-            `恢复到 ${target.time || "未记录时间"}「${target.desc || "未命名操作"}」之前？将恢复小组、积分、道具、持续状态与快照包含的回合字段，并丢弃此节点及其后 ${historyStack.length - index - 1} 条历史。查看不会恢复，确认才执行。`,
-            {
-              title: "确认恢复历史快照",
-              danger: true,
-              confirmText: "恢复快照",
-            },
-          );
-          if (ok && historyStack[index] === target) revertToHistory(index);
-        }),
-    );
+  }
+  function populateArchiveRaw(details) {
+    if (!details || !details.hasAttribute("data-archive-raw")) return;
+    const pre = details.querySelector("[data-archive-raw-pre]");
+    if (!pre || pre.dataset.populated === "true") return;
+    const record = lastArchiveRecords[Number(details.dataset.archiveRaw)];
+    if (record === undefined) return;
+    pre.textContent = JSON.stringify(record, null, 2);
+    pre.dataset.populated = "true";
   }
   function renderArchives() {
     if (!ready) return;
     const records = getSettlementHistory();
+    lastArchiveRecords = records;
     const themeId =
-      typeof GodpowerTheme !== "undefined"
-        ? GodpowerTheme.current?.() || ""
-        : "";
+      typeof GodpowerTheme !== "undefined" ? GodpowerTheme.get?.() || "" : "";
     const sig = [
       themeId,
       archiveSearch,
@@ -752,7 +797,7 @@ const DesktopUI = (() => {
               )
               .join(
                 "",
-              )}</div><div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>原档案名次</th><th>小组</th><th>最终积分</th><th>成员</th><th>道具与答题统计</th></tr></thead><tbody>${groups.map((g, i) => `<tr><td>${i + 1}</td><td>${E(g.name || "未记录")}</td><td>${E(g.score ?? "未记录")}</td><td>${E((g.members || []).join("、") || "未记录")}</td><td>${E(formatArchiveStats(g.itemStats))}</td></tr>`).join("")}</tbody></table></div><p class="ui-muted">名次沿用归档顺序；同分保留原始次序。缺少的旧档案字段不作推测。</p><details><summary>完整原始归档数据</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto">${E(JSON.stringify(r, null, 2))}</pre></details><div class="ui-archive-actions"><button class="btn btn-primary" data-csv="${index}">${icon("download")}<span>导出完整 CSV</span></button><button class="btn" data-json="${index}">${icon("download")}<span>导出原始 JSON</span></button><button class="btn btn-danger" data-delete="${index}">${icon("delete")}<span>删除档案</span></button></div></details></article>`;
+              )}</div><div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>原档案名次</th><th>小组</th><th>最终积分</th><th>成员</th><th>道具与答题统计</th></tr></thead><tbody>${groups.map((g, i) => `<tr><td>${i + 1}</td><td>${E(g.name || "未记录")}</td><td>${E(g.score ?? "未记录")}</td><td>${E((g.members || []).join("、") || "未记录")}</td><td>${E(formatArchiveStats(g.itemStats))}</td></tr>`).join("")}</tbody></table></div><p class="ui-muted">名次沿用归档顺序；同分保留原始次序。缺少的旧档案字段不作推测。</p><details data-archive-raw="${index}"><summary>完整原始归档数据</summary><pre data-archive-raw-pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto"></pre></details><div class="ui-archive-actions"><button class="btn btn-primary" data-csv="${index}">${icon("download")}<span>导出完整 CSV</span></button><button class="btn" data-json="${index}">${icon("download")}<span>导出原始 JSON</span></button><button class="btn btn-danger" data-delete="${index}">${icon("delete")}<span>删除档案</span></button></div></details></article>`;
           })
           .join("")
       : empty(
@@ -1122,12 +1167,25 @@ const DesktopUI = (() => {
           String(b.dataset.category === activeSettings),
         ),
       );
+    const settingsView = $("#view-settings");
+    if (settingsView) settingsView.scrollTop = 0;
     $(".ui-settings-body").scrollTop = 0;
     // Category entry owns refresh; compatibility navigation delegates here once.
     if (activeSettings === "sound") {
       renderBgmSlotList();
       renderFxSlotList();
       renderItemFxSoundListV26();
+    } else if (activeSettings === "items") {
+      if (typeof renderItemEncyclopedia === "function")
+        renderItemEncyclopedia();
+    } else if (activeSettings === "students" || activeSettings === "data") {
+      globalThis.SaveWorkspace?.flush?.();
+    } else if (activeSettings === "appearance") {
+      if (
+        typeof renderUiIconManagerV26 === "function" &&
+        !$("#uiIconManagerV26")?.firstElementChild
+      )
+        renderUiIconManagerV26();
     }
     revealSettings(entering);
   }
@@ -1268,9 +1326,62 @@ const DesktopUI = (() => {
   );
   let openStack = [],
     modalLayer = 300000;
+  function syncModalOpenAttr() {
+    const hasOpen = openStack.some(
+      (item) =>
+        item.el?.isConnected && !item.el.hasAttribute("data-external-picker"),
+    );
+    if (hasOpen) {
+      if (document.body.dataset.modalOpen !== "true")
+        document.body.dataset.modalOpen = "true";
+    } else if (document.body.dataset.modalOpen !== undefined) {
+      delete document.body.dataset.modalOpen;
+    }
+  }
   function setupModals() {
     const known = new Map(),
-      surfaceOwners = new WeakMap();
+      modalAttrObservers = new Map(),
+      surfaceObservers = new Map();
+    const modalSelector = Object.keys(modalClosers)
+      .map((id) => `#${id}`)
+      .join(",");
+    function unwatchModal(id) {
+      const entry = modalAttrObservers.get(id);
+      if (!entry) return;
+      entry.observer.disconnect();
+      modalAttrObservers.delete(id);
+    }
+    function watchModal(el) {
+      const id = el?.id;
+      if (!id || !Object.hasOwn(modalClosers, id)) return;
+      const existing = modalAttrObservers.get(id);
+      if (existing?.el === el) return;
+      if (existing) existing.observer.disconnect();
+      const observer = new MutationObserver(() => scan([id]));
+      observer.observe(el, {
+        attributes: true,
+        attributeFilter: ["class", "style", "open", "data-external-picker"],
+      });
+      modalAttrObservers.set(id, { el, observer });
+    }
+    function unwatchSurface(id) {
+      const entry = surfaceObservers.get(id);
+      if (!entry) return;
+      entry.observer.disconnect();
+      surfaceObservers.delete(id);
+    }
+    function watchSurface(id, surface) {
+      if (!surface) {
+        unwatchSurface(id);
+        return;
+      }
+      const existing = surfaceObservers.get(id);
+      if (existing?.surface === surface) return;
+      if (existing) existing.observer.disconnect();
+      const observer = new MutationObserver(() => scan([id]));
+      observer.observe(surface, { childList: true });
+      surfaceObservers.set(id, { surface, observer });
+    }
     function focusModal(top) {
       if (
         !top.el.getClientRects().length ||
@@ -1294,8 +1405,10 @@ const DesktopUI = (() => {
     );
     function forgetModal(id) {
       known.set(id, false);
+      unwatchSurface(id);
       const item = openStack.find((x) => x.id === id);
       openStack = openStack.filter((x) => x.id !== id);
+      syncModalOpenAttr();
       if (item?.el) {
         delete item.el.dataset.uiModalOpen;
         item.el.style.zIndex = item.previousZ;
@@ -1324,7 +1437,11 @@ const DesktopUI = (() => {
           openStack.find((item) => item.id === id)?.el !== el
         )
           forgetModal(id);
-        if (!el) continue;
+        if (!el) {
+          unwatchModal(id);
+          continue;
+        }
+        watchModal(el);
         const visible =
           !el.hasAttribute("data-external-picker") &&
           (el.open ||
@@ -1336,7 +1453,6 @@ const DesktopUI = (() => {
           const surface =
             el.querySelector(".ui-function-surface") || el.firstElementChild;
           if (surface) {
-            surfaceOwners.set(surface, id);
             const hasClose = Boolean(
               surface.lastElementChild?.dataset?.uiWindowClose === "true" ||
                 surface.querySelector(":scope > [data-ui-window-close]"),
@@ -1358,6 +1474,7 @@ const DesktopUI = (() => {
                 button.innerHTML = icon("close");
                 button.onclick = close;
                 surface.append(button);
+                surfaceObservers.get(id)?.observer.takeRecords();
               } else {
                 const closeBtn = surface.querySelector(
                   ":scope > [data-ui-window-close]",
@@ -1395,6 +1512,7 @@ const DesktopUI = (() => {
           el.style.zIndex = layer;
           el.style.setProperty("--ui-modal-layer", layer);
           openStack.push({ id, el, close, focus, previousZ, previousLayer });
+          syncModalOpenAttr();
           dialog?.setAttribute("role", "dialog");
           dialog?.setAttribute("aria-modal", "true");
           if (
@@ -1408,6 +1526,12 @@ const DesktopUI = (() => {
                 "课堂操作窗口",
             );
           dialog?.classList.add("ui-function-surface");
+          watchSurface(
+            id,
+            el.querySelector(".ui-function-surface") ||
+              dialog ||
+              el.firstElementChild,
+          );
           el.dataset.uiModalOpen = "true";
           if (dialog && id !== "grandModalOverlay" && preferences.pageMotion) {
             animate(
@@ -1450,50 +1574,63 @@ const DesktopUI = (() => {
             const top = openStack.at(-1);
             if (top?.el === el) focusModal(top);
           });
+        } else if (visible && known.get(id)) {
+          watchSurface(
+            id,
+            el.querySelector(".ui-function-surface") || el.firstElementChild,
+          );
         } else if (!visible && known.get(id)) {
           forgetModal(id);
         }
       }
     }
-    const modalSelector = Object.keys(modalClosers)
-      .map((id) => `#${id}`)
-      .join(",");
-    const nonModalSubtree =
-      "#groupList, #handFlowContent, #battleRankPreviewGridV21721, #gpSaveTransferModal, #toast, #godpower-hover-tooltip-host, #handFlowShade";
-    new MutationObserver((records) => {
+    const bodyObserver = new MutationObserver((records) => {
       const ids = new Set();
       for (const record of records) {
-        // Body attribute changes can only affect already-open windows, never closed ones.
-        if (record.type === "attributes" && record.target === document.body) {
-          for (const item of openStack) ids.add(item.id);
-          continue;
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (Object.hasOwn(modalClosers, node.id)) {
+            watchModal(node);
+            ids.add(node.id);
+          } else if (node.firstElementChild) {
+            for (const el of node.querySelectorAll(modalSelector)) {
+              watchModal(el);
+              ids.add(el.id);
+            }
+          }
         }
-        const ownId = record.target.id;
-        if (Object.hasOwn(modalClosers, ownId)) ids.add(ownId);
-        else if (record.type === "childList") {
-          const surfaceId = surfaceOwners.get(record.target);
-          if (surfaceId) ids.add(surfaceId);
-        }
-        if (
-          record.type === "childList" &&
-          !record.target.closest?.(nonModalSubtree)
-        ) {
-          for (const node of [...record.addedNodes, ...record.removedNodes]) {
-            if (node.matches?.(modalSelector)) ids.add(node.id);
-            if (node.firstElementChild)
-              node
-                .querySelectorAll(modalSelector)
-                .forEach((el) => ids.add(el.id));
+        for (const node of record.removedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (Object.hasOwn(modalClosers, node.id)) {
+            unwatchModal(node.id);
+            ids.add(node.id);
+          } else if (node.firstElementChild) {
+            for (const el of node.querySelectorAll(modalSelector)) {
+              unwatchModal(el.id);
+              ids.add(el.id);
+            }
           }
         }
       }
       if (ids.size) scan(ids);
-    }).observe(document.body, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ["class", "style", "open", "data-external-picker"],
     });
+    bodyObserver.observe(document.body, {
+      childList: true,
+      subtree: false,
+    });
+    window.addEventListener(
+      "beforeunload",
+      () => {
+        bodyObserver.disconnect();
+        for (const entry of modalAttrObservers.values())
+          entry.observer.disconnect();
+        modalAttrObservers.clear();
+        for (const entry of surfaceObservers.values())
+          entry.observer.disconnect();
+        surfaceObservers.clear();
+      },
+      { once: true },
+    );
     document.addEventListener(
       "keydown",
       (e) => {
@@ -1539,6 +1676,7 @@ const DesktopUI = (() => {
       true,
     );
     scan();
+    syncModalOpenAttr();
   }
   let pickerGeneration = 0,
     pickerPreparing = false,
@@ -1901,7 +2039,33 @@ const DesktopUI = (() => {
     syncModalIcons();
     ClassroomFeedback.init();
     setupDisclosures();
-    $("#settlementHistoryContainer").addEventListener(
+    $("#historyListView")?.addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-restore]");
+      if (!button) return;
+      const index = Number(button.dataset.restore),
+        target = historyStack[index];
+      if (!target) return;
+      const ok = await themeConfirm(
+        `恢复到 ${target.time || "未记录时间"}「${target.desc || "未命名操作"}」之前？将恢复小组、积分、道具、持续状态与快照包含的回合字段，并丢弃此节点及其后 ${historyStack.length - index - 1} 条历史。查看不会恢复，确认才执行。`,
+        {
+          title: "确认恢复历史快照",
+          danger: true,
+          confirmText: "恢复快照",
+        },
+      );
+      if (ok && historyStack[index] === target) revertToHistory(index);
+    });
+    const archiveHost = $("#settlementHistoryContainer");
+    archiveHost.addEventListener("click", (event) => {
+      const summary = event.target.closest(
+        "details[data-archive-raw] > summary",
+      );
+      if (summary) {
+        const details = summary.parentElement;
+        if (details && !details.open) populateArchiveRaw(details);
+      }
+    });
+    archiveHost.addEventListener(
       "toggle",
       (event) => {
         const details = event.target;
@@ -1909,6 +2073,10 @@ const DesktopUI = (() => {
         if (!details.open) {
           for (const a of animations)
             if (details.contains(a.effect?.target)) a.cancel();
+          return;
+        }
+        if (details.hasAttribute("data-archive-raw")) {
+          populateArchiveRaw(details);
           return;
         }
         details.querySelectorAll(".ui-podium>div").forEach((el, i) =>
@@ -1925,7 +2093,7 @@ const DesktopUI = (() => {
       true,
     );
     const t = $("#uiGroupTrack");
-    t.addEventListener("scroll", updateArrows, { passive: true });
+    t.addEventListener("scroll", () => updateArrows(), { passive: true });
     t.addEventListener(
       "wheel",
       (e) => {
@@ -1950,9 +2118,34 @@ const DesktopUI = (() => {
       t.scrollBy({ left: -600, behavior: canAnimate() ? "smooth" : "auto" });
     $("#uiGroupNext").onclick = () =>
       t.scrollBy({ left: 600, behavior: canAnimate() ? "smooth" : "auto" });
-    new ResizeObserver(updateArrows).observe(t);
-    $("#uiArchiveSearch").oninput = (e) => {
+    new ResizeObserver(() => updateArrows()).observe(t);
+    const archiveSearchInput = $("#uiArchiveSearch");
+    archiveSearchInput.oninput = (e) => {
       archiveSearch = e.target.value;
+      if (archiveSearchTimer !== null) {
+        clearTimeout(archiveSearchTimer);
+        archiveSearchTimer = null;
+      }
+      const singleCharEdit =
+        archiveSearch.length > 0 &&
+        ((e?.inputType === "insertText" && (e.data?.length || 0) <= 1) ||
+          e?.inputType === "deleteContentBackward" ||
+          e?.inputType === "deleteContentForward");
+      if (!singleCharEdit) {
+        renderArchives();
+        return;
+      }
+      archiveSearchTimer = setTimeout(() => {
+        archiveSearchTimer = null;
+        renderArchives();
+      }, 140);
+    };
+    archiveSearchInput.onchange = (e) => {
+      archiveSearch = e.target.value;
+      if (archiveSearchTimer !== null) {
+        clearTimeout(archiveSearchTimer);
+        archiveSearchTimer = null;
+      }
       renderArchives();
     };
     $("#uiArchiveSort").onchange = (e) => {
@@ -1960,7 +2153,6 @@ const DesktopUI = (() => {
       renderArchives();
     };
     viewChanged(currentView);
-    renderWelcome();
     if (currentView === "history") renderHistory();
     if (currentView === "archives") renderArchives();
     if (canAnimate()) {

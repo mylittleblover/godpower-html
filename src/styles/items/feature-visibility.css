@@ -54,12 +54,12 @@ body.items-disabled .group-row-card {
   position: absolute;
   left: 2px;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate(0, -50%);
   background: var(--animal-bg-color-content, #f7f3df);
   border: 2.5px solid #c4b89e;
   box-shadow: none;
   transition:
-    left var(--animal-motion-duration-base, 0.25s)
+    transform var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
     border-color var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
@@ -74,7 +74,7 @@ body.items-disabled .group-row-card {
   border-color: #5a9e1e;
 }
 .ui-toggle input:checked + .ui-toggle-track .ui-toggle-knob {
-  left: calc(100% - 23px);
+  transform: translate(22px, -50%);
   border-color: #6fba2c;
 }
 .ui-toggle input:disabled + .ui-toggle-track {

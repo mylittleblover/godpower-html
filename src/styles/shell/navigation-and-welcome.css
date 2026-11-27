@@ -365,7 +365,7 @@ body.theme-marx .nav-tab.active {
 }
 
 .group-row-card.effect-star {
-  animation: itemRainbow 1.8s linear infinite;
+  animation: none;
 }
 
 .group-row-card.effect-power {
@@ -382,7 +382,6 @@ body.theme-marx .nav-tab.active {
 
 .group-row-card.effect-boo {
   opacity: 0.58;
-  filter: saturate(0.65);
 }
 
 .group-row-card.effect-bomb {
@@ -390,43 +389,26 @@ body.theme-marx .nav-tab.active {
 }
 
 @keyframes itemRainbow {
-  0% {
-    box-shadow:
-      0 0 0 4px #fc736d,
-      0 0 22px #fc736d;
-  }
-  25% {
-    box-shadow:
-      0 0 0 4px #f5c31c,
-      0 0 22px #f5c31c;
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
   }
   50% {
-    box-shadow:
-      0 0 0 4px #6fba2c,
-      0 0 22px #6fba2c;
-  }
-  75% {
-    box-shadow:
-      0 0 0 4px #19c8b9,
-      0 0 22px #19c8b9;
-  }
-  100% {
-    box-shadow:
-      0 0 0 4px #b77dee,
-      0 0 22px #b77dee;
+    opacity: 1;
+    transform: scale(1.015);
   }
 }
 
 @keyframes itemBombHit {
   0%,
   100% {
-    filter: none;
+    opacity: 1;
+    transform: scale(1);
   }
   40% {
-    filter: brightness(0.55);
-    box-shadow:
-      0 0 0 4px #5c3a1e,
-      0 0 26px rgba(92, 58, 30, 0.65);
+    opacity: 0.82;
+    transform: scale(0.97);
   }
 }
 
@@ -621,7 +603,6 @@ body.theme-marx .nav-tab.active {
       rgba(52, 36, 24, 0.82) 0 14%,
       transparent 15%
     );
-  mix-blend-mode: multiply;
 }
 
 .squid-veil.active {
@@ -629,9 +610,8 @@ body.theme-marx .nav-tab.active {
 }
 
 .squid-hidden-score {
-  filter: blur(8px);
   color: transparent;
-  text-shadow: 0 0 9px var(--animal-text-color);
+  text-shadow: 0 0 7px rgba(121, 79, 39, 0.55);
   user-select: none;
 }
 

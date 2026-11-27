@@ -3,6 +3,7 @@
   height: 100%;
   overflow: auto;
   padding: 0;
+  contain: style;
 }
 .ai-page-shell {
   width: 100%;
@@ -84,6 +85,7 @@
   padding: 24px;
   background: var(--animal-bg-color-card, #fffdf7);
   overscroll-behavior: contain;
+  contain: layout style;
 }
 .ai-message {
   max-width: 78%;

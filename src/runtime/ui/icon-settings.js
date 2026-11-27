@@ -23,24 +23,30 @@ const UI_ICON_TARGETS = [
   ["dock_zoomreset", "复位缩放", 'button[onclick="zoomReset()"]', "restart"],
 ];
 let pendingUiIconV26 = null;
-function uiIconsV26() {
-  return STORAGE.getJSON("politics_ui_icons_v26", {}) || {};
+let uiIconsCacheV26 = null;
+function uiIconsV26(forceReload = false) {
+  if (!forceReload && uiIconsCacheV26 !== null) return uiIconsCacheV26;
+  uiIconsCacheV26 = STORAGE.getJSON("politics_ui_icons_v26", {}) || {};
+  return uiIconsCacheV26;
 }
 function applyUiIconsV26() {
-  const map = uiIconsV26();
+  const map = uiIconsV26(true);
   UI_ICON_TARGETS.forEach(([id, label, sel]) => {
     const el = document.querySelector(sel);
     if (!el) return;
     if (!el.dataset.v26Original) el.dataset.v26Original = el.innerHTML;
     const data = Reliability.safeImage(map[id]);
+    let nextHtml = el.dataset.v26Original;
     if (data) {
       const template = document.createElement("template");
       template.innerHTML = el.dataset.v26Original;
       template.content.querySelector("svg,.custom-ui-icon")?.remove();
       const text = template.innerHTML.trim() || escapeHtml(label);
-      el.innerHTML = `<img class="custom-ui-icon" src="${data}" alt=""> ${text}`;
-    } else el.innerHTML = el.dataset.v26Original;
-    el.setAttribute("aria-label", label);
+      nextHtml = `<img class="custom-ui-icon" src="${data}" alt=""> ${text}`;
+    }
+    if (el.innerHTML !== nextHtml) el.innerHTML = nextHtml;
+    if (el.getAttribute("aria-label") !== label)
+      el.setAttribute("aria-label", label);
   });
 }
 
@@ -54,17 +60,19 @@ function handleUiIconV26(e) {
   const f = e.target.files?.[0];
   if (!f || !pendingUiIconV26) return;
   normalizeItemIconFile(f, (data) => {
-    const m = uiIconsV26();
+    const m = { ...uiIconsV26(true) };
     m[pendingUiIconV26] = data;
     STORAGE.setJSON("politics_ui_icons_v26", m);
+    uiIconsCacheV26 = m;
     applyUiIconsV26();
     renderUiIconManagerV26();
   });
 }
 function resetUiIconV26(id) {
-  const m = uiIconsV26();
+  const m = { ...uiIconsV26(true) };
   delete m[id];
   STORAGE.setJSON("politics_ui_icons_v26", m);
+  uiIconsCacheV26 = m;
   applyUiIconsV26();
   renderUiIconManagerV26();
 }

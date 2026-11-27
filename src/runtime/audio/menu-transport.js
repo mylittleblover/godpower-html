@@ -8,26 +8,41 @@ function menuBufferSignature() {
     audioCtx?.sampleRate,
   ]);
 }
-async function menuLoadBuffer(key) {
+function isMenuPlaybackSuppressed() {
+  return (
+    (typeof currentView !== "undefined" && currentView === "battle") ||
+    (typeof bgmEngine !== "undefined" &&
+      bgmEngine &&
+      bgmEngine.state !== "IDLE")
+  );
+}
+async function menuLoadBuffer(key, { allowInBattle = false } = {}) {
+  if (!allowInBattle && isMenuPlaybackSuppressed()) return null;
+  if (!audioCtx) return null;
   const signature = menuBufferSignature(),
     context = audioCtx;
   if (menuBgm.buffers[key] && menuBufferOwners[key] === signature)
     return menuBgm.buffers[key];
-  if (menuLoading[key]?.signature === signature)
+  if (
+    menuLoading[key]?.signature === signature &&
+    (!allowInBattle || menuLoading[key].allowInBattle)
+  )
     return menuLoading[key].promise;
-  const owner = { signature, promise: null };
+  const owner = { signature, allowInBattle, promise: null };
   menuLoading[key] = owner;
   const current = () =>
     menuLoading[key] === owner &&
     audioCtx === context &&
-    signature === menuBufferSignature();
+    signature === menuBufferSignature() &&
+    (allowInBattle || !isMenuPlaybackSuppressed());
   const superseded = () => {
     if (
       menuLoading[key] === owner &&
       audioCtx === context &&
-      signature !== menuBufferSignature()
+      signature !== menuBufferSignature() &&
+      (allowInBattle || !isMenuPlaybackSuppressed())
     )
-      return menuLoadBuffer(key);
+      return menuLoadBuffer(key, { allowInBattle });
     return null;
   };
   const p = (async () => {

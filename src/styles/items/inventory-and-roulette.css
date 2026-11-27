@@ -86,8 +86,15 @@
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-base, 0.25s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .item-tab:hover:not(.active):not(:disabled) {
   background: rgba(25, 200, 185, 0.12);
@@ -166,8 +173,15 @@
   color: var(--animal-text-color, #794f27);
   font-size: 18px;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .item-close:hover {
   background: #fde2d9;
@@ -192,6 +206,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+  contain: layout style paint;
   transition:
     transform var(--animal-motion-duration-base, 0.25s)
       var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
@@ -473,8 +490,15 @@
   font-weight: 700;
   text-align: left;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-base, 0.25s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .picker-vtab:hover:not(.active):not(:disabled) {
   background: rgba(25, 200, 185, 0.14);
@@ -505,8 +529,15 @@
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .picker-info-tabs button.active {
   background: #0cc0b5;
@@ -557,8 +588,15 @@
   font-weight: 700;
   font-size: 13px;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .two-tier-chip:hover {
   border-color: var(--animal-primary-color, #19c8b9);
@@ -649,8 +687,15 @@
   color: #ffffff;
   box-shadow: 0 5px 0 0 #d9544e;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-base, 0.25s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .btn-slot-action:hover:not(:disabled) {
   background: #fd8580;
@@ -882,8 +927,15 @@
   color: var(--animal-text-color, #794f27);
   font-weight: 800;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .hand-group:hover {
   border-color: var(--animal-primary-color, #19c8b9);
@@ -926,8 +978,15 @@
   color: var(--animal-text-color-body, #725d42);
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .item-settings-tabs button.active {
   background: #0cc0b5;
@@ -1001,8 +1060,15 @@
   text-align: left;
   font-weight: 700;
   cursor: pointer;
-  transition: all var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .about-side button:hover {
   background: rgba(25, 200, 185, 0.12);
@@ -1154,7 +1220,7 @@
 
 /* Card item roulette overlay */
 .group-row-card.item-draw-spinning {
-  transform: translateZ(0);
+  will-change: transform;
 }
 .group-row-card.item-draw-spinning .card-header-row,
 .group-row-card.item-draw-spinning .item-slots,
@@ -1264,12 +1330,10 @@
   from {
     opacity: 0;
     transform: scale(0.94);
-    filter: blur(4px);
   }
   to {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
 }
 @keyframes rouletteRing {
@@ -1336,16 +1400,16 @@
 }
 @keyframes handReveal {
   0% {
+    opacity: 0.72;
     transform: scale(0.84);
-    filter: brightness(1.3);
   }
   50% {
+    opacity: 1;
     transform: scale(1.1);
-    filter: brightness(1.1);
   }
   100% {
+    opacity: 1;
     transform: scale(1);
-    filter: brightness(1);
   }
 }
 
@@ -1353,7 +1417,6 @@
 .group-row-card {
   --fxc: #19c8b9;
   --fxc2: #fffdf7;
-  transform: translateZ(0);
 }
 .group-row-card.card-use-fx {
   position: relative;
@@ -1412,11 +1475,12 @@
   top: 22%;
   background: linear-gradient(
     100deg,
-    transparent 15%,
-    color-mix(in srgb, var(--fxc2) 72%, transparent) 48%,
-    transparent 72%
+    transparent 10%,
+    color-mix(in srgb, var(--fxc2) 28%, transparent) 30%,
+    color-mix(in srgb, var(--fxc2) 68%, transparent) 48%,
+    color-mix(in srgb, var(--fxc2) 28%, transparent) 64%,
+    transparent 80%
   );
-  filter: blur(4px);
   animation: cardFxSweep 1.45s ease-out both;
 }
 
@@ -1520,6 +1584,7 @@
   inset: 0;
   border-radius: inherit;
   border: 4px solid var(--hitc, #e05a5a);
+  background: color-mix(in srgb, var(--hitc, #e05a5a) 18%, transparent);
   box-shadow: inset 0 0 36px
     color-mix(in srgb, var(--hitc, #e05a5a) 40%, transparent);
   animation: cardHitFlash 1.45s ease-out both;
@@ -1599,13 +1664,13 @@
 @keyframes cfxLockPulse {
   0%,
   100% {
-    filter: none;
+    transform: scale(1);
   }
   20% {
-    filter: drop-shadow(0 0 12px #ef4444);
+    transform: scale(1.022);
   }
   42% {
-    filter: drop-shadow(0 0 4px #ef4444);
+    transform: scale(0.992);
   }
 }
 @keyframes cfxImpact {
@@ -1647,25 +1712,28 @@
 @keyframes cfxBomb {
   0%,
   100% {
-    filter: none;
+    transform: scale(1);
+    opacity: 1;
   }
   18% {
-    filter: brightness(0.65) contrast(1.2);
+    transform: scale(0.96);
+    opacity: 0.86;
   }
   35% {
-    filter: brightness(1.22);
+    transform: scale(1.028);
+    opacity: 1;
   }
 }
 @keyframes cfxHammer {
   0%,
   100% {
-    filter: none;
+    transform: translateY(0) scale(1);
   }
   20% {
-    filter: brightness(1.12);
+    transform: translateY(4px) scale(0.985);
   }
   45% {
-    filter: brightness(0.96);
+    transform: translateY(-2px) scale(1.01);
   }
 }
 @keyframes cfxLightning {
@@ -1673,32 +1741,34 @@
   12%,
   24%,
   100% {
-    filter: none;
+    transform: translateX(0) scale(1);
   }
-  6%,
+  6% {
+    transform: translateX(-3px) scale(1.016);
+  }
   18% {
-    filter: brightness(1.8) saturate(0.6);
+    transform: translateX(3px) scale(1.012);
   }
 }
 @keyframes cfxCoin {
   0%,
   100% {
-    filter: none;
+    transform: translateY(0) scale(1);
   }
   22% {
-    filter: brightness(1.18) drop-shadow(0 0 12px #facc15);
+    transform: translateY(-4px) scale(1.02);
   }
 }
 @keyframes cfxRise {
   0%,
   100% {
-    filter: none;
+    transform: translateY(0) scale(1);
   }
   24% {
-    filter: brightness(1.16) saturate(1.08);
+    transform: translateY(-5px) scale(1.018);
   }
   55% {
-    filter: brightness(1.03);
+    transform: translateY(-2px) scale(1.006);
   }
 }
 @keyframes cfxBoost {
@@ -1717,39 +1787,42 @@
   0%,
   100% {
     opacity: 1;
+    transform: translateY(0);
   }
   25% {
     opacity: 0.45;
-    filter: blur(1px);
+    transform: translateY(-3px);
   }
   58% {
     opacity: 0.78;
+    transform: translateY(-1px);
   }
 }
 @keyframes cfxInkCard {
   0%,
   100% {
-    filter: none;
+    opacity: 1;
+    transform: scale(1);
   }
   22% {
-    filter: brightness(0.48) grayscale(0.4);
+    opacity: 0.72;
+    transform: scale(0.985);
   }
   55% {
-    filter: brightness(0.75);
+    opacity: 0.88;
+    transform: scale(0.995);
   }
 }
 @keyframes cfxStarCard {
-  0% {
-    filter: hue-rotate(0) drop-shadow(0 0 0 transparent);
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
   }
   35% {
-    filter: hue-rotate(120deg) drop-shadow(0 0 13px #fde047);
+    transform: scale(1.024) rotate(-0.6deg);
   }
   70% {
-    filter: hue-rotate(260deg) drop-shadow(0 0 10px #67e8f9);
-  }
-  100% {
-    filter: hue-rotate(360deg);
+    transform: scale(1.018) rotate(0.6deg);
   }
 }
 @keyframes cfxGiantCard {
@@ -1766,27 +1839,28 @@
 }
 @keyframes cfxBulletCard {
   0% {
+    opacity: 0.88;
     transform: translateX(-9px);
-    filter: blur(2px);
   }
   24% {
+    opacity: 1;
     transform: translateX(8px);
-    filter: blur(0);
   }
   100% {
+    opacity: 1;
     transform: translateX(0);
   }
 }
 @keyframes cfxPowerCard {
   0%,
   100% {
-    filter: none;
+    transform: scale(1);
   }
   22% {
-    filter: brightness(1.12) drop-shadow(0 0 12px #f59e0b);
+    transform: scale(1.024);
   }
   55% {
-    filter: brightness(1.03);
+    transform: scale(1.008);
   }
 }
 @keyframes cardHitShake {
@@ -1813,11 +1887,9 @@
   }
   12% {
     opacity: 1;
-    background: color-mix(in srgb, var(--hitc, #e05a5a) 22%, transparent);
   }
   38% {
     opacity: 0.65;
-    background: transparent;
   }
   100% {
     opacity: 0;
@@ -1830,7 +1902,6 @@
   }
   20% {
     transform: scale(0.98);
-    filter: drop-shadow(0 0 18px #19c8b9);
   }
   38% {
     transform: scale(1.012);
@@ -1839,9 +1910,9 @@
 @keyframes cardHeal {
   0%,
   100% {
-    filter: none;
+    transform: translateY(0) scale(1);
   }
   20% {
-    filter: brightness(1.12) drop-shadow(0 0 15px #6fba2c);
+    transform: translateY(-3px) scale(1.02);
   }
 }

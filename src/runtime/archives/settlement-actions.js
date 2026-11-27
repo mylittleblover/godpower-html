@@ -1,5 +1,20 @@
 let confettiAnimationId = null;
 let confettiParticles = [];
+let confettiActive = false;
+let confettiLoopFn = null;
+let confettiVisibilityBound = false;
+
+function handleConfettiVisibilityChange() {
+  if (!confettiActive || !confettiLoopFn) return;
+  if (document.hidden) {
+    if (confettiAnimationId) {
+      cancelAnimationFrame(confettiAnimationId);
+      confettiAnimationId = null;
+    }
+  } else if (!confettiAnimationId) {
+    confettiAnimationId = requestAnimationFrame(confettiLoopFn);
+  }
+}
 
 function getSettlementHistory() {
   if (globalThis.SaveManager?.enabled())
@@ -328,8 +343,11 @@ function initConfetti() {
   }
 
   function loop() {
+    confettiAnimationId = null;
+    if (!confettiActive || document.hidden) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    confettiParticles.forEach((p) => {
+    for (let i = 0; i < confettiParticles.length; i++) {
+      const p = confettiParticles[i];
       p.y += p.speedY;
       p.x += p.speedX;
       p.angle += p.spin;
@@ -341,14 +359,25 @@ function initConfetti() {
       ctx.fillStyle = p.color;
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
-    });
+    }
     confettiAnimationId = requestAnimationFrame(loop);
   }
-  if (confettiAnimationId) cancelAnimationFrame(confettiAnimationId);
-  loop();
+  if (!confettiVisibilityBound && typeof document !== "undefined") {
+    confettiVisibilityBound = true;
+    document.addEventListener("visibilitychange", handleConfettiVisibilityChange);
+  }
+  if (confettiAnimationId) {
+    cancelAnimationFrame(confettiAnimationId);
+    confettiAnimationId = null;
+  }
+  confettiActive = true;
+  confettiLoopFn = loop;
+  if (!document.hidden) loop();
 }
 
 function stopConfetti() {
+  confettiActive = false;
+  confettiLoopFn = null;
   if (confettiAnimationId) {
     cancelAnimationFrame(confettiAnimationId);
     confettiAnimationId = null;

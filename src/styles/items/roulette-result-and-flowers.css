@@ -148,37 +148,40 @@
 @keyframes cfxFeather {
   0%,
   100% {
-    filter: none;
+    transform: translateY(0) scale(1);
   }
   22% {
-    filter: brightness(1.16) drop-shadow(0 0 10px #bae6fd);
+    transform: translateY(-5px) scale(1.018);
   }
   55% {
-    filter: brightness(1.03);
+    transform: translateY(-2px) scale(1.006);
   }
 }
 @keyframes cfxFireFlower {
   0%,
   100% {
-    filter: none;
+    transform: scale(1);
   }
   18% {
-    filter: brightness(1.25) drop-shadow(0 0 13px #fb923c);
+    transform: scale(1.024);
   }
   42% {
-    filter: brightness(1.05);
+    transform: scale(0.994);
   }
 }
 @keyframes cfxIceFlower {
   0%,
   100% {
-    filter: none;
+    transform: scale(1);
+    opacity: 1;
   }
   18% {
-    filter: brightness(1.18) saturate(0.75) drop-shadow(0 0 14px #7dd3fc);
+    transform: scale(1.016);
+    opacity: 0.92;
   }
   50% {
-    filter: brightness(1.04);
+    transform: scale(1.004);
+    opacity: 0.97;
   }
 }
 @keyframes cfxBoomerang {

@@ -98,12 +98,16 @@ async function loadFxSounds() {
       const records = await new Promise((resolve) => {
         const tx = db.transaction("sounds", "readonly");
         const store = tx.objectStore("sounds");
-        const req = store.getAll();
+        const range =
+          typeof IDBKeyRange !== "undefined" &&
+          typeof IDBKeyRange.bound === "function"
+            ? IDBKeyRange.bound("fx_", "fx_\uffff")
+            : undefined;
+        const req = range ? store.getAll(range) : store.getAll();
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => resolve([]);
       });
 
-      const ctx = await getAudioContext();
       const fxRecords = records.filter(
         (item) =>
           item &&
@@ -114,25 +118,28 @@ async function loadFxSounds() {
       );
 
       const variants = Object.create(null);
-      await Promise.all(
-        fxRecords.map(async (item) => {
-          try {
-            const decoded = await ctx.decodeAudioData(
-              item.arrayBuffer.slice(0),
-            );
-            const key = item.id.slice(3),
-              split = key.indexOf("::variant::");
-            if (split >= 0) {
-              const slot = key.slice(0, split);
-              (variants[slot] ||= []).push({
-                id: item.id,
-                name: item.name || "候选音效",
-                buffer: decoded,
-              });
-            } else customFxBuffers[key] = decoded;
-          } catch (_) {}
-        }),
-      );
+      if (fxRecords.length > 0) {
+        const ctx = await getAudioContext();
+        await Promise.all(
+          fxRecords.map(async (item) => {
+            try {
+              const decoded = await ctx.decodeAudioData(
+                item.arrayBuffer.slice(0),
+              );
+              const key = item.id.slice(3),
+                split = key.indexOf("::variant::");
+              if (split >= 0) {
+                const slot = key.slice(0, split);
+                (variants[slot] ||= []).push({
+                  id: item.id,
+                  name: item.name || "候选音效",
+                  buffer: decoded,
+                });
+              } else customFxBuffers[key] = decoded;
+            } catch (_) {}
+          }),
+        );
+      }
 
       Object.values(variants).forEach((list) =>
         list.sort((a, b) => a.id.localeCompare(b.id)),

@@ -69,6 +69,16 @@ async function makeSynthMenuBuffer(key, isCurrent = () => true) {
   const pat = buildMenuPattern(key, bars);
   const trim = Math.max(0, Math.min(3, Number(menuCfg.gainTrims[key]) || 1));
   let hatFilter = null;
+  let hatNoiseBuf = null;
+  if (pat.hat.some(Boolean)) {
+    hatNoiseBuf = offline.createBuffer(
+      1,
+      Math.max(1, Math.floor(sr * 0.05)),
+      sr,
+    );
+    const dd = hatNoiseBuf.getChannelData(0);
+    for (let i = 0; i < dd.length; i++) dd[i] = Math.random() * 2 - 1;
+  }
   for (let step = 0; step < totalSteps; step++) {
     if (step > 0 && step % 8 === 0) {
       if (globalThis.scheduler?.yield) await globalThis.scheduler.yield();
@@ -106,11 +116,8 @@ async function makeSynthMenuBuffer(key, isCurrent = () => true) {
       osc.stop(time + stepSec);
     }
     if (hatOn) {
-      const buf = offline.createBuffer(1, Math.floor(sr * 0.05), sr);
-      const dd = buf.getChannelData(0);
-      for (let i = 0; i < dd.length; i++) dd[i] = Math.random() * 2 - 1;
       const src = offline.createBufferSource();
-      src.buffer = buf;
+      src.buffer = hatNoiseBuf;
       const g = offline.createGain();
       g.gain.setValueAtTime(0.07 * trim, time);
       g.gain.exponentialRampToValueAtTime(0.001, time + 0.035);
@@ -125,6 +132,7 @@ async function makeSynthMenuBuffer(key, isCurrent = () => true) {
       src.start(time);
     }
   }
+  if (!isCurrent()) return null;
   return offline.startRendering();
 }
 
