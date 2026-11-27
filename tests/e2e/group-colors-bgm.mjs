@@ -64,7 +64,7 @@ try {
           badgeInk: getComputedStyle(badge).color,
           scoreBgImage: getComputedStyle(score).backgroundImage,
           scoreInk: getComputedStyle(score).color,
-          scoreDotBg: getComputedStyle(score, "::before").backgroundColor,
+          scoreBeforeContent: getComputedStyle(score, "::before").content,
           scoreVar: score.style
             .getPropertyValue("--score-capsule-bg")
             .trim()
@@ -83,14 +83,6 @@ try {
       const n = parseInt(hex.slice(1), 16);
       return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
     };
-    const expected = [
-      "rgb(255, 255, 0)",
-      "rgb(255, 242, 204)",
-      "rgb(170, 255, 204)",
-      "rgb(255, 255, 255)",
-      "rgb(15, 118, 110)",
-      "rgb(255, 102, 0)",
-    ];
     const paletteForTest = [
       "#ffff00",
       "#fff2cc",
@@ -117,9 +109,9 @@ try {
         "every score plate binds exact group accent token",
       );
       assert.equal(
-        r.scoreDotBg,
-        expected[i],
-        "score plate accent dot keeps exact group paint",
+        r.scoreBeforeContent,
+        "none",
+        "score plate must not render stray pseudo-element",
       );
       assert.ok(
         r.scoreBgImage.includes("linear-gradient"),

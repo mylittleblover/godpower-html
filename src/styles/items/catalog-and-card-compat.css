@@ -221,7 +221,9 @@
   font-size: 24px;
   font-weight: 900;
   max-width: 96px;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .battle-card .more-btn {
   width: 29px;
