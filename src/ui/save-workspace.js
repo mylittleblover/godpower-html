@@ -210,7 +210,7 @@
           const grpColor =
             grp && /^#[a-f0-9]{3,8}$/i.test(grp.color || "")
               ? grp.color
-              : "#0f766e";
+              : "#19c8b9";
           return `<tr><td>${avatar(s, "student")}</td><td><span class="save-student-num">${E(s.number || "—")}</span></td><td><b>${E(s.displayName)}</b></td><td>${grp ? `<span class="save-group-chip" style="--save-group-color:${E(grpColor)}"><span class="save-group-dot" aria-hidden="true"></span>${E(grp.name)}</span>` : `<span class="save-group-chip is-empty">未分组</span>`}</td><td><button type="button" class="btn btn-sm" data-edit-student="${E(s.studentUid)}">编辑</button></td></tr>`;
         })
         .join("") ||
@@ -221,7 +221,7 @@
       doc.roster.groups
         .map(
           (g) =>
-            `<article class="save-group-row" style="--save-group-color:${E(/^#[a-f0-9]{3,8}$/i.test(g.color || "") ? g.color : "#0f766e")}">${avatar(g, "group")}<div><b><span class="save-group-dot" aria-hidden="true"></span>${E(g.name)}</b><p>${memberCounts.get(g.groupUid) || 0} 名成员</p></div><button type="button" class="btn btn-sm" data-edit-group="${E(g.groupUid)}">编辑</button><button type="button" class="btn btn-sm" data-members="${E(g.groupUid)}">成员</button></article>`,
+            `<article class="save-group-row" style="--save-group-color:${E(/^#[a-f0-9]{3,8}$/i.test(g.color || "") ? g.color : "#19c8b9")}">${avatar(g, "group")}<div><b><span class="save-group-dot" aria-hidden="true"></span>${E(g.name)}</b><p>${memberCounts.get(g.groupUid) || 0} 名成员</p></div><button type="button" class="btn btn-sm" data-edit-group="${E(g.groupUid)}">编辑</button><button type="button" class="btn btn-sm" data-members="${E(g.groupUid)}">成员</button></article>`,
         )
         .join("") || "<p>暂无小组，可在上方直接新增。</p>";
     filterRows("student");
@@ -455,7 +455,7 @@
    <form id="saveStudentForm" class="save-roster-form"><label>学号<input id="saveStudentNumber" autocomplete="off" maxlength="30" placeholder="选填"></label><label>姓名<input id="saveStudentName" autocomplete="off" maxlength="200" required placeholder="学生姓名"></label><label>所属小组<select id="saveStudentGroup"><option value="">暂不分组</option></select></label><div class="save-form-actions"><button class="btn btn-primary" type="submit" id="saveStudentAdd">新增学生</button><button type="button" class="btn" data-student-cancel hidden>取消编辑</button></div></form>
    <div class="save-student-scroll"><table class="save-student-table"><thead><tr><th>头像</th><th>学号</th><th>姓名</th><th>小组</th><th>管理</th></tr></thead><tbody id="saveWorkspaceStudentRows"></tbody></table></div></section>
    <section class="ui-settings-group save-roster-section"><header class="save-roster-heading"><span class="save-section-heading">${mdIcon("users")}<h4>小组列表</h4></span><input type="search" data-group-search autocomplete="off" placeholder="搜索小组" aria-label="搜索小组"></header>
-   <form id="saveGroupForm" class="save-roster-form"><label class="save-group-name">小组名称<input id="saveGroupName" autocomplete="off" maxlength="200" required placeholder="新小组名称"></label><label class="save-group-color">小组色<input id="saveGroupColor" type="color" value="#0f766e"></label><div class="save-form-actions"><button class="btn btn-primary" type="submit" id="saveGroupAdd">新增小组</button><button type="button" class="btn" data-group-cancel hidden>取消编辑</button></div></form>
+   <form id="saveGroupForm" class="save-roster-form"><label class="save-group-name">小组名称<input id="saveGroupName" autocomplete="off" maxlength="200" required placeholder="新小组名称"></label><label class="save-group-color">小组色<input id="saveGroupColor" type="color" value="#19c8b9"></label><div class="save-form-actions"><button class="btn btn-primary" type="submit" id="saveGroupAdd">新增小组</button><button type="button" class="btn" data-group-cancel hidden>取消编辑</button></div></form>
    <section data-member-editor hidden><h4 data-member-title></h4><p>学生同一时间只属于一个小组；未勾选的原成员会保留在未分组名单中。</p><label>搜索学生（学号或姓名）<input type="search" data-member-search autocomplete="off" placeholder="输入学号或姓名"></label><div data-member-options class="save-member-options"></div><button type="button" class="btn btn-primary" data-member-save>保存成员</button><button type="button" class="btn" data-member-close>取消</button></section>
    <div data-save-groups></div></section></div>
    <input hidden type="file" accept=".json" data-save-file><input hidden type="file" accept="image/png,image/jpeg,image/webp" data-avatar-file><input hidden multiple type="file" accept="image/png,image/jpeg,image/webp" data-batch-file>`;

@@ -259,7 +259,7 @@ const AchievementArchiveUI = (() => {
               )
               .map((g) => ({
                 name: g.name,
-                color: g.color || "#3b82f6",
+                color: g.color || "#19c8b9",
                 status: resolveUnlockStatus(
                   ledger.groups[g.groupUid],
                   entry.id,
@@ -534,7 +534,7 @@ const AchievementArchiveUI = (() => {
       </div>
       <div class="ach-toast-actions">
         <button type="button" class="btn btn-sm btn-primary" data-ach-open="${E(openTarget)}">殿堂</button>
-        <button type="button" class="btn btn-sm" data-ach-close aria-label="关闭成就提示">✕</button>
+        <button type="button" class="btn btn-sm" data-ach-close aria-label="关闭成就提示">${glyph("close")}</button>
       </div>`;
     el.hidden = false;
     el.querySelector("[data-ach-open]").onclick = () => {

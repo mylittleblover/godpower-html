@@ -29,8 +29,11 @@
     const s = snapshot();
     return { groupId: s.groupId, selectionId: s.selectionId };
   };
-  const icon = (path) =>
-    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+  const icon = (name) =>
+    typeof GodpowerTheme !== "undefined" &&
+    typeof GodpowerTheme.icon === "function"
+      ? GodpowerTheme.icon(name)
+      : "";
   function ensureShadeNode() {
     if (shadeNode) return shadeNode;
     shadeNode = document.createElement("div");
@@ -193,9 +196,9 @@
     if (src) avatar.src = src;
     else avatar.removeAttribute("src");
     if (stage === "JUDGE")
-      content().innerHTML = `<p class="hand-flow-description">这一次回答，是否正确？</p><div class="hand-flow-grid"><button type="button" class="hand-flow-card positive" data-hand-judge="correct">${icon("M9 16.17L5.53 12.7a.996.996 0 1 0-1.41 1.41l4.18 4.18c.39.39 1.02.39 1.41 0L20.29 7.71a.996.996 0 1 0-1.41-1.41L9 16.17z")}<strong>回答正确</strong><span>记录参与，选择本次奖励</span></button><button type="button" class="hand-flow-card negative" data-hand-judge="wrong">${icon("M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12 5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4z")}<strong>回答错误</strong><span>记录勇敢参与，继续下一组</span></button></div>`;
+      content().innerHTML = `<p class="hand-flow-description">这一次回答，是否正确？</p><div class="hand-flow-grid"><button type="button" class="hand-flow-card positive" data-hand-judge="correct">${icon("check")}<strong>回答正确</strong><span>记录参与，选择本次奖励</span></button><button type="button" class="hand-flow-card negative" data-hand-judge="wrong">${icon("close")}<strong>回答错误</strong><span>记录勇敢参与，继续下一组</span></button></div>`;
     else
-      content().innerHTML = `<p class="hand-flow-description">回答正确 · 本次选择一项奖励</p><div class="hand-flow-grid three"><button type="button" class="hand-flow-card positive" data-hand-reward="score" ${s.canScore ? "" : "disabled"}>${icon("M18 13h-5v5c0 .55-.45 1-1 1s-1-.45-1-1v-5H6c-.55 0-1-.45-1-1s.45-1 1-1h5V6c0-.55.45-1 1-1s1 .45 1 1v5h5c.55 0 1 .45 1 1s-.45 1-1 1z")}<strong>我要加分</strong><span>六个预设或自由输入</span></button><button type="button" class="hand-flow-card" data-hand-reward="draw" ${s.canDraw ? "" : "disabled"}>${icon("M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 12 7.4l3.38 4.6L17 10.83 14.92 8H20v6z")}<strong>我要抽道具</strong><span>${s.canDraw ? "正式奖池，抽取一次" : s.inventoryCount >= 3 ? "道具槽已满" : "当前状态不可获得道具"}</span></button><button type="button" class="hand-flow-card" data-hand-reward="use" ${s.canUse ? "" : "disabled"}>${icon("M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z")}<strong>我要用道具</strong><span>${E(s.mainItemName || "暂无可用主要道具")}</span></button></div>`;
+      content().innerHTML = `<p class="hand-flow-description">回答正确 · 本次选择一项奖励</p><div class="hand-flow-grid three"><button type="button" class="hand-flow-card positive" data-hand-reward="score" ${s.canScore ? "" : "disabled"}>${icon("add")}<strong>我要加分</strong><span>六个预设或自由输入</span></button><button type="button" class="hand-flow-card" data-hand-reward="draw" ${s.canDraw ? "" : "disabled"}>${icon("gift")}<strong>我要抽道具</strong><span>${s.canDraw ? "正式奖池，抽取一次" : s.inventoryCount >= 3 ? "道具槽已满" : "当前状态不可获得道具"}</span></button><button type="button" class="hand-flow-card" data-hand-reward="use" ${s.canUse ? "" : "disabled"}>${icon("bolt")}<strong>我要用道具</strong><span>${E(s.mainItemName || "暂无可用主要道具")}</span></button></div>`;
     enterCards();
   }
   function scoreCards() {

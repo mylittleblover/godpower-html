@@ -39,12 +39,29 @@ try {
     await page.locator(".gp-brand-label small").textContent(),
     "V" + version,
   );
-  assert.match(
-    await page
-      .locator("#btnFinalSettlement")
-      .evaluate((e) => getComputedStyle(e).backgroundImage),
-    /linear-gradient/,
-    "archive action must retain gold gradient in classic theme",
+  const settlementGold = await page
+    .locator("#btnFinalSettlement")
+    .evaluate((e) => {
+      const cs = getComputedStyle(e);
+      return {
+        bg: cs.backgroundColor,
+        shadow: cs.boxShadow,
+        radius: parseFloat(cs.borderRadius),
+      };
+    });
+  assert.equal(
+    settlementGold.bg,
+    "rgb(247, 205, 103)",
+    "archive action must retain Animal Island warm gold pill fill in classic theme",
+  );
+  assert.notEqual(
+    settlementGold.shadow,
+    "none",
+    "archive action must retain tactile 3D pixel-stack shadow",
+  );
+  assert.ok(
+    settlementGold.radius >= 20,
+    `archive action must retain pill radius, got ${settlementGold.radius}`,
   );
   await page.evaluate(() => {
     switchView("settings");
@@ -61,6 +78,39 @@ try {
   assert.equal(
     await page.evaluate(() => buildClassroomBackup().appVersion),
     "V" + version,
+  );
+  const classicNavIcons = await page.locator(".nav-tab").evaluateAll((tabs) =>
+    tabs.map((tab) => {
+      const svg = tab.querySelector(".ui-icon");
+      return {
+        view: tab.dataset.view,
+        key: svg?.dataset.themeIcon || "",
+        viewBox: svg?.getAttribute("viewBox") || "",
+        children: svg ? svg.children.length : 0,
+        markup: svg ? svg.innerHTML.trim() : "",
+      };
+    }),
+  );
+  assert.equal(
+    classicNavIcons.length,
+    7,
+    "all 7 navigation tabs must render naive-icons",
+  );
+  for (const item of classicNavIcons) {
+    assert.equal(
+      item.viewBox,
+      "0 0 48 48",
+      `classic ${item.view} icon must use 48x48 naive-icons viewBox`,
+    );
+    assert.ok(
+      item.children >= 2,
+      `classic ${item.view} icon must be a multi-element naive-icon`,
+    );
+  }
+  assert.equal(
+    new Set(classicNavIcons.map((i) => i.markup)).size,
+    7,
+    "all 7 classic navigation icons must remain distinguishable",
   );
   const business = await page.evaluate(() => JSON.stringify(state));
   await page.evaluate(() => GodpowerTheme.set("marx"));
@@ -81,22 +131,30 @@ try {
   });
   assert.equal(
     semanticColors.correct,
-    "rgb(21, 128, 61)",
-    "correct answers must stay green in Marx theme",
+    "rgb(111, 186, 44)",
+    "correct answers must stay Animal Island green (#6fba2c) in Marx theme",
   );
   assert.equal(
     semanticColors.gain,
-    "rgb(20, 115, 68)",
-    "positive score deltas must stay green",
+    "rgb(90, 158, 30)",
+    "positive score deltas must stay Animal Island warm green (#5a9e1e)",
+  );
+  const marxTokens = await page.evaluate(() => {
+    const cs = getComputedStyle(document.body);
+    return {
+      windowSideBg: cs.getPropertyValue("--window-side-bg").trim(),
+      contentBg: cs.getPropertyValue("--animal-bg-color-content").trim(),
+    };
+  });
+  assert.equal(
+    marxTokens.windowSideBg,
+    "#efe2c6",
+    "window palette aliases resolve in the active Marx theme scope",
   );
   assert.equal(
-    await page.evaluate(() =>
-      getComputedStyle(document.body)
-        .getPropertyValue("--window-side-bg")
-        .trim(),
-    ),
-    "#f8f2f1",
-    "window palette aliases resolve in the active theme scope",
+    marxTokens.contentBg,
+    "#f6edd8",
+    "Animal Island content surface token resolves in the active Marx theme scope",
   );
   assert.match(await page.title(), /马克思的力量/);
   assert.match(
@@ -118,14 +176,50 @@ try {
     await page.evaluate(() => GodpowerPicker.getSnapshot().theme),
     "marx",
   );
-  const paths = await page
-    .locator(".nav-tab .ui-icon path")
-    .evaluateAll((es) => es.map((e) => e.getAttribute("d")));
-  assert.equal(
-    new Set(paths).size,
-    5,
-    "functional icons must remain distinguishable",
+  const marxNavIcons = await page.locator(".nav-tab").evaluateAll((tabs) =>
+    tabs.map((tab) => {
+      const svg = tab.querySelector(".ui-icon");
+      return {
+        view: tab.dataset.view,
+        key: svg?.dataset.themeIcon || "",
+        viewBox: svg?.getAttribute("viewBox") || "",
+        children: svg ? svg.children.length : 0,
+        markup: svg ? svg.innerHTML.trim() : "",
+      };
+    }),
   );
+  assert.equal(
+    marxNavIcons.length,
+    7,
+    "all 7 Marx navigation tabs must render naive-icons",
+  );
+  for (const item of marxNavIcons) {
+    assert.equal(
+      item.viewBox,
+      "0 0 48 48",
+      `Marx ${item.view} icon must use 48x48 naive-icons viewBox`,
+    );
+    assert.ok(
+      item.children >= 2,
+      `Marx ${item.view} icon must be a multi-element naive-icon`,
+    );
+  }
+  assert.equal(
+    new Set(marxNavIcons.map((i) => i.markup)).size,
+    7,
+    "all 7 Marx navigation icons must remain distinguishable",
+  );
+  const classicByView = new Map(
+    classicNavIcons.map((item) => [item.view, item.markup]),
+  );
+  for (const swappedView of ["welcome", "battle", "archives", "ai"]) {
+    const marxItem = marxNavIcons.find((item) => item.view === swappedView);
+    assert.notEqual(
+      marxItem?.markup,
+      classicByView.get(swappedView),
+      `Marx theme must swap the themed ${swappedView} navigation icon`,
+    );
+  }
   for (const view of ["welcome", "battle", "history", "archives", "settings"]) {
     await page.evaluate((view) => {
       switchView(view);

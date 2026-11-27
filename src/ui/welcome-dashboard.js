@@ -94,7 +94,7 @@
               const rawColor = String(g.color || "").trim();
               const barColor = /^#[0-9a-fA-F]{3,8}$/.test(rawColor)
                 ? rawColor
-                : "#168c79";
+                : "#19c8b9";
               return `<div class="gp-rank-row" role="listitem"><span class="gp-rank-index${medal}">${mask ? "—" : i + 1}</span><span class="gp-rank-name" title="${esc(g.name)}">${esc(g.name)}</span><span class="gp-rank-bar" aria-hidden="true" style="--rank-group-color:${esc(barColor)}"><i style="width:${pct.toFixed(2)}%"></i></span><span class="gp-rank-points">${mask ? "???" : esc(g.score)}</span><span class="gp-rank-state">${mask ? "已遮蔽" : i === 0 ? "领跑" : "参赛中"}</span></div>`;
             })
             .join("")

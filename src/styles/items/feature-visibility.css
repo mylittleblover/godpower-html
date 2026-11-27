@@ -1,3 +1,5 @@
+/* Item feature visibility and canonical Animal Island Switch (.ui-toggle). */
+
 body.items-disabled .group-row-card {
   min-height: unset;
 }
@@ -20,38 +22,60 @@ body.items-disabled .group-row-card {
   pointer-events: auto;
 }
 .ui-toggle-track {
-  box-sizing: content-box;
+  box-sizing: border-box;
   width: 52px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: 50px;
   display: block;
   position: relative;
-  background: var(--ui-soft);
-  border: 1px solid var(--ui-border-strong);
-  box-shadow: none;
+  background: #d4c9b4;
+  border: 2.5px solid #c4b89e;
+  box-shadow: inset 0 2px 4px rgba(114, 93, 66, 0.15);
   transition:
-    background var(--motion-fast),
-    border-color var(--motion-fast);
+    background var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.ui-toggle:hover input:not(:disabled) + .ui-toggle-track {
+  border-color: #a89878;
+}
+.ui-toggle input:focus-visible + .ui-toggle-track {
+  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
 }
 .ui-toggle-knob {
-  box-sizing: content-box;
-  width: 22px;
-  height: 22px;
+  box-sizing: border-box;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
   position: absolute;
   left: 2px;
-  top: 2px;
-  background: #fff;
-  border: 1px solid var(--ui-border-strong);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 2.5px solid #c4b89e;
   box-shadow: none;
-  transition: transform var(--motion-fast) var(--motion-ease);
+  transition:
+    left var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .ui-toggle input:checked + .ui-toggle-track {
-  background: var(--ui-primary);
-  border-color: var(--ui-primary);
+  background: #86d67a;
+  border-color: #6fba2c;
+  box-shadow: inset 0 2px 4px rgba(90, 158, 30, 0.2);
+}
+.ui-toggle:hover input:checked:not(:disabled) + .ui-toggle-track {
+  background: #7ccc70;
+  border-color: #5a9e1e;
 }
 .ui-toggle input:checked + .ui-toggle-track .ui-toggle-knob {
-  transform: translateX(24px);
+  left: calc(100% - 23px);
+  border-color: #6fba2c;
 }
 .ui-toggle input:disabled + .ui-toggle-track {
   opacity: 0.5;
@@ -67,8 +91,3 @@ body.items-disabled .group-row-card {
     transition: none;
   }
 }
-
-/* ===== V2.9.3 单栏模式分数显示修复 =====
-   单栏卡片仍保持原高度。分数在单栏时脱离底部按钮行，
-   固定放到卡片右侧中部，避免被 A/B/C/D、All In 和更多按钮挤到 0 宽。
-*/

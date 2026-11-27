@@ -875,7 +875,12 @@
               `<tr><th>${root.escapeHtml(item.groupName)}</th><td>${root.escapeHtml(item.before.join("、") || "（无）")}</td><td>${root.escapeHtml(item.after.join("、") || "（无）")}</td><td>${item.changed ? "将更新" : "不变"}</td></tr>`,
           )
           .join("");
-        overlay.innerHTML = `<section class="roster-apply-card"><button type="button" class="ui-window-close" id="rosterApplyClose" aria-label="关闭">❌</button><p class="ui-eyebrow">正式比赛数据预览</p><h3 id="rosterApplyTitle">应用课堂名单</h3><p>仅按稳定小组 ID 更新成员姓名。小组顺序、积分、道具、答题与回合状态保持不变。</p><div class="roster-apply-summary">将变更 ${changed.length} / ${plan.groupChanges.length} 个小组 · ${plan.beforeMemberCount} 名 → ${plan.afterMemberCount} 名</div><div class="roster-apply-table-wrap"><table class="roster-apply-table"><thead><tr><th>小组</th><th>比赛当前成员</th><th>名单应用后</th><th>结果</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><p class="roster-apply-warning">继续后会将此变更记录到操作历史。若保存失败，比赛状态会自动回滚；本地名单档案不会被修改。应用后仍可通过“历史”撤销。</p><div class="roster-apply-actions"><button type="button" class="btn" id="rosterApplyCancel">取消</button><button type="button" class="btn btn-primary" id="rosterApplyConfirm">确认应用</button></div></section>`;
+        const closeIcon =
+          typeof GodpowerTheme !== "undefined" &&
+          typeof GodpowerTheme.icon === "function"
+            ? GodpowerTheme.icon("close")
+            : "";
+        overlay.innerHTML = `<section class="roster-apply-card"><button type="button" class="ui-window-close" id="rosterApplyClose" aria-label="关闭">${closeIcon}</button><p class="ui-eyebrow">正式比赛数据预览</p><h3 id="rosterApplyTitle">应用课堂名单</h3><p>仅按稳定小组 ID 更新成员姓名。小组顺序、积分、道具、答题与回合状态保持不变。</p><div class="roster-apply-summary">将变更 ${changed.length} / ${plan.groupChanges.length} 个小组 · ${plan.beforeMemberCount} 名 → ${plan.afterMemberCount} 名</div><div class="roster-apply-table-wrap"><table class="roster-apply-table"><thead><tr><th>小组</th><th>比赛当前成员</th><th>名单应用后</th><th>结果</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><p class="roster-apply-warning">继续后会将此变更记录到操作历史。若保存失败，比赛状态会自动回滚；本地名单档案不会被修改。应用后仍可通过“历史”撤销。</p><div class="roster-apply-actions"><button type="button" class="btn" id="rosterApplyCancel">取消</button><button type="button" class="btn btn-primary" id="rosterApplyConfirm">确认应用</button></div></section>`;
         document.body.append(overlay);
         const closeButton = overlay.querySelector("#rosterApplyClose");
         overlay.querySelector("#rosterApplyCancel").onclick = closeApplyPreview;

@@ -36,6 +36,8 @@ function renderBattleRankPreviewV21721() {
     return;
   _rankPreviewLastSig = sig;
 
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   box.innerHTML = ranked
     .map((g, i) => {
       const rank = i + 1;
@@ -45,13 +47,13 @@ function renderBattleRankPreviewV21721() {
           : String(g.groupNo || g.id || "");
       const medal =
         rank === 1
-          ? "🥇"
+          ? `<span class="battle-rank-medal rank-gold" style="display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--animal-warning-color-active, #dba90e)" aria-label="第 1 名">${uiIcon("crown")}<span>1</span></span>`
           : rank === 2
-            ? "🥈"
+            ? `<span class="battle-rank-medal rank-silver" style="display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--animal-text-color-muted-aa, #725d42)" aria-label="第 2 名">${uiIcon("medal")}<span>2</span></span>`
             : rank === 3
-              ? "🥉"
-              : String(rank);
-      return `<div class="battle-rank-chip ${rank === 1 ? "rank-1" : ""}" style="--rank-group-color:${g.color || "#0F766E"}" title="第 ${rank} 名 · ${escapeHtml(g.name)} · 第 ${no} 组 · ${g.score} 分">
+              ? `<span class="battle-rank-medal rank-bronze" style="display:inline-flex;align-items:center;justify-content:center;gap:2px;color:#e59266" aria-label="第 3 名">${uiIcon("medal")}<span>3</span></span>`
+              : `<span class="battle-rank-num">${rank}</span>`;
+      return `<div class="battle-rank-chip ${rank <= 3 ? `rank-${rank}` : ""}" style="--rank-group-color:${g.color || "#19c8b9"}" title="第 ${rank} 名 · ${escapeHtml(g.name)} · 第 ${no} 组 · ${g.score} 分">
       <div class="battle-rank-no">${medal}</div>
       <div class="battle-rank-name">${escapeHtml(g.name)}</div>
       <div class="battle-rank-score">${g.score}分</div>

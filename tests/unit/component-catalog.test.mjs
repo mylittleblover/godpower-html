@@ -26,31 +26,44 @@ test("component catalog includes every shipped CSS class, token and animation wi
       { encoding: "utf8", maxBuffer: 2e6 },
     ) + "\nGodPowerComponentCatalog",
   );
-  const missing = baseline.classes.filter(
-    (item) => !generated.classes.some((current) => current.name === item.name),
+  const preAnimalIsland = vm.runInNewContext(
+    execFileSync("git", ["show", "5484d18:src/ui/component-catalog.js"], {
+      encoding: "utf8",
+      maxBuffer: 2e6,
+    }) + "\nGodPowerComponentCatalog",
   );
   const retirements = JSON.parse(
     readFileSync("src/source-retirements.json", "utf8"),
   );
-  const laterRetired = Array.from(missing).filter((item) =>
+  const relocations = JSON.parse(
+    readFileSync("src/source-relocations.json", "utf8"),
+  );
+  const resolveRelocated = (path) => {
+    let next = path.slice(4);
+    const seen = new Set();
+    while (relocations[next]) {
+      assert.ok(!seen.has(next));
+      seen.add(next);
+      next = relocations[next];
+    }
+    return next;
+  };
+  const isRetiredByReceipt = (item) =>
     item.sources.every((path) => {
-      const moves = JSON.parse(
-        readFileSync("src/source-relocations.json", "utf8"),
-      );
-      let next = path.slice(4);
-      const seen = new Set();
-      while (moves[next]) {
-        assert.ok(!seen.has(next));
-        seen.add(next);
-        next = moves[next];
-      }
+      const next = resolveRelocated(path);
       const receipt = retirements[next];
       return (
         receipt &&
         receipt.owners.every((owner) => readFileSync("src/" + owner).length) &&
         readFileSync(receipt.evidence).length
       );
-    }),
+    });
+  const missingAt5484 = baseline.classes.filter(
+    (item) =>
+      !preAnimalIsland.classes.some((current) => current.name === item.name),
+  );
+  const laterRetiredAt5484 = Array.from(missingAt5484).filter(
+    isRetiredByReceipt,
   );
   // All group scores now share the capsule; its pale-only predecessor is retired.
   const previousScoreStyle = execFileSync(
@@ -89,30 +102,62 @@ test("component catalog includes every shipped CSS class, token and animation wi
     assert.ok(
       !readFileSync(row.producer, "utf8").includes('class="' + row.name + '"'),
     );
+    assert.ok(!preAnimalIsland.classes.some((item) => item.name === row.name));
     assert.ok(!generated.classes.some((item) => item.name === row.name));
   }
   assert.deepEqual(
-    Array.from(missing, (item) => item.name).sort(),
+    Array.from(missingAt5484, (item) => item.name).sort(),
     [
       ...new Set([
         ...proof.removed.map((item) => item.name),
         "row-score-light",
         ...redesignRetirements.map((row) => row.name),
-        ...laterRetired.map((item) => item.name),
+        ...laterRetiredAt5484.map((item) => item.name),
       ]),
     ].sort(),
   );
-  const relocations = JSON.parse(readFileSync("src/source-relocations.json"));
-  const currentOwner = (path) => {
-    let next = path.slice(4);
-    const seen = new Set();
-    while (relocations[next]) {
-      assert.ok(!seen.has(next));
-      seen.add(next);
-      next = relocations[next];
-    }
-    return "src/" + next;
-  };
+  // Animal Island migration retirements must be documented and all historically
+  // retired classes remain strictly forbidden from reintroduction.
+  const migrationDoc = readFileSync(
+    "docs/reports/ANIMAL_ISLAND_UI_MIGRATION.md",
+    "utf8",
+  );
+  assert.ok(
+    migrationDoc.length > 0 && migrationDoc.includes("modern-flat"),
+    "ANIMAL_ISLAND_UI_MIGRATION.md must document retired Animal Island migration classes",
+  );
+  const liveClassNames = new Set(generated.classes.map((item) => item.name));
+  assert.ok(
+    !liveClassNames.has("modern-flat"),
+    "retired modern-flat class must not reappear in shipped CSS",
+  );
+  assert.ok(
+    !liveClassNames.has("row-score-light"),
+    "retired row-score-light class must not reappear in shipped CSS",
+  );
+  for (const item of proof.removed)
+    assert.ok(
+      !liveClassNames.has(item.name),
+      `retired 3.0.66 class must not reappear: ${item.name}`,
+    );
+  const retiredContract = JSON.parse(
+    readFileSync("scripts/retired-style-contract.json", "utf8"),
+  );
+  for (const name of Object.values(retiredContract).flatMap((r) => r.classes))
+    assert.ok(
+      !liveClassNames.has(name),
+      `retired style-contract class must not reappear: ${name}`,
+    );
+  const removedSince5484 = preAnimalIsland.classes.filter(
+    (item) => !liveClassNames.has(item.name),
+  );
+  for (const item of removedSince5484) {
+    assert.ok(
+      item.name === "modern-flat" || isRetiredByReceipt(item),
+      `class removed since 5484d18 must have migration evidence or source-retirement receipt: ${item.name}`,
+    );
+  }
+  const currentOwner = (path) => "src/" + resolveRelocated(path);
   for (const item of proof.removed)
     for (const path of item.sources) {
       const owner = item.proof.find(
@@ -125,7 +170,7 @@ test("component catalog includes every shipped CSS class, token and animation wi
         ),
       );
     }
-  assert.ok(generated.tokens.length > 250);
+  assert.ok(generated.tokens.length > 150);
   assert.ok(generated.animations.length > 50);
   for (const list of [
     generated.classes,

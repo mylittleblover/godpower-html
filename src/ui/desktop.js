@@ -145,12 +145,7 @@ const DesktopUI = (() => {
     cancelScoreAnimationAndSync();
     window.WelcomeV2?.viewChanged(name);
     for (const m of [...openStack].reverse()) {
-      if (
-        !["themeDialogV21727", "grandModalOverlay", "welcomeModal"].includes(
-          m.id,
-        )
-      )
-        m.close();
+      if (!["themeDialogV21727", "grandModalOverlay"].includes(m.id)) m.close();
     }
     document.body.dataset.currentView = name;
     const dock = $(".bottom-dock");
@@ -285,7 +280,7 @@ const DesktopUI = (() => {
                   );
               if (g.booShield > 0 || g.booRoundsLeftV218 > 0)
                 states.push("幽灵保护");
-              return `<button class="ui-group-card" data-group="${Number(g.id)}" style="--group-color:${/^#[a-f\d]{3,8}$/i.test(g.color) ? g.color : "#0f766e"}" aria-label="查看${E(g.name)}的小组详情"><span class="ui-chip">第 ${E(g.groupNo || groups.indexOf(g) + 1)} 组</span><span class="ui-muted" style="float:right">排名 ${mask ? "—" : sorted.findIndex((x) => x.id === g.id) + 1}</span><span class="ui-group-title">${E(g.name)}</span><span class="ui-group-score score-capsule" style="color:${GodpowerUIModel.scoreColors(g.color).foreground};--score-capsule-bg:${GodpowerUIModel.scoreColors(g.color).background}">${mask ? "???" : E(g.score)}</span><span class="ui-muted"> 分</span><footer>${item ? itemVisual(item.key) : icon("gift")}<span>${E(item ? ITEM_DEFS[item.key]?.name || "未知道具" : "暂无主要道具")}</span></footer>${states.length ? `<div class="ui-muted">${E(states.join(" · "))}</div>` : ""}</button>`;
+              return `<button class="ui-group-card" data-group="${Number(g.id)}" style="--group-color:${/^#[a-f\d]{3,8}$/i.test(g.color) ? g.color : "#19c8b9"}" aria-label="查看${E(g.name)}的小组详情"><span class="ui-chip">第 ${E(g.groupNo || groups.indexOf(g) + 1)} 组</span><span class="ui-muted" style="float:right">排名 ${mask ? "—" : sorted.findIndex((x) => x.id === g.id) + 1}</span><span class="ui-group-title">${E(g.name)}</span><span class="ui-group-score score-capsule"${Number(g.score) < 0 ? ' data-negative="true"' : ""} style="--score-capsule-bg:${GodpowerUIModel.scoreColors(g.color).background}">${mask ? "???" : E(g.score)}</span><span class="ui-muted"> 分</span><footer>${item ? itemVisual(item.key) : icon("gift")}<span>${E(item ? ITEM_DEFS[item.key]?.name || "未知道具" : "暂无主要道具")}</span></footer>${states.length ? `<div class="ui-muted">${E(states.join(" · "))}</div>` : ""}</button>`;
             })
             .join("")
         : empty(
@@ -1244,7 +1239,6 @@ const DesktopUI = (() => {
     componentLibraryModal: () => UIComponentLibrary.close(),
     classroomShowcase: () => ClassroomFeedback.dismiss(),
     programConfirmV28: () => document.getElementById("pcCancelV28")?.click(),
-    welcomeModal: () => closeWelcomeModal(),
     scoreModalBackdrop: () => closeScoreModal(),
     pwdModal: () => closePwdModal(),
     memberSearchBackdrop: () => closeMemberSearchModal(),
@@ -1361,9 +1355,16 @@ const DesktopUI = (() => {
                 button.dataset.uiWindowClose = "true";
                 button.setAttribute("aria-label", "关闭窗口");
                 button.title = "关闭窗口（Esc）";
-                button.textContent = "×";
+                button.innerHTML = icon("close");
                 button.onclick = close;
                 surface.append(button);
+              } else {
+                const closeBtn = surface.querySelector(
+                  ":scope > [data-ui-window-close]",
+                );
+                if (closeBtn && !closeBtn.querySelector("svg.ui-icon")) {
+                  closeBtn.innerHTML = icon("close");
+                }
               }
             }
           }
@@ -1821,17 +1822,15 @@ const DesktopUI = (() => {
     for (const [selector, key] of entries) {
       for (const el of document.querySelectorAll(selector)) {
         if (el.querySelector(":scope > svg.ui-icon")) continue;
-        const clean = (el.textContent || "")
-          .replace(/^[\s\u{1F300}-\u{1FAFF}\u2600-\u27BF🧹🔓🔒🎰✋😎🤑]+/u, "")
-          .trim();
-        el.innerHTML = icon(key) + `<span>${E(clean)}</span>`;
+        const label = (el.textContent || "").trim();
+        el.innerHTML = icon(key) + `<span>${E(label)}</span>`;
       }
     }
-    const handTitle = document.querySelector(
-      "#handRaiseBackdrop .classroom-head b",
-    );
-    if (handTitle && /^✋/.test(handTitle.textContent || "")) {
-      handTitle.textContent = handTitle.textContent.replace(/^✋\s*/, "");
+    for (const btn of document.querySelectorAll(
+      ".ui-window-close, .item-close",
+    )) {
+      if (btn.querySelector("svg.ui-icon")) continue;
+      btn.innerHTML = icon("close");
     }
   }
   function init() {
@@ -1899,24 +1898,7 @@ const DesktopUI = (() => {
     setupSettings();
     setupPicker();
     setupModals();
-    if (typeof window.polishVisibleCopyV2187 === "function") {
-      const basePolish = window.polishVisibleCopyV2187;
-      window.polishVisibleCopyV2187 = function (...args) {
-        const res = basePolish.apply(this, args);
-        syncModalIcons();
-        return res;
-      };
-    }
-    if (typeof window.openPwdModal === "function") {
-      const baseOpenPwd = window.openPwdModal;
-      window.openPwdModal = function (...args) {
-        const res = baseOpenPwd.apply(this, args);
-        syncModalIcons();
-        return res;
-      };
-    }
     syncModalIcons();
-    setTimeout(syncModalIcons, 140);
     ClassroomFeedback.init();
     setupDisclosures();
     $("#settlementHistoryContainer").addEventListener(

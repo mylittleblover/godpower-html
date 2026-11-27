@@ -1,5 +1,12 @@
+/* Animal Island classroom roster workspace and apply-preview modal. */
 .roster-workspace {
   margin-top: 16px;
+  padding: 20px 22px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  border-radius: 20px;
+  box-shadow: none;
+  color: var(--animal-text-color-body, #725d42);
 }
 .roster-profile-form[hidden] {
   display: none;
@@ -11,13 +18,13 @@
   align-items: end;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 12px 0;
+  margin: 14px 0;
 }
 .roster-workspace-toolbar label:not(.roster-import-label),
 .roster-profile-form label {
   display: grid;
-  gap: 5px;
-  color: var(--ui-muted);
+  gap: 6px;
+  color: var(--animal-text-color-muted-aa, #725d42);
   font-size: 12px;
   font-weight: 700;
 }
@@ -27,12 +34,34 @@
 .roster-table select {
   box-sizing: border-box;
   min-height: 38px;
-  padding: 7px 10px;
-  border: 1px solid var(--ui-border-strong);
-  border-radius: 9px;
-  color: var(--ui-text);
-  background: var(--ui-panel);
-  font: inherit;
+  padding: 7px 14px;
+  border: 2px solid var(--animal-border-color, #c4b89e);
+  border-radius: 50px;
+  color: var(--animal-text-color, #794f27);
+  background: var(--animal-bg-color-input, #fffbe7);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition:
+    border-color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color 0.2s
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.roster-workspace-toolbar select:hover,
+.roster-profile-form input:hover,
+.roster-table input:hover,
+.roster-table select:hover {
+  border-color: var(--animal-border-color-hover, #a89878);
+}
+.roster-workspace-toolbar select:focus,
+.roster-profile-form input:focus,
+.roster-table input:focus,
+.roster-table select:focus {
+  border-color: var(--animal-focus-yellow-dark, #e0b800);
+  background: var(--animal-bg-color-card, #fffdf7);
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.28);
 }
 .roster-workspace-toolbar select {
   min-width: 150px;
@@ -44,9 +73,10 @@
 .roster-table-wrap {
   max-height: 420px;
   overflow: auto;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
-  background: var(--ui-panel);
+  padding: 6px;
+  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  border-radius: 20px;
+  background: var(--animal-bg-color-card, #fffdf7);
 }
 .roster-table {
   width: 100%;
@@ -55,17 +85,30 @@
 }
 .roster-table th,
 .roster-table td {
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--ui-border);
+  padding: 10px 14px;
+  border-bottom: 1.5px dashed var(--animal-bg-color-secondary, #f0e8d8);
   text-align: left;
+  color: var(--animal-text-color-body, #725d42);
 }
 .roster-table th {
   position: sticky;
   top: 0;
   z-index: 1;
-  color: var(--ui-muted);
-  background: var(--ui-soft);
-  font-size: 12px;
+  color: var(--animal-text-color, #794f27);
+  background: var(--animal-bg-color-content, #f7f3df);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.roster-table tbody tr:nth-child(even) {
+  background: rgba(248, 248, 240, 0.7);
+}
+.roster-table tbody tr {
+  transition: background-color 0.2s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.roster-table tbody tr:hover {
+  background: #d6f0ea;
 }
 .roster-table th:first-child {
   width: 37%;
@@ -94,15 +137,15 @@
   width: 40px;
   height: 40px;
   flex: 0 0 40px;
-  border: 1px solid var(--ui-border);
+  border: 2px solid var(--animal-bg-color, #f8f8f0);
   border-radius: 50%;
   object-fit: cover;
-  background: var(--ui-soft);
+  background: var(--animal-primary-color-bg, #e6f9f6);
 }
 .roster-avatar-placeholder {
   display: grid;
   place-items: center;
-  color: var(--theme-tone-12624f, #12624f);
+  color: var(--animal-primary-text, #0d7a71);
   font-weight: 800;
 }
 .roster-avatar-label {
@@ -117,58 +160,77 @@
 .roster-workspace-footer {
   justify-content: space-between;
 }
+
+/* Roster apply preview modal (Animal Island default scrollable modal). */
 .roster-apply-backdrop {
   position: fixed;
   inset: 0;
   z-index: 13000;
   display: grid;
   place-items: center;
-  padding: 28px;
-  background: rgb(15 37 34 / 54%);
-  /* Static shade keeps the classroom from being resampled while this window moves. */
-  animation: roster-apply-backdrop-in 180ms ease-out both;
+  padding: 24px;
+  background: var(--animal-mask-bg, rgba(42, 33, 24, 0.45));
+  animation: roster-apply-backdrop-in 0.2s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
 .roster-apply-card {
   position: relative;
-  width: min(860px, calc(100vw - 56px));
-  max-height: min(82vh, 820px);
+  width: min(860px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
   overflow: auto;
-  padding: 30px;
-  border: 1px solid var(--ui-border);
+  padding: 28px 30px;
+  border: 2px solid var(--animal-border-color-light, #e2d6bd);
   border-radius: 22px;
-  color: var(--ui-text);
-  background: var(--ui-panel);
-  box-shadow: 0 28px 90px rgb(7 37 33 / 28%);
-  animation: roster-apply-card-in 320ms cubic-bezier(0.18, 0.82, 0.22, 1.12)
-    both;
+  color: var(--animal-text-color-body, #725d42);
+  background: var(--animal-bg-color-content, #f7f3df);
+  box-shadow: 0 18px 50px -12px rgba(61, 52, 40, 0.22);
+  box-sizing: border-box;
+  font-family: var(
+    --animal-font-family,
+    Nunito,
+    "Noto Sans SC",
+    -apple-system,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif
+  );
+  animation: roster-apply-card-in 0.28s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
 .roster-apply-card h3 {
-  margin: 5px 44px 8px 0;
-  font-size: 25px;
+  margin: 6px 44px 8px 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--animal-text-color, #794f27);
 }
 .roster-apply-card > p:not(.ui-eyebrow) {
   max-width: 720px;
-  color: var(--ui-muted);
+  color: var(--animal-text-color-body, #725d42);
+  font-weight: 500;
   line-height: 1.65;
 }
 .roster-apply-card .ui-window-close {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: 20px;
+  right: 20px;
 }
 .roster-apply-summary {
-  margin: 18px 0 12px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  color: var(--theme-tone-12624f, #12624f);
-  background: var(--theme-tone-e2f3e9, #e2f3e9);
-  font-weight: 750;
+  margin: 18px 0 14px;
+  padding: 12px 16px;
+  border: 1.5px solid #82d5bb;
+  border-radius: 16px;
+  color: var(--animal-primary-text, #0d7a71);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  font-weight: 700;
 }
 .roster-apply-table-wrap {
   max-height: 320px;
   overflow: auto;
-  border: 1px solid var(--ui-border);
-  border-radius: 13px;
+  padding: 6px;
+  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  border-radius: 20px;
+  background: var(--animal-bg-color-card, #fffdf7);
 }
 .roster-apply-table {
   width: 100%;
@@ -177,18 +239,30 @@
 }
 .roster-apply-table th,
 .roster-apply-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--ui-border);
+  padding: 10px 14px;
+  border-bottom: 1.5px dashed var(--animal-bg-color-secondary, #f0e8d8);
   text-align: left;
   overflow-wrap: anywhere;
+  color: var(--animal-text-color-body, #725d42);
 }
 .roster-apply-table thead th {
   position: sticky;
   top: 0;
   z-index: 1;
-  color: var(--ui-muted);
-  background: var(--ui-soft);
-  font-size: 12px;
+  color: var(--animal-text-color, #794f27);
+  background: var(--animal-bg-color-content, #f7f3df);
+  font-size: 13px;
+  font-weight: 700;
+}
+.roster-apply-table tbody tr:nth-child(even) {
+  background: rgba(248, 248, 240, 0.7);
+}
+.roster-apply-table tbody tr {
+  transition: background-color 0.2s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.roster-apply-table tbody tr:hover {
+  background: #d6f0ea;
 }
 .roster-apply-table thead th:first-child {
   width: 15%;
@@ -201,18 +275,21 @@
   width: 11%;
 }
 .roster-apply-warning {
-  padding: 12px 14px;
-  border-left: 3px solid #d58b31;
-  border-radius: 5px 10px 10px 5px;
-  color: var(--ui-muted);
-  background: #fff8eb;
+  padding: 12px 16px;
+  border: 1.5px solid var(--animal-warning-color, #f5c31c);
+  border-left: 4px solid var(--animal-warning-color-active, #dba90e);
+  border-radius: 14px;
+  color: var(--animal-text-color-body, #725d42);
+  background: #fdf6d9;
   font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
 }
 .roster-apply-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 12px;
+  margin-top: 20px;
 }
 @keyframes roster-apply-backdrop-in {
   from {
@@ -225,13 +302,20 @@
 @keyframes roster-apply-card-in {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.98);
+    transform: scale(0.94);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
   }
 }
 #rosterStatus[data-state="error"] {
-  color: var(--ui-danger, #a43d30);
+  color: #b83232;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roster-apply-backdrop,
+  .roster-apply-card {
+    animation: none;
+  }
 }

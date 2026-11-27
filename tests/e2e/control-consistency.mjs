@@ -23,27 +23,55 @@ try {
   for (const theme of ["classic", "marx"]) {
     await page.evaluate((t) => GodpowerTheme.set(t, { animate: false }), theme);
     await page.evaluate(() => switchView("battle"));
+    const endRoundColor = await page
+      .locator("#btnForceEnd")
+      .evaluate((e) => getComputedStyle(e).color);
+    assert.ok(
+      endRoundColor === "rgb(255, 255, 255)" ||
+        endRoundColor === "rgb(255, 253, 247)",
+      `end-round text needs high contrast white/warm-white, got ${endRoundColor}`,
+    );
+    await page.mouse.move(0, 0);
+    await page.waitForFunction(
+      () =>
+        getComputedStyle(document.getElementById("btnFinalSettlement"))
+          .backgroundColor === "rgb(247, 205, 103)",
+    );
+    const gold = await page.locator("#btnFinalSettlement").evaluate((e) => {
+      const cs = getComputedStyle(e);
+      return {
+        bg: cs.backgroundColor,
+        glow: cs.boxShadow,
+        text: cs.color,
+        radius: parseFloat(cs.borderRadius),
+      };
+    });
     assert.equal(
-      await page
-        .locator("#btnForceEnd")
-        .evaluate((e) => getComputedStyle(e).color),
-      "rgb(255, 255, 255)",
-      "end-round text needs high contrast white",
+      gold.bg,
+      "rgb(247, 205, 103)",
+      `${theme}: settlement pill must use Animal Island warm gold (#f7cd67)`,
     );
-    const gold = await page.locator("#btnFinalSettlement").evaluate((e) => ({
-      bg: getComputedStyle(e).backgroundImage,
-      glow: getComputedStyle(e).boxShadow,
-      text: getComputedStyle(e).color,
-    }));
-    assert.match(gold.bg, /255, 228, 154/);
     assert.notEqual(gold.glow, "none");
+    assert.ok(gold.radius >= 20, `${theme}: settlement button must be a pill`);
     await page.locator("#btnFinalSettlement").hover();
-    assert.match(
-      await page
-        .locator("#btnFinalSettlement")
-        .evaluate((e) => getComputedStyle(e).backgroundImage),
-      /255, 228, 154/,
+    await page.waitForFunction(
+      () =>
+        getComputedStyle(document.getElementById("btnFinalSettlement"))
+          .backgroundColor === "rgb(245, 195, 28)",
     );
+    const goldHover = await page
+      .locator("#btnFinalSettlement")
+      .evaluate((e) => {
+        const cs = getComputedStyle(e);
+        return { bg: cs.backgroundColor, glow: cs.boxShadow };
+      });
+    assert.equal(
+      goldHover.bg,
+      "rgb(245, 195, 28)",
+      `${theme}: settlement pill hover must shift to warm gold (#f5c31c)`,
+    );
+    assert.notEqual(goldHover.glow, "none");
+    await page.mouse.move(0, 0);
     for (const view of [
       "welcome",
       "battle",

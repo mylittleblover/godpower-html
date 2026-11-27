@@ -7,12 +7,19 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/classroom/ai-chat.css"],
     },
     {
+      name: "animal-notice-stack-in",
+      sources: ["src/styles/feedback/defense-notices.css"],
+    },
+    {
       name: "attackHitBadge",
       sources: ["src/styles/items/attack-feedback.css"],
     },
     {
       name: "auraBreath",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "bmBurst",
@@ -423,41 +430,36 @@ const GodPowerComponentCatalog = {
     {
       name: "about-backdrop",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "about-heading",
       sources: [
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "about-main",
       sources: [
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
         "src/styles/classroom/gameplay-page.css",
       ],
     },
     {
       name: "about-side",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "about-window",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-      ],
+      sources: ["src/styles/base/desktop-foundation.css"],
     },
     {
       name: "ach-badges-inline",
@@ -591,34 +593,32 @@ const GodPowerComponentCatalog = {
       name: "action-controls-col",
       sources: [
         "src/styles/battle/group-cards.css",
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/battle/score-and-state.css",
+        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "active",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
-        "src/styles/battle/group-cards.css",
-        "src/styles/dialogs/score-and-member-search.css",
-        "src/styles/shell/dock-and-buttons.css",
-        "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/items/inventory-and-roulette.css",
-        "src/styles/settings/tabs-and-confirmation.css",
-        "src/styles/battle/score-and-state.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/battle/quick-batch.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/dialogs/theme-confirmation.css",
-        "src/styles/classroom/student-picker-hand.css",
+        "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/shell/dock-and-buttons.css",
         "src/styles/home/welcome.css",
+        "src/styles/battle/overview-and-resizer.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/battle/quick-batch.css",
+        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/dialogs/theme-confirmation.css",
+        "src/styles/classroom/student-picker-hand.css",
+        "src/styles/items/inventory-and-roulette.css",
+        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/settings/component-library.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -644,8 +644,8 @@ const GodPowerComponentCatalog = {
     {
       name: "ai-help",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/ai-chat.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -683,8 +683,8 @@ const GodPowerComponentCatalog = {
     {
       name: "ai-model-settings",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/ai-chat.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -730,14 +730,13 @@ const GodPowerComponentCatalog = {
     {
       name: "allin-toggle-btn",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/unified-primitives.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
-        "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/battle/round-item-locks.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
@@ -749,39 +748,53 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/battle/group-cards.css"],
     },
     {
+      name: "animal-island",
+      sources: ["src/styles/base/reset-and-header.css"],
+    },
+    {
+      name: "animal-modal-blob",
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+      ],
+    },
+    {
+      name: "animal-svg-defs",
+      sources: ["src/styles/base/reset-and-header.css"],
+    },
+    {
       name: "ans-btn",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "app-topnav",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/home/welcome.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "archive-class-stats",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "archive-stat-card",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "archive-stats-grid",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "archive-stats-head",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "archives-list",
@@ -790,9 +803,9 @@ const GodPowerComponentCatalog = {
     {
       name: "attack-hit-badge",
       sources: [
-        "src/styles/items/attack-feedback.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/items/attack-feedback.css",
         "src/styles/items/draw-flow.css",
       ],
     },
@@ -803,53 +816,86 @@ const GodPowerComponentCatalog = {
     {
       name: "audio-hint-bar",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "aura-burn",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-dizziness",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-freeze",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-ice",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-invincible",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-mega",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-paralysis",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-poison",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-power",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-stacked",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "aura-star",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "avatar-preset-controls",
@@ -866,15 +912,15 @@ const GodPowerComponentCatalog = {
     {
       name: "batch-allin-btn",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/battle/overview-and-resizer.css",
       ],
     },
     {
       name: "batch-bar-title",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/battle/overview-and-resizer.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -885,19 +931,26 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "batch-import-textarea",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+      ],
+    },
+    {
       name: "batch-opt-btn",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/battle/overview-and-resizer.css",
       ],
     },
     {
       name: "battle-card",
       sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/catalog-and-management.css",
         "src/styles/items/catalog-and-card-compat.css",
         "src/styles/items/draw-flow.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -910,38 +963,43 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "battle-group-heading",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "battle-group-name",
       sources: [
-        "src/styles/items/catalog-and-card-compat.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "battle-group-number",
       sources: [
-        "src/styles/items/catalog-and-card-compat.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "battle-group-number-below-avatar",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "battle-group-subtitle",
       sources: [
-        "src/styles/items/catalog-and-card-compat.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
@@ -959,18 +1017,22 @@ const GodPowerComponentCatalog = {
       name: "battle-number-avatar",
       sources: [
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/battle/group-cards.css",
       ],
     },
     {
       name: "battle-rank-chip",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/rank-preview.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "battle-rank-dock",
+      sources: ["src/styles/battle/rank-preview.css"],
+    },
+    {
+      name: "battle-rank-medal",
       sources: ["src/styles/battle/rank-preview.css"],
     },
     {
@@ -979,6 +1041,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "battle-rank-no",
+      sources: ["src/styles/battle/rank-preview.css"],
+    },
+    {
+      name: "battle-rank-num",
       sources: ["src/styles/battle/rank-preview.css"],
     },
     {
@@ -1000,24 +1066,30 @@ const GodPowerComponentCatalog = {
     {
       name: "battle-rank-preview-title",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/battle/rank-preview.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "battle-rank-score",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/rank-preview.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "battle-result",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "battle-score-container",
-      sources: ["src/styles/items/catalog-and-card-compat.css"],
+      sources: [
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/catalog-and-card-compat.css",
+      ],
     },
     {
       name: "bm-badge",
@@ -1042,87 +1114,99 @@ const GodPowerComponentCatalog = {
     {
       name: "bottom-dock",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
-        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/shell/dock-and-buttons.css",
       ],
     },
     {
       name: "btn",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
-        "src/styles/shell/dock-and-buttons.css",
-        "src/styles/items/catalog-and-management.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/audio/item-sounds.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/feedback/classroom-effects.css",
-        "src/styles/settings/item-modules.css",
-        "src/styles/home/welcome.css",
-        "src/styles/settings/save-workspace.css",
-        "src/styles/classroom/ai-chat.css",
         "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/home/welcome.css",
+        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/feedback/classroom-effects.css",
+        "src/styles/classroom/gameplay-page.css",
+        "src/styles/classroom/ai-chat.css",
+        "src/styles/items/catalog-and-management.css",
+        "src/styles/audio/item-sounds.css",
+        "src/styles/settings/item-modules.css",
+        "src/styles/settings/save-workspace.css",
       ],
     },
     {
       name: "btn-danger",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/feedback/classroom-effects.css",
         "src/styles/settings/clear-items.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "btn-primary",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/components/unified-primitives.css",
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/classroom/gameplay-page.css",
       ],
     },
     {
+      name: "btn-secondary",
+      sources: ["src/styles/base/desktop-foundation.css"],
+    },
+    {
       name: "btn-slot-action",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: [
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "btn-sm",
+      sources: ["src/styles/base/desktop-foundation.css"],
     },
     {
       name: "btn-success",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/feedback/classroom-effects.css",
       ],
     },
     {
       name: "btn-warning",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "card-action-row",
       sources: [
         "src/styles/battle/group-cards.css",
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/battle/score-and-state.css",
+        "src/styles/battle/motion.css",
+        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/items/catalog-and-card-compat.css",
         "src/styles/items/draw-layout.css",
-        "src/styles/battle/motion.css",
       ],
     },
     {
       name: "card-defend-fx",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/draw-layout.css",
         "src/styles/items/draw-flow.css",
       ],
@@ -1130,10 +1214,10 @@ const GodPowerComponentCatalog = {
     {
       name: "card-fx-badge",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
-        "src/styles/items/queue-and-image-constraints.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/items/inventory-and-roulette.css",
+        "src/styles/items/queue-and-image-constraints.css",
         "src/styles/items/draw-flow.css",
       ],
     },
@@ -1141,19 +1225,20 @@ const GodPowerComponentCatalog = {
       name: "card-header-row",
       sources: [
         "src/styles/battle/group-cards.css",
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/battle/score-and-state.css",
+        "src/styles/battle/motion.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-card-compat.css",
         "src/styles/items/draw-layout.css",
-        "src/styles/battle/motion.css",
       ],
     },
     {
       name: "card-heal-fx",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/draw-layout.css",
         "src/styles/items/draw-flow.css",
       ],
@@ -1161,12 +1246,13 @@ const GodPowerComponentCatalog = {
     {
       name: "card-hit-fx",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/draw-layout.css",
         "src/styles/items/draw-flow.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1182,12 +1268,13 @@ const GodPowerComponentCatalog = {
     {
       name: "card-use-fx",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/draw-layout.css",
         "src/styles/items/draw-flow.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1200,13 +1287,16 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "cf-score-slots",
-      sources: ["src/styles/feedback/classroom-effects.css"],
+      sources: [
+        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/feedback/classroom-effects.css",
+      ],
     },
     {
       name: "cf-settings",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/feedback/classroom-effects.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1256,8 +1346,8 @@ const GodPowerComponentCatalog = {
     {
       name: "cf-slot-editor",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/feedback/classroom-effects.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1267,8 +1357,8 @@ const GodPowerComponentCatalog = {
     {
       name: "cfi",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -1422,73 +1512,62 @@ const GodPowerComponentCatalog = {
       name: "charges",
       sources: [
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/battle/group-cards.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "chart-bar",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/overview-and-resizer.css",
       ],
     },
     {
       name: "chart-name",
-      sources: [
-        "src/styles/battle/overview-and-resizer.css",
-        "src/styles/battle/score-and-state.css",
-      ],
+      sources: ["src/styles/battle/overview-and-resizer.css"],
     },
     {
       name: "chart-rank",
-      sources: [
-        "src/styles/battle/overview-and-resizer.css",
-        "src/styles/battle/score-and-state.css",
-      ],
+      sources: ["src/styles/battle/overview-and-resizer.css"],
     },
     {
       name: "chart-row",
-      sources: [
-        "src/styles/battle/overview-and-resizer.css",
-        "src/styles/battle/score-and-state.css",
-      ],
+      sources: ["src/styles/battle/overview-and-resizer.css"],
     },
     {
       name: "chart-score",
-      sources: [
-        "src/styles/battle/overview-and-resizer.css",
-        "src/styles/battle/score-and-state.css",
-      ],
+      sources: ["src/styles/battle/overview-and-resizer.css"],
     },
     {
       name: "chart-track",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
-        "src/styles/battle/score-and-state.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/overview-and-resizer.css",
       ],
     },
     {
       name: "classroom-backdrop",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "classroom-body",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/classroom/hand-flow.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "classroom-head",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
-        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/classroom/hand-flow.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -1517,13 +1596,16 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "competition-status",
-      sources: ["src/styles/feedback/item-score-cinematics.css"],
+      sources: [
+        "src/styles/battle/group-cards.css",
+        "src/styles/feedback/item-score-cinematics.css",
+      ],
     },
     {
       name: "competition-status-guide",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/feedback/item-score-cinematics.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
@@ -1585,10 +1667,11 @@ const GodPowerComponentCatalog = {
     {
       name: "correct",
       sources: [
-        "src/styles/battle/score-and-state.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/home/welcome.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
       ],
     },
     {
@@ -1620,23 +1703,22 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/home/welcome.css"],
     },
     {
+      name: "dock-answer-label",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
       name: "dock-humor-tip",
       sources: ["src/styles/shell/dock-tooltips.css"],
     },
     {
       name: "dock-left",
-      sources: [
-        "src/styles/shell/dock-and-buttons.css",
-        "src/styles/base/desktop-foundation.css",
-      ],
+      sources: ["src/styles/shell/dock-and-buttons.css"],
     },
     {
       name: "dock-right",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/shell/dock-and-buttons.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1650,8 +1732,8 @@ const GodPowerComponentCatalog = {
     {
       name: "editable",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1688,15 +1770,17 @@ const GodPowerComponentCatalog = {
       name: "effect-star",
       sources: [
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/battle/score-and-state.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "empty",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -1706,10 +1790,10 @@ const GodPowerComponentCatalog = {
     {
       name: "ency-card",
       sources: [
+        "src/styles/base/desktop-foundation.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
       ],
     },
     {
@@ -1719,9 +1803,9 @@ const GodPowerComponentCatalog = {
     {
       name: "ency-icon",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-management.css",
-        "src/styles/components/desktop-shell.css",
       ],
     },
     {
@@ -1743,8 +1827,8 @@ const GodPowerComponentCatalog = {
     {
       name: "fullview-sub",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
@@ -1758,8 +1842,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gameplay-about-tabs",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1853,15 +1937,15 @@ const GodPowerComponentCatalog = {
     {
       name: "gameplay-overview",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "gameplay-page-heading",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1871,8 +1955,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gameplay-rules",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1882,8 +1966,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gameplay-tabs",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1908,8 +1992,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-actions",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1930,22 +2014,23 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-button-outline",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "gp-button-primary",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "gp-chip",
       sources: [
-        "src/styles/classroom/gameplay-page.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/classroom/gameplay-page.css",
       ],
     },
     {
@@ -1959,9 +2044,9 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-daily-grid",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1970,6 +2055,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gp-daily-item",
+      sources: ["src/styles/home/welcome.css"],
+    },
+    {
+      name: "gp-daily-knowledge",
       sources: ["src/styles/home/welcome.css"],
     },
     {
@@ -1987,8 +2076,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-feed-icon",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -1996,15 +2085,11 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "gp-feed-row",
-      sources: [
-        "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/home/welcome.css"],
     },
     {
       name: "gp-feed-time",
@@ -2029,8 +2114,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-group-head",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2040,9 +2125,9 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-group-section",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2076,8 +2161,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-home",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2102,10 +2187,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gp-intro-caption",
-      sources: [
-        "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/home/welcome.css"],
     },
     {
       name: "gp-intro-logo",
@@ -2116,7 +2198,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2141,8 +2222,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-kpi-icon",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2152,9 +2233,9 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-kpis",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2164,16 +2245,16 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-main-grid",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "gp-match-status",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2193,14 +2274,13 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "gp-panel-footer",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2210,8 +2290,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-panel-title",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2220,10 +2300,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gp-rank-bar",
-      sources: [
-        "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/home/welcome.css"],
     },
     {
       name: "gp-rank-empty",
@@ -2254,10 +2331,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gp-rank-row",
-      sources: [
-        "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/home/welcome.css"],
     },
     {
       name: "gp-rank-state",
@@ -2275,7 +2349,7 @@ const GodPowerComponentCatalog = {
       name: "gp-row-list",
       sources: [
         "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
       ],
     },
     {
@@ -2285,9 +2359,10 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-section-heading",
       sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
         "src/styles/home/dashboard-layout.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2304,10 +2379,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gp-slider",
-      sources: [
-        "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/home/welcome.css"],
     },
     {
       name: "gp-slider-fill",
@@ -2315,10 +2387,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gp-slider-hint",
-      sources: [
-        "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/home/welcome.css"],
     },
     {
       name: "gp-slider-knob",
@@ -2359,8 +2428,8 @@ const GodPowerComponentCatalog = {
     {
       name: "gp-tabs",
       sources: [
-        "src/styles/classroom/gameplay-page.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/classroom/gameplay-page.css",
       ],
     },
     {
@@ -2392,14 +2461,22 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/home/welcome.css"],
     },
     {
+      name: "grand-actions",
+      sources: ["src/styles/dialogs/settlement-and-core.css"],
+    },
+    {
       name: "grand-card",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "grand-modal-overlay",
+      sources: ["src/styles/dialogs/settlement-and-core.css"],
+    },
+    {
+      name: "grand-subtitle",
       sources: ["src/styles/dialogs/settlement-and-core.css"],
     },
     {
@@ -2456,8 +2533,8 @@ const GodPowerComponentCatalog = {
     {
       name: "group-color-free",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/classroom/group-palette.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2478,76 +2555,87 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "group-detail-actions",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "group-detail-danger",
       sources: [
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "group-detail-field",
-      sources: ["src/styles/base/desktop-foundation.css"],
-    },
-    {
-      name: "group-detail-fields",
-      sources: ["src/styles/base/desktop-foundation.css"],
-    },
-    {
-      name: "group-detail-form",
       sources: [
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
-      name: "group-detail-lock",
+      name: "group-detail-fields",
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "group-detail-form",
       sources: ["src/styles/base/desktop-foundation.css"],
+    },
+    {
+      name: "group-detail-lock",
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "group-detail-section",
       sources: [
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "group-list",
       sources: [
-        "src/styles/battle/group-cards.css",
-        "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/battle/score-and-state.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "group-row-card",
       sources: [
-        "src/styles/battle/group-cards.css",
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/components/readability-and-layers.css",
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/battle/round-item-locks.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/roulette-result-and-flowers.css",
+        "src/styles/items/catalog-and-management.css",
         "src/styles/items/feature-visibility.css",
-        "src/styles/battle/score-and-state.css",
         "src/styles/items/attack-feedback.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/readability-and-layers.css",
         "src/styles/items/draw-layout.css",
-        "src/styles/battle/round-item-locks.css",
         "src/styles/items/draw-flow.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "guide-block",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -2592,10 +2680,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "hand-flow-card",
-      sources: [
-        "src/styles/classroom/hand-flow.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/classroom/hand-flow.css"],
     },
     {
       name: "hand-flow-description",
@@ -2612,8 +2697,8 @@ const GodPowerComponentCatalog = {
     {
       name: "hand-flow-identity",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/hand-flow.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -2647,25 +2732,25 @@ const GodPowerComponentCatalog = {
     {
       name: "hand-grid",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/items/inventory-and-roulette.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "hand-group",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "hand-item-capsule",
       sources: [
+        "src/styles/base/desktop-foundation.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/roulette-result-and-flowers.css",
         "src/styles/items/queue-and-image-constraints.css",
-        "src/styles/base/desktop-foundation.css",
       ],
     },
     {
@@ -2682,9 +2767,9 @@ const GodPowerComponentCatalog = {
     {
       name: "hand-item-draw-stage",
       sources: [
+        "src/styles/base/desktop-foundation.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/roulette-result-and-flowers.css",
-        "src/styles/base/desktop-foundation.css",
       ],
     },
     {
@@ -2709,33 +2794,32 @@ const GodPowerComponentCatalog = {
     {
       name: "hand-rewards",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/feedback/classroom-effects.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "header-banner",
       sources: [
         "src/styles/base/reset-and-header.css",
-        "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
       name: "header-stats",
       sources: [
         "src/styles/base/reset-and-header.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
       name: "header-title",
       sources: [
         "src/styles/base/reset-and-header.css",
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
@@ -2865,33 +2949,31 @@ const GodPowerComponentCatalog = {
     {
       name: "icon-btn",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/desktop-shell.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/shell/dock-and-buttons.css",
       ],
     },
     {
       name: "icon-custom-card",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "icon-custom-grid",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/settings/tabs-and-confirmation.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "icon-preview",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/settings/tabs-and-confirmation.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -3103,6 +3185,22 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/settings/item-modules.css"],
     },
     {
+      name: "init-progress-fill",
+      sources: ["src/styles/components/application-surfaces.css"],
+    },
+    {
+      name: "init-progress-overlay",
+      sources: ["src/styles/components/application-surfaces.css"],
+    },
+    {
+      name: "init-progress-text",
+      sources: ["src/styles/components/application-surfaces.css"],
+    },
+    {
+      name: "init-progress-track",
+      sources: ["src/styles/components/application-surfaces.css"],
+    },
+    {
       name: "invalid",
       sources: ["src/styles/dialogs/score-and-member-search.css"],
     },
@@ -3144,30 +3242,35 @@ const GodPowerComponentCatalog = {
     {
       name: "item-big",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-big-desc",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-big-icon",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/queue-and-image-constraints.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/desktop-shell.css",
       ],
     },
     {
       name: "item-big-name",
-      sources: ["src/styles/shell/navigation-and-welcome.css"],
+      sources: [
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "item-card",
@@ -3175,7 +3278,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "item-close",
-      sources: ["src/styles/shell/navigation-and-welcome.css"],
+      sources: [
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "item-def-green",
@@ -3206,7 +3312,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "item-detail-body",
-      sources: ["src/styles/components/surface-polish.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "item-draw-spinning",
@@ -3214,44 +3320,45 @@ const GodPowerComponentCatalog = {
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/items/draw-layout.css",
+        "src/styles/items/draw-flow.css",
       ],
     },
     {
       name: "item-ency-grid",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "item-encyclopedia-actions",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "item-encyclopedia-card",
       sources: [
-        "src/styles/items/catalog-and-card-compat.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "item-encyclopedia-desc",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "item-encyclopedia-icon-disc",
       sources: [
-        "src/styles/items/catalog-and-card-compat.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
@@ -3261,23 +3368,20 @@ const GodPowerComponentCatalog = {
     {
       name: "item-encyclopedia-info",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "item-encyclopedia-name",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/controls-and-scrolling.css",
       ],
     },
     {
       name: "item-global-btn",
-      sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/base/desktop-foundation.css",
-      ],
+      sources: ["src/styles/shell/navigation-and-welcome.css"],
     },
     {
       name: "item-head",
@@ -3292,29 +3396,34 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "item-main",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "item-main-head",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-modal-backdrop",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-reference-copy",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
@@ -3328,15 +3437,16 @@ const GodPowerComponentCatalog = {
     {
       name: "item-reference-head",
       sources: [
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
       name: "item-reference-icon",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
@@ -3350,36 +3460,36 @@ const GodPowerComponentCatalog = {
     {
       name: "item-reference-name",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
       name: "item-reference-open",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
       name: "item-reference-row",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
       name: "item-reference-tag",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
       name: "item-reference-tip",
       sources: [
-        "src/styles/items/encyclopedia-layout.css",
         "src/styles/classroom/gameplay-page.css",
+        "src/styles/items/encyclopedia-layout.css",
       ],
     },
     {
@@ -3391,6 +3501,7 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/feedback/classroom-effects.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -3400,47 +3511,50 @@ const GodPowerComponentCatalog = {
     {
       name: "item-settings-tabs",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-side",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-side-title",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "item-slot",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/items/inventory-and-roulette.css",
-        "src/styles/items/catalog-and-management.css",
-        "src/styles/battle/score-and-state.css",
-        "src/styles/items/queue-and-image-constraints.css",
-        "src/styles/items/catalog-and-card-compat.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
+        "src/styles/battle/round-item-locks.css",
+        "src/styles/items/inventory-and-roulette.css",
+        "src/styles/items/catalog-and-management.css",
+        "src/styles/items/queue-and-image-constraints.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "item-slots",
       sources: [
         "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/items/inventory-and-roulette.css",
+        "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
     },
@@ -3463,8 +3577,9 @@ const GodPowerComponentCatalog = {
     {
       name: "item-stat",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -3477,13 +3592,12 @@ const GodPowerComponentCatalog = {
     {
       name: "item-tab",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/unified-primitives.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/items/inventory-and-roulette.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -3494,28 +3608,31 @@ const GodPowerComponentCatalog = {
       name: "item-use-banner",
       sources: [
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/readability-and-layers.css",
-        "src/styles/items/draw-flow.css",
-        "src/styles/feedback/defense-notices.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/components/readability-and-layers.css",
+        "src/styles/feedback/defense-notices.css",
+        "src/styles/items/draw-flow.css",
       ],
     },
     {
       name: "item-window",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/items/catalog-and-management.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/readability-and-layers.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/items/inventory-and-roulette.css",
+        "src/styles/items/catalog-and-management.css",
       ],
     },
     {
       name: "items-disabled",
       sources: [
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/items/feature-visibility.css",
         "src/styles/items/catalog-and-card-compat.css",
+        "src/styles/items/draw-layout.css",
       ],
     },
     {
@@ -3534,30 +3651,32 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "iub-sub",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/feedback/defense-notices.css",
+      ],
     },
     {
       name: "large",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "legacy-settings-pane",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "legacy-settings-tabs",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
-        "src/styles/items/catalog-and-management.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/items/catalog-and-management.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
@@ -3567,9 +3686,9 @@ const GodPowerComponentCatalog = {
     {
       name: "locked-disabled",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
@@ -3590,15 +3709,15 @@ const GodPowerComponentCatalog = {
     {
       name: "member-search-backdrop",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/dialogs/score-and-member-search.css",
       ],
     },
     {
       name: "member-search-card",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/dialogs/score-and-member-search.css",
       ],
     },
     {
@@ -3640,9 +3759,9 @@ const GodPowerComponentCatalog = {
     {
       name: "member-search-title",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/dialogs/score-and-member-search.css",
       ],
     },
     {
@@ -3656,16 +3775,17 @@ const GodPowerComponentCatalog = {
     {
       name: "modal-actions",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "modal-box",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -3673,58 +3793,40 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/dialogs/settlement-and-core.css"],
     },
     {
-      name: "modal-overlay",
+      name: "modal-lead",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/base/desktop-foundation.css",
       ],
     },
     {
-      name: "modern-flat",
+      name: "modal-overlay",
       sources: [
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/readability-and-layers.css",
-        "src/styles/items/draw-layout.css",
-        "src/styles/battle/quick-batch.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/battle/rank-preview.css",
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/themes/tokens-and-presets.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "more-btn",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/unified-primitives.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "nav-tab",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/application-surfaces.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
       name: "nav-tabs",
-      sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/base/desktop-foundation.css",
-      ],
+      sources: ["src/styles/shell/navigation-and-welcome.css"],
     },
     {
       name: "neg",
@@ -3741,29 +3843,29 @@ const GodPowerComponentCatalog = {
     {
       name: "opt-btn",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/unified-primitives.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "opt-group",
       sources: [
         "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "persistent-aura",
       sources: [
-        "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/readability-and-layers.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/components/readability-and-layers.css",
         "src/styles/battle/motion.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
@@ -3773,35 +3875,62 @@ const GodPowerComponentCatalog = {
     {
       name: "picker-center",
       sources: [
-        "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "picker-custom-input",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "picker-custom-row",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "picker-exit-row",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "picker-heading",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "picker-info-tabs",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "picker-layout",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "picker-left",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -3811,11 +3940,17 @@ const GodPowerComponentCatalog = {
     {
       name: "picker-right",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "picker-right-title",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -3825,20 +3960,18 @@ const GodPowerComponentCatalog = {
     {
       name: "picker-target",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "picker-vtab",
       sources: [
-        "src/styles/items/inventory-and-roulette.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/desktop-shell.css",
         "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -3852,8 +3985,8 @@ const GodPowerComponentCatalog = {
     {
       name: "podium-col",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/overview-and-resizer.css",
       ],
     },
     {
@@ -3883,55 +4016,55 @@ const GodPowerComponentCatalog = {
     {
       name: "program-confirm-actions",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "program-confirm-body",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "program-confirm-icon",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "program-confirm-overlay",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "program-confirm-text",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "program-confirm-titlebar",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "program-confirm-window",
       sources: [
-        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
@@ -3949,25 +4082,27 @@ const GodPowerComponentCatalog = {
     {
       name: "queue-item-card",
       sources: [
-        "src/styles/items/queue-and-image-constraints.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/queue-and-image-constraints.css",
       ],
     },
     {
       name: "queue-main-card",
       sources: [
-        "src/styles/items/queue-and-image-constraints.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/items/queue-and-image-constraints.css",
       ],
     },
     {
       name: "queue-main-slot",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
         "src/styles/items/queue-and-image-constraints.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -3985,16 +4120,16 @@ const GodPowerComponentCatalog = {
     {
       name: "queue-role-badge",
       sources: [
-        "src/styles/items/queue-and-image-constraints.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/items/queue-and-image-constraints.css",
       ],
     },
     {
       name: "queue-secondary-card",
       sources: [
-        "src/styles/items/queue-and-image-constraints.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/items/queue-and-image-constraints.css",
       ],
     },
     {
@@ -4004,24 +4139,26 @@ const GodPowerComponentCatalog = {
     {
       name: "queue-secondary-slot",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
         "src/styles/items/queue-and-image-constraints.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
       ],
     },
     {
       name: "queue-slot-role",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/items/queue-and-image-constraints.css",
         "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "quick-batch-bar",
       sources: [
-        "src/styles/battle/overview-and-resizer.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/overview-and-resizer.css",
       ],
     },
     {
@@ -4035,23 +4172,27 @@ const GodPowerComponentCatalog = {
     {
       name: "quick-person-backdrop",
       sources: [
-        "src/styles/classroom/student-picker-hand.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/classroom/student-picker-hand.css",
       ],
     },
     {
       name: "quick-person-card",
       sources: [
-        "src/styles/classroom/student-picker-hand.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/classroom/student-picker-hand.css",
       ],
     },
     {
       name: "quick-person-chip",
       sources: [
-        "src/styles/classroom/student-picker-hand.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/classroom/student-picker-hand.css",
       ],
+    },
+    {
+      name: "quick-person-custom-input",
+      sources: ["src/styles/classroom/student-picker-hand.css"],
     },
     {
       name: "quick-person-entry",
@@ -4068,9 +4209,9 @@ const GodPowerComponentCatalog = {
     {
       name: "quick-person-head",
       sources: [
-        "src/styles/classroom/student-picker-hand.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/classroom/student-picker-hand.css",
       ],
     },
     {
@@ -4092,8 +4233,8 @@ const GodPowerComponentCatalog = {
     {
       name: "quick-person-score-actions",
       sources: [
-        "src/styles/classroom/student-picker-hand.css",
         "src/styles/feedback/classroom-effects.css",
+        "src/styles/classroom/student-picker-hand.css",
       ],
     },
     {
@@ -4139,15 +4280,24 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "rank-2",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/rank-preview.css",
+      ],
     },
     {
       name: "rank-3",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/battle/rank-preview.css",
+      ],
     },
     {
       name: "rank-badge",
-      sources: ["src/styles/components/readability-and-layers.css"],
+      sources: [
+        "src/styles/components/readability-and-layers.css",
+        "src/styles/battle/group-cards.css",
+      ],
     },
     {
       name: "re-active-list",
@@ -4228,8 +4378,8 @@ const GodPowerComponentCatalog = {
     {
       name: "re-weight-grid",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -4249,7 +4399,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/battle/overview-and-resizer.css",
         "src/styles/battle/rank-preview.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -4351,9 +4500,9 @@ const GodPowerComponentCatalog = {
     {
       name: "round-disabled",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
@@ -4363,24 +4512,16 @@ const GodPowerComponentCatalog = {
     {
       name: "row-score",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
-        "src/styles/items/catalog-and-card-compat.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/battle/score-feedback.css",
-        "src/styles/components/application-surfaces.css",
+        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
       name: "save-avatar-button",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
-    },
-    {
-      name: "save-avatar-placeholder",
-      sources: ["src/styles/components/surface-polish.css"],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-form-actions",
@@ -4404,17 +4545,11 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "save-group-row",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-member-options",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-roster-columns",
@@ -4426,21 +4561,15 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "save-roster-heading",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-roster-section",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-section-heading",
-      sources: ["src/styles/components/surface-polish.css"],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "save-student-num",
@@ -4452,10 +4581,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "save-student-table",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-workspace",
@@ -4463,24 +4589,18 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "save-workspace-help",
-      sources: [
-        "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/settings/save-workspace.css"],
     },
     {
       name: "save-workspace-toolbar",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "score-capsule",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "score-card-number",
@@ -4504,8 +4624,8 @@ const GodPowerComponentCatalog = {
     {
       name: "score-modal-backdrop",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/dialogs/score-and-member-search.css",
       ],
     },
     {
@@ -4515,8 +4635,8 @@ const GodPowerComponentCatalog = {
     {
       name: "score-modal-card",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/dialogs/score-and-member-search.css",
       ],
     },
     {
@@ -4530,9 +4650,9 @@ const GodPowerComponentCatalog = {
     {
       name: "score-modal-title",
       sources: [
-        "src/styles/dialogs/score-and-member-search.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/dialogs/score-and-member-search.css",
       ],
     },
     {
@@ -4545,10 +4665,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "score-roll-host",
-      sources: [
-        "src/styles/battle/score-feedback.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/battle/score-feedback.css"],
     },
     {
       name: "score-roll-new",
@@ -4565,34 +4682,44 @@ const GodPowerComponentCatalog = {
     {
       name: "selected",
       sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/shell/dock-and-buttons.css",
         "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/items/inventory-and-roulette.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/classroom/group-palette.css",
-        "src/styles/components/controls-and-scrolling.css",
         "src/styles/classroom/student-picker-hand.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
+    },
+    {
+      name: "setting-align-end",
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "setting-card",
       sources: ["src/styles/base/desktop-foundation.css"],
     },
     {
+      name: "setting-inline-toggle",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
       name: "setting-item",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
+      name: "setting-item-stacked",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
       name: "setting-label",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "setting-label-muted",
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "setting-note",
@@ -4608,33 +4735,102 @@ const GodPowerComponentCatalog = {
     {
       name: "setting-section-title",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
+    },
+    {
+      name: "settings-batch-textarea",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-bpm-desc",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-completeness",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-inline-actions",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-inline-wrap",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-note-tight",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-path-code",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-path-input",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-pin-input",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-range",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-savefile-stack",
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "settings-scroll",
       sources: [
+        "src/styles/base/desktop-foundation.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/items/catalog-and-management.css",
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/components/controls-and-scrolling.css",
-        "src/styles/components/surface-polish.css",
       ],
+    },
+    {
+      name: "settings-select",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-subsection-heading",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "settings-subsection-split",
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "settings-toolbar",
       sources: ["src/styles/shell/navigation-and-welcome.css"],
     },
     {
+      name: "settlement-modal-heading",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+      ],
+    },
+    {
+      name: "settlement-name-input",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+      ],
+    },
+    {
       name: "show",
       sources: [
-        "src/styles/battle/group-cards.css",
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/shell/dock-tooltips.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
@@ -4642,39 +4838,72 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/classroom/hand-flow.css"],
     },
     {
+      name: "slot-antirepeat-label",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
       name: "slot-machine-case",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "slot-modal",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: [
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "slot-options-row",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "slot-pool-status",
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "slot-reel-frame",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "slot-reel-text",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
+      name: "slot-result-headline",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
+    },
+    {
       name: "slot-result-panel",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "slot-sub-badge",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
     },
     {
       name: "sound-controls",
@@ -4683,24 +4912,24 @@ const GodPowerComponentCatalog = {
     {
       name: "sound-name",
       sources: [
-        "src/styles/audio/item-sounds.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/audio/item-sounds.css",
       ],
     },
     {
       name: "sound-row",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/feedback/classroom-effects.css",
       ],
     },
     {
       name: "sound-tag",
       sources: [
-        "src/styles/audio/item-sounds.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/audio/item-sounds.css",
       ],
     },
     {
@@ -4717,21 +4946,24 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "start",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: [
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "status-badge",
       sources: [
-        "src/styles/shell/dock-and-buttons.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/shell/dock-and-buttons.css",
       ],
     },
     {
       name: "stop",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
@@ -4749,23 +4981,23 @@ const GodPowerComponentCatalog = {
     {
       name: "theme-dialog",
       sources: [
+        "src/styles/components/application-surfaces.css",
         "src/styles/dialogs/theme-confirmation.css",
         "src/styles/classroom/student-picker-hand.css",
-        "src/styles/components/application-surfaces.css",
       ],
     },
     {
       name: "theme-dialog-actions",
       sources: [
-        "src/styles/dialogs/theme-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/theme-confirmation.css",
       ],
     },
     {
       name: "theme-dialog-body",
       sources: [
-        "src/styles/dialogs/theme-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/theme-confirmation.css",
       ],
     },
     {
@@ -4775,37 +5007,39 @@ const GodPowerComponentCatalog = {
     {
       name: "theme-dialog-card",
       sources: [
-        "src/styles/dialogs/theme-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/theme-confirmation.css",
       ],
     },
     {
       name: "theme-dialog-head",
       sources: [
-        "src/styles/dialogs/theme-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/theme-confirmation.css",
       ],
     },
     {
       name: "theme-dialog-icon",
       sources: [
-        "src/styles/dialogs/theme-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/theme-confirmation.css",
       ],
     },
     {
       name: "theme-dialog-title",
       sources: [
-        "src/styles/dialogs/theme-confirmation.css",
         "src/styles/components/application-surfaces.css",
+        "src/styles/dialogs/theme-confirmation.css",
       ],
     },
     {
       name: "theme-marx",
       sources: [
         "src/styles/themes/tokens-and-presets.css",
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
@@ -4831,8 +5065,8 @@ const GodPowerComponentCatalog = {
     {
       name: "trim-row",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/shell/navigation-and-welcome.css",
       ],
     },
     {
@@ -4842,24 +5076,32 @@ const GodPowerComponentCatalog = {
     {
       name: "two-tier-chip",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
       ],
     },
     {
       name: "two-tier-chips",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: [
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "two-tier-group-select",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: [
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
+    },
+    {
+      name: "two-tier-label",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
     },
     {
       name: "ui-archive-actions",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-archive-card",
@@ -4874,7 +5116,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/application-surfaces.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -4883,10 +5124,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-archive-search",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "ui-archive-sort",
@@ -4897,7 +5135,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -4907,42 +5144,43 @@ const GodPowerComponentCatalog = {
     {
       name: "ui-chip",
       sources: [
+        "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
         "src/styles/classroom/gameplay-page.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "ui-cinematic-skip",
       sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/feedback/classroom-effects.css",
         "src/styles/themes/tokens-and-presets.css",
+        "src/styles/components/desktop-shell.css",
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/feedback/classroom-effects.css",
+        "src/styles/feedback/item-score-cinematics.css",
       ],
     },
     {
       name: "ui-collection-body",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "ui-collection-header",
       sources: [
+        "src/styles/components/unified-primitives.css",
+        "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
         "src/styles/classroom/ai-chat.css",
-        "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "ui-collection-sub",
       sources: [
-        "src/styles/components/application-surfaces.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/classroom/gameplay-page.css",
+        "src/styles/classroom/ai-chat.css",
       ],
     },
     {
@@ -4951,10 +5189,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-danger-zone",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-dock-answers",
@@ -4965,7 +5200,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -4986,8 +5220,8 @@ const GodPowerComponentCatalog = {
       name: "ui-eyebrow",
       sources: [
         "src/styles/components/desktop-shell.css",
-        "src/styles/classroom/roster-workspace.css",
         "src/styles/home/welcome.css",
+        "src/styles/classroom/roster-workspace.css",
       ],
     },
     {
@@ -4996,14 +5230,18 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-function-surface",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+        "src/styles/items/encyclopedia-layout.css",
+      ],
     },
     {
       name: "ui-group-card",
       sources: [
         "src/styles/components/desktop-shell.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5036,7 +5274,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5044,7 +5281,10 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/home/welcome.css",
+        "src/styles/battle/overview-and-resizer.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/rank-preview.css",
       ],
     },
     {
@@ -5059,7 +5299,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5071,7 +5310,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5084,7 +5322,6 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5107,7 +5344,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-quiz-result",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/home/welcome.css",
+      ],
     },
     {
       name: "ui-record-count",
@@ -5118,10 +5358,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-rule-card",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-rule-copy",
@@ -5135,15 +5372,12 @@ const GodPowerComponentCatalog = {
       name: "ui-scroll-buttons",
       sources: [
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/home/welcome.css",
       ],
     },
     {
       name: "ui-settings-body",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-settings-category",
@@ -5155,10 +5389,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-disclosure",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-settings-eyebrow",
@@ -5166,16 +5397,13 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-group",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-settings-header",
       sources: [
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/application-surfaces.css",
       ],
     },
     {
@@ -5188,24 +5416,20 @@ const GodPowerComponentCatalog = {
     {
       name: "ui-settings-nav",
       sources: [
-        "src/styles/components/desktop-shell.css",
         "src/styles/components/unified-primitives.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/components/desktop-shell.css",
       ],
     },
     {
       name: "ui-settings-row",
       sources: [
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
       name: "ui-settings-shell",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-settings-status",
@@ -5213,10 +5437,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-title",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-slot-cabinet",
@@ -5224,7 +5445,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-slot-deceleration",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "ui-slot-hint",
@@ -5232,14 +5456,14 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-slot-stage",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/items/inventory-and-roulette.css",
+      ],
     },
     {
       name: "ui-snapshot-note",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-source",
@@ -5265,16 +5489,14 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-toast",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-toggle",
       sources: [
-        "src/styles/items/feature-visibility.css",
+        "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/items/feature-visibility.css",
         "src/styles/settings/item-modules.css",
       ],
     },
@@ -5285,22 +5507,19 @@ const GodPowerComponentCatalog = {
     {
       name: "ui-toggle-track",
       sources: [
-        "src/styles/items/feature-visibility.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/items/feature-visibility.css",
       ],
     },
     {
       name: "ui-toolbar",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-transfer-badge",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/settings/save-workspace.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5346,9 +5565,9 @@ const GodPowerComponentCatalog = {
     {
       name: "ui-window-close",
       sources: [
-        "src/styles/classroom/roster-workspace.css",
-        "src/styles/components/application-surfaces.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/components/application-surfaces.css",
+        "src/styles/classroom/roster-workspace.css",
       ],
     },
     {
@@ -5361,16 +5580,16 @@ const GodPowerComponentCatalog = {
     {
       name: "view",
       sources: [
-        "src/styles/dialogs/settlement-and-core.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/dialogs/settlement-and-core.css",
       ],
     },
     {
       name: "vista-window",
       sources: [
-        "src/styles/items/catalog-and-management.css",
         "src/styles/base/desktop-foundation.css",
+        "src/styles/items/catalog-and-management.css",
       ],
     },
     {
@@ -5380,8 +5599,8 @@ const GodPowerComponentCatalog = {
     {
       name: "wall-actions",
       sources: [
+        "src/styles/components/desktop-shell.css",
         "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/components/surface-polish.css",
       ],
     },
     {
@@ -5389,20 +5608,25 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/shell/navigation-and-welcome.css"],
     },
     {
+      name: "wall-status",
+      sources: ["src/styles/shell/navigation-and-welcome.css"],
+    },
+    {
       name: "welcome-enter-btn",
       sources: [
-        "src/styles/shell/navigation-and-welcome.css",
-        "src/styles/base/desktop-foundation.css",
         "src/styles/components/unified-primitives.css",
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/home/welcome.css",
       ],
     },
     {
       name: "wrong",
       sources: [
-        "src/styles/battle/score-and-state.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
+        "src/styles/home/welcome.css",
+        "src/styles/battle/group-cards.css",
+        "src/styles/battle/score-and-state.css",
       ],
     },
     {
@@ -5420,65 +5644,376 @@ const GodPowerComponentCatalog = {
   ],
   tokens: [
     {
-      name: "--badge-tone",
+      name: "--animal-bg-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-bg-color-content",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-bg-color-disabled",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-bg-color-input",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-bg-color-secondary",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-blue",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-color-hover",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-color-light",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-color-strong",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-radius-base",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-radius-card",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-radius-lg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-radius-pill",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-radius-sm",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-border-width",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-brown",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-cream",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-cursor-img",
+      sources: ["src/styles/base/reset-and-header.css"],
+    },
+    {
+      name: "--animal-error-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-error-color-active",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-error-color-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-error-color-hover",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-focus-yellow",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-focus-yellow-dark",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-font-family",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-font-size-base",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-font-size-lg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-font-size-sm",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-green",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-height-base",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-height-lg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-height-sm",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-lime",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-line-height-base",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-mask-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-motion-duration-base",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-motion-duration-fast",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-motion-duration-slow",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-motion-ease",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-orange",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-peach",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-pink",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-primary-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-primary-color-active",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-primary-color-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-primary-color-hover",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-purple",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-red",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-base",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-btn",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-input",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-lg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-modal",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-sm",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-shadow-switch-on",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-spacing-lg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-spacing-md",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-spacing-sm",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-spacing-xl",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-spacing-xs",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-success-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-success-color-active",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-success-color-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-success-color-hover",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-teal",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-text-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-text-color-body",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-text-color-disabled",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-text-color-muted",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-text-color-muted-aa",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-text-color-secondary",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-warning-color",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-warning-color-active",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-warning-color-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-warning-color-hover",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-yellow",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-yg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--badge-bg",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "--badge-border",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "--badge-ink",
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
       name: "--battle-card-bg",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--battle-card-radius",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--battle-card-shadow",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--c-border",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-danger",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-muted-surface",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-primary",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-primary-dark",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-success",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-surface",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-text",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--c-warning",
-      sources: ["src/styles/dialogs/settlement-and-core.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--cf-accent",
@@ -5489,38 +6024,12 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/feedback/classroom-effects.css"],
     },
     {
-      name: "--chrome-bg",
-      sources: ["src/styles/components/application-surfaces.css"],
-    },
-    {
-      name: "--chrome-shadow",
-      sources: ["src/styles/components/application-surfaces.css"],
-    },
-    {
-      name: "--control-active-bg",
-      sources: ["src/styles/components/application-surfaces.css"],
-    },
-    {
-      name: "--control-active-border",
-      sources: ["src/styles/components/application-surfaces.css"],
-    },
-    {
-      name: "--control-active-text",
-      sources: ["src/styles/components/application-surfaces.css"],
-    },
-    {
       name: "--control-bg",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--control-border",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--control-danger-bg",
@@ -5536,10 +6045,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--control-radius",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--control-success-bg",
@@ -5555,95 +6061,75 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--control-text",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--dock-height",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--dur-fast",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--dur-modal",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--dur-normal",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--dur-press",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ease-drawer",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ease-in-out",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ease-out",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--end-round-active",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--end-round-bg",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--end-round-hover",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--font-base",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--font-lg",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--font-md",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--font-sm",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--font-xl",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--font-xs",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--fxc",
@@ -5661,7 +6147,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--grid-gap",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--hitc",
@@ -5669,27 +6155,27 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--honor-border",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--honor-glow",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--honor-gold",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--honor-gold-hover",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--honor-gold-light",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--honor-ink",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--menu-reveal-duration",
@@ -5697,31 +6183,31 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--modal-lg",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--modal-md",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--modal-sm",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--motion-ease",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--motion-fast",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--motion-normal",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--nav-height",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--notice-head-bg",
@@ -5749,933 +6235,263 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--page-gap",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--page-max-width",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--page-pad-bottom",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--page-pad-top",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--page-pad-x",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--radius-lg",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--radius-md",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--radius-pill",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--radius-sm",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--radius-xs",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--rank-background",
-      sources: ["src/styles/components/surface-polish.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--rank-border",
-      sources: ["src/styles/components/surface-polish.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--rank-ink",
-      sources: ["src/styles/components/surface-polish.css"],
+      sources: ["src/styles/components/application-surfaces.css"],
     },
     {
       name: "--shadow-card",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--shadow-float",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/unified-primitives.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--shadow-xs",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--space-1",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--space-2",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--space-3",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--space-4",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--space-5",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--space-6",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--surface-hero",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--surface-ink",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--surface-line",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--surface-muted",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--surface-soft",
-      sources: ["src/styles/components/application-surfaces.css"],
-    },
-    {
-      name: "--theme-tone-003a341d",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-04504721",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-063b3412",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-063b3426",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-074d3b12",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-075a54",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-07746114",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-084c4c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-086b5a",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-087b6c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-0b5352",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-0d6862",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-0e7e70",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-0f766e",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-0f80693b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-114c3f08",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-115e59",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-123d35",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-12624f",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-128a7b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-133f3608",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-133f3609",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-13816b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-13816c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-13816d",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-138878",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-145c4c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-148978",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-153e3759",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-154a42",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-15594a",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-155b47",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-155d4b19",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-15998866",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-164d3e0c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-16816a",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-16816a30",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-168c79",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-17302d",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-17302d08",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-17302d26",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-174b3a06",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-174b3a08",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-183634",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-183e39",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-185547",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-188466",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-19755a",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-20423b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-20443b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-213e35",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-21433b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-24463e",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-246553",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-284a46",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-31544a",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-315c4c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-35b69a",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-39be96",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-39be9627",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-3d7261",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-3e675b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-41705c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-47c1a7",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-496e5c",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-527165",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-607773",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-618779",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-6effd83f",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-78958f",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-839791",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-86a79b",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-88ada1",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-8fffe211",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-91aaa0",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-94ada3",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-96d6c7",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-a3d3bf",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-a5edde",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-a7bcb2",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-acffdf",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-afc9c3",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-b4d8c3",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-bee8df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c1e8e1",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c3ffdd",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c6e7db",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c8e5df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c9dcd8",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c9e3d5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-c9e7d8",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-cddfd4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d0eadf",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d0ece5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d3e8df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d4e8df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d4eee9",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d5e2df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d6e5db",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d6e6dc",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d6eee8",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d7e6db",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d9e7de",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d9e7df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-d9f1ec",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-daf8ef",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-dce7df",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-dce7e4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-dce8e0",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-dce8e1",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-dceae7",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-deebe3",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-defff2",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-dfeae5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e0f6ee",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e2f3e9",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e4ede9",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e4f4ec",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e4fff7",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e5f1e9",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e6eeeb",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e6f0ec",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e7efed",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e8f5eb",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e8f7f0",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e9f7f3",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-e9f8f2",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eaf5ed",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eaf5ee",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eaf6f1",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eafff8",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-ebf8f1",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-ecf3ef",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-ecf7f5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eef8f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eff4f1",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-eff8f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f0f6f2",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f1f5f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f1f8f5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f1f9f2",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f2f7f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f2f7f6",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f2f8f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f2f8f5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f2f9f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f3f7f6",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f3f8f4",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f4f8f5",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f4f9f6",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f5f8f7",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f5f9f6",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f6fffc",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f7faf8",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f7faf9",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-f7fbf9",
-      sources: ["src/styles/themes/tokens-and-presets.css"],
-    },
-    {
-      name: "--theme-tone-fbfefd",
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-danger",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-danger-soft",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-info",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-info-soft",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-positive",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-positive-soft",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-warning",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--tone-warning-soft",
-      sources: ["src/styles/components/unified-primitives.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-accent",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-accent-hover",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-bg",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-border",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-        "src/styles/components/surface-polish.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-border-strong",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-danger",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-disabled-bg",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-disabled-text",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-focus",
-      sources: ["src/styles/components/controls-and-scrolling.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-muted",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--ui-muted-text",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-panel",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-primary",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--ui-primary-active",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-primary-hover",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-secondary",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-shadow",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-soft",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-soft-2",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-success",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--ui-surface",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-text",
-      sources: [
-        "src/styles/base/desktop-foundation.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--ui-text-body",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-wall",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-wall-veil",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-warning",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--ui-warning-text",
-      sources: ["src/styles/base/desktop-foundation.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--weight-body",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--weight-heading",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--weight-label",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--window-head-bg",
@@ -6691,22 +6507,19 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--window-overlay",
-      sources: [
-        "src/styles/components/application-surfaces.css",
-        "src/styles/themes/tokens-and-presets.css",
-      ],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--window-radius",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--window-shadow",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
       name: "--window-side-bg",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: ["src/styles/themes/tokens-and-presets.css"],
     },
   ],
 };

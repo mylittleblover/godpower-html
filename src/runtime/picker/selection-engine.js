@@ -103,7 +103,7 @@ function renderTwoTierChips() {
         );
       })
       .join("") ||
-    '<div style="color:#94a3b8; font-size:12px;">暂无含成员的小组，请先在小组卡片中导入名单</div>';
+    '<div style="color:var(--animal-text-color-muted-aa, #725d42); font-size:12px;">暂无含成员的小组，请先在小组卡片中导入名单</div>';
 }
 
 function toggleGroupPreselect(gid) {
@@ -372,7 +372,7 @@ function stopSlotSpin() {
       reelStuText.innerHTML = studentLabelHTMLV218(win.memberName, win.group);
     }
     badge.innerText = `双层联动：${win.group.name}`;
-    resultHeadline.innerHTML = `抽中：${studentLabelHTMLV218(win.memberName, win.group)} <span style="color:#64748b">(${escapeHtml(win.group.name)})</span>`;
+    resultHeadline.innerHTML = `抽中：${studentLabelHTMLV218(win.memberName, win.group)} <span style="color:var(--animal-text-color-muted-aa, #725d42)">(${escapeHtml(win.group.name)})</span>`;
     if (state.picker.antiRepeat) {
       state.picker.pickedStudentKeys.push(win.key);
     }
@@ -386,7 +386,7 @@ function stopSlotSpin() {
     if (typeof window.ClassroomAvatarDisplay === "undefined")
       reelStuText.innerHTML = studentLabelHTMLV218(win.memberName, win.group);
     badge.innerText = `所属：${win.group.name}`;
-    resultHeadline.innerHTML = `抽中：${studentLabelHTMLV218(win.memberName, win.group)} <span style="color:#64748b">(${escapeHtml(win.group.name)})</span>`;
+    resultHeadline.innerHTML = `抽中：${studentLabelHTMLV218(win.memberName, win.group)} <span style="color:var(--animal-text-color-muted-aa, #725d42)">(${escapeHtml(win.group.name)})</span>`;
     if (state.picker.antiRepeat) state.picker.pickedStudentKeys.push(win.key);
   }
   ensureV2State();

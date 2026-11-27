@@ -95,7 +95,9 @@ async function renderBgmSlotList() {
   if (compLabel) {
     const total = trackTypes.length;
     compLabel.innerText = `${count} / ${total} 就绪 ${isComplete ? "(完整)" : "(未完整)"}`;
-    compLabel.style.color = isComplete ? "#059669" : "#d97706";
+    compLabel.style.color = isComplete
+      ? "var(--animal-success-color, #6fba2c)"
+      : "var(--animal-warning-color-active, #dba90e)";
   }
 
   let bgmSig = String(setIdx);
@@ -125,7 +127,7 @@ async function renderBgmSlotList() {
           <div class="sound-tag">${isLoaded ? "已载入音频" : track.desc}</div>
         </div>
         <div class="sound-controls">
-          ${isLoaded ? `<button class="btn btn-sm" style="background:#e2e8f0; color:#1e293b;" data-sound-preview onclick="previewBgmTrack('${slotId}')">试听</button>` : ""}
+          ${isLoaded ? `<button class="btn btn-sm" style="background:var(--animal-bg-color-input, #fffbe7); color:var(--animal-text-color, #794f27);" data-sound-preview onclick="previewBgmTrack('${slotId}')">试听</button>` : ""}
           <button class="btn btn-sm btn-primary" onclick="triggerUploadAudio('${slotId}')">上传</button>
           ${isLoaded ? `<button class="btn btn-sm btn-danger" onclick="deleteBgmTrack('${slotId}')">清除</button>` : ""}
         </div>

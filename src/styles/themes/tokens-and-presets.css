@@ -1,303 +1,459 @@
-/* Presentation-only theme. No layout dimensions or business-state selectors are changed. */
-body.modern-flat.theme-marx {
-  --end-round-bg: #9b2834;
-  --end-round-hover: #7a1d27;
-  --ui-bg: #faf6f1;
-  --ui-panel: #fffdfa;
-  --ui-soft: #f9eae6;
-  --ui-soft-2: #fcf5f0;
-  --ui-primary: #a91e2c;
-  --ui-primary-hover: #831924;
-  --ui-secondary: #9d5723;
-  --ui-accent: #b26519;
-  --ui-accent-hover: #874a12;
-  --ui-text: #382624;
-  --ui-muted: #77534b;
-  --ui-border: #e3cec5;
-  --ui-border-strong: #c59d8e;
-  --surface-hero: linear-gradient(112deg, #681421, #a91e2c 58%, #b5392d);
-  --window-overlay: #38151c65;
-  --theme-tone-003a341d: #2f0b0e1d;
-  --theme-tone-04504721: #44101421;
-  --theme-tone-063b3412: #350c1012;
-  --theme-tone-063b3426: #350c1026;
-  --theme-tone-074d3b12: #44101412;
-  --theme-tone-075a54: #4f1217;
-  --theme-tone-07746114: #64171e14;
-  --theme-tone-084c4c: #441014;
-  --theme-tone-086b5a: #5d161c;
-  --theme-tone-087b6c: #6a1920;
-  --theme-tone-0b5352: #4c1217;
-  --theme-tone-0d6862: #5f161c;
-  --theme-tone-0e7e70: #711b22;
-  --theme-tone-0f766e: #6c1920;
-  --theme-tone-0f80693b: #741b233b;
-  --theme-tone-114c3f08: #4b121608;
-  --theme-tone-115e59: #5a151b;
-  --theme-tone-123d35: #3d1216;
-  --theme-tone-12624f: #5e161c;
-  --theme-tone-128a7b: #7e1e26;
-  --theme-tone-133f3608: #3f131708;
-  --theme-tone-133f3609: #3f131709;
-  --theme-tone-13816b: #781c24;
-  --theme-tone-13816c: #781c24;
-  --theme-tone-13816d: #781c24;
-  --theme-tone-138878: #7e1d25;
-  --theme-tone-145c4c: #5b151b;
-  --theme-tone-148978: #7f1e26;
-  --theme-tone-153e3759: #3e151859;
-  --theme-tone-154a42: #4a1519;
-  --theme-tone-15594a: #59151b;
-  --theme-tone-155b47: #5b151b;
-  --theme-tone-155d4b19: #5c161c19;
-  --theme-tone-15998866: #8d212a66;
-  --theme-tone-164d3e0c: #4d161b0c;
-  --theme-tone-16816a: #7a1d24;
-  --theme-tone-16816a30: #7a1d2430;
-  --theme-tone-168c79: #831f27;
-  --theme-tone-17302d: #301719;
-  --theme-tone-17302d08: #30171908;
-  --theme-tone-17302d26: #30171926;
-  --theme-tone-174b3a06: #4b171b06;
-  --theme-tone-174b3a08: #4b171b08;
-  --theme-tone-183634: #36181a;
-  --theme-tone-183e39: #3e181b;
-  --theme-tone-185547: #55181d;
-  --theme-tone-188466: #7e1e26;
-  --theme-tone-19755a: #731b22;
-  --theme-tone-20423b: #422023;
-  --theme-tone-20443b: #442023;
-  --theme-tone-213e35: #3e2123;
-  --theme-tone-21433b: #432124;
-  --theme-tone-24463e: #462427;
-  --theme-tone-246553: #652429;
-  --theme-tone-284a46: #4a282b;
-  --theme-tone-31544a: #543134;
-  --theme-tone-315c4c: #5c3135;
-  --theme-tone-35b69a: #b63540;
-  --theme-tone-39be96: #be3944;
-  --theme-tone-39be9627: #be394427;
-  --theme-tone-3d7261: #723d41;
-  --theme-tone-3e675b: #673e41;
-  --theme-tone-41705c: #704145;
-  --theme-tone-47c1a7: #c14751;
-  --theme-tone-496e5c: #6e494c;
-  --theme-tone-527165: #715255;
-  --theme-tone-607773: #776062;
-  --theme-tone-618779: #876164;
-  --theme-tone-6effd83f: #e38a913f;
-  --theme-tone-78958f: #95787a;
-  --theme-tone-839791: #978385;
-  --theme-tone-86a79b: #a78689;
-  --theme-tone-88ada1: #ad888b;
-  --theme-tone-8fffe211: #eaa4aa11;
-  --theme-tone-91aaa0: #aa9193;
-  --theme-tone-94ada3: #ad9496;
-  --theme-tone-96d6c7: #d6969b;
-  --theme-tone-a3d3bf: #d3a3a7;
-  --theme-tone-a5edde: #eaa8ad;
-  --theme-tone-a7bcb2: #bca7a9;
-  --theme-tone-acffdf: #e6c8c5;
-  --theme-tone-afc9c3: #c9afb1;
-  --theme-tone-b4d8c3: #d8b4b7;
-  --theme-tone-bee8df: #e5c5c1;
-  --theme-tone-c1e8e1: #e6c7c3;
-  --theme-tone-c3ffdd: #edd7d5;
-  --theme-tone-c6e7db: #e7cac6;
-  --theme-tone-c8e5df: #e5cbc8;
-  --theme-tone-c9dcd8: #dccbc9;
-  --theme-tone-c9e3d5: #e3ccc9;
-  --theme-tone-c9e7d8: #e7ccc9;
-  --theme-tone-cddfd4: #dfcfcd;
-  --theme-tone-d0eadf: #ead3d0;
-  --theme-tone-d0ece5: #ebd3d1;
-  --theme-tone-d3e8df: #e8d5d3;
-  --theme-tone-d4e8df: #e8d6d4;
-  --theme-tone-d4eee9: #edd7d5;
-  --theme-tone-d5e2df: #e2d6d5;
-  --theme-tone-d6e5db: #e5d8d6;
-  --theme-tone-d6e6dc: #e6d8d6;
-  --theme-tone-d6eee8: #eed9d6;
-  --theme-tone-d7e6db: #e6d8d7;
-  --theme-tone-d9e7de: #e7dad9;
-  --theme-tone-d9e7df: #e7dad9;
-  --theme-tone-d9f1ec: #efdddb;
-  --theme-tone-daf8ef: #f2e2e0;
-  --theme-tone-dce7df: #e7dddc;
-  --theme-tone-dce7e4: #e7dddc;
-  --theme-tone-dce8e0: #e8dddc;
-  --theme-tone-dce8e1: #e8dddc;
-  --theme-tone-dceae7: #eadddc;
-  --theme-tone-deebe3: #ebdfde;
-  --theme-tone-defff2: #f5e9e8;
-  --theme-tone-dfeae5: #eae0df;
-  --theme-tone-e0f6ee: #f3e5e3;
-  --theme-tone-e2f3e9: #f3e4e2;
-  --theme-tone-e4ede9: #ede5e4;
-  --theme-tone-e4f4ec: #f4e6e4;
-  --theme-tone-e4fff7: #f7edec;
-  --theme-tone-e5f1e9: #f1e6e5;
-  --theme-tone-e6eeeb: #eee7e6;
-  --theme-tone-e6f0ec: #f0e7e6;
-  --theme-tone-e7efed: #efe8e7;
-  --theme-tone-e8f5eb: #f5e9e8;
-  --theme-tone-e8f7f0: #f6ebe9;
-  --theme-tone-e9f7f3: #f6ebea;
-  --theme-tone-e9f8f2: #f6eceb;
-  --theme-tone-eaf5ed: #f5ebea;
-  --theme-tone-eaf5ee: #f5ebea;
-  --theme-tone-eaf6f1: #f6ebea;
-  --theme-tone-eafff8: #f9f1f0;
-  --theme-tone-ebf8f1: #f7edec;
-  --theme-tone-ecf3ef: #f3edec;
-  --theme-tone-ecf7f5: #f7edec;
-  --theme-tone-eef8f4: #f8efee;
-  --theme-tone-eff4f1: #f4f0ef;
-  --theme-tone-eff8f4: #f8f0ef;
-  --theme-tone-f0f6f2: #f6f1f0;
-  --theme-tone-f1f5f4: #f5f1f1;
-  --theme-tone-f1f8f5: #f8f2f1;
-  --theme-tone-f1f9f2: #f9f2f1;
-  --theme-tone-f2f7f4: #f7f2f2;
-  --theme-tone-f2f7f6: #f7f2f2;
-  --theme-tone-f2f8f4: #f8f3f2;
-  --theme-tone-f2f8f5: #f8f3f2;
-  --theme-tone-f2f9f4: #f9f3f2;
-  --theme-tone-f3f7f6: #f7f3f3;
-  --theme-tone-f3f8f4: #f8f3f3;
-  --theme-tone-f4f8f5: #f8f4f4;
-  --theme-tone-f4f9f6: #f9f4f4;
-  --theme-tone-f5f8f7: #f8f5f5;
-  --theme-tone-f5f9f6: #f9f5f5;
-  --theme-tone-f6fffc: #fcf9f9;
-  --theme-tone-f7faf8: #faf7f7;
-  --theme-tone-f7faf9: #faf7f7;
-  --theme-tone-f7fbf9: #fbf7f7;
-  --theme-tone-fbfefd: #fdfcfc;
+/* Animal Island canonical design tokens and Marx theme preset.
+   Presentation-only tokens; layout dimensions and business-state contracts remain intact. */
+:root {
+  /* ---------- Animal Island Primary Palette ---------- */
+  --animal-primary-color: #19c8b9;
+  --animal-primary-color-hover: #3dd4c6;
+  --animal-primary-color-active: #11a89b;
+  --animal-primary-color-bg: #e6f9f6;
+
+  /* ---------- Animal Island Status Palette ---------- */
+  --animal-success-color: #6fba2c;
+  --animal-success-color-hover: #85cc45;
+  --animal-success-color-active: #5a9e1e;
+  --animal-success-color-bg: #f5fae9;
+
+  --animal-warning-color: #f5c31c;
+  --animal-warning-color-hover: #f7d04a;
+  --animal-warning-color-active: #dba90e;
+  --animal-warning-color-bg: #fdf6d9;
+
+  --animal-error-color: #e05a5a;
+  --animal-error-color-hover: #e87878;
+  --animal-error-color-active: #c94444;
+  --animal-error-color-bg: #fde8e8;
+
+  /* ---------- Animal Island Warm Earth Typography ---------- */
+  --animal-text-color: #794f27;
+  --animal-text-color-body: #725d42;
+  --animal-text-color-muted-aa: #6e5a42;
+  --animal-text-color-muted: #8a7b66;
+  --animal-text-color-secondary: #9f927d;
+  --animal-text-color-disabled: #c4b89e;
+
+  /* ---------- Animal Island Parchment Surfaces & Borders ---------- */
+  --animal-bg-color: #f8f8f0;
+  --animal-bg-color-content: #f7f3df;
+  --animal-bg-color-secondary: #f0e8d8;
+  --animal-bg-color-input: #fffdf7;
+  --animal-bg-color-disabled: #ece8dc;
+  --animal-mask-bg: rgba(61, 52, 40, 0.38);
+
+  --animal-border-color: #dcd8d1;
+  --animal-border-color-hover: #a89878;
+  --animal-border-color-light: #e8e2d6;
+  --animal-border-color-strong: #c4b89e;
+
+  /* ---------- Animal Island Focus & Tactile Depth ---------- */
+  --animal-focus-yellow: #ffcc00;
+  --animal-focus-yellow-dark: #e0b800;
+  --animal-shadow-btn: #bdaea0;
+  --animal-shadow-input: #d4c9b4;
+  --animal-shadow-switch-on: #5a9e1e;
+
+  --animal-shadow-sm: 0 2px 4px 0 rgba(61, 52, 40, 0.06);
+  --animal-shadow-base: 0 3px 10px 0 rgba(61, 52, 40, 0.1);
+  --animal-shadow-lg: 0 8px 24px 0 rgba(61, 52, 40, 0.14);
+  --animal-shadow-modal: 0 18px 50px -12px rgba(61, 52, 40, 0.24);
+
+  /* ---------- Animal Island Typography ---------- */
+  --animal-font-family:
+    "Nunito", "Noto Sans SC", -apple-system, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --animal-font-size-sm: 12px;
+  --animal-font-size-base: 14px;
+  --animal-font-size-lg: 16px;
+  --animal-line-height-base: 1.5715;
+
+  /* ---------- Animal Island Spacing, Radius, Size & Motion ---------- */
+  --animal-spacing-xs: 4px;
+  --animal-spacing-sm: 8px;
+  --animal-spacing-md: 12px;
+  --animal-spacing-lg: 16px;
+  --animal-spacing-xl: 24px;
+
+  --animal-border-radius-sm: 12px;
+  --animal-border-radius-base: 18px;
+  --animal-border-radius-card: 20px;
+  --animal-border-radius-lg: 24px;
+  --animal-border-radius-pill: 50px;
+  --animal-border-width: 2px;
+
+  --animal-height-sm: 32px;
+  --animal-height-base: 40px;
+  --animal-height-lg: 48px;
+
+  --animal-motion-duration-fast: 0.15s;
+  --animal-motion-duration-base: 0.25s;
+  --animal-motion-duration-slow: 0.35s;
+  --animal-motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Animal Island 13-Color App-Tile Palette ---------- */
+  --animal-cream: #f7f3df;
+  --animal-pink: #f8a6b2;
+  --animal-purple: #b77dee;
+  --animal-blue: #889df0;
+  --animal-yellow: #f7cd67;
+  --animal-orange: #e59266;
+  --animal-teal: #82d5bb;
+  --animal-green: #8ac68a;
+  --animal-red: #fc736d;
+  --animal-lime: #d1da49;
+  --animal-yg: #ecdf52;
+  --animal-brown: #9a835a;
+  --animal-peach: #e18c6f;
+
+  /* ---------- Wallpaper Hooks ---------- */
+  --ui-wall: none;
+  --ui-wall-veil: linear-gradient(transparent, transparent);
+
+  /* ---------- Godpower Semantic Aliases Mapped to Animal Island ---------- */
+  --ui-bg: #f8f8f0;
+  --ui-panel: #fffdf7;
+  --ui-surface: var(--animal-bg-color-content);
+  --ui-soft: var(--animal-primary-color-bg);
+  --ui-soft-2: var(--animal-bg-color-content);
+  --ui-primary: #19c8b9;
+  --ui-primary-hover: var(--animal-primary-color-hover);
+  --ui-primary-active: var(--animal-primary-color-active);
+  --ui-secondary: var(--animal-primary-color-active);
+  --ui-accent: var(--animal-peach);
+  --ui-accent-hover: var(--animal-orange);
+  --ui-text: #794f27;
+  --ui-text-body: var(--animal-text-color-body);
+  --ui-muted: var(--animal-text-color-muted-aa);
+  --ui-muted-text: var(--animal-text-color-muted-aa);
+  --ui-border: #dcd8d1;
+  --ui-border-strong: var(--animal-border-color-strong);
+  --ui-focus: var(--animal-focus-yellow);
+  --ui-success: var(--animal-success-color);
+  --ui-warning: var(--animal-warning-color);
+  --ui-warning-text: var(--animal-text-color);
+  --ui-danger: var(--animal-error-color);
+  --ui-disabled-bg: var(--animal-bg-color-disabled);
+  --ui-disabled-text: var(--animal-text-color-secondary);
+  --ui-shadow: var(--animal-shadow-sm);
+
+  /* ---------- Dock & Honor Action Tokens ---------- */
+  --end-round-bg: #c9583c;
+  --end-round-hover: #da684c;
+  --end-round-active: #a34028;
+  --honor-gold-light: #ffe49a;
+  --honor-gold: #f7cd67;
+  --honor-gold-hover: #f5c31c;
+  --honor-border: #d4a030;
+  --honor-ink: #794f27;
+  --honor-glow: rgba(245, 195, 28, 0.32);
+
+  /* ---------- Shared Surface & Window Tokens ---------- */
+  --surface-ink: var(--animal-text-color);
+  --surface-muted: var(--animal-text-color-muted-aa);
+  --surface-line: var(--animal-border-color-light);
+  --surface-soft: var(--animal-bg-color-content);
+  --surface-hero:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--animal-primary-color) 18%, transparent) 1.4px,
+        transparent 1.4px
+      )
+      0 0 / 28px 28px,
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--animal-primary-color) 12%, transparent) 1px,
+        transparent 1px
+      )
+      7px 7px / 14px 14px,
+    color-mix(in srgb, var(--animal-primary-color) 11%, #fffdf7);
+  --window-radius: 22px;
+  --window-shadow: var(--animal-shadow-modal);
+  --window-overlay: var(--animal-mask-bg);
+  --window-side-bg: var(--animal-bg-color-secondary);
+
+  /* ---------- Layout, Scale & Motion Aliases ---------- */
+  --page-max-width: 1680px;
+  --page-pad-top: 20px;
+  --page-pad-x: 28px;
+  --page-pad-bottom: 32px;
+  --page-gap: 18px;
+  --grid-gap: 14px;
+
+  --space-1: var(--animal-spacing-xs);
+  --space-2: var(--animal-spacing-sm);
+  --space-3: var(--animal-spacing-md);
+  --space-4: var(--animal-spacing-lg);
+  --space-5: var(--animal-spacing-xl);
+  --space-6: 32px;
+
+  --radius-xs: var(--animal-border-radius-sm);
+  --radius-sm: var(--animal-border-radius-sm);
+  --radius-md: var(--animal-border-radius-base);
+  --radius-lg: var(--animal-border-radius-card);
+  --radius-pill: var(--animal-border-radius-pill);
+
+  --shadow-xs: var(--animal-shadow-sm);
+  --shadow-card: none;
+  --shadow-float: var(--animal-shadow-modal);
+
+  --font-xs: var(--animal-font-size-sm);
+  --font-sm: 13px;
+  --font-base: var(--animal-font-size-base);
+  --font-md: var(--animal-font-size-lg);
+  --font-lg: 22px;
+  --font-xl: 32px;
+
+  --weight-body: 500;
+  --weight-label: 600;
+  --weight-heading: 800;
+
+  --nav-height: 59px;
+  --dock-height: 67px;
+  --modal-sm: 480px;
+  --modal-md: 680px;
+  --modal-lg: 1120px;
+
+  --motion-fast: var(--animal-motion-duration-fast);
+  --motion-normal: var(--animal-motion-duration-base);
+  --motion-ease: var(--animal-motion-ease);
+  --ease-out: var(--animal-motion-ease);
+  --ease-in-out: var(--animal-motion-ease);
+  --ease-drawer: var(--animal-motion-ease);
+  --dur-press: 150ms;
+  --dur-fast: 150ms;
+  --dur-normal: 250ms;
+  --dur-modal: 300ms;
+
+  /* ---------- Semantic Tone Pills ---------- */
+  --tone-positive: var(--animal-success-color-active);
+  --tone-positive-soft: var(--animal-success-color-bg);
+  --tone-warning: #9a6d06;
+  --tone-warning-soft: var(--animal-warning-color-bg);
+  --tone-danger: var(--animal-error-color-active);
+  --tone-danger-soft: var(--animal-error-color-bg);
+  --tone-info: var(--animal-primary-color-active);
+  --tone-info-soft: var(--animal-primary-color-bg);
+
+  /* ---------- Legacy Short Aliases Mapped to Animal Island ---------- */
+  --c-primary: var(--animal-primary-color);
+  --c-primary-dark: var(--animal-primary-color-active);
+  --c-success: var(--animal-success-color);
+  --c-warning: var(--animal-warning-color);
+  --c-danger: var(--animal-error-color);
+  --c-border: var(--animal-border-color-light);
+  --c-surface: var(--animal-bg-color-input);
+  --c-muted-surface: var(--animal-bg-color-content);
+  --c-text: var(--animal-text-color);
 }
+
+/* ---------- Marx Theme Preset (Warm Parchment & Island Crimson) ---------- */
+html[data-theme="marx"],
+body.theme-marx {
+  --animal-bg-color: #faf4e4;
+  --animal-bg-color-content: #f6edd8;
+  --animal-bg-color-secondary: #efe2c6;
+  --animal-bg-color-input: #fffcf4;
+  --animal-bg-color-disabled: #ece2cc;
+  --animal-mask-bg: rgba(74, 30, 26, 0.38);
+
+  --animal-primary-color: #c93b42;
+  --animal-primary-color-hover: #dc535a;
+  --animal-primary-color-active: #9e252c;
+  --animal-primary-color-bg: #fdecec;
+
+  --animal-text-color: #6b3428;
+  --animal-text-color-body: #724336;
+  --animal-text-color-muted-aa: #785245;
+  --animal-text-color-muted: #8c6457;
+  --animal-text-color-secondary: #a17d6e;
+
+  --animal-border-color: #dfd0be;
+  --animal-border-color-light: #e8dac9;
+  --animal-border-color-strong: #c9b09c;
+  --animal-border-color-hover: #a98672;
+
+  --ui-bg: #faf4e4;
+  --ui-panel: #fffdf7;
+  --ui-primary: #c93b42;
+  --ui-text: #6b3428;
+  --ui-border: #e5d2c5;
+
+  --end-round-bg: #a32830;
+  --end-round-hover: #bd3740;
+  --end-round-active: #7d1b22;
+  --surface-hero:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--animal-primary-color) 18%, transparent) 1.4px,
+        transparent 1.4px
+      )
+      0 0 / 28px 28px,
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--animal-primary-color) 12%, transparent) 1px,
+        transparent 1px
+      )
+      7px 7px / 14px 14px,
+    color-mix(in srgb, var(--animal-primary-color) 11%, #fffdf7);
+  --tone-info: #9e252c;
+  --tone-info-soft: #fdecec;
+}
+
 html[data-theme="marx"] {
-  background-color: #faf6f1 !important;
+  background-color: var(--animal-bg-color);
 }
-/* Selection cards reuse the settings spacing and typography scale. */
+
+/* ---------- Theme Switcher Cards ---------- */
 .gp-theme-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
+
 .gp-theme-card {
   display: flex;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4);
-  border: 2px solid var(--ui-border);
-  border-radius: var(--radius-md);
-  background: var(--ui-panel);
-  color: var(--ui-text);
+  border: 2px solid var(--animal-border-color-light);
+  border-radius: var(--animal-border-radius-card);
+  background: var(--animal-bg-color-input);
+  color: var(--animal-text-color);
+  font-family: var(--animal-font-family);
   text-align: left;
   cursor: pointer;
+  box-shadow: none;
   transition:
-    border-color var(--motion-fast),
-    background var(--motion-fast),
-    transform var(--motion-fast) var(--motion-ease);
+    border-color var(--animal-motion-duration-base) var(--animal-motion-ease),
+    background-color var(--animal-motion-duration-base)
+      var(--animal-motion-ease),
+    transform var(--animal-motion-duration-base) var(--animal-motion-ease);
 }
+
+.gp-theme-card:hover {
+  border-color: var(--animal-primary-color);
+  transform: translateY(-2px);
+}
+
 .gp-theme-card[aria-pressed="true"] {
-  border-color: var(--ui-primary);
-  background: var(--ui-soft);
+  border-color: var(--animal-primary-color);
+  background: var(--animal-primary-color-bg);
 }
+
 .gp-theme-card:focus-visible {
-  outline: 3px solid var(--ui-primary);
-  outline-offset: 3px;
+  outline: 2px solid var(--animal-primary-color);
+  outline-offset: 2px;
 }
+
 .gp-theme-card:active {
-  transform: scale(0.97);
+  transform: translateY(0);
 }
+
 .gp-theme-card strong,
 .gp-theme-card small {
   display: block;
 }
-.gp-theme-card small {
-  margin-top: var(--space-2);
-  color: var(--ui-muted);
+
+.gp-theme-card strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--animal-text-color);
 }
+
+.gp-theme-card small {
+  margin-top: var(--space-1);
+  color: var(--animal-text-color-muted-aa);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .gp-theme-swatch {
   width: 48px;
   height: 48px;
   flex: none;
-  border-radius: var(--radius-sm);
+  border-radius: 16px;
   display: grid;
   place-items: center;
-  background: #0f766e;
-  color: #fff;
+  background: #19c8b9;
+  color: #fffdf7;
+  border: 2px solid rgba(255, 253, 247, 0.7);
 }
+
 .gp-theme-swatch.marx {
-  background: #a91e2c;
-  color: #ffe0a0;
+  background: #c93b42;
+  color: #ffe49a;
 }
+
 .gp-theme-swatch svg {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
 }
+
+/* ---------- Ceremonial Theme Transition Overlay ---------- */
 .gp-theme-transition {
   position: fixed;
   inset: 0;
   z-index: 2147483000;
   display: grid;
   place-items: center;
-  background: #761c29;
-  color: #ffe2aa;
+  background: #9e252c;
+  color: #ffe49a;
   overflow: hidden;
   isolation: isolate;
 }
+
 .gp-theme-transition::before {
   content: "";
   position: absolute;
   width: 90vmax;
   height: 90vmax;
-  border: 1px solid #ffd89640;
+  border: 2px solid rgba(255, 228, 154, 0.28);
   border-radius: 50%;
   box-shadow:
-    0 0 0 8vmax #ffd89608,
-    0 0 0 16vmax #ffd89606;
+    0 0 0 8vmax rgba(255, 228, 154, 0.05),
+    0 0 0 16vmax rgba(255, 228, 154, 0.03);
   pointer-events: none;
 }
+
 .gp-theme-transition[data-target="classic"] {
-  background: #084c4c;
-  color: #defff2;
+  background: #11a89b;
+  color: #fffdf7;
 }
+
 .gp-theme-transition-content {
   position: relative;
   text-align: center;
 }
+
 .gp-theme-transition-content svg {
   width: 120px;
   height: 120px;
 }
+
 .gp-theme-transition-content h2 {
   font-size: var(--font-xl);
-  letter-spacing: 0.12em;
+  font-weight: 900;
+  letter-spacing: 0.1em;
   margin: var(--space-5) 0 var(--space-3);
   color: inherit;
 }
+
 .gp-theme-transition-content p {
-  letter-spacing: 0.2em;
+  letter-spacing: 0.18em;
   font-size: var(--font-sm);
+  font-weight: 600;
   color: inherit;
 }
+
 .gp-theme-transition .ui-cinematic-skip {
   position: absolute;
   right: 32px;
   bottom: 32px;
   color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-sm);
-  padding: 12px 20px;
+  background: rgba(255, 253, 247, 0.12);
+  border: 2px solid currentColor;
+  border-radius: var(--animal-border-radius-pill);
+  padding: 10px 22px;
+  font-weight: 700;
   cursor: pointer;
-}
-@media (prefers-reduced-motion: reduce) {
-  .gp-theme-card {
-    transition: none;
-  }
 }
 
 .gp-theme-ribbon {
@@ -306,9 +462,15 @@ html[data-theme="marx"] {
   background: linear-gradient(
     120deg,
     transparent 25%,
-    #ffe0a016 40%,
-    #ffe0a028 50%,
+    rgba(255, 228, 154, 0.12) 40%,
+    rgba(255, 228, 154, 0.22) 50%,
     transparent 65%
   );
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-theme-card {
+    transition: none;
+  }
 }

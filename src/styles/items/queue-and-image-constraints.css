@@ -1,25 +1,27 @@
+/* Primary and secondary item queue UI, compact card slots, and built-in item icon constraints. */
+
 .queue-help {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   margin-bottom: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(14, 116, 144, 0.25);
-  background: linear-gradient(
-    180deg,
-    rgba(240, 249, 255, 0.96),
-    rgba(224, 242, 254, 0.82)
-  );
-  color: #164e63;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid #c4e8e1;
+  background: linear-gradient(180deg, #fffdf7, #e6f9f6);
+  color: var(--animal-text-color, #794f27);
   font-size: 12px;
+  font-weight: 500;
 }
 .queue-help b {
   white-space: nowrap;
   font-size: 13px;
+  font-weight: 800;
+  color: var(--animal-text-color, #794f27);
 }
 .queue-help span {
   line-height: 1.55;
+  color: var(--animal-text-color-body, #725d42);
 }
 
 .queue-inventory-grid {
@@ -27,61 +29,68 @@
 }
 .queue-item-card {
   overflow: hidden;
+  border-radius: 20px;
+  box-shadow: none;
   transition:
-    opacity 0.2s ease,
-    filter 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    opacity var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    filter var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    transform var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 .queue-role-badge {
   position: absolute;
-  left: 8px;
-  top: 7px;
+  left: 10px;
+  top: 9px;
   z-index: 2;
-  padding: 3px 7px;
-  border-radius: 999px;
+  padding: 3px 9px;
+  border-radius: 50px;
   font-size: 10px;
+  font-weight: 800;
   letter-spacing: 0.02em;
 }
 .queue-main-card {
-  border: 2px solid #0ea5e9 !important;
-  box-shadow:
-    0 0 0 2px rgba(14, 165, 233, 0.12),
-    0 7px 20px rgba(14, 165, 233, 0.15) !important;
+  border: 2px solid var(--animal-primary-color, #19c8b9);
+  background: var(--ui-panel, #fffdf7);
+  box-shadow: none;
 }
 .queue-main-card .queue-role-badge {
-  background: #e0f2fe;
-  border: 1px solid #7dd3fc;
+  color: var(--animal-primary-color-active, #11a89b);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  border: 1.5px solid #82d5bb;
 }
 .queue-secondary-card {
-  filter: saturate(0.72);
-  border: 1px dashed #94a3b8 !important;
-  background: rgba(241, 245, 249, 0.74) !important;
+  filter: saturate(0.78);
+  border: 1.5px dashed var(--animal-border-color, #c4b89e);
+  background: var(--animal-bg-color-secondary, #f0e8d8);
+  box-shadow: none;
 }
 .queue-secondary-card .queue-role-badge {
-  color: #475569;
-  background: #e2e8f0;
-  border: 1px solid #cbd5e1;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
 }
 .queue-secondary-lock {
-  cursor: not-allowed !important;
-  color: #64748b !important;
-  background: #e2e8f0 !important;
-  border-color: #cbd5e1 !important;
-  opacity: 1 !important;
+  cursor: not-allowed;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  background: var(--animal-bg-color-disabled, #f0ece2);
+  border-color: var(--animal-border-color, #c4b89e);
+  opacity: 1;
 }
 .queue-persistent-active {
-  box-shadow:
-    0 0 0 3px rgba(245, 158, 11, 0.24),
-    0 0 20px rgba(245, 158, 11, 0.3) !important;
+  border-color: var(--animal-warning-color, #f5c31c);
+  box-shadow: 0 0 0 3px rgba(245, 195, 28, 0.24);
 }
 .queue-negative-note {
   margin-top: 12px;
-  color: #dc2626;
+  color: var(--animal-error-color, #e05a5a);
   font-weight: 800;
 }
 
-/* 比赛卡片中的紧凑队列槽 */
+/* Compact battle card queue slots */
 .item-slot.queue-main-slot,
 .item-slot.queue-secondary-slot {
   position: relative;
@@ -94,60 +103,62 @@
   z-index: 4;
   min-width: 16px;
   height: 14px;
-  padding: 0 3px;
-  border-radius: 6px;
+  padding: 0 4px;
+  border-radius: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 8px;
-  font-weight: 950;
+  font-weight: 900;
   line-height: 1;
   pointer-events: none;
 }
 .item-slot.queue-main-slot {
-  border: 2px solid #0ea5e9 !important;
-  box-shadow:
-    0 0 0 2px rgba(14, 165, 233, 0.14),
-    0 0 10px rgba(14, 165, 233, 0.26) !important;
-  opacity: 1 !important;
+  border: 2px solid var(--animal-primary-color, #19c8b9);
+  background: #fffdf7;
+  box-shadow: 0 0 0 2px rgba(25, 200, 185, 0.16);
+  opacity: 1;
 }
 .item-slot.queue-main-slot .queue-slot-role {
-  color: #fff;
-  background: #0284c7;
+  color: #fff9e3;
+  background: var(--animal-primary-color-active, #11a89b);
 }
 .item-slot.queue-secondary-slot {
-  opacity: 0.56;
-  filter: saturate(0.6);
-  border-style: dashed !important;
+  opacity: 0.68;
+  filter: saturate(0.72);
+  border-style: dashed;
+  border-color: var(--animal-border-color, #c4b89e);
+  background: var(--animal-bg-color-content, #f7f3df);
 }
 .item-slot.queue-secondary-slot .queue-slot-role {
-  color: #475569;
-  background: #e2e8f0;
-  border: 1px solid #cbd5e1;
+  color: var(--animal-text-color-body, #725d42);
+  background: var(--animal-bg-color-secondary, #f0e8d8);
+  border: 1px solid var(--animal-border-color, #c4b89e);
 }
 .item-slot.queue-persistent-active {
-  opacity: 1 !important;
-  filter: none !important;
+  opacity: 1;
+  filter: none;
 }
 .queue-empty-plus {
   opacity: 0.55;
+  color: var(--animal-text-color-secondary, #8a7b66);
 }
 
 .item-slot.queue-promoted {
-  animation: queuePromote 1.05s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation: queuePromote 1.05s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 @keyframes queuePromote {
   0% {
     transform: translateX(18px) scale(0.84);
     opacity: 0.45;
-    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0);
+    box-shadow: 0 0 0 2px rgba(25, 200, 185, 0);
   }
   38% {
     transform: translateX(0) scale(1.14);
     opacity: 1;
     box-shadow:
-      0 0 0 4px rgba(14, 165, 233, 0.4),
-      0 0 20px rgba(14, 165, 233, 0.55);
+      0 0 0 4px rgba(25, 200, 185, 0.36),
+      0 0 18px rgba(25, 200, 185, 0.48);
   }
   100% {
     transform: translateX(0) scale(1);
@@ -155,7 +166,7 @@
   }
 }
 
-/* V2.12.1 内置道具 PNG */
+/* Built-in and custom item icon image containment */
 .item-slot img,
 .item-big-icon img,
 .r-icon img,
@@ -168,7 +179,6 @@
   object-fit: contain;
   vertical-align: middle;
 }
-
 .r-icon img,
 .hand-item-capsule img {
   width: 64px;

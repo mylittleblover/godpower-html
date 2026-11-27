@@ -1,88 +1,232 @@
+/* Animal Island UI: Editable 12-column home dashboard grid and layout controls. */
 #view-welcome #homeDashboardGrid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-auto-rows: 48px;
   gap: 14px;
   align-items: stretch;
-  margin-block: 16px 28px;
+  margin-block: 14px 28px;
   isolation: isolate;
 }
+
 #view-welcome .home-dashboard-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px 16px;
   flex-wrap: wrap;
-  min-height: 42px;
-  margin: 8px 0 10px;
-  padding: 5px 0;
+  min-height: 48px;
+  margin: 16px 0 12px;
+  padding: 10px 18px;
+  border-radius: 26px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 2px solid var(--animal-border-color-light, #e8dcc8);
+  transition:
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-radius var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
+
+.home-layout-editing #view-welcome .home-dashboard-toolbar {
+  border-radius: 20px;
+  border-color: var(--animal-primary-color, #19c8b9);
+}
+
 #view-welcome .home-dashboard-toolbar-copy {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   min-width: 0;
 }
+
 #view-welcome .home-dashboard-toolbar-copy strong {
-  color: var(--ui-text);
-  font-size: 13px;
+  color: var(--animal-text-color, #794f27);
+  font-size: 14px;
+  font-weight: 800;
 }
+
 #view-welcome .home-dashboard-toolbar-copy span,
 #view-welcome .home-dashboard-status {
-  color: var(--ui-muted);
-  font-size: 11px;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  font-size: 12px;
+  font-weight: 600;
 }
+
 #view-welcome .home-dashboard-toolbar-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
+
+#view-welcome .home-dashboard-toolbar-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 50px;
+  border: 2px solid var(--animal-border-color, #c4b89e);
+  background: var(--animal-surface-elevated, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+#view-welcome .home-dashboard-toolbar-actions button[hidden] {
+  display: none;
+}
+
+#view-welcome .home-dashboard-toolbar-actions button:hover:not(:disabled) {
+  border-color: var(--animal-primary-color, #19c8b9);
+  transform: translateY(-1px);
+  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+}
+
+#view-welcome .home-dashboard-toolbar-actions button:active:not(:disabled) {
+  border-color: var(--animal-primary-color-active, #11a89b);
+  transform: translateY(0);
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+}
+
+#view-welcome .home-dashboard-toolbar-actions [data-home-action="save"] {
+  border-color: var(--animal-primary-color, #19c8b9);
+  background: var(--animal-primary-color, #19c8b9);
+  color: #fffdf7;
+  box-shadow: 0 4px 0 0 var(--animal-primary-color-active, #11a89b);
+}
+
+#view-welcome
+  .home-dashboard-toolbar-actions
+  [data-home-action="save"]:hover:not(:disabled) {
+  border-color: var(--animal-primary-color-hover, #3dd4c6);
+  background: var(--animal-primary-color-hover, #3dd4c6);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 var(--animal-primary-color-active, #11a89b);
+}
+
+#view-welcome
+  .home-dashboard-toolbar-actions
+  [data-home-action="save"]:active:not(:disabled) {
+  border-color: var(--animal-primary-color-active, #11a89b);
+  background: var(--animal-primary-color-active, #11a89b);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 var(--animal-primary-color-active, #11a89b);
+}
+
 #view-welcome .home-dashboard-status {
   flex-basis: 100%;
-  margin: 0;
+  margin: 2px 0 0;
+  line-height: 1.5;
 }
+
+#view-welcome .home-dashboard-status[hidden] {
+  display: none;
+}
+
 #view-welcome .home-dashboard-status[data-kind="error"] {
-  color: var(--ui-danger, #ba3b43);
+  color: var(--animal-error-color-active, #c94444);
+  font-weight: 700;
 }
+
+#view-welcome .home-dashboard-status[data-kind="success"] {
+  color: var(--animal-success-color-active, #5a9e1e);
+  font-weight: 700;
+}
+
+/* ---------- Add Card Popover Panel (warm #ffeea0 20px card) ---------- */
 #view-welcome .home-dashboard-add-panel {
+  flex-basis: 100%;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px;
-  margin-bottom: 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: 14px;
-  background: var(--ui-panel);
+  padding: 14px 16px;
+  margin-top: 4px;
+  border: 2px solid var(--animal-warning-color, #f5c31c);
+  border-radius: 20px;
+  background: #ffeea0;
+  box-shadow: none;
 }
+
 #view-welcome .home-dashboard-add-panel[hidden] {
   display: none;
 }
-#view-welcome .home-dashboard-add-panel strong,
+
+#view-welcome .home-dashboard-add-panel strong {
+  color: var(--animal-text-color, #794f27);
+  font-size: 13px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+
 #view-welcome .home-dashboard-add-panel span {
-  color: var(--ui-muted);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
   font-size: 12px;
+  font-weight: 600;
 }
+
 #view-welcome .home-dashboard-add-panel button {
-  border: 1px solid var(--ui-border);
-  border-radius: 9px;
-  padding: 7px 10px;
-  background: var(--ui-soft);
-  color: var(--ui-text);
-  font: inherit;
+  border: 2px solid var(--animal-border-color, #c4b89e);
+  border-radius: 50px;
+  padding: 6px 14px;
+  background: var(--animal-surface-elevated, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
+
+#view-welcome .home-dashboard-add-panel button:hover {
+  border-color: var(--animal-primary-color, #19c8b9);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  transform: translateY(-1px);
+  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+}
+
 #view-welcome .home-dashboard-add-panel button:focus-visible,
 #view-welcome .home-dashboard-toolbar button:focus-visible,
 #view-welcome .home-card-editor-controls button:focus-visible {
-  outline: 3px solid var(--ui-primary);
+  outline: 2px solid var(--animal-primary-color, #19c8b9);
   outline-offset: 2px;
 }
+
+/* ---------- Card Edit Mode Outlines & Drag/Resize Handles ---------- */
 #view-welcome #homeDashboardGrid [data-home-card-type] {
   position: relative;
 }
+
+#view-welcome #homeDashboardGrid [data-home-card-type][hidden] {
+  display: none;
+}
+
 .home-card-editor-controls {
   display: none;
   position: absolute;
@@ -90,45 +234,80 @@
   z-index: 12;
   pointer-events: none;
 }
+
 .home-card-editor-controls button {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--ui-border-strong);
-  border-radius: 9px;
-  background: var(--ui-panel);
-  color: var(--ui-text);
-  font: 700 15px/1 sans-serif;
-  box-shadow: 0 2px 8px #173e371c;
+  border: 2px solid var(--animal-border-color, #c4b89e);
+  border-radius: 12px;
+  background: var(--animal-surface-elevated, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  font-family: var(--animal-font-family, "Nunito", "Noto Sans SC", sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
   pointer-events: auto;
   cursor: pointer;
+  transition:
+    transform var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    background-color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    color var(--animal-motion-duration-fast, 0.15s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
+
+.home-card-editor-controls button:hover {
+  border-color: var(--animal-primary-color, #19c8b9);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  transform: translateY(-1px);
+}
+
+.home-card-editor-controls [data-home-card-action="remove"]:hover {
+  border-color: var(--animal-error-color, #e05a5a);
+  background: #ffe8e8;
+  color: var(--animal-error-color-active, #c94444);
+}
+
 .home-card-editor-controls .home-card-drag-handle {
-  top: 6px;
-  right: 104px;
+  top: 8px;
+  right: 84px;
   cursor: grab;
   touch-action: none;
 }
+
+.home-card-editor-controls .home-card-drag-handle:active {
+  cursor: grabbing;
+}
+
 .home-card-editor-controls [data-home-card-action="hide"] {
-  top: 6px;
-  right: 70px;
+  top: 8px;
+  right: 46px;
 }
+
 .home-card-editor-controls [data-home-card-action="remove"] {
-  top: 6px;
-  right: 36px;
+  top: 8px;
+  right: 8px;
 }
+
 .home-card-editor-controls .home-card-resize-handle {
-  right: 6px;
-  bottom: 6px;
+  right: 8px;
+  bottom: 8px;
   cursor: nwse-resize;
   touch-action: none;
 }
+
 .home-layout-editing #view-welcome #homeDashboardGrid [data-home-card-type] {
-  outline: 2px dashed color-mix(in srgb, var(--ui-primary) 52%, transparent);
-  outline-offset: 2px;
+  outline: 2px dashed var(--animal-primary-color, #19c8b9);
+  outline-offset: 3px;
 }
+
 .home-layout-editing
   #view-welcome
   #homeDashboardGrid
@@ -136,83 +315,118 @@
   > *:not(.home-card-editor-controls) {
   pointer-events: none;
 }
+
 .home-layout-editing
   #view-welcome
   #homeDashboardGrid
   .home-card-editor-controls {
   display: block;
 }
+
+/* ---------- Grid Membership & Card Normalization ---------- */
 #view-welcome #homeDashboardGrid > .gp-kpis,
 #view-welcome #homeDashboardGrid > .gp-main-grid,
 #view-welcome #homeDashboardGrid > .gp-daily-grid {
   display: contents;
 }
+
 #view-welcome #homeDashboardGrid > .gp-section-heading,
 #view-welcome #homeDashboardGrid > .gp-bottom-heading {
   display: none;
 }
+
 #view-welcome #homeDashboardGrid > .gp-group-section {
   min-width: 0;
   min-height: 0;
+  height: 100%;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
+
 #view-welcome #homeDashboardGrid > .gp-kpis > .gp-kpi,
 #view-welcome #homeDashboardGrid .gp-panel,
+#view-welcome #homeDashboardGrid > article[data-home-card-type],
 #view-welcome #homeDashboardGrid > .gp-daily-grid > article {
   min-width: 0;
   min-height: 0;
   height: 100%;
 }
+
+#view-welcome #homeDashboardGrid > article[data-home-card-type],
 #view-welcome #homeDashboardGrid > .gp-daily-grid > [data-home-card-type] {
-  grid-column: span 6;
-  grid-row: span 6;
-  border-radius: 17px;
-  box-shadow: 0 5px 24px var(--theme-tone-133f3608, #133f3608);
+  border-radius: 20px;
+  box-shadow: none;
 }
+
 #view-welcome #homeDashboardGrid > .gp-kpis > .gp-kpi {
-  padding: 14px 16px;
+  padding: 14px 18px;
 }
+
 #view-welcome #homeDashboardGrid .gp-panel {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
+
 #view-welcome #homeDashboardGrid .gp-rank-list,
 #view-welcome #homeDashboardGrid .gp-feed-list {
   flex: 1 1 auto;
   min-height: 0;
 }
+
 #view-welcome #homeDashboardGrid > [data-home-card-type] {
   animation-delay: var(--home-enter-delay, 0ms);
 }
-body.gp-intro-reveal #view-welcome #homeDashboardGrid [data-home-card-type],
+
 body.gp-intro-reveal #view-welcome #homeDashboardGrid [data-home-card-type] {
-  animation: gp-content-reveal 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: var(--home-enter-delay, 0ms);
+  animation: gp-content-reveal var(--animal-motion-duration-slow, 0.35s)
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+  animation-delay: min(var(--home-enter-delay, 0ms), 140ms);
 }
-@media (max-width: 1100px) {
-  #view-welcome #homeDashboardGrid {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-  }
-  #view-welcome #homeDashboardGrid > [data-home-card-type] {
-    grid-column: span 4 !important;
-  }
-  #view-welcome #homeDashboardGrid > .gp-daily-grid > [data-home-card-type] {
-    grid-column: span 4;
-  }
-  #view-welcome #homeDashboardGrid > .gp-group-section {
-    grid-column: 1 / -1 !important;
-  }
+
+body[data-welcome-motion="off"].gp-intro-reveal
+  #view-welcome
+  #homeDashboardGrid
+  [data-home-card-type] {
+  animation: none;
 }
-@media (max-width: 720px) {
+
+/* ---------- Responsive (flex wrap cleanly supersedes inline grid placement) ---------- */
+@media (max-width: 900px) {
   #view-welcome #homeDashboardGrid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
   }
-  #view-welcome #homeDashboardGrid > [data-home-card-type],
-  #view-welcome #homeDashboardGrid > .gp-daily-grid > [data-home-card-type],
+
+  #view-welcome #homeDashboardGrid [data-home-card-type] {
+    flex: 1 1 100%;
+    height: auto;
+    min-height: 0;
+  }
+
   #view-welcome #homeDashboardGrid > .gp-kpis > .gp-kpi {
-    grid-column: 1 / -1 !important;
-    grid-row: auto !important;
-    min-height: 112px;
+    flex: 1 1 calc(50% - 7px);
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  #view-welcome #homeDashboardGrid > .gp-kpis > .gp-kpi {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.gp-intro-reveal #view-welcome #homeDashboardGrid [data-home-card-type],
+  #view-welcome .home-dashboard-toolbar,
+  #view-welcome .home-dashboard-toolbar-actions button,
+  #view-welcome .home-dashboard-add-panel button,
+  .home-card-editor-controls button {
+    transition: none;
+    animation: none;
   }
 }

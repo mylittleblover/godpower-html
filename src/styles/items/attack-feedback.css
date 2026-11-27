@@ -1,7 +1,9 @@
+/* Battle group card attack-hit visual feedback and keyframes. */
+
 .group-row-card[class*="hit-"] {
   position: relative;
   isolation: isolate;
-  overflow: hidden !important;
+  overflow: hidden;
 }
 .group-row-card[class*="hit-"]::after {
   content: "";
@@ -20,19 +22,26 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.24);
-  color: #172033;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: rgba(255, 253, 247, 0.96);
+  border: 2px solid #e2d6bd;
+  box-shadow: var(--animal-shadow-lg, 0 8px 24px 0 rgba(61, 52, 40, 0.16));
+  color: var(--animal-text-color, #794f27);
   font-size: 12px;
+  font-weight: 800;
   white-space: nowrap;
   animation: attackHitBadge 1.7s ease-out both;
 }
 .attack-hit-badge span {
   font-size: 21px;
   line-height: 1;
+}
+.attack-hit-badge span img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
 }
 @keyframes attackHitBadge {
   0% {
@@ -52,7 +61,7 @@
   }
 }
 
-/* 绿龟壳：绿色横向冲撞 */
+/* Green Shell: horizontal green knockback */
 .group-row-card.hit-green-shell {
   animation: hitGreenShell 1.55s ease-out both;
 }
@@ -93,7 +102,7 @@
   }
 }
 
-/* 红龟壳：红色锁定脉冲 */
+/* Red Shell: red lock-on pulse */
 .group-row-card.hit-red-shell {
   animation: hitRedShell 1.6s ease-out both;
 }
@@ -134,7 +143,7 @@
   }
 }
 
-/* 刺龟壳：蓝色重击爆闪 */
+/* Spiny Shell: heavy blue blast */
 .group-row-card.hit-spiny {
   animation: hitSpiny 1.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -178,7 +187,7 @@
   }
 }
 
-/* 香蕉：黄色打滑倾斜 */
+/* Banana: yellow slip tilt */
 .group-row-card.hit-banana {
   animation: hitBanana 1.65s ease-out both;
 }
@@ -220,7 +229,7 @@
   }
 }
 
-/* 超级喇叭：橙色向外冲击波 */
+/* Super Horn: orange shockwave */
 .group-row-card.hit-horn {
   animation: hitHorn 1.55s ease-out both;
 }
@@ -258,7 +267,7 @@
   }
 }
 
-/* 炸弹兵：橙黑爆炸 */
+/* Bob-omb: orange-cocoa blast */
 .group-row-card.hit-bomb {
   animation: hitBomb 1.6s ease-out both;
 }
@@ -267,7 +276,7 @@
     circle at 50% 50%,
     rgba(251, 146, 60, 0.72),
     rgba(234, 88, 12, 0.35) 32%,
-    rgba(15, 23, 42, 0.4) 58%,
+    rgba(74, 59, 44, 0.42) 58%,
     transparent 76%
   );
   animation: hitBombFlash 1.6s ease-out both;
@@ -300,13 +309,13 @@
   }
 }
 
-/* 锤子：灰色垂直砸击 */
+/* Hammer: vertical heavy smash */
 .group-row-card.hit-hammer {
   animation: hitHammer 1.55s ease-out both;
 }
 .group-row-card.hit-hammer::after {
-  border-top: 7px solid #64748b;
-  box-shadow: inset 0 18px 24px rgba(100, 116, 139, 0.32);
+  border-top: 7px solid #8a7b66;
+  box-shadow: inset 0 18px 24px rgba(121, 79, 39, 0.28);
   animation: hitHammerFlash 1.55s ease-out both;
 }
 @keyframes hitHammer {
@@ -334,7 +343,7 @@
   }
 }
 
-/* 火之花：橙红灼烧 */
+/* Fire Flower: warm scorch */
 .group-row-card.hit-fire {
   animation: hitFire 1.65s ease-out both;
 }
@@ -371,7 +380,7 @@
   }
 }
 
-/* 冰之花：青蓝结霜 */
+/* Ice Flower: frost chill */
 .group-row-card.hit-ice {
   animation: hitIce 1.7s ease-out both;
 }
@@ -411,7 +420,7 @@
   }
 }
 
-/* 回旋镖：蓝色左右扫过 */
+/* Boomerang: sweeping blue strike */
 .group-row-card.hit-boomerang {
   animation: hitBoomerang 1.65s ease-out both;
 }
@@ -456,7 +465,7 @@
   }
 }
 
-/* 闪电：强烈黄白劈击，明显区别于所有普通碰撞 */
+/* Lightning: high-contrast yellow-white flash */
 .group-row-card.hit-lightning {
   animation: hitLightning 1.8s steps(1, end) both;
 }
@@ -465,7 +474,7 @@
   background: linear-gradient(
     115deg,
     transparent 36%,
-    rgba(255, 255, 255, 0.88) 43%,
+    rgba(255, 253, 247, 0.9) 43%,
     rgba(250, 204, 21, 0.78) 50%,
     transparent 58%
   );
@@ -505,15 +514,13 @@
   }
 }
 
-/* 未单独设计的攻击仍有统一红色冲击兜底。 */
+/* Generic attack impact fallback */
 .group-row-card.hit-generic {
   animation: cardHitShake 1.45s ease-out both;
 }
 .group-row-card.hit-generic::after {
-  border: 4px solid var(--hitc, #ef4444);
+  border: 4px solid var(--hitc, #e05a5a);
   box-shadow: inset 0 0 32px
-    color-mix(in srgb, var(--hitc, #ef4444) 42%, transparent);
+    color-mix(in srgb, var(--hitc, #e05a5a) 42%, transparent);
   animation: cardHitFlash 1.45s ease-out both;
 }
-
-/* ===== V2.12.0：主要 / 次要道具队列 UI ===== */

@@ -24,13 +24,13 @@ const GameplayItemDialog = (() => {
   function demoCard(itemKey) {
     const card = document.createElement("div");
     card.className = "group-row-card battle-card gameplay-demo-card";
-    card.style.setProperty("--group-color", "#0f766e");
+    card.style.setProperty("--group-color", "#19c8b9");
     card.style.setProperty("--group-contrast", "#fff");
-    card.style.setProperty("--group-badge-color", "#0f766e");
+    card.style.setProperty("--group-badge-color", "#19c8b9");
     const group = {
       id: -1,
       name: "演示小组",
-      color: "#0f766e",
+      color: "#19c8b9",
       score: 100,
       displayScore: 100,
       members: [],
@@ -49,7 +49,7 @@ const GameplayItemDialog = (() => {
         sortLabel: "编号",
       },
       {
-        badge: { foreground: "#fff", background: "#0f766e" },
+        badge: { foreground: "#fff", background: "#19c8b9" },
         escapeHtml,
         itemVisual,
         itemName: (k) => ITEM_DEFS[k]?.name || "",
@@ -79,8 +79,10 @@ const GameplayItemDialog = (() => {
     dialog.id = "gameplayItemDialog";
     dialog.className = "gameplay-item-dialog";
     dialog.setAttribute("aria-labelledby", "gameplayItemTitle");
-    dialog.innerHTML =
-      '<section class="ui-function-surface gameplay-item-surface"><header><div class="item-reference-icon" data-item-dialog-icon></div><div><span class="ui-muted">道具说明</span><h3 id="gameplayItemTitle"></h3></div><button type="button" class="item-close ui-window-close" data-ui-window-close="true" data-item-dialog-close aria-label="关闭道具说明">×</button></header><section class="gameplay-item-section"><h4>实际效果</h4><p data-item-dialog-effect></p></section><section class="gameplay-item-section"><h4>使用技巧</h4><p data-item-dialog-tip></p><p class="ui-muted" data-item-dialog-funny></p></section><section class="gameplay-item-section"><div class="gameplay-demo-heading"><div><h4>卡片动画示例</h4><p class="ui-muted">示例不影响课堂积分、库存和历史。</p></div><button type="button" class="btn" data-item-preview-play>重播卡片效果</button></div><div data-item-demo-host></div></section></section>';
+    const closeIcon = window.GodpowerTheme?.icon
+      ? window.GodpowerTheme.icon("close")
+      : "×";
+    dialog.innerHTML = `<section class="ui-function-surface gameplay-item-surface"><header><div class="item-reference-icon" data-item-dialog-icon></div><div><span class="ui-muted">道具说明</span><h3 id="gameplayItemTitle"></h3></div><button type="button" class="item-close ui-window-close" data-ui-window-close="true" data-item-dialog-close aria-label="关闭道具说明">${closeIcon}</button></header><section class="gameplay-item-section"><h4>实际效果</h4><p data-item-dialog-effect></p></section><section class="gameplay-item-section"><h4>使用技巧</h4><p data-item-dialog-tip></p><p class="ui-muted" data-item-dialog-funny></p></section><section class="gameplay-item-section"><div class="gameplay-demo-heading"><div><h4>卡片动画示例</h4><p class="ui-muted">示例不影响课堂积分、库存和历史。</p></div><button type="button" class="btn" data-item-preview-play>重播卡片效果</button></div><div data-item-demo-host></div></section></section>`;
     dialog.querySelector("[data-item-dialog-close]").onclick = close;
     dialog.querySelector("[data-item-preview-play]").onclick = replay;
     dialog.addEventListener("cancel", (event) => {

@@ -3,106 +3,124 @@ window.GodpowerTheme = (() => {
   "use strict";
   const KEY = "godpower_appearance_v1";
   const names = { classic: "上帝的力量", marx: "马克思的力量" };
-  const star =
-    "M12 17.27l4.15 2.51c.76.46 1.69-.22 1.49-1.08l-1.1-4.72 3.67-3.18c.67-.58.31-1.68-.57-1.75l-4.83-.41-1.89-4.46c-.34-.81-1.5-.81-1.84 0L9.19 8.63l-4.83.41c-.88.07-1.24 1.17-.57 1.75l3.67 3.18-1.1 4.72c-.2.86.73 1.54 1.49 1.08l4.15-2.5z";
-  /* Google Material Design 3 (Material Symbols / Icons Rounded, 24x24 filled SVG geometry). */
-  const classicPaths = {
-    home: "M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z",
+  /* Genuine naive-icons (MIT, 48x48 hand-drawn folk-art SVG) with warm earth-brown #794f27 strokes. */
+  const classicIcons = {
+    home: '<path d="M6 24 L24 8 L42 24" fill="#F4A6A4"/><path d="M10 22 L10 40 L38 40 L38 22" fill="#E9C46A"/><rect x="20" y="28" width="8" height="12" fill="#264653"/><circle cx="16" cy="30" r="1.5" fill="#794f27"/><circle cx="32" cy="30" r="1.5" fill="#794f27"/>',
     battle:
-      "M3 3l2.2.2 10.1 10.1 1.7-1.7 1.2 1.2-1.6 1.6 3.2 3.2-1.4 1.4-3.2-3.2-1.6 1.6-1.2-1.2 1.7-1.7L3.2 5.2 3 3zm18 0l-2.2.2-10.1 10.1-1.7-1.7-1.2 1.2 1.6 1.6-3.2 3.2 1.4 1.4 3.2-3.2 1.6 1.6 1.2-1.2-1.7-1.7L20.8 5.2 21 3z",
-    gift: "M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 12 7.4l3.38 4.6L17 10.83 14.92 8H20v6z",
+      '<path d="M16 32 L38 10" stroke="#794f27" stroke-width="3" fill="none"/><path d="M32 32 L10 10" stroke="#794f27" stroke-width="3" fill="none"/><circle cx="14" cy="34" r="4.5" fill="#E9C46A"/><circle cx="34" cy="34" r="4.5" fill="#E9C46A"/><path d="M10.5 37.5 L7.5 40.5" stroke="#794f27" fill="none"/><path d="M37.5 37.5 L40.5 40.5" stroke="#794f27" fill="none"/><circle cx="7" cy="41" r="2.2" fill="#264653" stroke="none"/><circle cx="41" cy="41" r="2.2" fill="#264653" stroke="none"/>',
+    gift: '<rect x="8" y="20" width="32" height="22" fill="#E76F51"/><rect x="8" y="14" width="32" height="8" fill="#F4A6A4"/><path d="M24 14 L24 42" stroke="#794f27" stroke-width="3"/><path d="M18 14 C 12 10 16 4 22 8 C 24 10 24 14 24 14 Z" fill="#F4A6A4"/><path d="M30 14 C 36 10 32 4 26 8 C 24 10 24 14 24 14 Z" fill="#F4A6A4"/>',
     history:
-      "M13 3a9 9 0 0 0-9 9H2.21a.5.5 0 0 0-.35.85l2.79 2.79c.2.2.51.2.71 0l2.79-2.79a.5.5 0 0 0-.36-.85H6a7 7 0 1 1 2.06 4.95.996.996 0 1 0-1.41 1.41A8.99 8.99 0 0 0 13 21a9 9 0 0 0 0-18zm-.25 5a.75.75 0 0 0-.75.75v3.69c0 .35.19.68.49.86l3.12 1.85a.75.75 0 0 0 .76-1.29l-2.87-1.71V8.75c0-.41-.34-.75-.75-.75z",
+      '<path d="M12 8 L36 8 L25 24 L36 40 L12 40 L23 24 Z" fill="#FAEDCD"/><path d="M16.5 12 L31.5 12 L25 22 Z" fill="#E9C46A" stroke="none"/><path d="M17 36 L31 36 L25 28 Z" fill="#E9C46A" stroke="none"/><path d="M11 8 L37 8" stroke="#794f27" stroke-width="3.5" fill="none"/><path d="M11 40 L37 40" stroke="#794f27" stroke-width="3.5" fill="none"/>',
     archive:
-      "M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9c-.55 0-1-.45-1-1s.45-1 1-1h6c.55 0 1 .45 1 1s-.45 1-1 1zm5-7H4V4h16v3z",
+      '<rect x="7" y="12" width="34" height="10" rx="3" fill="#E9C46A"/><path d="M9 22 L9 40 L39 40 L39 22" fill="#2A9D8F"/><rect x="19" y="28" width="10" height="6" rx="2" fill="#FAEDCD" stroke="none"/>',
     spark:
-      "M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z",
+      '<path d="M18 7 L22 14 L29 18 L22 22 L18 29 L14 22 L7 18 L14 14 Z" fill="#E9C46A" stroke="none"/><path d="M32 22 L35 27 L40 30 L35 33 L32 38 L29 33 L24 30 L29 27 Z" fill="#E76F51" stroke="none"/><path d="M36 5 L38 8 L41 10 L38 12 L36 15 L34 12 L31 10 L34 8 Z" fill="#F4A6A4" stroke="none"/>',
     settings:
-      "M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z",
+      '<path d="M24 6 L27 11 L33 10 L34 16 L40 18 L37 23 L40 28 L34 30 L33 36 L27 35 L24 40 L21 35 L15 36 L14 30 L8 28 L11 23 L8 18 L14 16 L15 10 L21 11 Z" fill="#264653"/><circle cx="24" cy="23" r="6" fill="#E9C46A"/>',
     users:
-      "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
+      '<circle cx="15" cy="14" r="6" fill="#264653"/><path d="M5 34 C 5 26 9 23 15 23 C 19 23 22 24 24 26 L 24 40 L 8 40 Z" fill="#264653"/><circle cx="29" cy="18" r="7.5" fill="#E76F51"/><path d="M14 42 C 14 33 21 30 29 30 C 37 30 43 33 43 42 Z" fill="#2A9D8F"/>',
     sound:
-      "M3 10v4c0 .55.45 1 1 1h3l3.29 3.29c.63.63 1.71.18 1.71-.71V6.41c0-.89-1.08-1.34-1.71-.71L7 9H4c-.55 0-1 .45-1 1zm13.5 2A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 4.45v.2c0 .38.25.71.6.85C17.18 6.53 19 9.06 19 12s-1.82 5.47-4.4 6.5c-.36.14-.6.47-.6.85v.2c0 .63.63 1.07 1.21.85C18.6 19.11 21 15.84 21 12s-2.4-7.11-5.79-8.4c-.58-.23-1.21.22-1.21.85z",
-    book: "M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z",
+      '<path d="M8 18 L16 18 L26 10 L26 38 L16 30 L8 30 Z" fill="#264653"/><path d="M31 16 C36 20 36 28 31 32" fill="none" stroke="#E9C46A" stroke-width="4"/><path d="M37 10 C42 15 42 33 37 38" fill="none" stroke="#E9C46A" stroke-width="3.5"/>',
+    book: '<path d="M24 14 C 19 9 12 8 6 10 L6 36 C 12 34 19 35 24 40 Z" fill="#FAEDCD"/><path d="M24 14 C 29 9 36 8 42 10 L42 36 C 36 34 29 35 24 40 Z" fill="#E9C46A"/><path d="M24 14 L24 40" stroke="#794f27" stroke-width="3" fill="none"/><path d="M11 17 L19 19" stroke="#8B5E3C" stroke-width="2" fill="none"/><path d="M11 23 L19 25" stroke="#8B5E3C" stroke-width="2" fill="none"/><path d="M29 19 L37 17" stroke="#794f27" stroke-width="2" fill="none"/><path d="M29 25 L37 23" stroke="#794f27" stroke-width="2" fill="none"/>',
     shield:
-      "M11.19 1.36l-7 3.11C3.47 4.79 3 5.51 3 6.3V11c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6.3c0-.79-.47-1.51-1.19-1.83l-7-3.11a2 2 0 0 0-1.62 0zm-1.9 14.93L6.7 13.7a.996.996 0 1 1 1.41-1.41L10 14.17l5.88-5.88a.996.996 0 1 1 1.41 1.41l-6.59 6.59a.996.996 0 0 1-1.41 0z",
-    lock: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
+      '<path d="M24 6 L38 12 V24 C38 34 32 39 24 42 C16 39 10 34 10 24 V12 Z" fill="#2A9D8F"/><path d="M18 24 L23 29 L31 20" stroke="#FFFFFF" stroke-width="3" fill="none"/>',
+    lock: '<path d="M16 21 L 16 15 C 16 7 32 7 32 15 L 32 21" stroke="#794f27" stroke-width="4" fill="none"/><rect x="10" y="21" width="28" height="19" rx="3" fill="#E9C46A"/><circle cx="24" cy="29" r="3" fill="#794f27"/><path d="M24 29 L 21.5 35 L 26.5 35 Z" fill="#794f27"/>',
     lock_open:
-      "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5-2.28 0-4.27 1.54-4.84 3.75-.14.54.18 1.08.72 1.22.53.14 1.08-.18 1.22-.72C9.44 3.93 10.63 3 12 3c1.65 0 3 1.35 3 3v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 11c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-8c0-.55.45-1 1-1h10c.55 0 1 .45 1 1v8z",
+      '<path d="M16 21 L 16 15 C 16 7 32 7 32 15 L 32 16" fill="none" stroke="#794f27" stroke-width="4"/><rect x="10" y="21" width="28" height="19" rx="3" fill="#E9C46A"/><circle cx="24" cy="29" r="3" fill="#794f27"/><path d="M24 29 L 21.5 35 L 26.5 35 Z" fill="#794f27"/>',
     arrow:
-      "M5 13h11.17l-4.88 4.88c-.39.39-.39 1.03 0 1.42.39.39 1.02.39 1.41 0l6.59-6.59c.39-.39.39-1.02 0-1.41l-6.58-6.6a.996.996 0 1 0-1.41 1.41L16.17 11H5c-.55 0-1 .45-1 1s.45 1 1 1z",
+      '<path d="M9 24 L30 24" stroke="#794f27" stroke-width="4"/><path d="M25 15 L39 24 L25 33 Z" fill="#E76F51"/>',
     north_east:
-      "M9 6c0 .55.45 1 1 1h5.59L5.7 16.89a.996.996 0 1 0 1.41 1.41L17 8.41V14c0 .55.45 1 1 1s1-.45 1-1V6c0-.55-.45-1-1-1h-8c-.55 0-1 .45-1 1z",
+      '<path d="M10.56 37.44 L26.83 21.17" stroke="#794f27" stroke-width="4" fill="none"/><path d="M36.73 11.27 L33.19 27.54 L20.46 14.81 Z" fill="#E76F51"/>',
     chevron_left:
-      "M14.71 6.71a.996.996 0 0 0-1.41 0L8.71 11.3a.996.996 0 0 0 0 1.41l4.59 4.59a.996.996 0 1 0 1.41-1.41L10.83 12l3.88-3.88c.39-.39.38-1.03 0-1.41z",
+      '<path d="M29 12 L 17 24 L 29 36" fill="none" stroke="#794f27" stroke-width="3.5"/>',
     chevron_right:
-      "M9.29 6.71a.996.996 0 0 0 0 1.41L13.17 12l-3.88 3.88a.996.996 0 1 0 1.41 1.41l4.59-4.59a.996.996 0 0 0 0-1.41L10.7 6.7c-.38-.38-1.02-.38-1.41.01z",
+      '<path d="M19 12 L 31 24 L 19 36" fill="none" stroke="#794f27" stroke-width="3.5"/>',
     search:
-      "M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
-    add: "M18 13h-5v5c0 .55-.45 1-1 1s-1-.45-1-1v-5H6c-.55 0-1-.45-1-1s.45-1 1-1h5V6c0-.55.45-1 1-1s1 .45 1 1v5h5c.55 0 1 .45 1 1s-.45 1-1 1z",
-    undo: "M12.5 8c-2.65 0-5.05.99-6.9 2.6L2.85 7.85c-.31-.31-.85-.09-.85.36V14.5c0 .28.22.5.5.5h6.29c.45 0 .67-.54.35-.85l-2.06-2.06c1.39-1.16 3.16-1.88 5.12-1.88 3.16 0 5.89 1.84 7.19 4.5.27.56.91.84 1.5.64.71-.23 1.06-1.03.75-1.71C20.24 10.22 16.65 8 12.5 8z",
-    hand: "M21.5 4c-.83 0-1.5.67-1.5 1.5v5c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-8c0-.83-.67-1.5-1.5-1.5S16 1.67 16 2.5v8c0 .28-.22.5-.5.5s-.5-.22-.5-.5v-9c0-.83-.67-1.5-1.5-1.5S12 .67 12 1.5v8.99c0 .28-.22.5-.5.5s-.5-.22-.5-.5V4.5c0-.83-.67-1.5-1.5-1.5S8 3.67 8 4.5v11.41l-4.12-2.35c-.58-.33-1.3-.24-1.78.22-.6.58-.62 1.54-.03 2.13l6.78 6.89c.75.77 1.77 1.2 2.85 1.2H19c2.21 0 4-1.79 4-4V5.5c0-.83-.67-1.5-1.5-1.5z",
+      '<path d="M29 29 L39.5 39.5" stroke="#264653" stroke-width="5.5"/><circle cx="19" cy="19" r="13.5" fill="#2A9D8F"/><circle cx="19" cy="19" r="8.5" fill="#FAEDCD" stroke="none"/><circle cx="19" cy="19" r="4.5" fill="#2A9D8F" stroke="none"/><circle cx="15.5" cy="15.5" r="2.3" fill="#FFFFFF" stroke="none"/>',
+    add: '<circle cx="24" cy="24" r="17" fill="#E9C46A"/><path d="M24 15 L 24 33" stroke="#794f27" stroke-width="4.5"/><path d="M15 24 L 33 24" stroke="#794f27" stroke-width="4.5"/>',
+    undo: '<path d="M24 10 A 14 14 0 1 1 11.9 17" fill="none" stroke="#794f27" stroke-width="4.5"/><path d="M17 10 L24 5.5 L24 14.5 Z" fill="#E76F51"/>',
+    hand: '<rect x="7" y="21" width="7" height="17" rx="2" fill="#2A9D8F"/><path d="M16 38 L 16 23 L 23 12 C 25 9.5 27.5 11 26.5 14 L 24.5 20 L 33 20 C 36.5 20 38 22.5 37 25.5 L 34 35 C 33.3 37 31.8 38 29.5 38 Z" fill="#E9C46A"/>',
     casino:
-      "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-9c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z",
+      '<rect x="10" y="10" width="28" height="28" rx="5" fill="#FAEDCD"/><circle cx="17" cy="17" r="2.5" fill="#794f27" stroke="none"/><circle cx="31" cy="17" r="2.5" fill="#794f27" stroke="none"/><circle cx="24" cy="24" r="2.5" fill="#794f27" stroke="none"/><circle cx="17" cy="31" r="2.5" fill="#794f27" stroke="none"/><circle cx="31" cy="31" r="2.5" fill="#794f27" stroke="none"/>',
     trophy:
-      "M19 5h-2V4c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1v1H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H8c-.55 0-1 .45-1 1s.45 1 1 1h8c.55 0 1-.45 1-1s-.45-1-1-1h-3v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z",
-    info: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1s1 .45 1 1v4c0 .55-.45 1-1 1zm1-8h-2V7h2v2z",
+      '<path d="M14 12 C 6 12 6 22 14 22" stroke="#794f27" stroke-width="3" fill="none"/><path d="M34 12 C 42 12 42 22 34 22" stroke="#794f27" stroke-width="3" fill="none"/><path d="M14 7 L 34 7 L 34 17 C 34 25 29 29 24 29 C 19 29 14 25 14 17 Z" fill="#E9C46A"/><path d="M24 29 L 24 37" stroke="#794f27" stroke-width="3"/><rect x="15" y="37" width="18" height="4.5" rx="2" fill="#8B5E3C"/><path d="M24 8.1 L 26.16 13.08 L 31.47 13.41 L 27.32 17.23 L 28.98 22.7 L 24 19.72 L 19.02 22.7 L 20.68 17.23 L 16.53 13.41 L 21.84 13.08 Z" fill="#794f27" stroke="none"/><path d="M24 11.09 L 25.27 14.03 L 28.41 14.22 L 25.96 16.48 L 26.94 19.71 L 24 17.95 L 21.06 19.71 L 22.04 16.48 L 19.59 14.22 L 22.73 14.03 Z" fill="#E76F51" stroke="none"/>',
+    info: '<circle cx="24" cy="24" r="17" fill="none" stroke="#794f27" stroke-width="3.5"/><circle cx="24" cy="15.5" r="2.2" fill="#2A9D8F"/><path d="M24 22.5 L24 34" fill="none" stroke="#2A9D8F" stroke-width="4"/>',
     zoom_in:
-      "M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm2.5-4h-2v2H9v-2H7V9h2V7h1v2h2v1z",
+      '<circle cx="20" cy="20" r="12.5" fill="none" stroke="#2A9D8F" stroke-width="4"/><path d="M29.5 29.5 L40 40" stroke="#794f27" stroke-width="4.5"/><path d="M20 15 L20 25 M15 20 L25 20" stroke="#E76F51" stroke-width="4"/>',
     zoom_out:
-      "M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9h5v1H7z",
+      '<circle cx="20" cy="20" r="12.5" fill="none" stroke="#2A9D8F" stroke-width="4"/><path d="M29.5 29.5 L40 40" stroke="#794f27" stroke-width="4.5"/><path d="M15 20 L25 20" stroke="#E76F51" stroke-width="4"/>',
     restart:
-      "M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 13c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 8.74A7.93 7.93 0 0 0 4 13c0 4.42 3.58 8 8 8v3l4-4-4-4v3z",
-    play: "M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18c.62-.39.62-1.29 0-1.69L9.54 5.98C8.87 5.55 8 6.03 8 6.82z",
+      '<path d="M11 16.5 A 15 15 0 0 1 37 16.5" fill="none" stroke="#2A9D8F" stroke-width="4.5"/><path d="M40.7 23 L33 18.8 L41 14.2 Z" fill="#E76F51" stroke-width="3"/><path d="M37 31.5 A 15 15 0 0 1 11 31.5" fill="none" stroke="#2A9D8F" stroke-width="4.5"/><path d="M7.3 25 L15 29.2 L7 33.8 Z" fill="#E76F51" stroke-width="3"/>',
+    play: '<circle cx="24" cy="24" r="19.2" fill="#2A9D8F"/><path d="M19.2 16.32 L33.6 24 L19.2 31.68 Z" fill="#E9C46A"/>',
     trending_up:
-      "M16.85 6.85l1.44 1.44-4.88 4.88-3.29-3.29a.996.996 0 0 0-1.41 0l-6 6.01a.996.996 0 1 0 1.41 1.41L9.41 12l3.29 3.29c.39.39 1.02.39 1.41 0l5.59-5.58 1.44 1.44a.5.5 0 0 0 .85-.35V6.5a.48.48 0 0 0-.49-.5h-4.3c-.44 0-.67.54-.35.85z",
-    bolt: "M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66l.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21z",
-    star,
+      '<path d="M8 34 L17 24 L24 29 L32 19" stroke="#2A9D8F" stroke-width="4.5" fill="none"/><path d="M 36.88 14.12 L 33.30 22.90 L 28.10 17.70 Z" fill="#E76F51"/>',
+    bolt: '<path d="M27 5 L11 26 L21 26 L18 43 L37 20 L26 20 Z" fill="#E76F51" stroke="none"/>',
+    star: '<path d="M24 6 L29 18 L42 19 L32 28 L35 41 L24 34 L13 41 L16 28 L6 19 L19 18 Z" fill="#E9C46A"/><circle cx="20" cy="22" r="1.3" fill="#794f27"/><circle cx="28" cy="22" r="1.3" fill="#794f27"/>',
     leaderboard:
-      "M6.5 21H3c-.55 0-1-.45-1-1V10c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1v10c0 .55-.45 1-1 1zm7.25-18h-3.5c-.55 0-1 .45-1 1v16c0 .55.45 1 1 1h3.5c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zm7.25 8h-3.5c-.55 0-1 .45-1 1v8c0 .55.45 1 1 1H21c.55 0 1-.45 1-1v-8c0-.55-.45-1-1-1z",
+      '<rect x="6" y="27" width="11" height="14" fill="#264653"/><rect x="18" y="16" width="12" height="25" fill="#E9C46A"/><rect x="31" y="22" width="11" height="19" fill="#E76F51"/><path d="M6 41 L42 41" stroke="#794f27" stroke-width="3" fill="none"/>',
     timeline:
-      "M22 10c0-1.1-.9-2-2-2s-2 .9-2 2c0 .18.04.34.08.5l-3.55 3.57c-.34-.1-.72-.1-1.06 0l-2.55-2.55c.04-.17.08-.34.08-.52 0-1.1-.9-2-2-2s-2 .9-2 2c0 .18.04.35.08.52L3.51 15.08c-.17-.04-.33-.08-.51-.08-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2c0-.18-.04-.34-.08-.5l3.55-3.57c.34.1.72.1 1.06 0l2.55 2.55c-.04.17-.08.34-.08.52 0 1.1.9 2 2 2s2-.9 2-2c0-.18-.04-.35-.08-.52l3.56-3.56c.17.04.34.08.52.08 1.1 0 2-.9 2-2z",
+      '<path d="M7 40 L41 40 M7 9 L7 40" stroke="#264653" stroke-width="2.5" fill="none"/><path d="M11 32 L20 22 L28 27 L38 13" stroke="#E76F51" stroke-width="3.5" fill="none"/><circle cx="20" cy="22" r="2.5" fill="#E9C46A" stroke="none"/><circle cx="28" cy="27" r="2.5" fill="#E9C46A" stroke="none"/><circle cx="38" cy="13" r="2.5" fill="#E9C46A" stroke="none"/>',
     palette:
-      "M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67a.528.528 0 0 1-.13-.35c0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 8 17.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
-    tune: "M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z",
+      '<path d="M25 6 C 15 6 7 13 7 22 C 7 32 15 40 25 40 C 29 40 31 37 29 34 C 27 31 30 28 34 28 L 37 28 C 41 28 42 25 41 22 C 40 12 34 6 25 6 Z" fill="#FAEDCD"/><circle cx="16" cy="16" r="3.2" fill="#E76F51" stroke="none"/><circle cx="26" cy="12" r="3.2" fill="#E9C46A" stroke="none"/><circle cx="33" cy="18" r="3.2" fill="#2A9D8F" stroke="none"/><circle cx="14" cy="27" r="3.2" fill="#F4A6A4" stroke="none"/>',
+    tune: '<line x1="6" y1="15" x2="42" y2="15" stroke="#794f27" stroke-width="3.5"/><line x1="6" y1="24" x2="42" y2="24" stroke="#794f27" stroke-width="3.5"/><line x1="6" y1="33" x2="42" y2="33" stroke="#794f27" stroke-width="3.5"/><circle cx="16" cy="15" r="4.6" fill="#E76F51"/><circle cx="32" cy="24" r="4.6" fill="#2A9D8F"/><circle cx="20" cy="33" r="4.6" fill="#E9C46A"/>',
     animation:
-      "M14.69 2.21C14.12 2.08 13.56 2 13 2a9.996 9.996 0 0 0-8.1 4.13c-.33.46-.22 1.11.24 1.44.46.33 1.11.22 1.44-.24A7.99 7.99 0 0 1 13 4c.44 0 .88.05 1.3.14.54.12 1.07-.22 1.19-.76.12-.53-.22-1.06-.8-1.17zM11 8c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm9.3-5.2c-.34-.46-.99-.56-1.45-.22-.46.34-.56.99-.22 1.45A7.96 7.96 0 0 1 20 16.5c0 .44-.05.87-.14 1.29-.12.54.22 1.07.76 1.19.54.12 1.07-.22 1.19-.76.12-.56.19-1.13.19-1.72 0-2.08-.64-4.01-1.7-5.7z",
+      '<path d="M18 32 L24 42.5 L30 32 Z" fill="#E76F51"/><path d="M24 6 C 16 6 14 16 14 25 L 14 34 L 34 34 L 34 25 C 34 16 32 6 24 6 Z" fill="#FAEDCD"/><path d="M14 28 L8 34 L8 40 L14 36 Z" fill="#E76F51"/><path d="M34 28 L40 34 L40 40 L34 36 Z" fill="#E76F51"/><circle cx="24" cy="20" r="5" fill="#2A9D8F"/>',
     download:
-      "M16.59 9H15V4c0-.55-.45-1-1-1h-4c-.55 0-1 .45-1 1v5H7.41c-.89 0-1.34 1.08-.71 1.71l4.59 4.59c.39.39 1.02.39 1.41 0l4.59-4.59c.63-.63.19-1.71-.7-1.71zM5 19c0 .55.45 1 1 1h12c.55 0 1-.45 1-1s-.45-1-1-1H6c-.55 0-1 .45-1 1z",
-    upload: "M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z",
+      '<path d="M24 8.64 L24 31.68" stroke="#794f27" stroke-width="4"/><path d="M14.4 24 L24 33.6 L33.6 24" fill="#2A9D8F"/><rect x="8.64" y="37.44" width="30.72" height="5.76" rx="1.92" fill="#E76F51"/>',
+    upload:
+      '<path d="M24 16.32 L24 39.36" stroke="#794f27" stroke-width="4"/><path d="M14.4 24 L24 14.4 L33.6 24" fill="#E76F51"/><rect x="8.64" y="37.44" width="30.72" height="5.76" rx="1.92" fill="#2A9D8F"/>',
     swap_horiz:
-      "M6.14 11.86L3.36 14.64c-.2.2-.2.51 0 .71l2.78 2.78c.32.32.86.1.86-.35V16h6c.55 0 1-.45 1-1s-.45-1-1-1H7v-1.79c0-.45-.54-.67-.86-.35zm14.5-3.21-2.78-2.78c-.32-.32-.86-.1-.86.35V8h-6c-.55 0-1 .45-1 1s.45 1 1 1h6v1.79c0 .45.54.67.86.35l2.78-2.78a.51.51 0 0 0 0-.71z",
+      '<path d="M11 24 L37 24" stroke="#2A9D8F" stroke-width="4" fill="none"/><path d="M6 24 L14 19 L14 29 Z" fill="#2A9D8F" stroke="none"/><path d="M42 24 L34 19 L34 29 Z" fill="#E76F51" stroke="none"/>',
     check:
-      "M9 16.17L5.53 12.7a.996.996 0 1 0-1.41 1.41l4.18 4.18c.39.39 1.02.39 1.41 0L20.29 7.71a.996.996 0 1 0-1.41-1.41L9 16.17z",
+      '<circle cx="24" cy="24" r="17" fill="#588157"/><path d="M15 24.5 L21 30.5 L32 18.5" stroke="#FFFFFF" stroke-width="4.5" fill="none"/>',
     close:
-      "M18.3 5.71a.996.996 0 0 0-1.41 0L12 10.59 7.11 5.7A.996.996 0 1 0 5.7 7.11L10.59 12 5.7 16.89a.996.996 0 1 0 1.41 1.41L12 13.41l4.89 4.89a.996.996 0 1 0 1.41-1.41L13.41 12l4.89-4.89c.38-.38.38-1.02 0-1.4z",
+      '<circle cx="24" cy="24" r="17" fill="#FAEDCD"/><path d="M17 17 L 31 31" stroke="#E76F51" stroke-width="4.5"/><path d="M31 17 L 17 31" stroke="#E76F51" stroke-width="4.5"/>',
     delete:
-      "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v10zM18 4h-2.5l-.71-.71c-.18-.18-.44-.29-.7-.29H9.91c-.26 0-.52.11-.7.29L8.5 4H6c-.55 0-1 .45-1 1s.45 1 1 1h12c.55 0 1-.45 1-1s-.45-1-1-1z",
-    send: "M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z",
-    stop: "M8 6h8c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H8c-1.1 0-2-.9-2-2V8c0-1.1.9-2 2-2z",
-    rule: "M16.54 11L13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41L16.54 11zM11 7H2v2h9V7zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16 21 13.41zM11 15H2v2h9v-2z",
-    chat: "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z",
+      '<path d="M10 16 L38 16 L36 42 L12 42 Z" fill="#E76F51"/><path d="M18 16 L18 10 L30 10 L30 16" fill="#F4A6A4"/><path d="M6 16 L42 16" stroke="#794f27" stroke-width="3.5"/><path d="M19 22 L19 36" stroke="#794f27" stroke-width="2.5"/><path d="M29 22 L29 36" stroke="#794f27" stroke-width="2.5"/>',
+    send: '<path d="M6 24 L43 7 L31 41 L24.5 27 Z" fill="#E76F51"/><path d="M24.5 27 L43 7 L18 21 Z" fill="#E9C46A"/>',
+    stop: '<circle cx="24" cy="24" r="19.2" fill="#2A9D8F"/><rect x="17.28" y="17.28" width="13.44" height="13.44" rx="2.4" fill="#E9C46A"/>',
+    rule: '<rect x="10" y="10" width="28" height="32" rx="4" fill="#FAEDCD"/><rect x="18" y="6" width="12" height="8" rx="3" fill="#E9C46A"/><path d="M17 27 L22 32 L31 21" stroke="#588157" stroke-width="4" fill="none"/>',
+    chat: '<path d="M8 10 L40 10 L40 32 L26 32 L20 40 L20 32 L8 32 Z" fill="#E9C46A"/><circle cx="16" cy="21" r="1.8" fill="#794f27"/><circle cx="24" cy="21" r="1.8" fill="#794f27"/><circle cx="32" cy="21" r="1.8" fill="#794f27"/>',
+    warning:
+      '<path d="M24 7 L43 40 L5 40 Z" fill="#E9C46A" stroke="#794f27" stroke-width="3.5"/><path d="M24 18 L24 30" fill="none" stroke="#794f27" stroke-width="4"/><circle cx="24" cy="35" r="2.2" fill="#794f27"/>',
+    flame:
+      '<path d="M24 5 C 19 13 12 17 12 27 C 12 36 17 42 24 42 C 31 42 36 36 36 27 C 36 19 30 15 29 9 C 26 13 23 11 24 5 Z" fill="#E76F51"/><path d="M24 20 C 20 25 18 28 18 32 C 18 37 21 40 24 40 C 27 40 30 37 30 32 C 30 28 26 26 24 20 Z" fill="#E9C46A"/>',
+    crown:
+      '<path d="M8 16 L8 34 L40 34 L40 16 L32 24 L24 12 L16 24 Z" fill="#E9C46A"/><circle cx="16" cy="28" r="2" fill="#E76F51" stroke="none"/><circle cx="24" cy="28" r="2" fill="#2A9D8F" stroke="none"/><circle cx="32" cy="28" r="2" fill="#264653" stroke="none"/>',
+    medal:
+      '<path d="M15 5 L22 17 L12 17 Z" fill="#E76F51"/><path d="M33 5 L26 17 L36 17 Z" fill="#E76F51"/><circle cx="24" cy="30" r="10" fill="#E9C46A"/><path d="M24 24 L26.4 29 L32 29.6 L27.8 33.4 L29 39 L24 36 L19 39 L20.2 33.4 L16 29.6 L21.6 29 Z" fill="#E76F51" stroke="none"/>',
+    broom:
+      '<rect x="8" y="15" width="32" height="20" rx="8" fill="#E9C46A"/><circle cx="16" cy="22" r="2.5" fill="#8B5E3C" stroke="none"/><circle cx="24" cy="28" r="2" fill="#8B5E3C" stroke="none"/><circle cx="32" cy="21" r="2.5" fill="#8B5E3C" stroke="none"/><circle cx="20" cy="32" r="1.8" fill="#8B5E3C" stroke="none"/>',
+    award:
+      '<path d="M17 32 L17 43 L24 38.5 L31 43 L31 32 Z" fill="#E76F51"/><circle cx="24" cy="20" r="13" fill="#264653"/><path d="M18 20 L22.5 24.5 L30.5 15.5" stroke="#E9C46A" stroke-width="4" fill="none"/>',
+    bell: '<path d="M10 34 C 10 12 38 12 38 34 Z" fill="#E9C46A"/><path d="M8 34 L40 34" stroke="#794f27" stroke-width="3"/><path d="M20 38 C 20 42 28 42 28 38" fill="#E76F51"/><circle cx="24" cy="24" r="1.5" fill="#794f27"/><circle cx="24" cy="29" r="1.5" fill="#794f27"/>',
+    folder:
+      '<path d="M6 16 L6 38 L42 38 L42 18 L22 18 L18 12 L6 12 Z" fill="#E9C46A"/><path d="M6 18 L42 18" stroke="#794f27" stroke-width="2"/>',
+    clock:
+      '<circle cx="24" cy="24" r="18" fill="#2A9D8F"/><path d="M24 24 L24 13" stroke="#FFFFFF" stroke-width="3"/><path d="M24 24 L33 28" stroke="#FFFFFF" stroke-width="3"/><circle cx="24" cy="24" r="2" fill="#794f27"/>',
+    compass:
+      '<circle cx="24" cy="24" r="18" fill="#264653"/><path d="M24 10 L29 24 L24 38 L19 24 Z" fill="#E76F51"/><path d="M24 10 L24 24" stroke="#794f27" stroke-width="2"/>',
+    sun: '<circle cx="24" cy="24" r="9.6" fill="#E9C46A"/><path d="M24 4.8 L24 10.56" stroke="#794f27"/><path d="M24 37.44 L24 43.2" stroke="#794f27"/><path d="M4.8 24 L10.56 24" stroke="#794f27"/><path d="M37.44 24 L43.2 24" stroke="#794f27"/><path d="M10.56 10.56 L14.4 14.4" stroke="#794f27"/><path d="M33.6 33.6 L37.44 37.44" stroke="#794f27"/><path d="M10.56 37.44 L14.4 33.6" stroke="#794f27"/><path d="M33.6 14.4 L37.44 10.56" stroke="#794f27"/>',
+    sparkles: null,
   };
-  /* Marx-theme distinct Material Design 3 filled paths for navigation and flagship controls. */
-  const paths = {
-    home: "M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z",
+  classicIcons.sparkles = classicIcons.spark;
+  /* Marx-theme distinct naive-icons overrides for flagship navigation and honors. */
+  const marxIcons = {
+    home: '<path d="M5 20 L9 13 H39 L43 20 Z" fill="#E76F51"/><rect x="9" y="20" width="30" height="19" fill="#FAEDCD"/><rect x="10" y="23" width="28" height="16" fill="#264653"/><rect x="12" y="24" width="4" height="14" fill="#FAEDCD"/><rect x="19" y="24" width="4" height="14" fill="#FAEDCD"/><rect x="26" y="24" width="4" height="14" fill="#FAEDCD"/><rect x="33" y="24" width="4" height="14" fill="#FAEDCD"/><circle cx="24" cy="16.5" r="2.2" fill="#E9C46A" stroke="none"/><path d="M7 39 H41 M6 42 H42" stroke="#794f27" stroke-width="3" fill="none"/>',
     battle:
-      "M14.4 6l-.24-1.2c-.09-.46-.5-.8-.98-.8H6c-.55 0-1 .45-1 1v15c0 .55.45 1 1 1s1-.45 1-1v-6h5.6l.24 1.2c.09.47.5.8.98.8H19c.55 0 1-.45 1-1V7c0-.55-.45-1-1-1h-4.6z",
-    gift: classicPaths.gift,
-    history: classicPaths.history,
-    archive: classicPaths.trophy,
-    spark: star,
-    settings: classicPaths.settings,
-    users: classicPaths.users,
-    sound: classicPaths.sound,
-    book: classicPaths.book,
-    shield: classicPaths.shield,
-    arrow: classicPaths.arrow,
+      '<path d="M13.28 7.03 L 13.28 40.97" stroke="#794f27" stroke-width="3.5"/><path d="M13.28 9.71 C 19.53 6.14 25.79 13.28 32.04 9.71 L 32.04 22.21 C 25.79 25.79 19.53 18.64 13.28 22.21 Z" fill="#E76F51"/><circle cx="13.28" cy="7.03" r="2.23" fill="#E9C46A" stroke="none"/>',
+    archive: classicIcons.trophy,
+    spark: classicIcons.star,
+    sparkles: classicIcons.star,
   };
-  const emblem = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="红星麦穗徽记"><rect width="64" height="64" rx="15" fill="#a91e2c"/><g fill="none" stroke="#ffe0a0" stroke-width="2"><path d="M24 53Q5 42 14 22m26 31q19-11 10-31M14 34l-6-4m7 11-6-2m10 9-7-1M50 34l6-4m-7 11 6-2m-10 9 7-1"/></g><path d="m32 10 4.6 10 11 1.2-8.2 7.7 2.2 11L32 34.4l-9.6 5.3 2.2-11-8.2-7.7 11-1.2Z" fill="#ffe0a0"/><path d="M24 49h16M27 54h10" stroke="#ffe0a0" stroke-width="2"/></svg>`;
+  const classicEmblem =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="上帝的力量 · 海岛徽记"><rect x="2" y="2" width="60" height="60" rx="16" fill="#19c8b9" stroke="#f7f3df" stroke-width="3"/><rect x="5.5" y="5.5" width="53" height="53" rx="13" fill="none" stroke="#794f27" stroke-opacity="0.24" stroke-width="1.5"/><path d="M9 46 C18 41 25 40 32 40 C39 40 46 41 55 46 L55 50 C55 54.5 51.5 58 47 58 L17 58 C12.5 58 9 54.5 9 50 Z" fill="#f7f3df"/><path d="M12 48.5 C20 44.5 26 43.8 32 43.8 C38 43.8 44 44.5 52 48.5" fill="none" stroke="#82d5bb" stroke-width="2.2" stroke-linecap="round"/><g stroke="#794f27" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 44 C24 44 17.5 40.5 15.5 34.5 C21.5 33 28 36 31 44 Z" fill="#6fba2c"/><path d="M33 44 C40 44 46.5 40.5 48.5 34.5 C42.5 33 36 36 33 44 Z" fill="#8ac68a"/><path d="M21 38.5 L28 42.5 M43 38.5 L36 42.5" fill="none" stroke-width="1.6"/></g><path d="M32 10.5 L36.9 21.1 L48.5 22.4 L39.8 30.2 L42.2 41.6 L32 35.8 L21.8 41.6 L24.2 30.2 L15.5 22.4 L27.1 21.1 Z" fill="#f7cd67" stroke="#794f27" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 14.8 L35.1 21.5 L28.9 21.5 Z" fill="#fffbe7" opacity="0.72"/><circle cx="15" cy="14.5" r="2.2" fill="#fffbe7"/><circle cx="49" cy="14.5" r="2" fill="#f8a6b2"/><circle cx="48.5" cy="29.5" r="1.5" fill="#fffbe7"/></svg>';
+  const emblem =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="红星麦穗徽记"><rect x="2" y="2" width="60" height="60" rx="16" fill="#c94444" stroke="#fffdf7" stroke-width="3"/><rect x="5.5" y="5.5" width="53" height="53" rx="13" fill="none" stroke="#f7cd67" stroke-opacity="0.45" stroke-width="1.5"/><g fill="none" stroke="#f7cd67" stroke-width="2.2" stroke-linecap="round"><path d="M23 52 Q8 42 15 23 M41 52 Q56 42 49 23"/><path d="M14 34 l-5-3 M15 41 l-5-1.5 M19 48 l-6-0.5 M50 34 l5-3 M49 41 l5-1.5 M45 48 l6-0.5"/></g><path d="M32 11 L36.6 21.1 L47.6 22.3 L39.4 29.8 L41.6 40.7 L32 35.3 L22.4 40.7 L24.6 29.8 L16.4 22.3 L27.4 21.1 Z" fill="#f7cd67" stroke="#794f27" stroke-width="2" stroke-linejoin="round"/><path d="M32 15 L34.8 21.3 L29.2 21.3 Z" fill="#fffdf7" opacity="0.72"/><path d="M24 49 H40 M27 53.5 H37" stroke="#f7cd67" stroke-width="2.2" stroke-linecap="round"/></svg>';
   let theme = "classic",
     active = null,
     classicBrand = null,
+    classicViewBox = "0 0 64 64",
     classicIcon = null;
   try {
     if (JSON.parse(localStorage.getItem(KEY))?.theme === "marx") theme = "marx";
@@ -110,12 +128,22 @@ window.GodpowerTheme = (() => {
     /* Appearance storage may be unavailable; classroom storage is untouched. */
   }
   const classics = new Map();
+  function resolveMarkup(name, fallback) {
+    const classicMarkup =
+      classicIcons[name] ||
+      (fallback && classicIcons[fallback]) ||
+      (typeof fallback === "string" && fallback.trim().startsWith("<")
+        ? fallback
+        : "") ||
+      classicIcons.star;
+    if (!classics.has(name)) classics.set(name, classicMarkup);
+    return theme === "marx"
+      ? marxIcons[name] || classicMarkup || classicIcons.star
+      : classicMarkup;
+  }
   function icon(name, fallback) {
-    const classicPath = classicPaths[name] || fallback || star;
-    if (!classics.has(name)) classics.set(name, classicPath);
-    const path =
-      theme === "marx" ? paths[name] || classicPath || star : classicPath;
-    return `<svg class="ui-icon" data-theme-icon="${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+    const innerMarkup = resolveMarkup(name, fallback);
+    return `<svg class="ui-icon" data-theme-icon="${name}" viewBox="0 0 48 48" fill="none" stroke="#794f27" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${innerMarkup}</svg>`;
   }
   function name() {
     return names[theme];
@@ -154,16 +182,21 @@ window.GodpowerTheme = (() => {
       ?.setAttribute("aria-label", name() + "首页");
     const foot = document.querySelector(".gp-footnote");
     if (foot) foot.textContent = name() + " · 让每一次参与都有力量";
-    const svg = document.querySelector("#gpBrandMount svg,#gpIntroLogo svg");
-    if (svg) {
-      if (classicBrand === null) classicBrand = svg.innerHTML;
-      svg.innerHTML =
+    const brandSvgNode = document.querySelector(
+      "#gpBrandMount svg,#gpIntroLogo svg",
+    );
+    if (brandSvgNode) {
+      if (classicBrand === null) {
+        classicBrand = brandSvgNode.innerHTML;
+        classicViewBox = brandSvgNode.getAttribute("viewBox") || "0 0 64 64";
+      }
+      brandSvgNode.innerHTML =
         theme === "marx"
           ? emblem.slice(emblem.indexOf(">") + 1, emblem.lastIndexOf("</svg>"))
           : classicBrand;
-      svg.setAttribute(
+      brandSvgNode.setAttribute(
         "viewBox",
-        theme === "marx" ? "0 0 64 64" : "0 0 512 512",
+        theme === "marx" ? "0 0 64 64" : classicViewBox,
       );
     }
     const favicon = document.querySelector('link[rel="icon"]');
@@ -179,13 +212,16 @@ window.GodpowerTheme = (() => {
       if (svg.dataset.appliedTheme === theme) continue;
       svg.dataset.appliedTheme = theme;
       const key = svg.dataset.themeIcon;
-      const classicPath = classicPaths[key] || classics.get(key) || star;
-      svg
-        .querySelector("path")
-        ?.setAttribute(
-          "d",
-          theme === "marx" ? paths[key] || classicPath : classicPath,
-        );
+      const classicMarkup =
+        classicIcons[key] || classics.get(key) || classicIcons.star;
+      svg.setAttribute("viewBox", "0 0 48 48");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "#794f27");
+      svg.setAttribute("stroke-width", "3.5");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.innerHTML =
+        theme === "marx" ? marxIcons[key] || classicMarkup : classicMarkup;
     }
     for (const button of document.querySelectorAll("[data-appearance-theme]"))
       button.setAttribute(
@@ -236,7 +272,8 @@ window.GodpowerTheme = (() => {
     overlay.dataset.target = theme;
     overlay.setAttribute("role", "status");
     overlay.setAttribute("aria-label", "正在切换至" + name());
-    overlay.innerHTML = `<div class="gp-theme-ribbon" aria-hidden="true"></div><div class="gp-theme-transition-content">${emblem}<h2>${name()}</h2><p>KNOWLEDGE IS POWER · 知识就是力量</p></div><button type="button" id="gpThemeSkip" class="ui-cinematic-skip">跳过动画</button>`;
+    const activeEmblem = theme === "marx" ? emblem : classicEmblem;
+    overlay.innerHTML = `<div class="gp-theme-ribbon" aria-hidden="true"></div><div class="gp-theme-transition-content">${activeEmblem}<h2>${name()}</h2><p>KNOWLEDGE IS POWER · 知识就是力量</p></div><button type="button" id="gpThemeSkip" class="ui-cinematic-skip">跳过动画</button>`;
     document.body.append(overlay);
     const result = new Promise((resolve) => {
       active = {
@@ -288,7 +325,7 @@ window.GodpowerTheme = (() => {
     const section = document.createElement("section");
     section.className = "ui-settings-group";
     section.id = "gpThemeOptions";
-    section.innerHTML = `<h3>应用主题</h3><p class="ui-muted">立即保存。仅改变外观、名称与图标，不改变比赛规则。</p><div class="gp-theme-options"><button id="gpTheme-classic" type="button" class="gp-theme-card" data-appearance-theme="classic"><span class="gp-theme-swatch">${icon("spark")}</span><span><strong>上帝的力量</strong><small>经典青绿 · 珊瑚橙</small></span></button><button id="gpTheme-marx" type="button" class="gp-theme-card" data-appearance-theme="marx"><span class="gp-theme-swatch marx">${emblem}</span><span><strong>马克思的力量</strong><small>朱红旗帜 · 暖白 · 金色麦穗</small></span></button></div>`;
+    section.innerHTML = `<h3>应用主题</h3><p class="ui-muted">立即保存。仅改变外观、名称与图标，不改变比赛规则。</p><div class="gp-theme-options"><button id="gpTheme-classic" type="button" class="gp-theme-card" data-appearance-theme="classic"><span class="gp-theme-swatch">${icon("spark")}</span><span><strong>上帝的力量</strong><small>海岛暖米 · 薄荷青绿</small></span></button><button id="gpTheme-marx" type="button" class="gp-theme-card" data-appearance-theme="marx"><span class="gp-theme-swatch marx">${emblem}</span><span><strong>马克思的力量</strong><small>海岛朱红 · 暖金麦穗</small></span></button></div>`;
     panel.querySelector(".ui-settings-title")?.after(section);
     section.querySelectorAll("[data-appearance-theme]").forEach((button) =>
       button.addEventListener("click", () => {

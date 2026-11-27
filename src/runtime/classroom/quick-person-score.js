@@ -60,7 +60,7 @@ function renderQuickPersonFiltersV218() {
             `<button class="quick-person-chip ${qpStateV218.bands.has(x) ? "active" : ""}" onclick="toggleQPSetV218('bands','${x}')">${x}</button>`,
         )
         .join(" ") ||
-      '<span style="font-size:11px;color:#94a3b8">名单未识别到学号</span>';
+      '<span style="font-size:11px;color:var(--animal-text-color-muted-aa, #725d42)">名单未识别到学号</span>';
 
   const gb = document.getElementById("qpGroupFiltersV218");
   if (gb)
@@ -116,7 +116,7 @@ function renderQuickPersonListV218() {
         .map(
           (s) => `
     <button class="quick-person-entry ${qpStateV218.selected.has(s.key) ? "selected" : ""}" onclick="toggleQuickPersonV218('${escapeHtml(s.key).replace(/'/g, "&#39;")}')">
-      ${s.p.number != null ? `<span class="student-no" style="background:${s.group.color}">${escapeHtml(s.p.numberText)}</span>` : '<span class="student-no" style="background:#94a3b8">—</span>'}
+      ${s.p.number != null ? `<span class="student-no" style="background:${s.group.color}">${escapeHtml(s.p.numberText)}</span>` : '<span class="student-no" style="background:var(--animal-text-color-muted-aa, #725d42)">—</span>'}
       <span class="student-name">${escapeHtml(s.p.name)}</span>
       <span class="quick-person-group" title="${escapeHtml(s.group.name)}">${escapeHtml(s.group.name)}</span>
     </button>`,
@@ -209,10 +209,7 @@ function applyQuickPersonCustomV218() {
     b.className = "icon-btn";
     b.title = "快速按人加分";
     b.innerHTML =
-      typeof GodpowerTheme !== "undefined" &&
-      typeof GodpowerTheme.icon === "function"
-        ? GodpowerTheme.icon("bolt")
-        : "⚡";
+      window.GodpowerTheme?.icon ? window.GodpowerTheme.icon("bolt") : "";
     b.onclick = openQuickPersonScoreV218;
     const hand = [...right.querySelectorAll("button")].find((x) =>
       x.getAttribute("onclick")?.includes("openHandRaise"),

@@ -1,11 +1,13 @@
 /* Scoped to the MKWorld Product.180 item draw settings panel. */
+
 .idraw-group {
   margin-bottom: 18px;
 }
 .idraw-settings {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+  color: var(--animal-text-color, #794f27);
 }
 .idraw-header {
   display: flex;
@@ -17,11 +19,14 @@
 .idraw-header h4 {
   margin: 0 0 4px;
   font-size: 18px;
+  font-weight: 800;
+  color: var(--animal-text-color, #794f27);
 }
 .idraw-header p {
   margin: 0;
-  color: var(--ui-muted);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
   font-size: 13px;
+  font-weight: 500;
   line-height: 1.6;
 }
 .idraw-header-actions {
@@ -31,8 +36,9 @@
 }
 .idraw-status {
   margin: 0;
-  color: var(--ui-primary);
+  color: var(--ui-primary, var(--animal-primary-color-active, #11a89b));
   font-size: 13px;
+  font-weight: 700;
   line-height: 1.5;
 }
 .idraw-controls-grid {
@@ -44,47 +50,62 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 4px 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 12px 14px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  background: var(--ui-panel, #fffdf7);
+  box-shadow: none;
 }
 .idraw-field-label {
   font-size: 12px;
   font-weight: 700;
-  color: var(--ui-text);
+  color: var(--animal-text-color, #794f27);
 }
 .idraw-field select,
 .idraw-field input[type="number"] {
   box-sizing: border-box;
   width: 100%;
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-sm);
-  background: var(--ui-panel);
-  color: var(--ui-text);
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 2.5px solid var(--animal-border-color, #c4b89e);
+  border-radius: 50px;
+  background: var(--animal-bg-color-input, #fffbe7);
+  color: var(--animal-text-color, #794f27);
   font-size: 13px;
+  font-weight: 600;
+  transition: all var(--animal-motion-duration-base, 0.25s)
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.idraw-field select:hover,
+.idraw-field input[type="number"]:hover {
+  border-color: var(--animal-border-color-hover, #a89878);
+}
+.idraw-field select:focus-visible,
+.idraw-field input[type="number"]:focus-visible {
+  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
+  border-color: var(--animal-focus-yellow, #ffcc00);
 }
 .idraw-field small {
-  color: var(--ui-muted);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
   font-size: 12px;
+  font-weight: 500;
   line-height: 1.5;
 }
 .idraw-toggles-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 24px;
-  border-top: 1px solid var(--ui-border);
-  padding-top: 6px;
+  border-top: 1.5px dashed var(--animal-border-color-light, #e8e2d6);
+  padding-top: 8px;
 }
 .idraw-toggle-card {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 2px;
+  gap: 12px;
+  padding: 12px 4px;
   border: 0;
-  border-bottom: 1px solid var(--ui-border);
+  border-bottom: 1px dashed var(--animal-border-color-light, #e8e2d6);
   border-radius: 0;
   background: transparent;
   cursor: pointer;
@@ -95,82 +116,113 @@
 .idraw-toggle-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .idraw-toggle-copy strong {
   font-size: 13px;
+  font-weight: 700;
+  color: var(--animal-text-color, #794f27);
 }
 .idraw-toggle-copy span {
-  color: var(--ui-muted);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
   font-size: 12px;
+  font-weight: 500;
   line-height: 1.45;
 }
 .idraw-summary-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
-  padding-top: 8px;
-  border-top: 1px solid var(--ui-border);
+  gap: 8px 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed var(--animal-border-color-light, #e8e2d6);
 }
 .idraw-stat-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ui-muted);
+  padding: 5px 12px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 50px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  color: var(--animal-text-color-body, #725d42);
   font-size: 12px;
+  font-weight: 700;
 }
 .idraw-preview-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .idraw-preview-toolbar label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
-  color: var(--ui-text);
+  font-weight: 600;
+  color: var(--animal-text-color, #794f27);
 }
 .idraw-preview-toolbar select,
 .idraw-preview-toolbar input[type="number"] {
-  min-height: 32px;
-  padding: 4px 8px;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-sm);
-  background: var(--ui-panel);
-  color: var(--ui-text);
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 2.5px solid var(--animal-border-color, #c4b89e);
+  border-radius: 50px;
+  background: var(--animal-bg-color-input, #fffbe7);
+  color: var(--animal-text-color, #794f27);
   font-size: 13px;
+  font-weight: 600;
+}
+.idraw-preview-toolbar select:focus-visible,
+.idraw-preview-toolbar input[type="number"]:focus-visible {
+  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
+  border-color: var(--animal-focus-yellow, #ffcc00);
 }
 .idraw-table-wrap {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-sm);
-  background: var(--ui-panel);
+  padding: 6px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  box-sizing: border-box;
 }
 .idraw-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 12px;
   text-align: left;
+  color: var(--animal-text-color-body, #725d42);
 }
 .idraw-table th,
 .idraw-table td {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--ui-border);
+  padding: 9px 12px;
+  border-bottom: 1px dashed var(--animal-border-color, #d4c9b4);
   white-space: nowrap;
 }
 .idraw-table th {
-  background: var(--ui-soft-2);
-  color: var(--ui-muted);
+  background: transparent;
+  color: var(--animal-text-color, #794f27);
   font-weight: 700;
+}
+.idraw-table tbody tr {
+  transition: background-color var(--animal-motion-duration-fast, 0.15s)
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.idraw-table tbody tr:hover {
+  background-color: #d6f0ea;
+}
+.idraw-table tbody tr:hover td:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+.idraw-table tbody tr:hover td:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
 }
 .idraw-table tr:last-child td {
   border-bottom: 0;
@@ -178,8 +230,9 @@
 .idraw-item-cell {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-weight: 600;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--animal-text-color, #794f27);
 }
 .idraw-item-icon {
   display: inline-grid;
@@ -194,25 +247,27 @@
 }
 .idraw-gate-pill {
   display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
+  padding: 3px 10px;
+  border-radius: 50px;
   font-size: 11px;
-  background: var(--ui-soft-2);
-  color: var(--ui-muted);
+  font-weight: 700;
+  background: var(--animal-bg-color-secondary, #f0e8d8);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
 }
 .idraw-gate-open {
-  background: color-mix(in srgb, var(--ui-primary) 14%, var(--ui-panel));
-  color: var(--ui-primary);
-  font-weight: 700;
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  color: var(--animal-primary-color-active, #11a89b);
+  font-weight: 800;
 }
 .idraw-gate-blocked {
-  background: color-mix(in srgb, #dc2626 12%, var(--ui-panel));
-  color: #b91c1c;
+  background: #fff0ee;
+  color: var(--animal-error-color-active, #c94444);
+  font-weight: 700;
 }
 .idraw-gates-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 10px;
+  gap: 8px 10px;
   padding-top: 10px;
 }
 .idraw-gate-card {
@@ -220,15 +275,17 @@
   flex-direction: row;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: 999px;
-  background: var(--ui-soft-2);
+  padding: 5px 12px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 50px;
+  background: var(--animal-bg-color-content, #f7f3df);
   font-size: 12px;
 }
 .idraw-gate-card strong {
-  color: var(--ui-text);
+  color: var(--animal-text-color, #794f27);
+  font-weight: 700;
 }
 .idraw-gate-card span {
-  color: var(--ui-muted);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  font-weight: 500;
 }

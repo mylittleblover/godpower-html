@@ -1,39 +1,70 @@
-/* Gameplay encyclopedia owner: one responsive card surface and theme tokens. */
+/* Gameplay encyclopedia owner: Animal Island shadowless cards and WCAG AAA header contrast. */
+
+.item-reference-head,
+.ui-function-surface .item-reference-head {
+  padding: 20px 56px 20px 22px;
+  margin-bottom: var(--space-4, 16px);
+  border: 2px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #f7f3df 0%, #e8faf5 100%);
+  color: var(--animal-text-color, #794f27);
+}
+.item-reference-head h2,
+.ui-function-surface .item-reference-head h2 {
+  margin: 0 0 6px;
+  font-size: var(--font-lg, 22px);
+  font-weight: 800;
+  color: var(--animal-text-color, #794f27);
+}
+
 .gameplay-section-heading {
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-4, 16px);
 }
 .gameplay-section-heading h2 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-lg);
+  margin: 0 0 var(--space-2, 8px);
+  font-size: var(--font-lg, 22px);
+  font-weight: 800;
+  color: var(--animal-text-color, #794f27);
 }
 .gameplay-section-heading p {
   margin: 0;
-  color: var(--ui-muted);
-  font-size: var(--font-sm);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  font-size: var(--font-sm, 14px);
+  font-weight: 500;
 }
 .item-reference-list:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-4, 16px);
 }
 .item-reference-row:not([hidden]) {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-4);
+  gap: var(--space-4, 16px);
   min-width: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
-  background: var(--ui-panel);
-  box-shadow: var(--shadow-card);
+  padding: var(--space-5, 20px);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  background: var(--ui-panel, #fffdf7);
+  box-shadow: none;
+  transition:
+    transform var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.item-reference-row:not([hidden]):hover {
+  transform: translateY(-2px);
+  border-color: var(--animal-border-color, #c4b89e);
 }
 .item-reference-icon {
   width: 64px;
   height: 64px;
   flex: none;
-  border-radius: var(--radius-md);
-  background: var(--ui-soft);
+  border-radius: 16px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -54,57 +85,64 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  color: var(--ui-text);
-  font-size: var(--font-md);
-  font-weight: var(--weight-heading);
+  gap: var(--space-2, 8px);
+  color: var(--animal-text-color, #794f27);
+  font-size: var(--font-md, 16px);
+  font-weight: 800;
   line-height: 1.5;
 }
 .item-reference-tag {
-  padding: 3px 7px;
-  border-radius: var(--radius-sm);
-  color: var(--ui-primary);
-  background: var(--ui-soft);
-  font-size: var(--font-xs);
-  font-weight: var(--weight-label);
+  padding: 3px 10px;
+  border-radius: 50px;
+  color: var(--animal-primary-color-active, #11a89b);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  border: 1px solid #c4e8e1;
+  font-size: var(--font-xs, 12px);
+  font-weight: 700;
 }
 .item-reference-tip {
-  margin-top: var(--space-3);
-  color: var(--ui-text);
-  font-size: var(--font-sm);
+  margin-top: var(--space-3, 12px);
+  color: var(--animal-text-color-body, #725d42);
+  font-size: var(--font-sm, 14px);
+  font-weight: 500;
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .item-reference-tip b {
-  color: var(--ui-primary);
-  font-size: var(--font-xs);
+  color: var(--animal-primary-color-active, #11a89b);
+  font-size: var(--font-xs, 12px);
+  font-weight: 800;
 }
 .item-reference-tip p {
-  margin: var(--space-1) 0 0;
+  margin: var(--space-1, 4px) 0 0;
 }
 .item-reference-open {
-  margin-top: var(--space-4);
+  margin-top: var(--space-4, 16px);
 }
 .item-reference-desc {
-  color: var(--ui-muted);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
 }
 .item-reference-general {
-  margin-bottom: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  color: var(--ui-muted);
-  background: var(--ui-soft-2);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-sm);
+  margin-bottom: var(--space-4, 16px);
+  padding: var(--space-4, 16px) var(--space-5, 20px);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  font-size: var(--font-sm, 14px);
+  font-weight: 500;
   line-height: 1.8;
 }
 .competition-status-guide > h3 {
   margin-top: 0;
+  color: var(--animal-text-color, #794f27);
+  font-weight: 800;
 }
 .competition-status-guide-sub {
-  margin-bottom: var(--space-5);
-  color: var(--ui-muted);
-  font-size: var(--font-sm);
+  margin-bottom: var(--space-5, 20px);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  font-size: var(--font-sm, 14px);
+  font-weight: 500;
   line-height: 1.8;
 }
 #gameplayContent {

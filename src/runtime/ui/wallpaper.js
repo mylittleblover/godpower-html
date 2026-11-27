@@ -42,7 +42,7 @@ function applyWallpaperVeil() {
   const a = wallpaperUrl ? getWallVeil() : 0;
   root.style.setProperty(
     "--ui-wall-veil",
-    `linear-gradient(rgba(243,247,246,${a}), rgba(243,247,246,${a}))`,
+    `linear-gradient(rgba(248,248,240,${a}), rgba(248,248,240,${a}))`,
   );
   const label = document.getElementById("wallVeilLabel");
   if (label) label.innerText = Math.round(getWallVeil() * 100) + "%";
@@ -65,7 +65,7 @@ function applyWallpaper(blob) {
     root.style.removeProperty("--ui-wall");
   }
   const st = document.getElementById("wallpaperStatus");
-  if (st) st.innerText = blob ? "当前：自定义壁纸" : "当前：内置极光";
+  if (st) st.innerText = blob ? "当前：自定义壁纸" : "当前：海岛暖纸";
   applyWallpaperVeil();
 }
 async function compressWallpaper(file) {
@@ -117,7 +117,7 @@ async function onWallpaperFile(input) {
     applyWallpaper(blob);
     showToast(
       saved === null
-        ? "壁纸已应用，但本机存储失败，刷新后会恢复极光"
+        ? "壁纸已应用，但本机存储失败，刷新后会恢复海岛暖纸"
         : `壁纸已保存（${Math.round(blob.size / 1024)} KB）`,
     );
   } catch (e) {
@@ -127,7 +127,7 @@ async function onWallpaperFile(input) {
 async function resetWallpaper() {
   await uiDbReq("readwrite", (st) => st.delete("wallpaper"));
   applyWallpaper(null);
-  showToast("已恢复内置极光壁纸");
+  showToast("已恢复海岛暖纸壁纸");
 }
 function changeWallpaperVeil(v) {
   STORAGE.set("politics_wall_veil", Number(v));

@@ -30,7 +30,7 @@ function updateHeaderStats() {
   if (sig === lastHeaderStatsSig) return;
   lastHeaderStatsSig = sig;
   const summary = GodpowerUIModel.standings(ordered);
-  const html = `小组总数: <b>${summary.count}</b> 组 | 总积分: <b>${mask ? "???" : summary.total}</b> | 当前领先: <b style="color:#0284c7;">${mask ? "已遮蔽" : summary.count ? escapeHtml(summary.leader) : "暂无"}</b>`;
+  const html = `小组总数: <b>${summary.count}</b> 组 | 总积分: <b>${mask ? "???" : summary.total}</b> | 当前领先: <b style="color:var(--animal-primary-color, #19c8b9);">${mask ? "已遮蔽" : summary.count ? escapeHtml(summary.leader) : "暂无"}</b>`;
   if (banner.innerHTML !== html) banner.innerHTML = html;
   banner.title = banner.textContent;
 }
@@ -171,19 +171,19 @@ function renderDashboard() {
 
   podiumDeck.innerHTML = `
     <div class="podium-col rank-2">
-      <span class="podium-badge" style="color: #64748b;">第 2 名</span>
+      <span class="podium-badge" style="color: var(--animal-text-color-muted-aa, #725d42);">第 2 名</span>
       <span class="podium-name">${top2 ? escapeHtml(top2.name) : "-"}</span>
-      <span class="podium-score" style="color: ${top2 ? top2.color : "#94a3b8"};">${getScoreText(top2)}分</span>
+      <span class="podium-score" style="color: ${top2 ? top2.color : "var(--animal-text-color-muted-aa, #725d42)"};">${getScoreText(top2)}分</span>
     </div>
     <div class="podium-col rank-1">
-      <span class="podium-badge" style="color: #ca8a04;">第 1 名</span>
+      <span class="podium-badge" style="color: var(--animal-warning-color-active, #dba90e);">第 1 名</span>
       <span class="podium-name">${top1 ? escapeHtml(top1.name) : "-"}</span>
-      <span class="podium-score" style="color: ${top1 ? top1.color : "#ca8a04"};">${getScoreText(top1)}分</span>
+      <span class="podium-score" style="color: ${top1 ? top1.color : "var(--animal-warning-color-active, #dba90e)"};">${getScoreText(top1)}分</span>
     </div>
     <div class="podium-col rank-3">
-      <span class="podium-badge" style="color: #ea580c;">第 3 名</span>
+      <span class="podium-badge" style="color: #e59266;">第 3 名</span>
       <span class="podium-name">${top3 ? escapeHtml(top3.name) : "-"}</span>
-      <span class="podium-score" style="color: ${top3 ? top3.color : "#94a3b8"};">${getScoreText(top3)}分</span>
+      <span class="podium-score" style="color: ${top3 ? top3.color : "var(--animal-text-color-muted-aa, #725d42)"};">${getScoreText(top3)}分</span>
     </div>
   `;
 
@@ -201,19 +201,21 @@ function renderLockStatus() {
   const undoBtn = document.getElementById("btnUndo");
   if (!btn) return;
 
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   const locked = !!state.isLocked;
   if (lastLockControlState !== locked) {
     lastLockControlState = locked;
     if (locked) {
       btn.className = "icon-btn locked";
-      if (!btn.firstElementChild) btn.innerText = "🔒";
+      if (!btn.firstElementChild) btn.innerHTML = uiIcon("lock");
       if (addBtn) addBtn.classList.add("locked-disabled");
       if (importBtn) importBtn.classList.add("locked-disabled");
       if (resetBtn) resetBtn.classList.add("locked-disabled");
       if (undoBtn) undoBtn.classList.add("locked-disabled");
     } else {
       btn.className = "icon-btn unlocked";
-      if (!btn.firstElementChild) btn.innerText = "🔓";
+      if (!btn.firstElementChild) btn.innerHTML = uiIcon("lock_open");
       if (addBtn) addBtn.classList.remove("locked-disabled");
       if (importBtn) importBtn.classList.remove("locked-disabled");
       if (resetBtn) resetBtn.classList.remove("locked-disabled");

@@ -83,7 +83,7 @@ function showDeltaOnlyV21732(groupId, delta) {
 
 function mountScoreRollV21732(scoreEl, g, session) {
   scoreEl.textContent = `${session.from}分`;
-  scoreEl.style.setProperty("--score-text-color", g.color || "#17302D");
+  scoreEl.style.setProperty("--score-text-color", "#794f27");
   scoreEl.classList.add("score-roll-host");
   for (const [kind, value] of [
     ["old", session.from],

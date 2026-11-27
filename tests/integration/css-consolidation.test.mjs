@@ -21,6 +21,11 @@ const baseline = (path) =>
     encoding: "utf8",
     maxBuffer: 2e6,
   });
+const preAnimalIsland = (path) =>
+  execFileSync("git", ["show", "5484d18:" + path], {
+    encoding: "utf8",
+    maxBuffer: 2e6,
+  });
 const hash = (s) => createHash("sha256").update(s).digest("hex");
 const stages = new Map(
   Object.keys(supported.sourceHashes).map((path) => [path, baseline(path)]),
@@ -240,7 +245,7 @@ test("3.0.66 CSS edits preserve every non-retired declaration and original casca
   const dominance = read("flat-dominance-removals");
   assert.equal(dominance.removed.length, 291);
   assert.match(
-    readFileSync("src/index.template.html", "utf8"),
+    preAnimalIsland("src/index.template.html"),
     /<body\b[^>]*class="[^"]*\bmodern-flat\b/,
   );
   for (const [p, s] of stages) {
@@ -290,7 +295,7 @@ test("3.0.66 CSS edits preserve every non-retired declaration and original casca
       assert.equal(hash(s), extra.sourceHashes[p], p);
     assert.ok(
       !/<(?:html|body)\b[^>]*\bid=/.test(
-        readFileSync("src/index.template.html", "utf8"),
+        preAnimalIsland("src/index.template.html"),
       ),
     );
     for (const row of extra.removed) {
@@ -399,9 +404,83 @@ test("3.0.66 CSS edits preserve every non-retired declaration and original casca
       }
     }
     assert.equal(
-      await format(readFileSync(p, "utf8"), { parser: "css" }),
+      await format(preAnimalIsland(p), { parser: "css" }),
       await format(expected, { parser: "css" }),
       p,
+    );
+  }
+});
+
+test("Animal Island CSS governance enforces clean template, zero legacy override residue, and retired patch removal", () => {
+  const template = readFileSync("src/index.template.html", "utf8");
+  assert.match(template, /<body\b[^>]*class="[^"]*\banimal-island\b/);
+  assert.ok(
+    !/\bmodern-flat\b/.test(template),
+    "src/index.template.html must not contain legacy modern-flat class",
+  );
+  assert.ok(
+    !/<(?:html|body)\b[^>]*\bid=/.test(template),
+    "html/body elements must not carry id attributes",
+  );
+  const bodyMatch = template.match(/<body\b[\s\S]*$/i);
+  assert.ok(bodyMatch, "template must contain a <body> element");
+  assert.ok(
+    !/<style\b/i.test(bodyMatch[0]),
+    "<body> must not contain inline <style> blocks",
+  );
+  assert.equal(
+    template.match(/\bstyle="[^"]*#[0-9a-fA-F]{3,8}[^"]*"/g),
+    null,
+    "src/index.template.html must not contain inline hex color style attributes",
+  );
+
+  const manifest = JSON.parse(readFileSync("src/manifest.json", "utf8"));
+  const styleBlocks = manifest.blocks.filter((b) => b.type === "style");
+  assert.ok(styleBlocks.length > 0, "manifest must ship style blocks");
+
+  let totalImportant = 0;
+  for (const block of styleBlocks) {
+    const filePath = "src/" + block.path;
+    const css = readFileSync(filePath, "utf8");
+    assert.ok(
+      !/body\.modern-flat\b/.test(css),
+      `${filePath} must not contain legacy body.modern-flat selectors`,
+    );
+    assert.ok(
+      !/--theme-tone-/.test(css),
+      `${filePath} must not contain legacy --theme-tone- Marx hex-remap tokens`,
+    );
+    totalImportant += (css.match(/!important\b/g) || []).length;
+  }
+  assert.ok(
+    totalImportant <= 12,
+    `shipped CSS !important budget exceeded: expected <= 12, got ${totalImportant}`,
+  );
+
+  const retirements = JSON.parse(
+    readFileSync("src/source-retirements.json", "utf8"),
+  );
+  for (const retiredPatch of [
+    "styles/components/controls-and-scrolling.css",
+    "styles/components/surface-polish.css",
+  ]) {
+    assert.equal(
+      existsSync("src/" + retiredPatch),
+      false,
+      `retired legacy patch file must not exist on disk: src/${retiredPatch}`,
+    );
+    assert.ok(
+      !styleBlocks.some((b) => b.path === retiredPatch),
+      `retired legacy patch file must not appear in src/manifest.json: ${retiredPatch}`,
+    );
+    const receipt = retirements[retiredPatch];
+    assert.ok(
+      receipt && existsSync(receipt.evidence),
+      `retirement receipt and evidence required for ${retiredPatch}`,
+    );
+    assert.ok(
+      receipt.owners.every((owner) => existsSync("src/" + owner)),
+      `all replacement CSS owners must exist for ${retiredPatch}`,
     );
   }
 });

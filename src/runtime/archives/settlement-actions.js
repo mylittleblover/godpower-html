@@ -256,19 +256,19 @@ async function performFinalSettlement() {
   if (grandPodium) {
     grandPodium.innerHTML = `
       <div class="podium-col rank-2">
-        <span class="podium-badge" style="color: #64748b;">第 2 名</span>
+        <span class="podium-badge" style="color: var(--animal-text-color-muted-aa, #725d42);">第 2 名</span>
         <span class="podium-name">${top2 ? escapeHtml(top2.name) : "-"}</span>
-        <span class="podium-score" style="color: ${top2 ? top2.color : "#94a3b8"};">${top2 ? top2.score : 0}分</span>
+        <span class="podium-score" style="color: ${top2 ? top2.color : "var(--animal-text-color-muted-aa, #725d42)"};">${top2 ? top2.score : 0}分</span>
       </div>
       <div class="podium-col rank-1">
-        <span class="podium-badge" style="color: #ca8a04;">第 1 名</span>
+        <span class="podium-badge" style="color: #f5c31c;">第 1 名</span>
         <span class="podium-name">${top1 ? escapeHtml(top1.name) : "-"}</span>
-        <span class="podium-score" style="color: ${top1 ? top1.color : "#ca8a04"}; font-size:20px;">${top1 ? top1.score : 0}分</span>
+        <span class="podium-score" style="color: ${top1 ? top1.color : "#f5c31c"}; font-size:20px;">${top1 ? top1.score : 0}分</span>
       </div>
       <div class="podium-col rank-3">
-        <span class="podium-badge" style="color: #ea580c;">第 3 名</span>
+        <span class="podium-badge" style="color: #e59266;">第 3 名</span>
         <span class="podium-name">${top3 ? escapeHtml(top3.name) : "-"}</span>
-        <span class="podium-score" style="color: ${top3 ? top3.color : "#94a3b8"};">${top3 ? top3.score : 0}分</span>
+        <span class="podium-score" style="color: ${top3 ? top3.color : "var(--animal-text-color-muted-aa, #725d42)"};">${top3 ? top3.score : 0}分</span>
       </div>
     `;
   }
@@ -304,13 +304,13 @@ function initConfetti() {
   canvas.height = window.innerHeight;
 
   const colors = [
-    "#f59e0b",
-    "#ef4444",
-    "#10b981",
-    "#3b82f6",
-    "#8b5cf6",
-    "#ec4899",
-    "#fde047",
+    "#f5c31c",
+    "#e05a5a",
+    "#19c8b9",
+    "#6fba2c",
+    "#e59266",
+    "#f8a6b2",
+    "#b77dee",
   ];
   confettiParticles = [];
   for (let i = 0; i < 160; i++) {

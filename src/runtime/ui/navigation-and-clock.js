@@ -202,20 +202,20 @@ function renderWelcomePage() {
   if (sig === lastWelcomePodiumSig && wrap.childElementCount > 0) return;
   lastWelcomePodiumSig = sig;
   wrap.innerHTML = `
-    <div class="podium-col rank-2" style="background:rgba(246,250,253,.85); border-color:rgba(190,215,235,.9);">
-      <span class="podium-badge" style="color:#4a5b73;">第 2 名</span>
-      <span class="podium-name" style="color:#172033;">${top2 ? escapeHtml(top2.name) : "-"}</span>
-      <span class="podium-score" style="color:${top2 ? top2.color : "#94a3b8"};">${getScore(top2)}分</span>
+    <div class="podium-col rank-2" style="background:var(--animal-bg-color-content, #f7f3df); border-color:var(--animal-border-color, #c4b89e);">
+      <span class="podium-badge" style="color:var(--animal-text-color-muted-aa, #725d42);">第 2 名</span>
+      <span class="podium-name" style="color:var(--animal-text-color, #794f27);">${top2 ? escapeHtml(top2.name) : "-"}</span>
+      <span class="podium-score" style="color:${top2 ? top2.color : "var(--animal-text-color-muted-aa, #725d42)"};">${getScore(top2)}分</span>
     </div>
-    <div class="podium-col rank-1" style="background:rgba(254,243,199,.85); border-color:#fbbf24;">
-      <span class="podium-badge" style="color:#b45309;">第 1 名</span>
-      <span class="podium-name" style="color:#172033;">${top1 ? escapeHtml(top1.name) : "-"}</span>
-      <span class="podium-score" style="color:#b45309; font-size:20px;">${getScore(top1)}分</span>
+    <div class="podium-col rank-1" style="background:#fff4cc; border-color:#f5c31c;">
+      <span class="podium-badge" style="color:var(--animal-warning-color-active, #dba90e);">第 1 名</span>
+      <span class="podium-name" style="color:var(--animal-text-color, #794f27);">${top1 ? escapeHtml(top1.name) : "-"}</span>
+      <span class="podium-score" style="color:var(--animal-warning-color-active, #dba90e); font-size:20px;">${getScore(top1)}分</span>
     </div>
-    <div class="podium-col rank-3" style="background:rgba(246,250,253,.85); border-color:rgba(190,215,235,.9);">
-      <span class="podium-badge" style="color:#4a5b73;">第 3 名</span>
-      <span class="podium-name" style="color:#172033;">${top3 ? escapeHtml(top3.name) : "-"}</span>
-      <span class="podium-score" style="color:${top3 ? top3.color : "#94a3b8"};">${getScore(top3)}分</span>
+    <div class="podium-col rank-3" style="background:var(--animal-bg-color-content, #f7f3df); border-color:#e59266;">
+      <span class="podium-badge" style="color:#e59266;">第 3 名</span>
+      <span class="podium-name" style="color:var(--animal-text-color, #794f27);">${top3 ? escapeHtml(top3.name) : "-"}</span>
+      <span class="podium-score" style="color:${top3 ? top3.color : "var(--animal-text-color-muted-aa, #725d42)"};">${getScore(top3)}分</span>
     </div>`;
   // Visible welcome statistics are owned by WelcomeV2.render().
 }

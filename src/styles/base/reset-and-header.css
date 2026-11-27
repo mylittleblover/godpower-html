@@ -1,41 +1,168 @@
+/* Animal Island base reset, parchment polka-dot canvas, cursor, selection, and scrollbars. */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
+.animal-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  background-color: var(--animal-bg-color);
+  background-image:
+    var(--ui-wall-veil), var(--ui-wall),
+    radial-gradient(circle, rgba(196, 184, 158, 0.16) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(196, 184, 158, 0.11) 1px, transparent 1px);
+  background-size:
+    cover,
+    cover,
+    28px 28px,
+    14px 14px;
+  background-position:
+    center,
+    center,
+    0 0,
+    7px 7px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+  background-attachment: fixed, fixed, fixed, fixed;
+}
+
 body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC",
-    sans-serif;
+  font-family: var(--animal-font-family);
+  font-size: var(--animal-font-size-base);
+  font-weight: 500;
+  line-height: var(--animal-line-height-base);
+  letter-spacing: 0.01em;
+  color: var(--animal-text-color);
+  background: transparent;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
+  overflow-x: clip;
   display: flex;
   flex-direction: column;
   user-select: none;
   transform-origin: top center;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm WCAG AAA text selection (8.97:1 contrast) from Animal Island Cursor spec */
+::selection {
+  background: #e9c46a;
+  color: #2b2620;
+}
+
+/* Animal Island rounded-arrow custom cursor (inline SVG data-URI, hotspot 8 5) */
+body.animal-island {
+  --animal-cursor-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M8.5 7.9L9.7 21.1Q10.0 23.8 11.6 21.6L13.1 19.8Q13.8 18.8 14.4 19.9L17.0 24.7Q17.8 26.1 19.2 25.3L19.6 25.1Q21.0 24.3 20.2 22.9L17.6 18.1Q17.0 17.1 18.2 17.0L20.5 16.7Q23.3 16.5 21.1 14.8L10.6 6.7Q8.2 4.8 8.5 7.9Z' fill='%23fff7e6' stroke='%23794f27' stroke-width='2.75' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  cursor:
+    var(--animal-cursor-img) 8 5,
+    default;
+}
+
+body.animal-island a[href],
+body.animal-island button,
+body.animal-island [role="button"],
+body.animal-island [role="link"],
+body.animal-island label[for],
+body.animal-island select,
+body.animal-island summary,
+body.animal-island input[type="button"],
+body.animal-island input[type="submit"],
+body.animal-island input[type="reset"],
+body.animal-island input[type="checkbox"],
+body.animal-island input[type="radio"] {
+  cursor: pointer;
+}
+
+body.animal-island input[type="text"],
+body.animal-island input[type="search"],
+body.animal-island input[type="email"],
+body.animal-island input[type="password"],
+body.animal-island input[type="number"],
+body.animal-island input[type="tel"],
+body.animal-island input[type="url"],
+body.animal-island textarea {
+  cursor: text;
+}
+
+body.animal-island [disabled],
+body.animal-island [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* Animal Island pill scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 50px;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--animal-text-color-secondary);
+  border-radius: 50px;
+  transition: background-color 0.2s var(--animal-motion-ease);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--animal-text-color);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--animal-text-color-secondary) transparent;
+  }
 }
 
 .header-banner {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: var(--animal-bg-color-input);
+  border-bottom: 2px solid var(--animal-border-color-light);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 24px;
+  padding: 6px 20px;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  gap: 10px;
+  box-shadow: var(--animal-shadow-sm);
+  gap: 12px;
 }
+
 .header-title {
   font-size: 18px;
-  font-weight: 900;
-  color: #1e293b;
+  font-weight: 800;
+  color: var(--animal-text-color);
+  letter-spacing: 0.01em;
 }
+
 .header-stats {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   font-size: 13px;
-  color: #64748b;
+  font-weight: 600;
+  color: var(--animal-text-color-muted-aa);
 }
 
 .main-viewport {

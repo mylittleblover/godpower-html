@@ -329,9 +329,9 @@ function decorateBattleRanks(forceRefresh = true) {
     if (badge.dataset.rank !== nextRank) {
       badge.dataset.rank = nextRank;
       const medal = {
-        1: ["#fff2c2", "#805314", "#d8b55a"],
-        2: ["#eef2f6", "#435364", "#b8c3ce"],
-        3: ["#f6e4d6", "#79472c", "#cca17d"],
+        1: ["#fff4cc", "#794f27", "#f5c31c"],
+        2: ["#f4efe4", "#725d42", "#c4b89e"],
+        3: ["#fde8dc", "#8a4a2a", "#e59266"],
       }[rank];
       for (const [idx, key] of [
         "--rank-background",

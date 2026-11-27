@@ -1,20 +1,25 @@
+/* Per-item sound effect settings cards and audio headers. */
+
 .audio-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin: 12px 0 6px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: #f3f8f7;
-  color: var(--ui-text, #17302d);
+  margin: 14px 0 8px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 16px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  color: var(--animal-text-color, #794f27);
 }
 .audio-head b {
   font-size: 13px;
+  font-weight: 800;
 }
 .audio-head span {
-  color: var(--ui-muted, #607773);
-  font-size: 11px;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  font-size: 12px;
+  font-weight: 500;
   text-align: right;
 }
 .item-head {
@@ -23,17 +28,30 @@
 .item-sound-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 .item-sound-grid .item-sound-card {
   min-width: 0;
-  min-height: 74px;
-  margin: 0 !important;
-  padding: 11px 12px !important;
+  min-height: 76px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 20px;
+  background: var(--ui-panel, #fffdf7);
+  box-shadow: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
+  transition:
+    transform var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color var(--animal-motion-duration-base, 0.25s)
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.item-sound-grid .item-sound-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--animal-border-color, #c4b89e);
 }
 .item-sound-desc {
   min-width: 0;
@@ -48,10 +66,13 @@
 .item-sound-copy .sound-name {
   overflow-wrap: anywhere;
   line-height: 1.3;
+  font-weight: 700;
+  color: var(--animal-text-color, #794f27);
 }
 .item-sound-copy .sound-tag {
   margin-top: 3px;
   line-height: 1.35;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
 }
 .item-sound-card .sound-controls {
   display: flex;
@@ -73,9 +94,9 @@
   width: 44px;
   height: 44px;
   min-width: 44px;
-  border-radius: 9px;
-  background: #f3f8f7;
-  border: 1px solid #d8e5e2;
+  border-radius: 12px;
+  background: var(--animal-bg-color-content, #f7f3df);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -83,11 +104,12 @@
 }
 .item-audio-icon img,
 .item-audio-img {
-  width: 34px !important;
-  height: 34px !important;
-  max-width: 34px !important;
-  max-height: 34px !important;
-  object-fit: contain !important;
+  width: 34px;
+  height: 34px;
+  max-width: 34px;
+  max-height: 34px;
+  object-fit: contain;
+  display: block;
 }
 @media (max-width: 1500px) {
   .item-sound-grid {

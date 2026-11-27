@@ -199,7 +199,7 @@ try {
     );
     assert.equal(r.first.translate, r.snapshot.translate);
     assert.equal(r.backdrop, true);
-    assert.equal(r.easing, "cubic-bezier(0.23, 1, 0.32, 1)");
+    assert.equal(r.easing, "cubic-bezier(0.4, 0, 0.2, 1)");
     await p.evaluate(() =>
       DesktopUI.finishWindowClose(document.getElementById("pwdModal")),
     );

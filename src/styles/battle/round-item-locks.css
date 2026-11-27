@@ -1,20 +1,35 @@
+/* Per-round action and item usage lock states (Animal Island UI). */
+
 .group-row-card .allin-toggle-btn.round-action-locked {
-  opacity: 0.42 !important;
-  cursor: not-allowed !important;
-  filter: grayscale(0.35) !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: saturate(0.6);
 }
-.group-row-card .battle-main-item.round-item-locked {
-  opacity: 0.58 !important;
-  cursor: not-allowed !important;
+
+.group-row-card .battle-main-item.round-item-locked,
+.group-row-card .item-slot.round-item-locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: saturate(0.6);
 }
+
 .group-row-card .battle-main-item.round-item-locked::after {
   content: "本题已使用";
   position: absolute;
   inset: auto 2px 2px 2px;
-  padding: 1px 3px;
-  border-radius: 4px;
-  background: rgba(23, 48, 45, 0.86);
-  color: #fff;
+  padding: 1px 4px;
+  border-radius: 50px;
+  background: rgba(121, 79, 39, 0.9);
+  color: #fffdf7;
+  font-family: var(
+    --animal-font-family,
+    "Nunito",
+    "Noto Sans SC",
+    -apple-system,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif
+  );
   font-size: 8px;
   font-weight: 800;
   line-height: 1.2;

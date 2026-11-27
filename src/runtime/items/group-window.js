@@ -27,6 +27,8 @@ function renderItemWindow() {
     .forEach((b) =>
       b.classList.toggle("active", b.dataset.itemTab === activeItemTab),
     );
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   const body = document.getElementById("itemWindowBody"),
     locked = !!state.isLocked,
     disabled = locked ? "disabled" : "";
@@ -62,7 +64,7 @@ function renderItemWindow() {
     const status = statusParts.length ? statusParts.join(" · ") : "无";
     const avatarUrl=ClassroomAvatarDisplay.ownGroupUrl(g),hasAvatar=!!g.avatarResourceId;
     body.innerHTML = `
-      ${locked ? '<div class="group-detail-lock">🔒 当前处于锁定状态，可查看信息，但不能编辑、赋分、使用道具或删除小组。</div>' : ""}
+      ${locked ? `<div class="group-detail-lock">${uiIcon("lock")}<span>当前处于锁定状态，可查看信息，但不能编辑、赋分、使用道具或删除小组。</span></div>` : ""}
       <section class="group-detail-section group-avatar-section">
         <h4>小组头像</h4>
         <div class="group-avatar-row">
@@ -122,12 +124,12 @@ function renderItemWindow() {
         </section>
         <section class="group-detail-section"><h4>当前状态</h4><div>${escapeHtml(status)}</div></section>
         <div class="group-detail-actions"><button type="button" class="btn" onclick="renderItemWindow()" ${disabled}>放弃未保存修改</button><button type="button" class="btn btn-primary" onclick="saveItemGroupDetail(${g.id})" ${disabled}>保存更改</button></div>
-        <section class="group-detail-section group-detail-danger"><h4>🧨 红色按钮区</h4><p>点下去以后，这组的积分、成员和道具会一起退场。系统不会替你假装刚才没看见。</p><button type="button" class="btn btn-danger" onclick="deleteItemDetailGroup(${g.id})" ${disabled}>删除小组</button></section>
+        <section class="group-detail-section group-detail-danger"><h4>${uiIcon("warning")}<span>红色按钮区</span></h4><p>点下去以后，这组的积分、成员和道具会一起退场。系统不会替你假装刚才没看见。</p><button type="button" class="btn btn-danger" onclick="deleteItemDetailGroup(${g.id})" ${disabled}>删除小组</button></section>
       </div>`;
     if(hasAvatar)void ClassroomAvatarDisplay.populateGroupPreview(g,document.getElementById('groupAvatarPreview'));
   } else if (activeItemTab === "items") {
     const canUse = !locked && eligibleForItems(g);
-    body.innerHTML = `${locked ? '<div class="group-detail-lock">🔒 解锁后才能使用道具。</div>' : ""}<div class="item-inventory-grid">${[
+    body.innerHTML = `${locked ? `<div class="group-detail-lock">${uiIcon("lock")}<span>解锁后才能使用道具。</span></div>` : ""}<div class="item-inventory-grid">${[
       0, 1, 2,
     ]
       .map((i) => {
@@ -139,9 +141,9 @@ function renderItemWindow() {
       })
       .join(
         "",
-      )}</div>${g.score < 0 ? '<div style="margin-top:12px;color:#dc2626;font-weight:800;">负分保护生效：禁止使用或受到任何道具影响。</div>' : ""}`;
+      )}</div>${g.score < 0 ? '<div style="margin-top:12px;color:var(--animal-error-color, #e05a5a);font-weight:800;">负分保护生效：禁止使用或受到任何道具影响。</div>' : ""}`;
   } else {
-    body.innerHTML = `${locked ? '<div class="group-detail-lock">🔒 解锁后才能调整积分。</div>' : ""}<div class="item-score-panel">${ClassroomFeedback.slotMarkup("group", g.id, locked)}<input id="itemCustomScore" type="number" placeholder="自由增减" ${disabled}><button class="btn btn-primary" onclick="itemCustomScore(${g.id})" ${disabled}>应用</button></div>`;
+    body.innerHTML = `${locked ? `<div class="group-detail-lock">${uiIcon("lock")}<span>解锁后才能调整积分。</span></div>` : ""}<div class="item-score-panel">${ClassroomFeedback.slotMarkup("group", g.id, locked)}<input id="itemCustomScore" type="number" placeholder="自由增减" ${disabled}><button class="btn btn-primary" onclick="itemCustomScore(${g.id})" ${disabled}>应用</button></div>`;
   }
 }
 function previewItemDetailColor(value) {

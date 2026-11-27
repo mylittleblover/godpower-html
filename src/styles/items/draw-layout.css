@@ -1,151 +1,148 @@
-/* Item draw layout owner: clipping, compact overlay geometry and logical positioning.
-   Keep card geometry and animation layers independent of the business result. */
-body.modern-flat #groupList {
-  overflow: visible !important;
-  overflow-x: visible !important;
-  overflow-y: visible !important;
-  contain: none !important;
-  isolation: auto !important;
-  clip: auto !important;
-  clip-path: none !important;
+/* Item draw layout owner: unclipped battle cards, compact centered roulette strip, and FX stacking. */
+
+#groupList {
+  overflow: visible;
+  overflow-x: visible;
+  overflow-y: visible;
+  contain: none;
+  isolation: auto;
+  clip: auto;
+  clip-path: none;
 }
 
-/* 比赛主体自身也不要裁剪卡片演出。 */
-body.modern-flat #view-battle,
-body.modern-flat .battle-main {
-  overflow: visible !important;
-  contain: none !important;
+#view-battle,
+.battle-main {
+  overflow: visible;
+  contain: none;
 }
 
-/*
-  卡片内道具轮盘不再铺满整张卡片。
-  改成居中的紧凑横条，保持原卡片轮廓和周围信息可辨识。
-*/
-body.modern-flat .group-row-card.item-draw-spinning {
-  overflow: visible !important;
-  isolation: isolate !important;
+.group-row-card.item-draw-spinning {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
 }
 
-body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette {
-  width: auto !important;
-  height: 56px !important;
-  min-height: 56px !important;
-  max-height: 56px !important;
-
-  z-index: 120 !important;
-  display: grid !important;
-  grid-template-columns: 50px minmax(0, 1fr) !important;
-  grid-template-rows: 1fr !important;
-  align-items: center !important;
-  justify-content: stretch !important;
-  gap: 10px !important;
-
-  padding: 5px 12px !important;
-  border: 1px solid var(--ui-border, #c9dcd8) !important;
-  border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-  background-image: none !important;
-  box-shadow: 0 4px 14px rgba(23, 48, 45, 0.13) !important;
-  overflow: hidden !important;
+.group-row-card.item-draw-spinning .card-item-roulette {
+  position: absolute;
+  inset: auto;
+  inset-block-start: 50%;
+  inset-inline-start: 10px;
+  inset-inline-end: 10px;
+  inset-block-end: auto;
+  transform: translateY(-50%);
+  margin: 0;
+  width: auto;
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  z-index: 120;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  align-items: center;
+  justify-content: stretch;
+  gap: 10px;
+  padding: 5px 12px;
+  border: 2px solid var(--animal-border-color, #c4b89e);
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.98);
+  background-image: none;
+  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+  overflow: hidden;
 }
 
-/* 去掉旧水晶轮盘留下的大圆、扫光和其他伪元素。 */
-body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette::before,
-body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette::after {
-  content: none !important;
-  display: none !important;
+body.items-disabled .group-row-card.item-draw-spinning .card-item-roulette {
+  display: none;
 }
 
-/* 图标严格锁定，不再拿原始 PNG 尺寸撑卡片。 */
-body.modern-flat
-  .group-row-card.item-draw-spinning
-  .card-item-roulette
-  .r-icon {
-  width: 46px !important;
-  height: 46px !important;
-  min-width: 46px !important;
-  min-height: 46px !important;
-  max-width: 46px !important;
-  max-height: 46px !important;
-  margin: 0 !important;
-  padding: 3px !important;
-  border: 0 !important;
-  border-radius: 8px !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  font-size: 32px !important;
-  line-height: 1 !important;
-  overflow: hidden !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-body.modern-flat
-  .group-row-card.item-draw-spinning
-  .card-item-roulette
-  .r-icon
-  img {
-  width: 40px !important;
-  height: 40px !important;
-  max-width: 40px !important;
-  max-height: 40px !important;
-  object-fit: contain !important;
-  display: block !important;
+.group-row-card.item-draw-spinning .card-item-roulette::before,
+.group-row-card.item-draw-spinning .card-item-roulette::after {
+  content: none;
+  display: none;
 }
 
-/* 名称缩小并限定在一行，不再出现截图里那种巨大两三行标题。 */
-body.modern-flat
-  .group-row-card.item-draw-spinning
-  .card-item-roulette
-  .r-name {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  color: var(--ui-text, #17302d) !important;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei", sans-serif !important;
-  font-size: 16px !important;
-  font-weight: 900 !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0 !important;
-  text-align: left !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+.group-row-card.item-draw-spinning .card-item-roulette .r-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  max-width: 46px;
+  max-height: 46px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 32px;
+  line-height: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.group-row-card.item-draw-spinning .card-item-roulette .r-icon img {
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+  object-fit: contain;
+  display: block;
 }
 
-/* 轮盘提示只保留极小辅助字，不占主要空间。 */
-body.modern-flat
-  .group-row-card.item-draw-spinning
-  .card-item-roulette
-  .r-hint {
-  display: none !important;
+.group-row-card.item-draw-spinning .card-item-roulette .r-name {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--animal-text-color, #794f27);
+  font-family: var(
+    --animal-font-family,
+    "Nunito",
+    "Noto Sans SC",
+    -apple-system,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif
+  );
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* 抽取期间只轻微降低原卡片信息，不再模糊成一整块“遮罩”。 */
-body.modern-flat
-  .group-row-card.item-draw-spinning:not(.bm-draw-fading)
-  .card-header-row,
-body.modern-flat
-  .group-row-card.item-draw-spinning:not(.bm-draw-fading)
-  .group-actions,
-body.modern-flat
-  .group-row-card.item-draw-spinning:not(.bm-draw-fading)
-  .card-action-row {
-  opacity: 0.28 !important;
-  filter: none !important;
+.group-row-card.item-draw-spinning .card-item-roulette .r-hint {
+  display: none;
 }
 
-/* reveal 时只做轻微缩放，绝不再次撑满卡片。 */
-body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette.reveal {
-  height: 56px !important;
-  min-height: 56px !important;
-  max-height: 56px !important;
-  animation: cardRouletteReveal 0.26s ease-out both !important;
+.group-row-card.item-draw-spinning:not(.bm-draw-fading) .card-header-row,
+.group-row-card.item-draw-spinning:not(.bm-draw-fading) .group-actions,
+.group-row-card.item-draw-spinning:not(.bm-draw-fading) .card-action-row {
+  opacity: 0.28;
+  filter: none;
+}
+
+.group-row-card.item-draw-spinning .card-item-roulette.reveal {
+  top: 50%;
+  bottom: auto;
+  inset-block-start: 50%;
+  inset-block-end: auto;
+  transform: translateY(-50%);
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  border-color: var(--animal-warning-color, #f5c31c);
+  background: var(--animal-bg-color-content, #f7f3df);
+  animation: cardRouletteReveal 0.26s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
 @keyframes cardRouletteReveal {
   0% {
@@ -162,86 +159,45 @@ body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette.reveal {
   }
 }
 
-/* 防止道具特效再次被列表裁掉。 */
-body.modern-flat #groupList .group-row-card.card-use-fx,
-body.modern-flat #groupList .group-row-card.card-hit-fx,
-body.modern-flat #groupList .group-row-card.card-defend-fx,
-body.modern-flat #groupList .group-row-card.card-heal-fx {
-  overflow: visible !important;
-  contain: none !important;
-  z-index: 700 !important;
+#groupList .group-row-card.card-use-fx,
+#groupList .group-row-card.card-hit-fx,
+#groupList .group-row-card.card-defend-fx,
+#groupList .group-row-card.card-heal-fx {
+  overflow: visible;
+  contain: none;
+  z-index: 700;
 }
 
 @media (max-width: 640px) {
-  body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette {
-    height: 50px !important;
-    min-height: 50px !important;
-    max-height: 50px !important;
-    grid-template-columns: 42px minmax(0, 1fr) !important;
-    gap: 7px !important;
-    padding: 4px 8px !important;
+  .group-row-card.item-draw-spinning .card-item-roulette {
+    inset: auto;
+    inset-block-start: 50%;
+    inset-inline-start: 6px;
+    inset-inline-end: 6px;
+    inset-block-end: auto;
+    transform: translateY(-50%);
+    height: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 7px;
+    padding: 4px 8px;
   }
-  body.modern-flat
-    .group-row-card.item-draw-spinning
-    .card-item-roulette
-    .r-icon {
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    min-height: 40px !important;
-    max-width: 40px !important;
-    max-height: 40px !important;
+  .group-row-card.item-draw-spinning .card-item-roulette .r-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    max-width: 40px;
+    max-height: 40px;
   }
-  body.modern-flat
-    .group-row-card.item-draw-spinning
-    .card-item-roulette
-    .r-icon
-    img {
-    width: 35px !important;
-    height: 35px !important;
-    max-width: 35px !important;
-    max-height: 35px !important;
+  .group-row-card.item-draw-spinning .card-item-roulette .r-icon img {
+    width: 35px;
+    height: 35px;
+    max-width: 35px;
+    max-height: 35px;
   }
-  body.modern-flat
-    .group-row-card.item-draw-spinning
-    .card-item-roulette
-    .r-name {
-    font-size: 14px !important;
-  }
-}
-
-/* Logical insets restore the center after resetting inherited physical insets. */
-body.modern-flat .group-row-card.item-draw-spinning {
-  position: relative !important;
-}
-
-body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette {
-  position: absolute !important;
-  inset: auto !important; /* 先清掉旧 inset */
-  inset-block-start: 50% !important; /* 再明确恢复垂直中心 */
-  inset-inline-start: 10px !important;
-  inset-inline-end: 10px !important;
-  inset-block-end: auto !important;
-  transform: translateY(-50%) !important;
-  margin: 0 !important;
-}
-
-/* reveal 状态同样锁定在卡片正中央。 */
-body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette.reveal {
-  top: 50% !important;
-  bottom: auto !important;
-  inset-block-start: 50% !important;
-  inset-block-end: auto !important;
-  transform: translateY(-50%) !important;
-}
-
-@media (max-width: 640px) {
-  body.modern-flat .group-row-card.item-draw-spinning .card-item-roulette {
-    inset: auto !important;
-    inset-block-start: 50% !important;
-    inset-inline-start: 6px !important;
-    inset-inline-end: 6px !important;
-    inset-block-end: auto !important;
-    transform: translateY(-50%) !important;
+  .group-row-card.item-draw-spinning .card-item-roulette .r-name {
+    font-size: 14px;
   }
 }

@@ -1,22 +1,48 @@
-/* Shared score controls retain the footprint of each existing window. */
+/* Animal Island shared score slot controls and fullscreen classroom showcase. */
 .cf-score-slots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
-  --control-success-bg: var(--ui-soft);
-  --control-success-text: var(--ui-success);
-  --control-success-border: var(--ui-border-strong);
-  --control-danger-bg: #fff0e9;
-  --control-danger-text: #b91c1c;
-  --control-danger-border: #f5d1be;
+  --control-success-bg: #e8f5d6;
+  --control-success-text: #2f5d0f;
+  --control-success-border: #8ac68a;
+  --control-danger-bg: #fde8e8;
+  --control-danger-text: #9e252c;
+  --control-danger-border: #eba5a5;
 }
 .cf-score-slots .btn {
   min-width: 0;
   margin: 0;
+  border-radius: 50px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
   white-space: normal;
+}
+.cf-score-slots .btn-success {
+  background: #e8f5d6;
+  color: #2f5d0f;
+  border: 2px solid #8ac68a;
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+}
+.cf-score-slots .btn-success:hover:not(:disabled) {
+  background: #dcf0c2;
+  border-color: var(--animal-success-color, #6fba2c);
+  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+  transform: translateY(-1px);
+}
+.cf-score-slots .btn-danger {
+  background: #fde8e8;
+  color: #9e252c;
+  border: 2px solid #eba5a5;
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+}
+.cf-score-slots .btn-danger:hover:not(:disabled) {
+  background: #fad6d6;
+  border-color: var(--animal-error-color, #e05a5a);
+  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+  transform: translateY(-1px);
 }
 .cf-slot-editor {
   display: grid;
@@ -29,24 +55,41 @@
   gap: 8px;
   min-width: 0;
   font-size: 13px;
+  font-weight: 600;
+  color: var(--animal-text-color-body, #725d42);
 }
 .cf-slot-editor input {
   min-width: 0;
   width: 100%;
-  padding: 10px;
-  border: 1px solid var(--ui-border);
-  border-radius: 10px;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border: 2px solid var(--animal-border-color, #c4b89e);
+  border-radius: 50px;
+  background: var(--animal-bg-color-input, #fffbe7);
+  color: var(--animal-text-color, #794f27);
+  font-family: inherit;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition:
+    border-color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    box-shadow 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+.cf-slot-editor input:focus {
+  border-color: var(--animal-focus-yellow-dark, #e0b800);
+  background: var(--animal-bg-color-card, #fffdf7);
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.28);
 }
 .cf-slot-editor input[aria-invalid="true"] {
-  border-color: #c33445;
-  outline: 2px solid #c3344520;
+  border-color: var(--animal-error-color, #e05a5a);
+  box-shadow: 0 3px 0 0 var(--animal-error-color-active, #c94444);
 }
 .cf-settings {
-  margin-top: var(--space-5);
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-5, 24px);
+  margin-bottom: var(--space-4, 16px);
 }
 .item-score-panel > .cf-score-slots {
-  grid-column: 1/-1;
+  grid-column: 1 / -1;
 }
 .hand-rewards > .cf-score-slots {
   flex-basis: 100%;
@@ -54,6 +97,8 @@
 .quick-person-score-actions > .cf-score-slots {
   width: 300px;
 }
+
+/* Fullscreen showcase overlay in warm espresso and cream-gold typography. */
 #classroomShowcase {
   position: fixed;
   inset: 0;
@@ -65,32 +110,45 @@
   max-width: none;
   max-height: none;
   background: transparent;
-  color: #fff;
+  color: #fffdf7;
   overflow: hidden;
+  font-family: var(
+    --animal-font-family,
+    Nunito,
+    "Noto Sans SC",
+    -apple-system,
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif
+  );
 }
 #classroomShowcase::backdrop {
-  background: rgb(2 13 20 / 0.88);
-  /* Opaque shading avoids resampling the complete classroom every animation frame. */
+  background: rgba(42, 33, 24, 0.85);
 }
 #classroomShowcase .cf-show-surface {
-  --cf-accent: #66f0b0;
-  --cf-glow: #23c47b;
+  --cf-accent: #7fe0d5;
+  --cf-glow: #19c8b9;
   height: 100%;
   width: 100%;
-  color: #fff;
-  background: radial-gradient(ellipse at center, #123a3233, transparent 65%);
+  color: #fffdf7;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(247, 205, 103, 0.16),
+    rgba(42, 33, 24, 0.2) 65%
+  );
   display: grid;
   place-items: center;
   overflow: hidden;
   border: 0;
 }
 #classroomShowcase[data-kind="negative"] .cf-show-surface {
-  --cf-accent: #ff8b97;
-  --cf-glow: #ef435e;
+  --cf-accent: #ffb4ae;
+  --cf-glow: #e05a5a;
 }
 #classroomShowcase[data-kind="pick"] .cf-show-surface {
-  --cf-accent: #9bf6df;
-  --cf-glow: #35bfb0;
+  --cf-accent: #f7cd67;
+  --cf-glow: #f5c31c;
 }
 .cf-show-copy {
   position: relative;
@@ -102,6 +160,8 @@
   gap: 18px;
   padding: 40px 80px;
   width: min(1200px, 95vw);
+  animation: cf-name 0.45s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
 .cf-show-group:not([hidden]) {
   display: flex;
@@ -109,13 +169,15 @@
   justify-content: center;
   gap: 10px;
   font-size: 22px;
-  color: #d8f1e8;
+  font-weight: 700;
+  color: #f7f3df;
 }
 .cf-show-group img:not([hidden]) {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 14px;
+  border: 2px solid rgba(247, 243, 223, 0.65);
 }
 .cf-show-avatar-stack {
   width: clamp(112px, 19vh, 220px);
@@ -124,14 +186,15 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 5px;
-  padding: 5px;
-  border: 2px solid color-mix(in srgb, var(--cf-accent) 75%, white);
+  padding: 6px;
+  border: 3px solid color-mix(in srgb, var(--cf-accent) 80%, #fffdf7);
   border-radius: 28%;
-  background: color-mix(in srgb, var(--cf-accent) 14%, #071b20);
+  background: color-mix(in srgb, var(--cf-accent) 14%, #2a2118);
   box-shadow:
-    0 0 35px color-mix(in srgb, var(--cf-glow) 50%, transparent),
-    0 0 110px color-mix(in srgb, var(--cf-glow) 35%, transparent);
-  animation: cf-avatar-arrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    0 0 36px color-mix(in srgb, var(--cf-glow) 45%, transparent),
+    0 0 110px color-mix(in srgb, var(--cf-glow) 28%, transparent);
+  animation: cf-avatar-arrive 0.55s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
 .cf-show-avatar-stack[hidden] {
   display: none;
@@ -152,7 +215,7 @@
 @keyframes cf-avatar-arrive {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.76) rotate(-8deg);
+    transform: translateY(24px) scale(0.76) rotate(-6deg);
   }
   to {
     opacity: 1;
@@ -160,25 +223,27 @@
   }
 }
 #classroomShowcase .cf-show-title {
-  color: #fff;
+  color: #fffdf7;
   font-size: clamp(42px, 7vw, 112px);
+  font-weight: 900;
   line-height: 1.2;
   margin: 0;
   padding: 0;
   border: 0;
   overflow-wrap: anywhere;
-  text-shadow: 0 0 55px color-mix(in srgb, var(--cf-glow) 55%, transparent);
+  text-shadow: 0 4px 36px color-mix(in srgb, var(--cf-glow) 50%, transparent);
 }
 .cf-show-eyebrow {
   color: var(--cf-accent);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   font-size: 17px;
   font-weight: 800;
   margin: 0;
 }
 .cf-show-subtitle {
-  color: #d9e9e5;
+  color: #f7f3df;
   font-size: 22px;
+  font-weight: 600;
   margin: 0;
 }
 .cf-show-value {
@@ -188,31 +253,47 @@
   line-height: 1.15;
   overflow-wrap: anywhere;
   max-width: 100%;
+  font-variant-numeric: tabular-nums;
 }
 #classroomShowcase > .ui-cinematic-skip {
-  color: #eafaf4;
-  background: #ffffff16;
-  border: 1px solid #ffffff45;
-  padding: 12px 22px;
+  color: #fffdf7;
+  background: rgba(247, 243, 223, 0.16);
+  border: 2px solid rgba(247, 243, 223, 0.45);
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-weight: 700;
+  transition:
+    background-color 0.2s
+      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
+    border-color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+#classroomShowcase > .ui-cinematic-skip:hover {
+  background: rgba(247, 243, 223, 0.28);
+  border-color: #fffdf7;
+}
+#classroomShowcase > .ui-cinematic-skip:focus-visible {
+  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
 }
 .cf-show-orbit {
   position: absolute;
   width: min(65vw, 850px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 2px solid color-mix(in srgb, var(--cf-accent) 32%, transparent);
+  border: 2px solid color-mix(in srgb, var(--cf-accent) 34%, transparent);
   box-shadow:
-    0 0 110px #34bda51a,
-    inset 0 0 100px #34bda510;
+    0 0 110px rgba(247, 205, 103, 0.14),
+    inset 0 0 100px rgba(25, 200, 185, 0.1);
   pointer-events: none;
-  animation: cf-orbit 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: cf-orbit 1.4s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
 .cf-show-orbit::before,
 .cf-show-orbit::after {
   content: "";
   position: absolute;
   inset: 12%;
-  border: 1px dashed color-mix(in srgb, var(--cf-accent) 35%, transparent);
+  border: 1.5px dashed color-mix(in srgb, var(--cf-accent) 36%, transparent);
   border-radius: 50%;
 }
 .cf-show-orbit::after {
@@ -227,24 +308,22 @@
 }
 .cf-show-particles i {
   position: absolute;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--cf-accent);
   box-shadow: 0 0 14px var(--cf-glow);
-  animation: cf-spark 1.8s cubic-bezier(0.12, 0.65, 0.3, 1) var(--delay) both;
+  animation: cf-spark 1.6s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) var(--delay) both;
 }
 #classroomShowcase[data-effect-style="burst"] .cf-show-particles i {
-  width: 5px;
+  width: 6px;
   height: 18px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 #classroomShowcase[data-effect-style="burst"] .cf-show-orbit {
   border-width: 5px;
   border-style: dotted;
-}
-.cf-show-copy {
-  animation: cf-name 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 #classroomShowcase.cf-simple .cf-show-orbit {
   display: none;
@@ -254,7 +333,7 @@
 }
 @keyframes cf-orbit {
   from {
-    transform: scale(0.4) rotate(-35deg);
+    transform: scale(0.45) rotate(-30deg);
     opacity: 0;
   }
   to {
@@ -278,7 +357,7 @@
 @keyframes cf-name {
   from {
     opacity: 0;
-    transform: translateY(35px) scale(0.9);
+    transform: translateY(30px) scale(0.92);
   }
   to {
     opacity: 1;

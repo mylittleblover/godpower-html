@@ -33,9 +33,19 @@ function openThemeDialogV21727(message, opts = {}) {
     : opts.confirm
       ? "confirm"
       : "info";
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   title.textContent = opts.title || "提示";
   body.textContent = String(message ?? "");
-  icon.textContent = opts.danger ? "⚠️" : opts.icon || "ℹ️";
+  if (icon) {
+    const iconName = opts.danger
+      ? "warning"
+      : typeof opts.icon === "string" && /^[a-z0-9_-]+$/i.test(opts.icon)
+        ? opts.icon
+        : "info";
+    icon.innerHTML = uiIcon(iconName);
+    icon.setAttribute("aria-hidden", "true");
+  }
   actions.innerHTML = "";
 
   return new Promise((resolve) => {

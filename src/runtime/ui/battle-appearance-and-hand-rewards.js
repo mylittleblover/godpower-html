@@ -1,6 +1,7 @@
 /* 唯一主题入口。 */
 function applyModernFlatV217() {
-  document.body.classList.add("modern-flat");
+  document.body.classList.add("animal-island");
+  document.body.classList.remove("modern-flat");
 }
 
 function rankOfGroupV214(id) {
@@ -19,7 +20,7 @@ function updateHandScoreV214() { globalThis.HandFlowView?.render(); }
 function renderHandRewardControlsV214() { globalThis.HandFlowView?.render(); }
 function handUsePrimaryV214() { return globalThis.HandFlowView?.reward("use"); }
 
-/* 页面加载完成后启用唯一扁平主题。 */
+/* 页面加载完成后启用 Animal Island 主题。 */
 window.addEventListener("DOMContentLoaded", () =>
   setTimeout(() => {
     applyModernFlatV217();

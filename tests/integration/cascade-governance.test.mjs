@@ -114,6 +114,12 @@ test("about renderer has one declaration, no override chain, and retains non-vie
   const removal = JSON.parse(
     readFileSync("artifacts/semantic-governance-3.0.65/about-removals.json"),
   );
+  const preAnimalIsland = (path) =>
+    execFileSync("git", ["show", "5484d18:" + path], {
+      encoding: "utf8",
+      maxBuffer: 2e6,
+    });
+  const emojiPattern = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
   for (const row of removal.proof) {
     if (row.path === "src/runtime/ui/about-copy.js") continue;
     let expected = source(row.path);
@@ -126,11 +132,11 @@ test("about renderer has one declaration, no override chain, and retains non-vie
     }
     const current = readFileSync(row.path, "utf8");
     if (row.path === "src/runtime/ui/battle-appearance-and-hand-rewards.js") {
-      // The hand UI was intentionally replaced after this about-only checkpoint.
-      // Preserve its historical proof and continue guarding every non-hand owner.
+      // Preserve the pre-Animal-Island 3.0.65 historical proof at commit 5484d18.
       const checkpoint = execFileSync("git", ["show", "6256a76:" + row.path], {
         encoding: "utf8",
       });
+      const historical = preAnimalIsland(row.path);
       assert.equal(
         await format(checkpoint, { parser: "babel" }),
         await format(expected, { parser: "babel" }),
@@ -150,14 +156,63 @@ test("about renderer has one declaration, no override chain, and retains non-vie
           .join("\n");
       }
       assert.equal(
-        await format(nonHand(current), { parser: "babel" }),
+        await format(nonHand(historical), { parser: "babel" }),
         await format(nonHand(checkpoint), { parser: "babel" }),
-        "non-hand owners must remain unchanged",
+        "historical 5484d18 non-hand owners must match 3.0.65 checkpoint",
+      );
+      // Verify live Animal Island invariants on current disk.
+      const liveAst = parse(current, { ecmaVersion: "latest" });
+      const liveFn = (name) =>
+        liveAst.body.find(
+          (n) => n.type === "FunctionDeclaration" && n.id.name === name,
+        );
+      const applyFn = liveFn("applyModernFlatV217");
+      assert.ok(applyFn, "applyModernFlatV217 entry point must remain");
+      const applyBody = current.slice(applyFn.start, applyFn.end);
+      assert.match(
+        applyBody,
+        /classList\.add\(\s*["']animal-island["']\s*\)/,
+        "applyModernFlatV217 must apply the animal-island body class",
+      );
+      assert.ok(
+        !/classList\.add\(\s*["']modern-flat["']\s*\)/.test(applyBody),
+        "applyModernFlatV217 must not add legacy modern-flat class",
+      );
+      const rankFn = liveFn("rankOfGroupV214");
+      const histRankFn = parse(historical, { ecmaVersion: "latest" }).body.find(
+        (n) =>
+          n.type === "FunctionDeclaration" && n.id.name === "rankOfGroupV214",
+      );
+      assert.ok(rankFn && histRankFn, "rankOfGroupV214 must remain intact");
+      assert.equal(
+        await format(current.slice(rankFn.start, rankFn.end), {
+          parser: "babel",
+        }),
+        await format(historical.slice(histRankFn.start, histRankFn.end), {
+          parser: "babel",
+        }),
+        "rankOfGroupV214 business logic must remain unchanged",
+      );
+      for (const handFn of [
+        "updateHandScoreV214",
+        "renderHandRewardControlsV214",
+        "handUsePrimaryV214",
+      ])
+        assert.ok(liveFn(handFn), `${handFn} hand-reward entry must remain`);
+      assert.ok(
+        liveAst.body.some(
+          (n) =>
+            n.type === "ExpressionStatement" &&
+            current.slice(n.start, n.end).includes('"DOMContentLoaded"'),
+        ),
+        "DOMContentLoaded theme bootstrap hook must remain",
       );
     } else if (row.path === "src/runtime/ui/settings-and-about.js") {
+      // Preserve the pre-Animal-Island 3.0.65 historical proof at commit 5484d18.
       const checkpoint = execFileSync("git", ["show", "6256a76:" + row.path], {
         encoding: "utf8",
       });
+      const historical = preAnimalIsland(row.path);
       assert.equal(
         await format(checkpoint, { parser: "babel" }),
         await format(expected, { parser: "babel" }),
@@ -178,9 +233,60 @@ test("about renderer has one declaration, no override chain, and retains non-vie
           .join("\n");
       }
       assert.equal(
-        await format(nonAbout(current), { parser: "babel" }),
+        await format(nonAbout(historical), { parser: "babel" }),
         await format(nonAbout(checkpoint), { parser: "babel" }),
-        "other legacy settings/item owners must stay unchanged",
+        "historical 5484d18 settings/item owners must match 3.0.65 checkpoint",
+      );
+      // Verify live Animal Island invariants on current disk.
+      const liveAst = parse(current, { ecmaVersion: "latest" });
+      const liveFnNames = new Set(
+        liveAst.body
+          .filter((n) => n.type === "FunctionDeclaration")
+          .map((n) => n.id.name),
+      );
+      for (const requiredFn of [
+        "installSettingsTabs",
+        "showSettingsV2",
+        "openAbout",
+        "closeAbout",
+        "renderAbout",
+        "godAddItem",
+        "godClearItems",
+      ])
+        assert.ok(
+          liveFnNames.has(requiredFn),
+          `settings-and-about.js must preserve ${requiredFn}`,
+        );
+      assert.match(
+        current,
+        /\brenderItemEncyclopedia\s*\(/,
+        "settings-and-about.js must preserve renderItemEncyclopedia wiring",
+      );
+      assert.ok(
+        !emojiPattern.test(current),
+        "settings-and-about.js must not contain raw UI emoji residue",
+      );
+    } else if (row.path === "src/runtime/ui/interface-copy.js") {
+      // Preserve the pre-Animal-Island 3.0.65 historical proof at commit 5484d18.
+      const historical = preAnimalIsland(row.path);
+      assert.equal(
+        await format(historical, { parser: "babel" }),
+        await format(expected, { parser: "babel" }),
+        row.path + " historical 5484d18 checkpoint",
+      );
+      // Verify live Animal Island copy synchronization preserves icons without emoji residue.
+      const liveAst = parse(current, { ecmaVersion: "latest" });
+      assert.ok(
+        liveAst.body.some(
+          (n) =>
+            n.type === "FunctionDeclaration" &&
+            n.id.name === "polishVisibleCopyV2187",
+        ),
+        "interface-copy.js must preserve polishVisibleCopyV2187",
+      );
+      assert.ok(
+        !emojiPattern.test(current),
+        "interface-copy.js must not inject raw UI emojis",
       );
     } else if (
       [

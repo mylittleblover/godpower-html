@@ -101,10 +101,12 @@ tinyDefenseToast = function (msg) {
     if (typeof playSound === "function") playSound("item_defend");
   } catch (e) {}
 
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   const banner = document.createElement("div");
   banner.className = "item-use-banner item-defense-banner";
   banner.innerHTML =
-    `<span class="iub-icon">🛡️</span>` +
+    `<span class="iub-icon" aria-hidden="true">${uiIcon("shield")}</span>` +
     `<span style="min-width:0">` +
     `<div class="iub-main">${escapeHtml(String(msg || "防御成功"))}</div>` +
     `<div class="iub-sub">防御触发</div>` +

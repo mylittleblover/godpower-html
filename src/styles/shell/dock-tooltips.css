@@ -1,30 +1,40 @@
+/* Animal Island dock hover hint tooltip (.dock-humor-tip). */
 .dock-humor-tip {
   position: fixed;
   z-index: 280000;
   pointer-events: none;
   width: max-content;
   max-width: min(330px, calc(100vw - 24px));
-  padding: 9px 11px;
-  border-radius: 10px;
-  background: rgba(23, 48, 45, 0.96);
-  color: #fff;
-  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.24);
+  padding: 10px 14px;
+  border: 2px solid var(--animal-border-color-strong);
+  border-radius: 16px;
+  background: var(--animal-bg-color-content);
+  color: var(--animal-text-color-body);
+  box-shadow: var(--animal-shadow-base);
+  font-family: var(--animal-font-family);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
   opacity: 0;
   transform: translateY(4px);
-  transition: 0.14s ease;
-  font-size: 12px;
-  line-height: 1.45;
+  transition:
+    opacity var(--animal-motion-duration-fast) var(--animal-motion-ease),
+    transform var(--animal-motion-duration-fast) var(--animal-motion-ease);
 }
+
 .dock-humor-tip.show {
   opacity: 1;
   transform: none;
 }
+
 .dock-humor-tip b {
   display: block;
   font-size: 13px;
+  font-weight: 700;
   margin-bottom: 2px;
-  color: #dff7f1;
+  color: var(--animal-text-color);
 }
+
 .dock-humor-tip span {
-  color: #d4e5e1;
+  color: var(--animal-text-color-muted-aa);
 }

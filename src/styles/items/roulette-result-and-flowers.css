@@ -1,46 +1,58 @@
+/* Horizontal item roulette layout, hand-raise horizontal stage, and flower/boomerang card FX. */
+
 .card-item-roulette {
-  flex-direction: row !important;
-  gap: clamp(16px, 4vw, 34px) !important;
-  padding: 18px clamp(18px, 5vw, 42px) !important;
+  position: absolute;
+  flex-direction: row;
+  gap: clamp(16px, 4vw, 34px);
+  padding: 18px clamp(18px, 5vw, 42px);
 }
 .card-item-roulette .r-icon {
-  flex: 0 0 clamp(88px, 24vw, 126px) !important;
-  width: clamp(88px, 24vw, 126px) !important;
-  height: clamp(88px, 24vw, 126px) !important;
-  border-radius: 28px !important;
+  position: relative;
+  z-index: 3;
+  flex: 0 0 clamp(88px, 24vw, 126px);
+  width: clamp(88px, 24vw, 126px);
+  height: clamp(88px, 24vw, 126px);
+  border-radius: 24px;
 }
 .card-item-roulette .r-icon > img {
-  max-width: 88% !important;
-  max-height: 88% !important;
+  max-width: 88%;
+  max-height: 88%;
 }
 .card-item-roulette .r-name {
-  margin-top: 0 !important;
-  min-width: 0 !important;
-  max-width: 58% !important;
-  padding: 9px 16px !important;
-  font-size: clamp(22px, 5.2vw, 34px) !important;
-  line-height: 1.12 !important;
+  position: relative;
+  z-index: 3;
+  margin-top: 0;
+  min-width: 0;
+  max-width: 58%;
+  padding: 9px 16px;
+  font-size: clamp(22px, 5.2vw, 34px);
+  line-height: 1.12;
   letter-spacing: 0.02em;
-  white-space: normal !important;
-  text-align: left !important;
-  border-radius: 16px !important;
+  white-space: normal;
+  text-align: left;
+  border-radius: 16px;
 }
 .card-item-roulette .r-hint {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: 11px !important;
-  transform: translateX(-50%) !important;
-  margin: 0 !important;
+  position: absolute;
+  left: 50%;
+  bottom: 11px;
+  transform: translateX(-50%);
+  margin: 0;
   white-space: nowrap;
-  font-size: 10px !important;
-  opacity: 0.72;
+  font-size: 11px;
+  opacity: 0.78;
 }
-.card-item-roulette:before {
-  width: clamp(130px, 34vw, 170px) !important;
-  height: clamp(130px, 34vw, 170px) !important;
+.card-item-roulette::before {
+  left: clamp(18px, 5vw, 44px);
+  top: 50%;
+  margin: 0;
+  width: clamp(130px, 34vw, 170px);
+  height: clamp(130px, 34vw, 170px);
+  transform: translateY(-50%);
+  transform-origin: center;
 }
-.card-item-roulette.reveal:before {
-  animation: rouletteRevealRingLeft 0.8s ease-out both !important;
+.card-item-roulette.reveal::before {
+  animation: rouletteRevealRingLeft 0.8s ease-out both;
 }
 @keyframes rouletteRevealRingLeft {
   from {
@@ -55,45 +67,55 @@
     opacity: 0.08;
   }
 }
+
 @media (max-width: 520px) {
   .card-item-roulette {
-    gap: 14px !important;
-    padding: 14px 16px !important;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .card-item-roulette::before {
+    left: 7px;
+    width: 128px;
+    height: 128px;
   }
   .card-item-roulette .r-icon {
-    flex-basis: 92px !important;
-    width: 92px !important;
-    height: 92px !important;
+    flex-basis: 92px;
+    width: 92px;
+    height: 92px;
   }
   .card-item-roulette .r-name {
-    font-size: 23px !important;
-    max-width: 60% !important;
-    padding: 8px 12px !important;
+    font-size: 23px;
+    max-width: 60%;
+    padding: 8px 12px;
   }
 }
 
-/* 举手抽取也采用横向结果语言 */
+/* Hand-raise horizontal draw layout */
 .hand-item-draw-stage.hand-draw-horizontal {
-  display: grid !important;
-  grid-template-columns: minmax(92px, 126px) 1fr !important;
-  grid-template-areas: "head head" "icon name" "progress progress" "actions actions" !important;
-  gap: 12px 18px !important;
-  align-items: center !important;
+  display: grid;
+  grid-template-columns: minmax(92px, 126px) 1fr;
+  grid-template-areas:
+    "head head"
+    "icon name"
+    "progress progress"
+    "actions actions";
+  gap: 12px 18px;
+  align-items: center;
 }
 .hand-item-draw-stage.hand-draw-horizontal .hand-draw-head {
   grid-area: head;
 }
 .hand-item-draw-stage.hand-draw-horizontal .hand-item-capsule {
   grid-area: icon;
-  margin: 0 !important;
+  margin: 0;
 }
 .hand-item-draw-stage.hand-draw-horizontal .hand-draw-copy {
   grid-area: name;
-  text-align: left !important;
+  text-align: left;
 }
 .hand-item-draw-stage.hand-draw-horizontal .hand-item-draw-name {
-  font-size: clamp(22px, 5vw, 32px) !important;
-  line-height: 1.15 !important;
+  font-size: clamp(22px, 5vw, 32px);
+  line-height: 1.15;
 }
 .hand-item-draw-stage.hand-draw-horizontal .hand-item-progress {
   grid-area: progress;
@@ -102,36 +124,9 @@
   grid-area: actions;
 }
 
-/* ===== V2.8.2：修正轮盘光环定位 ===== */
-.card-item-roulette {
-  position: absolute !important;
-}
-.card-item-roulette:before {
-  left: clamp(18px, 5vw, 44px) !important;
-  top: 50% !important;
-  margin: 0 !important;
-  transform: translateY(-50%) !important;
-  transform-origin: center !important;
-}
-.card-item-roulette .r-icon {
-  position: relative !important;
-  z-index: 3 !important;
-}
-.card-item-roulette .r-name {
-  position: relative !important;
-  z-index: 3 !important;
-}
-@media (max-width: 520px) {
-  .card-item-roulette:before {
-    left: 7px !important;
-    width: 128px !important;
-    height: 128px !important;
-  }
-}
-
-/* 新增四种道具的卡片发动色彩 */
+/* Feather, Fire Flower, Ice Flower, and Boomerang Flower card use FX */
 .group-row-card.cfx-feather {
-  --fxc: #f8fafc;
+  --fxc: #fffdf7;
   --fxc2: #bae6fd;
   animation: cfxFeather 1.8s ease-out both;
 }
@@ -147,7 +142,7 @@
 }
 .group-row-card.cfx-boomerang {
   --fxc: #3b82f6;
-  --fxc2: #f8fafc;
+  --fxc2: #fffdf7;
   animation: cfxBoomerang 1.8s ease-out both;
 }
 @keyframes cfxFeather {
@@ -199,15 +194,15 @@
   }
 }
 
-/* V2.8.3 新增道具在上帝模式中的按钮布局 */
+/* God-mode item addition button layout */
 .item-admin-add {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 5px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
 }
 .item-admin-add img {
-  width: 22px !important;
-  height: 22px !important;
-  object-fit: contain !important;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
 }

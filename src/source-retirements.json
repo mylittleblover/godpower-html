@@ -51,5 +51,23 @@
     ],
     "reason": "Reviewed continuous rank/gap policy replaces all four old ordinary-weight definitions. First-hand special pool, leader horn exception, field uniqueness, inventory and cooldown filters are retained.",
     "evidence": "docs/validation/DRAW_POLICY_REVIEW.md"
+  },
+  "styles/components/controls-and-scrolling.css": {
+    "owners": [
+      "styles/base/desktop-foundation.css",
+      "styles/components/desktop-shell.css",
+      "styles/components/application-surfaces.css"
+    ],
+    "reason": "Legacy v21719 flat-UI override patch (228 !important) retired during full Animal Island UI migration; genuine control, focus, and modal scroll rules moved to canonical component owners.",
+    "evidence": "docs/reports/ANIMAL_ISLAND_UI_MIGRATION.md"
+  },
+  "styles/components/surface-polish.css": {
+    "owners": [
+      "styles/components/unified-primitives.css",
+      "styles/components/desktop-shell.css",
+      "styles/components/application-surfaces.css"
+    ],
+    "reason": "Late end-of-body override stylesheet retired during full Animal Island UI migration; all surface and layout rules are owned directly by each component and domain stylesheet.",
+    "evidence": "docs/reports/ANIMAL_ISLAND_UI_MIGRATION.md"
   }
 }

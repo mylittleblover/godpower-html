@@ -3,23 +3,23 @@ const UIComponentLibrary = (() => {
   const definitions = [
     [
       "unified-surfaces",
-      "统一设计系统",
-      "四层表面层级与扁平分割行",
+      "Animal Island UI",
+      "暖羊皮纸层级与圆润卡片表面",
       ".gp-surface-panel",
       "styles/components/unified-primitives.css",
       "unified-surfaces",
     ],
     [
       "unified-tabs",
-      "统一设计系统",
-      "分段切换标签栏",
+      "Animal Island UI",
+      "圆润分段切换标签栏",
       ".gp-tabs",
       "styles/components/unified-primitives.css",
       "unified-tabs",
     ],
     [
       "unified-chips",
-      "统一设计系统",
+      "Animal Island UI",
       "语义化状态标签",
       ".gp-chip",
       "styles/components/unified-primitives.css",
@@ -27,7 +27,7 @@ const UIComponentLibrary = (() => {
     ],
     [
       "unified-dialog",
-      "统一设计系统",
+      "Animal Island UI",
       "统一弹窗顶栏与关闭按钮",
       ".gp-modal-header",
       "styles/components/unified-primitives.css",
@@ -35,7 +35,7 @@ const UIComponentLibrary = (() => {
     ],
     [
       "unified-header",
-      "统一设计系统",
+      "Animal Island UI",
       "紧凑子页顶栏与表格",
       ".gp-page-header",
       "styles/components/unified-primitives.css",
@@ -43,8 +43,8 @@ const UIComponentLibrary = (() => {
     ],
     [
       "unified-motion",
-      "统一设计系统",
-      "按压触感与动效变量",
+      "Animal Island UI",
+      "3D 积木按压触感与动效变量",
       ".gp-showcase-motion",
       "styles/components/unified-primitives.css",
       "unified-motion",
@@ -225,20 +225,6 @@ const UIComponentLibrary = (() => {
       "ui/classroom-roster-workspace.js",
     ],
     [
-      "schedule",
-      "设置与资源",
-      "课程表与课堂上下文",
-      "#teachingScheduleWorkspace",
-      "ui/teaching-workspace.js",
-    ],
-    [
-      "resources",
-      "设置与资源",
-      "教学资源库",
-      "#teachingResourceWorkspace",
-      "ui/teaching-resource-workspace.js",
-    ],
-    [
       "bank",
       "设置与资源",
       "知识与题目编辑",
@@ -300,20 +286,6 @@ const UIComponentLibrary = (() => {
       "名单导入窗口",
       "#batchImportModal",
       "runtime/classroom/roster-text-import.js",
-    ],
-    [
-      "about-window",
-      "窗口与反馈",
-      "说明与百科窗口",
-      "#aboutBackdrop",
-      "runtime/ui/settings-and-about.js",
-    ],
-    [
-      "welcome-window",
-      "窗口与反馈",
-      "启动欢迎窗口",
-      "#welcomeModal",
-      "ui/welcome-dashboard.js",
     ],
     [
       "theme-confirm",
@@ -380,25 +352,25 @@ const UIComponentLibrary = (() => {
   }));
   const conflicts = [
     {
-      id: "switch-skin",
+      id: "animal-island-tokens",
       category: "已统一",
-      name: "旧渐变轨道与新扁平开关",
+      name: "Animal Island UI 全局变量（--animal-*）",
       description:
-        "保留现行扁平配色、52×28内容区和同一边框；旧v292结构只做兼容，不再维护另一套渐变皮肤。",
+        "全站暖羊皮纸背景、大地棕文字、薄荷青主色与暖黄焦点环统一由 --animal-* 设计变量驱动，全面取代旧扁平样式覆盖。",
     },
     {
-      id: "switch-focus",
+      id: "zero-legacy-overrides",
       category: "已统一",
-      name: "开关重复焦点框",
+      name: "零旧版扁平覆盖与零 !important 补丁",
       description:
-        "只保留轨道上的可见焦点框，移除同时出现在外层与轨道的双重描边。",
+        "彻底清理 body.modern-flat 遗留覆盖层与 !important 补丁样式，经典青绿与马克思主题通过同一套 Animal Island 令牌切换。",
     },
     {
-      id: "switch-disabled",
+      id: "switch-and-focus",
       category: "已统一",
-      name: "隐藏输入框的禁用透明度冲突",
+      name: "开关内阴影轨道与暖黄焦点环",
       description:
-        "兼容开关的透明输入保持隐藏，禁用态施加于轨道；普通偏好开关仍使用相同的半透明禁用反馈。",
+        "开关采用内凹轨道与无外阴影平圆柄；输入框与开关焦点环统一使用 Animal Island 暖黄光环，不再出现冷蓝描边或双重焦点框。",
     },
     {
       id: "selection-semantics",
@@ -577,9 +549,7 @@ const UIComponentLibrary = (() => {
         if (details.tagName === "DETAILS") details.open = true;
     if (
       /窗口|演出|老虎机|举手|全屏/.test(entry.name) ||
-      node.matches(
-        '.modal-overlay,[class$="-backdrop"],.grand-modal-overlay,.about-backdrop',
-      )
+      node.matches('.modal-overlay,[class$="-backdrop"],.grand-modal-overlay')
     ) {
       tree.classList.add("active", "show");
       tree.style.display = "flex";
@@ -613,22 +583,24 @@ const UIComponentLibrary = (() => {
     wrap.className = "ui-panel";
     if (entry.sample === "unified-surfaces")
       wrap.innerHTML =
-        '<div class="gp-surface-panel"><h4>Tier 1 主面板 · 扁平分割行（最大嵌套深度 ≤ 2）</h4><div class="gp-row-list"><div class="gp-row"><div><strong>保留上一轮 All In 状态</strong><div class="ui-muted">使用发丝分割线替代内层卡片边框</div></div><label class="ui-toggle"><input type="checkbox" checked><span class="ui-toggle-track"><span class="ui-toggle-knob"></span></span></label></div><div class="gp-row"><div><strong>Tier 2 次级内嵌区</strong><div class="ui-muted">仅用于功能分区，不额外叠阴影</div></div><span class="gp-inset">内嵌说明区域</span></div></div></div>';
+        '<div class="gp-surface-panel"><h4>Animal Island UI 暖纸面主面板与圆润分割行</h4><div class="gp-row-list"><div class="gp-row"><div><strong>保留上一轮 All In 状态</strong><div class="ui-muted">使用暖棕发丝分割线替代多余嵌套边框</div></div><label class="ui-toggle"><input type="checkbox" checked><span class="ui-toggle-track"><span class="ui-toggle-knob"></span></span></label></div><div class="gp-row"><div><strong>次级暖奶油内嵌区</strong><div class="ui-muted">统一由 --animal-* 令牌驱动，无旧扁平覆盖</div></div><span class="gp-inset">内嵌说明区域</span></div></div></div>';
     else if (entry.sample === "unified-tabs")
       wrap.innerHTML =
         '<div class="gp-tabs" role="tablist"><button type="button" class="gp-tab" aria-selected="true">道具图鉴</button><button type="button" class="gp-tab" aria-selected="false">状态效果</button><button type="button" class="gp-tab" aria-selected="false">随机事件</button><button type="button" class="gp-tab" aria-selected="false">成就荣誉</button></div>';
     else if (entry.sample === "unified-chips")
       wrap.innerHTML =
         '<div class="ui-toolbar"><span class="gp-chip">默认中性</span><span class="gp-chip" data-tone="primary">主色高亮</span><span class="gp-chip" data-tone="positive">已永久解锁</span><span class="gp-chip" data-tone="warning">冷却 2 轮</span><span class="gp-chip" data-tone="danger">不可抽取</span><span class="gp-chip" data-tone="info">进行中</span></div>';
-    else if (entry.sample === "unified-dialog")
+    else if (entry.sample === "unified-dialog") {
+      const closeIcon = window.GodpowerTheme?.icon
+        ? window.GodpowerTheme.icon("close")
+        : "×";
+      wrap.innerHTML = `<section class="ui-function-surface" style="border:2px solid var(--animal-border-color, #c4b89e);border-radius:var(--animal-border-radius-lg, 24px);overflow:hidden;position:relative;"><header class="gp-modal-header"><h3>Animal Island 统一弹窗标题栏</h3><button type="button" class="item-close ui-window-close" aria-label="关闭窗口">${closeIcon}</button></header><div style="padding:18px 20px;"><p class="ui-muted">全站弹窗采用 Animal Island 暖纸面与统一矢量关闭按钮，零 emoji 残留与零 !important 补丁。</p><div class="gp-file-picker btn btn-sm"><span>选择文件</span><input type="file" tabindex="-1"></div></div></section>`;
+    } else if (entry.sample === "unified-header")
       wrap.innerHTML =
-        '<section class="ui-function-surface" style="border:1px solid var(--ui-border);border-radius:var(--radius-lg);overflow:hidden;position:relative;"><header class="gp-modal-header"><h3>统一弹窗标题栏</h3><button type="button" class="item-close ui-window-close" aria-label="关闭窗口">×</button></header><div style="padding:18px 20px;"><p class="ui-muted">所有弹窗统一右上角圆形关闭按钮与 20px 内边距，不再出现双关闭按钮或 emoji。</p><div class="gp-file-picker btn btn-sm"><span>选择文件</span><input type="file" tabindex="-1"></div></div></section>';
-    else if (entry.sample === "unified-header")
-      wrap.innerHTML =
-        '<header class="ui-collection-header gp-page-header"><div><h2>紧凑子页顶栏</h2><div class="ui-collection-sub">保留经典青绿 / 马克思朱红标识，移除冗余英文眉标，释放首屏空间。</div></div><button type="button" class="btn btn-sm">返回比赛</button></header><div class="ui-table-wrap"><table class="gp-table"><thead><tr><th>小组</th><th>积分变化</th><th>状态说明</th></tr></thead><tbody><tr><td>第 1 小组</td><td class="ui-positive">+15</td><td><span class="gp-chip" data-tone="positive">无敌 · 剩 3 轮</span></td></tr><tr><td>第 5 小组</td><td class="ui-negative">-10</td><td><span class="gp-chip" data-tone="warning">灼烧 · 剩 2 轮</span></td></tr></tbody></table></div>';
+        '<header class="ui-collection-header gp-page-header"><div><h2>紧凑子页顶栏</h2><div class="ui-collection-sub">Animal Island UI 暖羊皮纸顶栏，支持经典薄荷青 / 马克思朱红双主题切换。</div></div><button type="button" class="btn btn-sm">返回比赛</button></header><div class="ui-table-wrap"><table class="gp-table"><thead><tr><th>小组</th><th>积分变化</th><th>状态说明</th></tr></thead><tbody><tr><td>第 1 小组</td><td class="ui-positive">+15</td><td><span class="gp-chip" data-tone="positive">无敌 · 剩 3 轮</span></td></tr><tr><td>第 5 小组</td><td class="ui-negative">-10</td><td><span class="gp-chip" data-tone="warning">灼烧 · 剩 2 轮</span></td></tr></tbody></table></div>';
     else if (entry.sample === "unified-motion")
       wrap.innerHTML =
-        '<div class="gp-showcase-grid"><div class="gp-showcase-swatch"><i style="background:var(--ui-primary)"></i><div><b>--ease-out</b><div>cubic-bezier(0.23, 1, 0.32, 1)</div></div></div><div class="gp-showcase-swatch"><i style="background:var(--ui-secondary)"></i><div><b>--dur-press / --dur-fast</b><div>120ms / 160ms · :active scale(0.97)</div></div></div><div class="gp-showcase-swatch"><i style="background:var(--ui-accent)"></i><div><b>仅合成层属性</b><div>transform + opacity，零 transition: all</div></div></div></div><div class="gp-showcase-motion" style="margin-top:14px;"><button type="button" class="btn btn-primary">按压缩放测试</button><button type="button" class="gp-tab active">标签按压反馈</button></div>';
+        '<div class="gp-showcase-grid"><div class="gp-showcase-swatch"><i style="background:var(--animal-primary-color, #19c8b9)"></i><div><b>--animal-motion-ease</b><div>cubic-bezier(0.4, 0, 0.2, 1)</div></div></div><div class="gp-showcase-swatch"><i style="background:var(--animal-warning-color, #f5c31c)"></i><div><b>3D 积木按压反馈</b><div>仅主按钮使用像素叠层阴影，悬停上浮 / 按下轻沉</div></div></div><div class="gp-showcase-swatch"><i style="background:var(--animal-success-color, #6fba2c)"></i><div><b>动效时长节拍</b><div>0.15s–0.35s，兼容减少动态效果偏好</div></div></div></div><div class="gp-showcase-motion" style="margin-top:14px;"><button type="button" class="btn btn-primary">按压缩放测试</button><button type="button" class="gp-tab active">标签按压反馈</button></div>';
     else if (entry.sample === "buttons")
       wrap.innerHTML =
         '<div class="ui-toolbar"><button class="btn">普通按钮</button><button class="btn btn-primary">主要操作</button><button class="btn btn-success">成功</button><button class="btn btn-warning">警告</button><button class="btn btn-danger">危险操作</button><button class="btn btn-primary" disabled>禁用</button><button class="btn btn-sm">小按钮</button><button class="btn" aria-busy="true">处理中…</button></div>';
@@ -796,8 +768,10 @@ const UIComponentLibrary = (() => {
     if (root) return;
     root = create("div", undefined, "modal-overlay component-library-overlay");
     root.id = "componentLibraryModal";
-    root.innerHTML =
-      '<section class="component-library-surface ui-function-surface" role="dialog" aria-modal="true" aria-labelledby="componentLibraryTitle"><header class="component-library-header"><h2 id="componentLibraryTitle">现行 UI 组件库</h2><p>真实组件与完整样式索引 · 只读预览，不影响课堂数据</p><button type="button" class="item-close ui-window-close" data-ui-window-close aria-label="关闭组件库">×</button></header><div class="component-library-toolbar"><select id="componentLibraryMode" aria-label="目录类型"><option value="components">现行组件</option><option value="styles">完整样式索引</option><option value="animations">现行动效</option><option value="tokens">设计变量</option><option value="nodes">当前节点索引</option><option value="conflicts">冲突与统一记录</option></select><input id="componentLibrarySearch" type="search" placeholder="搜索名称、类别或源文件" aria-label="搜索组件"><label>预览主题<select id="componentLibraryTheme"><option value="current">当前主题</option><option value="classic">经典</option><option value="marx">马克思</option></select></label><button type="button" class="btn btn-sm" id="componentLibraryExpand" aria-pressed="false">展开示例</button><button type="button" class="btn btn-sm" id="componentLibraryRefresh">刷新预览</button><span id="componentLibraryCount" class="component-library-count"></span></div><div class="component-library-content"><nav id="componentLibraryList" class="component-library-list" aria-label="组件列表"></nav><main id="componentLibraryDetail" class="component-library-detail"></main></div></section>';
+    const closeIcon = window.GodpowerTheme?.icon
+      ? window.GodpowerTheme.icon("close")
+      : "×";
+    root.innerHTML = `<section class="component-library-surface ui-function-surface" role="dialog" aria-modal="true" aria-labelledby="componentLibraryTitle"><header class="component-library-header"><h2 id="componentLibraryTitle">Animal Island UI 组件库</h2><p>统一 Animal Island UI 设计系统（--animal-* 令牌 · 零旧版扁平覆盖 · 零 !important 补丁）· 只读预览，不影响课堂数据</p><button type="button" class="item-close ui-window-close" data-ui-window-close aria-label="关闭组件库">${closeIcon}</button></header><div class="component-library-toolbar"><select id="componentLibraryMode" aria-label="目录类型"><option value="components">现行组件</option><option value="styles">完整样式索引</option><option value="animations">现行动效</option><option value="tokens">设计变量</option><option value="nodes">当前节点索引</option><option value="conflicts">设计系统统一记录</option></select><input id="componentLibrarySearch" type="search" placeholder="搜索名称、类别或源文件" aria-label="搜索组件"><label>预览主题<select id="componentLibraryTheme"><option value="current">当前主题</option><option value="classic">经典</option><option value="marx">马克思</option></select></label><button type="button" class="btn btn-sm" id="componentLibraryExpand" aria-pressed="false">展开示例</button><button type="button" class="btn btn-sm" id="componentLibraryRefresh">刷新预览</button><span id="componentLibraryCount" class="component-library-count"></span></div><div class="component-library-content"><nav id="componentLibraryList" class="component-library-list" aria-label="组件列表"></nav><main id="componentLibraryDetail" class="component-library-detail"></main></div></section>`;
     document.body.append(root);
     root.firstElementChild.append(root.querySelector("[data-ui-window-close]"));
     root.querySelector("[data-ui-window-close]").onclick = close;
@@ -855,7 +829,7 @@ const UIComponentLibrary = (() => {
     const details = create("details", undefined, "ui-settings-disclosure");
     details.id = "uiComponentLibraryEntry";
     details.innerHTML =
-      '<summary><b>界面维护参考</b><span>组件与样式 · 低频维护</span></summary><div class="ui-settings-detail-body"><p class="ui-muted">只读查看现行组件、样式来源与设计变量。</p><button type="button" class="btn btn-sm" id="openComponentLibrary">打开组件库</button></div>';
+      '<summary><b>界面维护参考</b><span>Animal Island UI 组件与变量 · 低频维护</span></summary><div class="ui-settings-detail-body"><p class="ui-muted">只读查看 Animal Island UI 现行组件、样式来源与 --animal-* 设计变量。</p><button type="button" class="btn btn-sm" id="openComponentLibrary">打开组件库</button></div>';
     host.append(details);
     details.querySelector("button").onclick = open;
   }

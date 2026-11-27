@@ -6,11 +6,12 @@ function installSettingsTabs() {
   tabs.className = "item-settings-tabs";
   tabs.innerHTML = `<button class="active" data-sp="function" onclick="showSettingsV2('function')">功能设置</button><button data-sp="sound" onclick="showSettingsV2('sound')">声音设置</button><button data-sp="data" onclick="showSettingsV2('data')">数据备份 / 导出</button><button data-sp="items" onclick="showSettingsV2('items')">道具百科</button>`;
   sc.prepend(tabs);
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   const item = document.createElement("div");
   item.id = "v2ItemPane";
   item.className = "item-settings-pane";
-  item.innerHTML =
-    '<div class="setting-section-title">🎁 28 种道具百科与图标管理</div><div id="v2ItemEncyclopedia"></div>';
+  item.innerHTML = `<div class="setting-section-title">${uiIcon("gift")}<span>28 种道具百科与图标管理</span></div><div id="v2ItemEncyclopedia"></div>`;
   sc.appendChild(item);
   renderItemEncyclopedia();
 }
@@ -61,9 +62,11 @@ renderItemWindow = function () {
   const g = state.groups.find((x) => x.id === activeItemGroupId),
     body = document.getElementById("itemWindowBody");
   if (!g || !body || state.isLocked || activeItemTab !== "items") return;
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   const d = document.createElement("div");
   d.className = "god-item-tools";
-  d.innerHTML = `<b>🔓 上帝模式 · 现实编辑器</b><div class="god-item-grid" style="margin-top:8px">${ITEM_KEYS.map((k) => `<button class="btn btn-sm" onclick="godAddItem(${g.id},'${k}')">${itemVisual(k)} ${ITEM_DEFS[k].name}</button>`).join("")}</div><button class="btn btn-sm btn-danger" style="margin-top:8px" onclick="godClearItems(${g.id})">🧹 把道具桌面掀干净</button>`;
+  d.innerHTML = `<b>${uiIcon("lock_open")}<span>上帝模式 · 现实编辑器</span></b><div class="god-item-grid" style="margin-top:8px">${ITEM_KEYS.map((k) => `<button class="btn btn-sm" onclick="godAddItem(${g.id},'${k}')">${itemVisual(k)} ${ITEM_DEFS[k].name}</button>`).join("")}</div><button class="btn btn-sm btn-danger" style="margin-top:8px" onclick="godClearItems(${g.id})">${uiIcon("delete")}<span>把道具桌面掀干净</span></button>`;
   body.appendChild(d);
 };
 function godAddItem(id, k) {

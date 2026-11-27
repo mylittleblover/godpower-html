@@ -421,7 +421,7 @@
       if (parsed.numberText) {
         const number = root.document.createElement("span");
         number.className = "student-no-inline";
-        number.style.color = group?.color || "#0f766e";
+        number.style.color = group?.color || "#19c8b9";
         number.textContent = parsed.numberText;
         label.append(number);
       }

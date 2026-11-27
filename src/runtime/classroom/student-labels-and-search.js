@@ -17,7 +17,7 @@ function studentLabelHTMLV218(raw, g) {
   const p = parseStudentV218(raw);
   if (p.number == null)
     return `<span class="student-name">${escapeHtml(p.name)}</span>`;
-  return `<span class="student-no-inline" style="color:${g?.color || "#0f766e"}">${escapeHtml(p.numberText)}</span><span class="student-name">${escapeHtml(p.name)}</span>`;
+  return `<span class="student-no-inline" style="color:${g?.color || "var(--animal-primary-color, #19c8b9)"}">${escapeHtml(p.numberText)}</span><span class="student-name">${escapeHtml(p.name)}</span>`;
 }
 function pinyinInitialV218(raw) {
   const name = parseStudentV218(raw).name.trim();
@@ -141,4 +141,4 @@ if (typeof syncPickerScoreTarget === "function") {
   };
 }
 
-/* ---------- 3. 🤑 快速按人加分 ---------- */
+/* ---------- 3. 快速按人加分 ---------- */

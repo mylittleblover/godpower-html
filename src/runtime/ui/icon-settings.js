@@ -72,7 +72,7 @@ function renderUiIconManagerV26() {
   const box = document.getElementById("uiIconManagerV26");
   if (!box) return;
   const m = uiIconsV26();
-  box.innerHTML = `<div class="icon-custom-grid">${UI_ICON_TARGETS.map(([id, label, , fallback]) => `<div class="icon-custom-card"><div class="icon-preview">${m[id] ? `<img src="${m[id]}">` : typeof GodpowerTheme !== "undefined" && GodpowerTheme.icon ? GodpowerTheme.icon(fallback) : fallback}</div><div style="flex:1"><b>${label}</b><div style="font-size:11px;color:#64748b">支持 PNG / JPG / WebP</div></div><button class="btn btn-sm btn-primary" onclick="chooseUiIconV26('${id}')">上传</button>${m[id] ? `<button class="btn btn-sm" onclick="resetUiIconV26('${id}')">还原</button>` : ""}</div>`).join("")}</div>`;
+  box.innerHTML = `<div class="icon-custom-grid">${UI_ICON_TARGETS.map(([id, label, , fallback]) => `<div class="icon-custom-card"><div class="icon-preview">${m[id] ? `<img src="${m[id]}">` : typeof GodpowerTheme !== "undefined" && GodpowerTheme.icon ? GodpowerTheme.icon(fallback) : fallback}</div><div style="flex:1"><b>${label}</b><div style="font-size:11px;color:var(--animal-text-color-muted-aa, #725d42)">支持 PNG / JPG / WebP</div></div><button class="btn btn-sm btn-primary" onclick="chooseUiIconV26('${id}')">上传</button>${m[id] ? `<button class="btn btn-sm" onclick="resetUiIconV26('${id}')">还原</button>` : ""}</div>`).join("")}</div>`;
 }
 
 /* 5. 重建设置页标签，真正做到互斥显示 */

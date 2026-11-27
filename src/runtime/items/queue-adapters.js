@@ -14,11 +14,12 @@ function queueRoleTextV2120(index) {
 function queueUseStateV2120(g, index) {
   const it = g?.inventory?.[index];
   if (!it) return { usable: false, label: "空道具槽" };
-  if (index !== 0) return { usable: false, label: "🔒 等待主要道具" };
+  if (index !== 0)
+    return { usable: false, label: "等待主要道具", icon: "lock" };
   if (globalThis.ItemModules && !ItemModules.canUse(it.key))
     return { usable: false, label: "设置中已关闭主动使用" };
   if (isQueuePersistentActiveV2120(g, it))
-    return { usable: false, label: "⏳ 生效中 · 等待结束" };
+    return { usable: false, label: "生效中 · 等待结束", icon: "history" };
   if (!eligibleForItems(g)) return { usable: false, label: "负分保护" };
   if (state.isLocked) return { usable: false, label: "请先解锁管理口令" };
   const reason = Reliability.validateItem(state, g, index, isCommunismMode());
@@ -86,6 +87,8 @@ renderItemWindow = function () {
   const body = document.getElementById("itemWindowBody");
   if (!g || !body || activeItemTab !== "items") return;
 
+  const uiIcon = (name) =>
+    window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
   const cards = [0, 1, 2]
     .map((i) => {
       const it = g.inventory[i];
@@ -101,6 +104,7 @@ renderItemWindow = function () {
       const d = ITEM_DEFS[it.key];
       const st = queueUseStateV2120(g, i);
       const active = isQueuePersistentActiveV2120(g, it);
+      const btnContent = `${st.icon ? uiIcon(st.icon) : ""}<span>${escapeHtml(st.label)}</span>`;
       return `<div class="item-big queue-item-card ${i === 0 ? "queue-main-card" : "queue-secondary-card"} ${active ? "queue-persistent-active" : ""}">
       <div class="queue-role-badge">${role}${active ? " · 卡手中" : ""}</div>
       <div class="item-big-icon">${itemVisual(it.key)}</div>
@@ -108,8 +112,8 @@ renderItemWindow = function () {
       <div class="item-big-desc">${escapeHtml(d.desc)}</div>
       ${
         i === 0
-          ? `<button class="btn btn-primary item-use queue-main-use" onclick="useItem(${g.id},0)" ${st.usable ? "" : "disabled"}>${st.label}</button>`
-          : `<button class="btn item-use queue-secondary-lock" disabled>${st.label}</button>`
+          ? `<button class="btn btn-primary item-use queue-main-use" onclick="useItem(${g.id},0)" ${st.usable ? "" : "disabled"}>${btnContent}</button>`
+          : `<button class="btn item-use queue-secondary-lock" disabled>${btnContent}</button>`
       }
     </div>`;
     })
@@ -125,7 +129,7 @@ renderItemWindow = function () {
   if (!state.isLocked) {
     const admin = document.createElement("div");
     admin.className = "god-item-tools queue-admin-tools";
-    admin.innerHTML = `<b>🔓 上帝模式 · 现实编辑器</b>
+    admin.innerHTML = `<b>${uiIcon("lock_open")}<span>上帝模式 · 现实编辑器</span></b>
       <div class="god-item-grid" style="margin-top:8px">
         ${Object.keys(ITEM_DEFS)
           .map(
@@ -134,7 +138,7 @@ renderItemWindow = function () {
           )
           .join("")}
       </div>
-      <button class="btn btn-sm btn-danger" style="margin-top:8px" onclick="godClearQueueItemsV2120(${g.id})">🧹 把道具桌面掀干净</button>`;
+      <button class="btn btn-sm btn-danger" style="margin-top:8px" onclick="godClearQueueItemsV2120(${g.id})">${uiIcon("delete")}<span>把道具桌面掀干净</span></button>`;
     body.appendChild(admin);
   }
 };

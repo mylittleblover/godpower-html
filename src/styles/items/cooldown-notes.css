@@ -1,21 +1,25 @@
+/* Cooldown & draw throttle note callout. */
+
 .cooldown-note {
   margin-top: 10px;
-  padding: 10px 12px;
-  border: 1px solid #dbe7e4;
-  border-radius: 10px;
-  background: #f8fbfa;
+  padding: 12px 14px;
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 16px;
+  background: var(--animal-bg-color-content, #f7f3df);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  color: #607773;
-  font-size: 11px;
-  line-height: 1.5;
+  gap: 4px;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
 }
 .cooldown-note b {
-  color: #17302d;
-  font-size: 12px;
+  color: var(--animal-text-color, #794f27);
+  font-size: 13px;
+  font-weight: 700;
 }
 .cooldown-note small {
   margin-top: 2px;
-  color: #829590;
+  color: var(--animal-text-color-secondary, #8a7b66);
 }

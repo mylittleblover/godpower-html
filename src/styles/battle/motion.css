@@ -1,4 +1,107 @@
-/* Effects live inside the existing card footprint; no card transform or reflow. */
+/* Battle arena item motion overlays and persistent status aura rings (Animal Island UI).
+   Effects stay inside or outside the card footprint with zero card reflow. */
+
+/* Persistent status aura rings: distinct colors, outward nested insets, shared auraBreath rhythm. */
+.persistent-aura {
+  position: absolute;
+  inset: -4px;
+  border-radius: 24px;
+  border: 3px solid transparent;
+  box-sizing: border-box;
+  z-index: 610;
+  pointer-events: none;
+}
+
+.persistent-aura.aura-stacked {
+  inset: -9px;
+  border-width: 2px;
+  border-radius: 28px;
+}
+
+.persistent-aura.aura-star,
+.persistent-aura.aura-invincible {
+  border-color: #ff5c7c;
+  box-shadow:
+    0 0 12px rgba(255, 92, 124, 0.72),
+    0 0 22px rgba(245, 195, 28, 0.45);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-mega {
+  border-color: #f0883e;
+  box-shadow:
+    0 0 12px rgba(240, 136, 62, 0.72),
+    0 0 22px rgba(229, 146, 102, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-power {
+  border-color: #f5c31c;
+  box-shadow:
+    0 0 12px rgba(245, 195, 28, 0.72),
+    0 0 22px rgba(247, 205, 103, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-ice {
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.72),
+    0 0 22px rgba(130, 213, 187, 0.48);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-burn {
+  border-color: #e05a5a;
+  box-shadow:
+    0 0 12px rgba(224, 90, 90, 0.72),
+    0 0 22px rgba(232, 120, 120, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-freeze {
+  border-color: #19c8b9;
+  box-shadow:
+    0 0 12px rgba(25, 200, 185, 0.72),
+    0 0 22px rgba(61, 212, 198, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-paralysis {
+  border-color: #a374e8;
+  box-shadow:
+    0 0 12px rgba(163, 116, 232, 0.72),
+    0 0 22px rgba(183, 125, 238, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-poison {
+  border-color: #6fba2c;
+  box-shadow:
+    0 0 12px rgba(111, 186, 44, 0.72),
+    0 0 22px rgba(138, 198, 138, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+.persistent-aura.aura-dizziness {
+  border-color: #e377c2;
+  box-shadow:
+    0 0 12px rgba(227, 119, 194, 0.72),
+    0 0 22px rgba(248, 166, 178, 0.52);
+  animation: auraBreath 2.8s ease-in-out infinite;
+}
+
+@keyframes auraBreath {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Item cast/impact overlay layer inside the existing card footprint. */
 .bm-layer {
   position: absolute;
   inset: 0;
@@ -8,11 +111,12 @@
   pointer-events: none;
   border: 2px solid var(--bm-color);
   box-shadow:
-    inset 0 0 18px color-mix(in srgb, var(--bm-color) 18%, transparent),
-    0 0 22px color-mix(in srgb, var(--bm-color) 45%, transparent);
+    inset 0 0 16px color-mix(in srgb, var(--bm-color) 18%, transparent),
+    0 0 18px color-mix(in srgb, var(--bm-color) 42%, transparent);
   isolation: isolate;
 }
-/* A shockwave ring that escapes the card, and shards thrown outward. */
+
+/* Shockwave ring and soft rounded confetti shards thrown outward. */
 .bm-wave {
   position: absolute;
   left: 50%;
@@ -23,9 +127,11 @@
   border: 3px solid var(--bm-color);
   transform: translate(-50%, -50%) scale(0.2);
   opacity: 0;
-  animation: bmWaveOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: bmWaveOut 1.15s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
   z-index: -1;
 }
+
 @keyframes bmWaveOut {
   0% {
     opacity: 0;
@@ -39,24 +145,28 @@
     transform: translate(-50%, -50%) scale(1.9);
   }
 }
+
 .bm-shards {
   position: absolute;
   inset: 0;
   z-index: -1;
 }
+
 .bm-shards u {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: var(--bm-color);
   opacity: 0;
   transform: rotate(var(--a)) translateY(0) scale(0.4);
-  animation: bmShardFly var(--d, 0.8s) cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: bmShardFly var(--d, 0.8s)
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
   animation-delay: 0.08s;
 }
+
 @keyframes bmShardFly {
   0% {
     opacity: 0;
@@ -70,52 +180,60 @@
     transform: rotate(var(--a)) translateY(-78px) scale(0.15);
   }
 }
+
 .bm-layer::before {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   opacity: 0.42;
   background: linear-gradient(
     110deg,
     transparent 12%,
-    color-mix(in srgb, var(--bm-color) 70%, #fff) 42%,
+    color-mix(in srgb, var(--bm-color) 70%, #fffdf7) 42%,
     var(--bm-color) 52%,
     transparent 88%
   );
-  animation: bmSweep 1.1s cubic-bezier(0.18, 0.7, 0.3, 1) both;
-  filter: saturate(1.35) contrast(1.1);
+  animation: bmSweep 1.1s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+  filter: saturate(1.25) contrast(1.06);
 }
+
 .bm-layer[data-family="ice"]::before {
   background: repeating-linear-gradient(
     120deg,
     transparent 0 16px,
-    #bdeeff 17px 21px,
-    #8cddf7 22px 24px,
+    #d2f4ee 17px 21px,
+    #82d5bb 22px 24px,
     transparent 25px 40px
   );
-  animation: bmFrost 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: bmFrost 1.25s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
+
 @keyframes bmFrost {
   0% {
     opacity: 0;
-    transform: scale(1.25) rotate(-6deg);
-    filter: brightness(1.6) saturate(0.6);
+    transform: scale(1.22) rotate(-6deg);
+    filter: brightness(1.45) saturate(0.75);
   }
   40% {
-    opacity: 0.62;
-    filter: brightness(1.2) saturate(1);
+    opacity: 0.6;
+    filter: brightness(1.15) saturate(1);
   }
   100% {
     opacity: 0;
     transform: scale(1) rotate(0deg);
   }
 }
+
 .bm-layer[data-family="lightning"]::before {
   clip-path: polygon(60% 0, 35% 50%, 53% 50%, 39% 100%, 74% 34%, 53% 34%);
-  background: linear-gradient(#fffbe6, #f8cf46 60%, #fde68a);
-  filter: drop-shadow(0 0 14px #f8cf46) drop-shadow(0 0 26px #fbbf24);
+  background: linear-gradient(#fffbe7, #f5c31c 60%, #f7cd67);
+  filter: drop-shadow(0 0 12px #f5c31c) drop-shadow(0 0 22px #e59266);
   animation: bmFlash 0.9s steps(2, end) both;
 }
+
 @keyframes bmFlash {
   0%,
   30%,
@@ -131,36 +249,52 @@
     opacity: 0;
   }
 }
+
 .bm-badge {
   position: absolute;
-  inset: auto auto 4px 10px;
-  max-width: 42%;
+  inset: auto auto 6px 10px;
+  max-width: 48%;
   display: flex;
   gap: 7px;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 9px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 2px solid var(--animal-border-color-light, #e8e2d6);
+  font-family: var(
+    --animal-font-family,
+    "Nunito",
+    "Noto Sans SC",
+    -apple-system,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif
+  );
   font-size: 12px;
-  color: var(--ui-text);
-  background: #ffffffed;
-  box-shadow: 0 2px 10px #17302d12;
+  font-weight: 700;
+  color: var(--animal-text-color, #794f27);
+  background: rgba(255, 253, 247, 0.96);
+  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
 }
+
 .bm-badge span {
   display: flex;
   width: 22px;
   height: 22px;
   flex: none;
 }
+
 .bm-badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
+
 .bm-badge b {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 @keyframes bmSweep {
   from {
     transform: translateX(-100%);
@@ -172,20 +306,25 @@
 
 .cf-sound-category {
   margin: 10px 0;
-  border: 1px solid var(--ui-border);
-  border-radius: 12px;
+  border: 2px solid var(--animal-border-color-light, #e8e2d6);
+  border-radius: 16px;
+  background: var(--animal-bg-color-content, #f7f3df);
   padding: 12px;
 }
+
 .cf-sound-category > summary {
   cursor: pointer;
-  font-weight: 750;
-  color: var(--ui-text);
+  font-weight: 700;
+  color: var(--animal-text-color, #794f27);
   padding: 6px;
 }
+
 body[data-motion="off"] .persistent-aura,
-body[data-motion="simple"] .persistent-aura {
+body[data-motion="simple"] .persistent-aura,
+body[data-item-fx="off"] .persistent-aura {
   animation: none;
 }
+
 @media (prefers-reduced-motion: reduce) {
   body[data-system-motion="true"] .persistent-aura {
     animation: none;
@@ -194,10 +333,11 @@ body[data-motion="simple"] .persistent-aura {
 
 #groupList .card-header-row,
 #groupList .card-action-row {
-  transition: opacity 0.38s cubic-bezier(0.22, 0.7, 0.25, 1);
+  transition: opacity 0.35s
+    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
 }
 
-/* Distinct silhouettes retain each item's identity without moving the card. */
+/* Distinct silhouettes retain each item's identity in warm Animal Island hues. */
 .bm-layer[data-family="shell"]::before {
   background: radial-gradient(
     circle at 30% 50%,
@@ -205,24 +345,27 @@ body[data-motion="simple"] .persistent-aura {
     transparent 11px
   );
 }
+
 .bm-layer[data-family="fire"]::before {
   background: radial-gradient(
     ellipse at bottom,
-    #ffd271,
+    #f7cd67,
     var(--bm-color) 25%,
     transparent 65%
   );
   animation: bmFlame 1.1s ease-out both;
 }
+
 .bm-layer[data-family="bomb"]::before {
   background: radial-gradient(
     circle,
     var(--bm-color),
-    #ffc77c 14%,
+    #e59266 14%,
     transparent 46%
   );
   animation: bmBurst 1.1s ease-out both;
 }
+
 .bm-layer[data-family="horn"]::before {
   background: repeating-radial-gradient(
     ellipse at center,
@@ -232,14 +375,17 @@ body[data-motion="simple"] .persistent-aura {
   );
   animation: bmBurst 1.1s ease-out both;
 }
+
 .bm-layer[data-family="ink"]::before {
-  background: radial-gradient(ellipse, #233946 8%, transparent 68%);
+  background: radial-gradient(ellipse, #5b4636 8%, transparent 68%);
   animation: bmMist 1.2s ease-out both;
 }
+
 .bm-layer[data-family="ghost"]::before {
-  background: radial-gradient(ellipse, #d9ceff, transparent 65%);
+  background: radial-gradient(ellipse, #dfd0f7, transparent 65%);
   animation: bmMist 1.2s ease-out both;
 }
+
 .bm-layer[data-family="boomerang"]::before {
   inset: 15% 35%;
   border: 7px solid var(--bm-color);
@@ -247,81 +393,87 @@ body[data-motion="simple"] .persistent-aura {
   border-bottom-color: transparent;
   border-radius: 50%;
   background: none;
-  animation: bmTurn 1.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation: bmTurn 1.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1))
+    both;
 }
+
 .bm-layer[data-family="banana"]::before {
   background: repeating-linear-gradient(
     140deg,
     transparent 0 24px,
-    #e9c74b 25px 29px,
+    #f5c31c 25px 29px,
     transparent 30px 58px
   );
 }
+
 .bm-layer[data-family="hammer"]::before {
   background: linear-gradient(
     transparent 40%,
-    #84929f 41% 60%,
+    #9a835a 41% 60%,
     transparent 61%
   );
   animation: bmStrike 1.1s ease-out both;
 }
+
 .bm-layer[data-family="bullet"]::before {
-  background: linear-gradient(90deg, transparent, #52616b 70%, transparent);
+  background: linear-gradient(90deg, transparent, #725d42 70%, transparent);
 }
+
 .bm-layer[data-family="buff"]::before {
   background: linear-gradient(
     115deg,
     transparent,
-    #d5f9dd,
+    #e6f9f6,
     var(--bm-color),
     transparent
   );
 }
-/* 卡美克：法术闪光，两道交叉的紫色光线横扫卡片。 */
+
 .bm-layer[data-family="kamek"]::before {
   background:
     linear-gradient(
       65deg,
       transparent 40%,
-      #c084fc 46%,
-      #f0abfc 50%,
-      #c084fc 54%,
+      #b77dee 46%,
+      #f8a6b2 50%,
+      #b77dee 54%,
       transparent 60%
     ),
     linear-gradient(
       -65deg,
       transparent 40%,
-      #a855f7 46%,
-      #f5d0fe 50%,
-      #a855f7 54%,
+      #a374e8 46%,
+      #f7cd67 50%,
+      #a374e8 54%,
       transparent 60%
     );
   animation: bmSpell 1.15s ease-out both;
 }
-/* 道具箱：方形礼物抖动后弹出星星。 */
+
 .bm-layer[data-family="box"]::before {
   background:
-    radial-gradient(circle at 50% 50%, #fef3c7 0 8px, transparent 9px),
+    radial-gradient(circle at 50% 50%, #fff4cc 0 8px, transparent 9px),
     conic-gradient(
       from 45deg,
       var(--bm-color),
-      #fde68a,
+      #f7cd67,
       var(--bm-color),
-      #fde68a,
+      #f7cd67,
       var(--bm-color)
     );
   animation: bmGift 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-/* 问号方块：问号放大再炸开成光点。 */
+
 .bm-layer[data-family="mystery"]::before {
   background: radial-gradient(
     circle at 50% 50%,
-    #fff7cc 0 6px,
+    #fffbe7 0 6px,
     var(--bm-color) 7px 18px,
     transparent 19px
   );
   animation: bmMystery 1.1s ease-in-out both;
 }
+
 @keyframes bmSpell {
   0% {
     opacity: 0;
@@ -336,6 +488,7 @@ body[data-motion="simple"] .persistent-aura {
     transform: scaleX(1.25) rotate(4deg);
   }
 }
+
 @keyframes bmGift {
   0% {
     opacity: 0;
@@ -353,6 +506,7 @@ body[data-motion="simple"] .persistent-aura {
     transform: scale(1.15) rotate(0deg);
   }
 }
+
 @keyframes bmMystery {
   0% {
     opacity: 0;
@@ -371,6 +525,7 @@ body[data-motion="simple"] .persistent-aura {
     transform: scale(1.4);
   }
 }
+
 @keyframes bmFlame {
   from {
     transform: translateY(60%);
@@ -384,6 +539,7 @@ body[data-motion="simple"] .persistent-aura {
     opacity: 0;
   }
 }
+
 @keyframes bmBurst {
   from {
     transform: scale(0.2);
@@ -397,6 +553,7 @@ body[data-motion="simple"] .persistent-aura {
     opacity: 0;
   }
 }
+
 @keyframes bmMist {
   from {
     transform: translateX(-20%);
@@ -410,6 +567,7 @@ body[data-motion="simple"] .persistent-aura {
     opacity: 0;
   }
 }
+
 @keyframes bmTurn {
   from {
     transform: rotate(-120deg) scale(0.5);
@@ -418,6 +576,7 @@ body[data-motion="simple"] .persistent-aura {
     transform: rotate(240deg) scale(1.1);
   }
 }
+
 @keyframes bmStrike {
   from {
     transform: rotate(-18deg) translateY(-35%);
@@ -431,6 +590,7 @@ body[data-motion="simple"] .persistent-aura {
     opacity: 0;
   }
 }
+
 body[data-motion="simple"] .bm-layer::before {
   animation: none;
   opacity: 0.12;

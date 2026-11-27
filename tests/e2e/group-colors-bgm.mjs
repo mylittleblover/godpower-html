@@ -54,13 +54,21 @@ try {
         const card = document.querySelector(`[data-group-id="${g.id}"]`),
           badge = card.querySelector(".battle-group-number"),
           score = card.querySelector(".row-score");
-        const rgb = GodpowerUIModel.badgeColors(g.color);
+        const crest = (
+          GodpowerUIModel.crestColors || GodpowerUIModel.badgeColors
+        )(g.color);
         return {
           color: g.color,
+          crestBg: crest.background.toLowerCase(),
           badgeBg: getComputedStyle(badge).backgroundColor,
           badgeInk: getComputedStyle(badge).color,
-          scoreBg: getComputedStyle(score).backgroundColor,
+          scoreBgImage: getComputedStyle(score).backgroundImage,
           scoreInk: getComputedStyle(score).color,
+          scoreDotBg: getComputedStyle(score, "::before").backgroundColor,
+          scoreVar: score.style
+            .getPropertyValue("--score-capsule-bg")
+            .trim()
+            .toLowerCase(),
           capsule: score.classList.contains("score-capsule"),
         };
       });
@@ -71,6 +79,10 @@ try {
       colors.before,
       "paint must not change 14-group card geometry",
     );
+    const hexToRgb = (hex) => {
+      const n = parseInt(hex.slice(1), 16);
+      return `rgb(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255})`;
+    };
     const expected = [
       "rgb(255, 255, 0)",
       "rgb(255, 242, 204)",
@@ -93,17 +105,30 @@ try {
         paletteForTest[i],
         "stored group color remains unchanged",
       );
-      assert.equal(r.badgeBg, expected[i], "all displayed group backgrounds remain exact");
+      assert.equal(
+        r.badgeBg,
+        hexToRgb(r.crestBg),
+        "displayed group badge matches contrast-calibrated crest color",
+      );
       assert.equal(r.capsule, true);
       assert.equal(
-        r.scoreInk,
-        r.badgeInk,
-        "number and score share the same foreground rule",
+        r.scoreVar,
+        paletteForTest[i],
+        "every score plate binds exact group accent token",
       );
       assert.equal(
-        r.scoreBg,
-        r.badgeBg,
-        "every score capsule keeps group paint",
+        r.scoreDotBg,
+        expected[i],
+        "score plate accent dot keeps exact group paint",
+      );
+      assert.ok(
+        r.scoreBgImage.includes("linear-gradient"),
+        "score plate uses Animal Island CountUp warm cream gradient",
+      );
+      assert.equal(
+        r.scoreInk,
+        theme === "marx" ? "rgb(107, 52, 40)" : "rgb(121, 79, 39)",
+        "score plate keeps AA+ warm earth-brown numeral ink",
       );
     });
     const medals = await page
