@@ -1,6 +1,6 @@
-/* ===== V2.18.13：封神榜把清零前的数据全部装进档案 ===== */
+/* ===== ：封神榜把清零前的数据全部装进档案 ===== */
 
-function snapshotGroupForSettlementV21813(g) {
+function snapshotGroupForSettlement(g) {
   return {
     id: g.id,
     groupUid: g.groupUid || "",
@@ -17,21 +17,21 @@ function snapshotGroupForSettlementV21813(g) {
     itemStats: clone(g.itemStats || {}),
     itemEffect: clone(g.itemEffect || null),
     booShield: Number(g.booShield) || 0,
-    booRoundsLeftV218: Number(g.booRoundsLeftV218) || 0,
+    booRoundsLeft: Number(g.booRoundsLeft) || 0,
     itemUsedThisRound: !!g.itemUsedThisRound,
-    roundItemContinuationKeyV218: g.roundItemContinuationKeyV218 || "",
-    spinyHornDecisionPending: !!g.__spinyHornDecisionPendingV218,
-    spinyHornDeclined: !!g.__spinyHornDeclinedV218,
+    roundItemContinuationKey: g.roundItemContinuationKey || "",
+    spinyHornDecisionPending: !!g.__spinyHornDecisionPending,
+    spinyHornDeclined: !!g.__spinyHornDeclined,
   };
 }
 
-function compactUndoHistoryV21813() {
+function compactUndoHistory() {
   /* 保存历史节点的可读信息与当时每组状态。
      不塞进界面配置和图标这类长期设置，避免档案无意义膨胀。 */
   return (historyStack || []).map((h) => ({
     desc: h.desc || "",
     time: h.time || "",
-    groups: (h.groups || []).map(snapshotGroupForSettlementV21813),
+    groups: (h.groups || []).map(snapshotGroupForSettlement),
     picker: clone(h.picker || null),
     correctAns: h.correctAns || "",
     evaluated: !!h.evaluated,
@@ -42,13 +42,13 @@ function compactUndoHistoryV21813() {
   }));
 }
 
-function buildSettlementClearedDataV21813() {
+function buildSettlementClearedData() {
   const ig = state.itemGlobal || {};
   return {
     seasonId: state.seasonId,
     archivedAt: new Date().toLocaleString(),
 
-    groups: state.groups.map(snapshotGroupForSettlementV21813),
+    groups: state.groups.map(snapshotGroupForSettlement),
 
     round: {
       roundActive: !!state.roundActive,
@@ -67,8 +67,8 @@ function buildSettlementClearedDataV21813() {
       handRaiseHistory: clone(ig.handRaiseHistory || []),
       handRaiseTotal: Number(ig.handRaiseTotal) || 0,
       pkTotal: Number(ig.pkTotal) || 0,
-      drawThrottleV2179: clone(ig.drawThrottleV2179 || null),
-      drawSessionThrottleV21710: clone(ig.drawSessionThrottleV21710 || null),
+      drawThrottle: clone(ig.drawThrottle || null),
+      drawSessionThrottle: clone(ig.drawSessionThrottle || null),
     },
 
     picker: {
@@ -90,14 +90,14 @@ function buildSettlementClearedDataV21813() {
           ? Number(handItemDrawStartedAt) || 0
           : 0,
       activeDrawSession:
-        typeof activeDrawSessionV21710 !== "undefined"
-          ? clone(activeDrawSessionV21710)
+        typeof activeGlobalDrawSession !== "undefined"
+          ? clone(activeGlobalDrawSession)
           : null,
       itemDrawBusy:
         typeof itemDrawBusy !== "undefined" ? !!itemDrawBusy : false,
       firstHandDrawPending:
-        typeof firstHandDrawPendingV218 !== "undefined"
-          ? !!firstHandDrawPendingV218
+        typeof firstHandDrawPendingFlag !== "undefined"
+          ? !!firstHandDrawPendingFlag
           : false,
       activeItemGroupId:
         typeof activeItemGroupId !== "undefined" ? activeItemGroupId : null,
@@ -112,12 +112,12 @@ function buildSettlementClearedDataV21813() {
           : null,
     },
 
-    undoHistory: compactUndoHistoryV21813(),
+    undoHistory: compactUndoHistory(),
   };
 }
 
 /* saveSettlementRecord 调用发生在归零之前，因此在这里截取完整快照最稳妥。 */
-function csvCellV21813(v) {
+function formatSettlementCsvCell(v) {
   if (v === null || v === undefined) return '""';
   let text;
   if (typeof v === "object") {
@@ -129,19 +129,19 @@ function csvCellV21813(v) {
   } else text = typeof v === "string" ? Reliability.csvText(v) : String(v);
   return `"${text.replace(/"/g, '""')}"`;
 }
-function itemNameV21813(key) {
+function formatSettlementItemName(key) {
   return ITEM_DEFS?.[key]?.name || key || "";
 }
-function inventoryTextV21813(inv) {
+function formatSettlementInventoryText(inv) {
   return (inv || [])
     .map((it) => {
-      const n = itemNameV21813(it.key);
+      const n = formatSettlementItemName(it.key);
       const c = Number(it.charges) || 1;
       return c > 1 ? `${n} ×${c}` : n;
     })
     .join(" / ");
 }
-function effectTextV21813(g) {
+function formatSettlementEffectText(g) {
   const out = CompetitionEffects.labels(g);
   if (g.itemEffect?.type) {
     const d = ITEM_DEFS?.[g.itemEffect.type]?.name || g.itemEffect.type;
@@ -151,17 +151,17 @@ function effectTextV21813(g) {
   }
   if (g.itemEffect?.iceLock)
     out.push(
-      `冰冻（剩余${Number(g.itemEffect.iceRoundsLeftV218) || 0}次答题）`,
+      `冰冻（剩余${Number(g.itemEffect.iceRoundsLeft) || 0}次答题）`,
     );
   if (Number(g.itemEffect?.featherDodge) > 0)
     out.push(`羽毛闪避 ×${g.itemEffect.featherDodge}`);
-  if (Number(g.booShield) > 0 || Number(g.booRoundsLeftV218) > 0)
-    out.push(`害羞幽灵防护（剩余${Number(g.booRoundsLeftV218) || 0}次答题）`);
+  if (Number(g.booShield) > 0 || Number(g.booRoundsLeft) > 0)
+    out.push(`害羞幽灵防护（剩余${Number(g.booRoundsLeft) || 0}次答题）`);
   return out.join(" / ") || "无";
 }
 
 /* CSV 不再只导四列。整个档案按分区写进同一个 CSV。 */
-exportSingleSettlementCSV = function (index) {
+function exportSingleSettlementCSV(index) {
   const list = getSettlementHistory();
   const record = list[index];
   if (!record) return;
@@ -185,7 +185,7 @@ exportSingleSettlementCSV = function (index) {
       record.totalScore ??
         groups.reduce((n, g) => n + (Number(g.score) || 0), 0),
     ],
-  ].forEach((r) => lines.push(`${csvCellV21813(r[0])},${csvCellV21813(r[1])}`));
+  ].forEach((r) => lines.push(`${formatSettlementCsvCell(r[0])},${formatSettlementCsvCell(r[1])}`));
   lines.push("");
 
   /* 本轮全局统计 */
@@ -206,7 +206,7 @@ exportSingleSettlementCSV = function (index) {
     ["随机点名记录数", (ig.pickerHistory || []).length],
     ["手动举手记录数", (ig.handRaiseHistory || []).length],
     ["撤销历史节点数", (snap.undoHistory || []).length],
-  ].forEach((r) => lines.push(`${csvCellV21813(r[0])},${csvCellV21813(r[1])}`));
+  ].forEach((r) => lines.push(`${formatSettlementCsvCell(r[0])},${formatSettlementCsvCell(r[1])}`));
   lines.push("");
 
   /* 小组最终状态 */
@@ -230,7 +230,7 @@ exportSingleSettlementCSV = function (index) {
       "所选答案",
       "结果文字",
     ]
-      .map(csvCellV21813)
+      .map(formatSettlementCsvCell)
       .join(","),
   );
 
@@ -248,16 +248,16 @@ exportSingleSettlementCSV = function (index) {
         Number(g.itemStats?.wrong) || 0,
         Number(g.itemStats?.draws) || 0,
         Number(g.itemStats?.used) || 0,
-        inventoryTextV21813(g.inventory),
-        effectTextV21813(g),
-        Number(g.booRoundsLeftV218) || 0,
+        formatSettlementInventoryText(g.inventory),
+        formatSettlementEffectText(g),
+        Number(g.booRoundsLeft) || 0,
         g.itemUsedThisRound ? "是" : "否",
-        g.roundItemContinuationKeyV218 || "",
+        g.roundItemContinuationKey || "",
         g.allIn ? "是" : "否",
         g.selectedOpt || "",
         g.resultText || "",
       ]
-        .map(csvCellV21813)
+        .map(formatSettlementCsvCell)
         .join(","),
     );
   });
@@ -268,15 +268,15 @@ exportSingleSettlementCSV = function (index) {
   lines.push("项目,内容");
   [
     ["鱿鱿遮蔽截止时间", Number(ig.blooperUntil) || 0],
-    ["抽取节流状态", ig.drawThrottleV2179 || {}],
-    ["抽取轮次与冷却", ig.drawSessionThrottleV21710 || {}],
+    ["抽取节流状态", ig.drawThrottle || {}],
+    ["抽取轮次与冷却", ig.drawSessionThrottle || {}],
     [
       "第一次手动举手特殊抽取是否待触发",
       snap.transient?.firstHandDrawPending ? "是" : "否",
     ],
     ["当前抽取会话", snap.transient?.activeDrawSession || null],
     ["当前是否正在抽取", snap.transient?.itemDrawBusy ? "是" : "否"],
-  ].forEach((r) => lines.push(`${csvCellV21813(r[0])},${csvCellV21813(r[1])}`));
+  ].forEach((r) => lines.push(`${formatSettlementCsvCell(r[0])},${formatSettlementCsvCell(r[1])}`));
   lines.push("");
 
   /* 随机点名 */
@@ -288,7 +288,7 @@ exportSingleSettlementCSV = function (index) {
     ["已抽小组 ID", snap.picker?.pickedGroupIds || []],
     ["预选小组 ID", snap.picker?.preselectedGroupIds || []],
     ["当前抽取结果", snap.transient?.slotEngine?.chosenResult || null],
-  ].forEach((r) => lines.push(`${csvCellV21813(r[0])},${csvCellV21813(r[1])}`));
+  ].forEach((r) => lines.push(`${formatSettlementCsvCell(r[0])},${formatSettlementCsvCell(r[1])}`));
   lines.push("");
 
   /* 随机点名历史 */
@@ -297,7 +297,7 @@ exportSingleSettlementCSV = function (index) {
   (ig.pickerHistory || []).forEach((x, i) => {
     lines.push(
       [i + 1, x.time ? new Date(x.time).toLocaleString() : "", x.text || ""]
-        .map(csvCellV21813)
+        .map(formatSettlementCsvCell)
         .join(","),
     );
   });
@@ -317,7 +317,7 @@ exportSingleSettlementCSV = function (index) {
         g?.name || "",
         x.correct ? "正确" : "错误",
       ]
-        .map(csvCellV21813)
+        .map(formatSettlementCsvCell)
         .join(","),
     );
   });
@@ -340,7 +340,7 @@ exportSingleSettlementCSV = function (index) {
     ["待定道具键", snap.transient?.handItemPendingKey ?? ""],
     ["道具抽取开始时间", snap.transient?.handItemDrawStartedAt ?? 0],
     ["当前道具详情小组 ID", snap.transient?.activeItemGroupId ?? ""],
-  ].forEach((r) => lines.push(`${csvCellV21813(r[0])},${csvCellV21813(r[1])}`));
+  ].forEach((r) => lines.push(`${formatSettlementCsvCell(r[0])},${formatSettlementCsvCell(r[1])}`));
   lines.push("");
 
   /* 撤销历史 */
@@ -355,7 +355,7 @@ exportSingleSettlementCSV = function (index) {
       itemStats: g.itemStats,
       itemEffect: g.itemEffect,
       booShield: g.booShield,
-      booRoundsLeftV218: g.booRoundsLeftV218,
+      booRoundsLeft: g.booRoundsLeft,
       allIn: g.allIn,
       selectedOpt: g.selectedOpt,
     }));
@@ -368,7 +368,7 @@ exportSingleSettlementCSV = function (index) {
         h.picker || null,
         h.itemGlobal || null,
       ]
-        .map(csvCellV21813)
+        .map(formatSettlementCsvCell)
         .join(","),
     );
   });
@@ -380,7 +380,7 @@ exportSingleSettlementCSV = function (index) {
   lines.push("【原始清零前快照】");
   lines.push("说明,JSON");
   lines.push(
-    `${csvCellV21813("以下 JSON 保存本次结算前、会被归零的数据快照")},${csvCellV21813(snap)}`,
+    `${formatSettlementCsvCell("以下 JSON 保存本次结算前、会被归零的数据快照")},${formatSettlementCsvCell(snap)}`,
   );
 
   const csvContent = "\uFEFF" + lines.join("\n");
@@ -390,6 +390,6 @@ exportSingleSettlementCSV = function (index) {
   a.href = url;
   a.download = `${(record.title || "封神榜档案").replace(/[\/\s:]/g, "_")}_完整档案.csv`;
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
   showToast("完整档案已导出，清零前的数据一个没落下");
-};
+}

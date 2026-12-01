@@ -1,25 +1,30 @@
-const V26_HISTORY_KEY = "politics_history_stack_v26";
+const LEGACY_HISTORY_STACK_KEY = "politics_history_stack_v26";
 
 try {
-  const hs = STORAGE.getJSON(V26_HISTORY_KEY, []);
+  const hs = STORAGE.getJSON(LEGACY_HISTORY_STACK_KEY, []);
   if (Array.isArray(hs) && hs.length) historyStack = hs.slice(-MAX_HISTORY);
 } catch (e) {}
 
 window.addEventListener("pagehide", () => {
-  if (globalThis.SaveManager?.enabled()) return;
+  if (
+    globalThis.SaveManager?.enabled() ||
+    globalThis.ClassroomSandbox?.isActive?.()
+  )
+    return;
   try {
     saveState();
-    persistHistoryV26();
+    persistHistoryStack();
   } catch (e) {}
 });
 document.addEventListener("visibilitychange", () => {
   if (
     document.visibilityState === "hidden" &&
-    !globalThis.SaveManager?.enabled()
+    !globalThis.SaveManager?.enabled() &&
+    !globalThis.ClassroomSandbox?.isActive?.()
   ) {
     try {
       saveState();
-      persistHistoryV26();
+      persistHistoryStack();
     } catch (e) {}
   }
 });
@@ -36,7 +41,7 @@ Object.assign(menuCfg, {
   battleTransitionLeadBeats: 0,
 });
 saveMenuCfg();
-function removeBgmEngineeringConsoleV26() {
+function removeBgmEngineeringConsole() {
   document.getElementById("bgmEngineConsole")?.remove();
   document
     .querySelectorAll("#view-settings .setting-section-title")

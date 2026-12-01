@@ -58,7 +58,7 @@
       "styles/components/desktop-shell.css",
       "styles/components/application-surfaces.css"
     ],
-    "reason": "Legacy v21719 flat-UI override patch (228 !important) retired during full Animal Island UI migration; genuine control, focus, and modal scroll rules moved to canonical component owners.",
+    "reason": "Legacy flat-UI override patch (228 !important) retired during full Animal Island UI migration; genuine control, focus, and modal scroll rules moved to canonical component owners.",
     "evidence": "docs/reports/ANIMAL_ISLAND_UI_MIGRATION.md"
   },
   "styles/components/surface-polish.css": {
@@ -69,5 +69,23 @@
     ],
     "reason": "Late end-of-body override stylesheet retired during full Animal Island UI migration; all surface and layout rules are owned directly by each component and domain stylesheet.",
     "evidence": "docs/reports/ANIMAL_ISLAND_UI_MIGRATION.md"
+  },
+  "runtime/competition/batch-all-in-guard.js": {
+    "owners": [
+      "runtime/classroom/roster-settings-actions.js"
+    ],
+    "reason": "Consolidated batchToggleAllIn guard directly into canonical owner to eliminate runtime monkey-patch override.",
+    "evidence": "docs/reports/VERSION_HYGIENE_AND_OVERRIDE_REMOVAL.md"
+  },
+  "runtime/items/flower-copy-and-limits.js": {
+    "owners": [
+      "runtime/items/definitions-and-state.js",
+      "runtime/items/encyclopedia-effects.js",
+      "runtime/items/group-encyclopedia.js",
+      "runtime/items/encyclopedia-rules.js",
+      "runtime/items/encyclopedia-copy.js"
+    ],
+    "reason": "Consolidated flower item definitions and copy directly into single-owner canonical catalogs to eliminate cross-file table mutation chains.",
+    "evidence": "docs/reports/VERSION_HYGIENE_AND_OVERRIDE_REMOVAL.md"
   }
 }

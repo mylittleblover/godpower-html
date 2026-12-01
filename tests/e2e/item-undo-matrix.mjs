@@ -42,9 +42,9 @@ try {
           group.inventory = [];
           group.itemEffect = null;
           group.booShield = 0;
-          group.booRoundsLeftV218 = 0;
+          group.booRoundsLeft = 0;
           group.itemUsedThisRound = false;
-          delete group.roundItemContinuationKeyV218;
+          delete group.roundItemContinuationKey;
         });
         state.itemGlobal = {
           blooperUntil: 0,
@@ -61,7 +61,7 @@ try {
         state.hasStartedOnce = true;
         state.correctAns = "";
         state.groups = normalizeAllGroups(state.groups);
-        ensureV2State();
+        ensureClassroomExtendedState();
         const actor = state.groups[1];
         addItemToGroup(actor, key);
         const before = JSON.stringify({

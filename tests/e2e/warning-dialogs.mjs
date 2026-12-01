@@ -39,7 +39,7 @@ try {
             state.groups.forEach((g) => (g.selectedOpt = ""));
             window.warningPromise = setCorrectAns("A");
           }, zoom);
-          await p.waitForSelector("#programConfirmV28 [data-ui-window-close]");
+          await p.waitForSelector("#programConfirm [data-ui-window-close]");
           await p.waitForFunction(() => DesktopUI.getAnimationCount() === 0);
           row.bounds = await p
             .locator(".program-confirm-window")
@@ -56,22 +56,22 @@ try {
           );
           assert.equal(
             await p
-              .locator("#programConfirmV28 [data-ui-window-close]")
+              .locator("#programConfirm [data-ui-window-close]")
               .count(),
             1,
           );
           row.screenshot = `${root}/unfinished-${width}-${zoom}.png`;
           await p.screenshot({ path: row.screenshot });
-          await p.locator("#programConfirmV28 [data-ui-window-close]").click();
+          await p.locator("#programConfirm [data-ui-window-close]").click();
           await p.evaluate(() => warningPromise);
           assert.equal(await p.evaluate(() => state.correctAns), "");
-          await p.locator("#programConfirmV28").waitFor({ state: "detached" });
-          assert.equal(await p.locator("#programConfirmV28").count(), 0);
+          await p.locator("#programConfirm").waitFor({ state: "detached" });
+          assert.equal(await p.locator("#programConfirm").count(), 0);
           await p.evaluate(() => {
             window.warningPromise = setCorrectAns("B");
           });
-          await p.waitForSelector("#pcOkV28");
-          await p.locator("#pcOkV28").click();
+          await p.waitForSelector("#programConfirmOk");
+          await p.locator("#programConfirmOk").click();
           await p.evaluate(() => warningPromise);
           assert.equal(await p.evaluate(() => state.correctAns), "B");
           row.status = "PASS";
@@ -94,7 +94,7 @@ try {
               if (kind === "replace") window.secondWarning = setCorrectAns("C");
             }, kind);
             await p.waitForSelector(
-              "#programConfirmV28 [data-ui-window-close]",
+              "#programConfirm [data-ui-window-close]",
             );
             if (kind === "enter") await p.keyboard.press("Enter");
             else if (kind === "view-change")
@@ -109,9 +109,9 @@ try {
               kind === "enter" ? "A" : "",
             );
             await p
-              .locator("#programConfirmV28")
+              .locator("#programConfirm")
               .waitFor({ state: "detached" });
-            assert.equal(await p.locator("#programConfirmV28").count(), 0);
+            assert.equal(await p.locator("#programConfirm").count(), 0);
             await p.waitForFunction(() => DesktopUI.getAnimationCount() === 0);
             row.status = "PASS";
             console.log("PASS", kind);

@@ -30,7 +30,7 @@ try {
   await page.locator('.nav-tab[data-view="gameplay"]').click();
   assert.equal(await page.locator("#view-gameplay").isVisible(), true);
   const counts = await page.evaluate(() => ({
-    expected: ITEM_ORDER_V218.filter((k) => ITEM_DEFS[k]).length,
+    expected: ITEM_ENCYCLOPEDIA_ORDER.filter((k) => ITEM_DEFS[k]).length,
     items: document.querySelectorAll(
       "#gameplayContent > .item-reference-list > .item-reference-row",
     ).length,

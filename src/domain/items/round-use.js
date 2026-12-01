@@ -13,12 +13,12 @@ const ItemRoundUse = (() => {
     group.itemUsedThisRound = true;
     group.roundItemInstanceId =
       typeof item?.itemInstanceId === "string" ? item.itemInstanceId : "";
-    delete group.roundItemContinuationKeyV218;
+    delete group.roundItemContinuationKey;
   }
   function reset(group) {
     group.itemUsedThisRound = false;
     delete group.roundItemInstanceId;
-    delete group.roundItemContinuationKeyV218;
+    delete group.roundItemContinuationKey;
   }
   return Object.freeze({ canContinue, mark, reset });
 })();

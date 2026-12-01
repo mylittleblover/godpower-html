@@ -29,26 +29,16 @@ function applyCommunismMode() {
   // Group cards: inventory/slots are handled by CSS; close item window if feature gets disabled.
   if (!on) {
     try {
-      document.getElementById("itemWindow")?.classList.remove("active");
-    } catch (e) {}
-    try {
-      document.getElementById("itemBackdrop")?.classList.remove("active");
+      if (typeof closeItemWindow === "function") closeItemWindow();
+      else
+        document
+          .getElementById("itemModalBackdrop")
+          ?.classList.remove("active");
     } catch (e) {}
   }
 }
 
 /* Hard guard: even stale buttons/hotkeys cannot invoke item functions while disabled. */
-
-if (typeof openItemWindow === "function") {
-  const _v291OpenItemWindow = openItemWindow;
-  openItemWindow = function (...a) {
-    if (!isCommunismMode()) {
-      showToast("共产主义模式已关闭");
-      return;
-    }
-    return _v291OpenItemWindow.apply(this, a);
-  };
-}
 
 /* Add the switch to Function Settings using the same setting-card language. */
 function installCommunismModeSetting() {
@@ -62,4 +52,4 @@ window.addEventListener("DOMContentLoaded", () =>
   }, 160),
 );
 
-/* ===== V2.9.4 大数显示辅助 ===== */
+/* ===== 大数显示辅助 ===== */

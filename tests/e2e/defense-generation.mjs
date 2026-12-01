@@ -28,8 +28,8 @@ try {
       themeConfirm = () => new Promise((resolve) => resolvers.push(resolve));
       const flag =
         key === "horn"
-          ? "__spinyHornDecisionPendingV218"
-          : "__spinyDecisionPendingV21727";
+          ? "__spinyHornDecisionPending"
+          : "__spinyDecisionPending";
       state.groups[0].inventory = [ItemModules.inventory("spiny")];
       state.groups[3].inventory = [ItemModules.inventory(key)];
       saveState();

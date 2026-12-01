@@ -47,20 +47,20 @@ try {
       );
       await p.locator("#pwdInput").fill("wrong-pin");
       await p.keyboard.press("Enter");
-      await p.waitForSelector("#themeDialogV21727.active");
+      await p.waitForSelector("#themeDialog.active");
       assert.equal(await p.evaluate(() => state.isLocked), true);
       row.layers = await p.evaluate(() => ({
         password: Number(
           getComputedStyle(document.getElementById("pwdModal")).zIndex,
         ),
         error: Number(
-          getComputedStyle(document.getElementById("themeDialogV21727")).zIndex,
+          getComputedStyle(document.getElementById("themeDialog")).zIndex,
         ),
       }));
       assert.ok(row.layers.error > row.layers.password);
       row.screenshot = `${root}/password-error-${width}.png`;
       await p.screenshot({ path: row.screenshot });
-      await p.locator("#themeDialogV21727 [data-ui-window-close]").click();
+      await p.locator("#themeDialog [data-ui-window-close]").click();
       await p.waitForFunction(() => document.activeElement.id === "pwdInput");
       assert.equal(await p.locator("#pwdInput").inputValue(), "");
       await p.locator("#pwdModal [data-ui-window-close]").click();

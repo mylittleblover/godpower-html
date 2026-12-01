@@ -1,4 +1,4 @@
-/* ===== V2.17.7：答题阶段每组每题只能使用一次道具，且使用后禁止 All In =====
+/* ===== ：答题阶段每组每题只能使用一次道具，且使用后禁止 All In =====
    规则：
    - 仅在 roundActive && !evaluated 的答题阶段生效；
    - 道具“真正成功使用”后才锁定，不把失败尝试算进去；
@@ -6,13 +6,13 @@
    - 本题后续不能再次 All In；同一枚道具可继续消耗剩余次数，不能使用另一枚；
    - 下一题自动重置。 */
 
-function resetRoundItemUseLocksV2177() {
+function resetRoundItemUseLocks() {
   state.groups.forEach((g) => {
     ItemRoundUse.reset(g);
   });
 }
 
-function refreshAllInMusicAfterItemUseV2177() {
+function refreshAllInMusicAfterItemUse() {
   try {
     const ratioMet = checkAllInRatio();
     if (ratioMet) {
@@ -25,10 +25,15 @@ function refreshAllInMusicAfterItemUseV2177() {
   } catch (e) {}
 }
 
-function markItemUsedThisRoundV2177(groupId, item) {
+function markItemUsedThisRound(groupOrId, item) {
   if (!state.roundActive || state.evaluated) return;
 
-  const g = state.groups.find((x) => x.id === groupId);
+  const g =
+    groupOrId && typeof groupOrId === "object"
+      ? state.groups.includes(groupOrId)
+        ? groupOrId
+        : null
+      : state.groups.find((x) => x.id === groupOrId);
   if (!g) return;
 
   ItemRoundUse.mark(g, item);
@@ -36,19 +41,12 @@ function markItemUsedThisRoundV2177(groupId, item) {
   /* 如果先 All In 后用道具，成功使用道具时撤销 All In。 */
   if (g.allIn) {
     g.allIn = false;
-    refreshAllInMusicAfterItemUseV2177();
+    refreshAllInMusicAfterItemUse();
     showToast(`${g.name} 已使用道具，本题 All In 自动取消`);
   }
 
   // The enclosing item command owns validation, persistence and one refresh.
 }
-
-/* 实际成功使用由命令入口落锁；冰冻取消不计有效使用。 */
-const _v2177ShowItemUseFx = showItemUseFx;
-showItemUseFx = function (key, casterId, targetText = "") {
-  // The command commits rule flags before UI notification.
-  return _v2177ShowItemUseFx.call(this, key, casterId, targetText);
-};
 
 /* 最外层主动使用守门。无论卡片点击、详情窗口还是举手窗口，最后都会经过这里。 */
 

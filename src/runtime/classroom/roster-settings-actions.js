@@ -47,9 +47,16 @@ function applySettingsBatchMembers() {
   });
 
   if (newGroups.length > 0) {
+    const oldNums = new Map(state.groups.map((g) => [g.id, g.groupNo]));
     // Import is a roster change, not a raw state assignment: normalizing here
     // grants every new group its required groupUid and keeps persisted fields.
     state.groups = normalizeAllGroups(newGroups);
+    state.groups.forEach((g) => {
+      if (oldNums.has(g.id)) g.groupNo = oldNums.get(g.id);
+    });
+    if (typeof ensureGroupNumbers === "function") {
+      ensureGroupNumbers(false);
+    }
     saveState();
     renderAll();
     updatePickerPoolUI();
@@ -64,5 +71,11 @@ function batchSelectOption(opt) {
   return AnswerCommands.batchSelect(opt);
 }
 function batchToggleAllIn() {
-  return AnswerCommands.batchToggleAllIn();
+  if (
+    typeof AnswerCommands !== "undefined" &&
+    AnswerCommands.batchToggleAllIn
+  ) {
+    return AnswerCommands.batchToggleAllIn();
+  }
+  return false;
 }

@@ -1,10 +1,10 @@
-/* ===== V2.17.2：道具权重重构 + 数据页一键清空道具 ===== */
+/* ===== ：道具权重重构 + 数据页一键清空道具 ===== */
 
 /* -------- 场上唯一性 --------
    鱿鱿：背包里存在，或当前墨汁效果仍在持续，都算“场上存在”。
    闪电：只要任意小组背包里已有一枚，就不再进入抽取池。
 */
-function itemExistsOnFieldV2172(key) {
+function itemExistsOnField(key) {
   ensureItemState();
   if (
     key === "blooper" &&
@@ -22,7 +22,7 @@ function itemExistsOnFieldV2172(key) {
    后30%：用 ceil(total*0.30)，至少 1 组。
    其余：中游。
 */
-function itemRankBandV2172(pos, total) {
+function itemRankBand(pos, total) {
   const safeTotal = Math.max(1, Number(total) || 1);
   const safePos = Math.max(1, Math.min(safeTotal, Number(pos) || 1));
   const lastCount = Math.max(1, Math.ceil(safeTotal * 0.3));
@@ -37,24 +37,16 @@ function itemRankBandV2172(pos, total) {
    12 张概率表 × 24×24 RankClamp × SwitchPreset × NumLimit/IntervalLimit 计算。
 */
 
-/* 上帝模式追加时同样遵守“鱿鱿 / 闪电各最多一个”的规则。 */
-const _v2172AddItemToGroup = addItemToGroup;
-addItemToGroup = function (g, key) {
-  if (
-    (key === "blooper" || key === "lightning") &&
-    itemExistsOnFieldV2172(key)
-  ) {
-    showToast(`${ITEM_DEFS[key]?.name || "该道具"}场上只能同时存在一个`);
-    return false;
-  }
-  return _v2172AddItemToGroup.call(this, g, key);
-};
 
 /* -------- 一键清空所有道具 --------
    清空背包 + 当前道具持续状态 + 害羞幽灵护盾 + 鱿鱿全局状态。
    保留分数、成员、历史统计与 itemStats。
 */
-async function clearAllItemsV2172() {
+async function clearAllItemsCard() {
+  if (state.isLocked) {
+    openPwdModal();
+    return;
+  }
   ensureItemState();
 
   const held = state.groups.reduce(
@@ -89,6 +81,7 @@ async function clearAllItemsV2172() {
     g.itemEffect = null;
     g.competitionEffects = {};
     g.booShield = 0;
+    delete g.booRoundsLeft;
     if ("iceLock" in g) g.iceLock = 0;
   });
 
@@ -111,49 +104,33 @@ async function clearAllItemsV2172() {
   showToast("已清空所有小组道具与当前道具状态");
 }
 
-/* 在“数据与管理”页插入操作区。rebuildSettingsV26 会重建 DOM，因此每次打开都补一次。 */
-function installClearItemsSettingV2172() {
-  const pane = document.getElementById("settingsV26_data");
-  if (!pane || document.getElementById("clearAllItemsV2172")) return;
-
-  const section = document.createElement("div");
-  section.id = "clearAllItemsV2172";
-  section.innerHTML = `
-    <div class="setting-section-title">${typeof GodpowerTheme !== "undefined" && typeof GodpowerTheme.icon === "function" ? GodpowerTheme.icon("gift") : ""}<span>道具数据</span></div>
-    <div class="clear-items-row">
-      <div class="clear-items-copy">
-        <b>一键清空所有道具</b>
-        <span>清除所有小组背包、道具持续状态、害羞幽灵防护与当前鱿鱿效果；不会修改积分、成员或道具统计。</span>
-      </div>
-      <button type="button" class="btn btn-danger" onclick="clearAllItemsV2172()">清空所有道具</button>
-    </div>`;
-  pane.appendChild(section);
-}
-
-/* 包装设置页重建和切页，避免按钮被重建流程吞掉。 */
-if (typeof rebuildSettingsV26 === "function") {
-  const _v2172RebuildSettingsV26 = rebuildSettingsV26;
-  rebuildSettingsV26 = function (...args) {
-    const r = _v2172RebuildSettingsV26.apply(this, args);
-    setTimeout(installClearItemsSettingV2172, 0);
-    return r;
-  };
-}
-if (typeof showSettingsV26 === "function") {
-  const _v2172ShowSettingsV26 = showSettingsV26;
-  showSettingsV26 = function (which, ...args) {
-    const r = _v2172ShowSettingsV26.call(this, which, ...args);
-    if (which === "data") setTimeout(installClearItemsSettingV2172, 0);
-    return r;
-  };
+/* 在“数据与管理”页插入操作区。rebuildSettingsPanes 会重建 DOM，因此每次打开都补一次。 */
+function installClearItemsSetting() {
+  const pane = document.getElementById("settingsPane_data");
+  if (pane && !document.getElementById("clearAllItemsCard")) {
+    const section = document.createElement("div");
+    section.id = "clearAllItemsCard";
+    section.innerHTML = `
+      <div class="clear-items-row">
+        <div class="clear-items-copy">
+          <b>一键清空所有道具</b>
+          <span>清除所有小组背包、道具持续状态、害羞幽灵防护与当前鱿鱿效果；不会修改积分、成员或道具统计。</span>
+        </div>
+        <button type="button" class="btn btn-danger" onclick="clearAllItemsCard()">清空所有道具</button>
+      </div>`;
+    pane.appendChild(section);
+  }
+  if (typeof installDrawCooldownInfo === "function") {
+    installDrawCooldownInfo();
+  }
 }
 
 if (document.readyState === "loading") {
   document.addEventListener(
     "DOMContentLoaded",
-    () => setTimeout(installClearItemsSettingV2172, 420),
+    () => setTimeout(installClearItemsSetting, 420),
     { once: true },
   );
 } else {
-  setTimeout(installClearItemsSettingV2172, 0);
+  setTimeout(installClearItemsSetting, 0);
 }

@@ -14,7 +14,7 @@ function playChiptuneSynth(slotId) {
         gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
         osc.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         osc.start(now);
         osc.stop(now + 0.35);
         break;
@@ -28,7 +28,7 @@ function playChiptuneSynth(slotId) {
         gain.gain.setValueAtTime(0.25, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
         osc.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         osc.start(now);
         osc.stop(now + 0.25);
         break;
@@ -46,7 +46,7 @@ function playChiptuneSynth(slotId) {
             now + idx * 0.07 + 0.35,
           );
           osc.connect(gain);
-          gain.connect(getFxOutputV2176());
+          gain.connect(getFxOutput());
           osc.start(now + idx * 0.07);
           osc.stop(now + idx * 0.07 + 0.35);
         });
@@ -62,7 +62,7 @@ function playChiptuneSynth(slotId) {
         gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
         osc.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         osc.start(now);
         osc.stop(now + 0.3);
         break;
@@ -79,7 +79,7 @@ function playChiptuneSynth(slotId) {
             now + idx * 0.09 + 0.25,
           );
           osc.connect(gain);
-          gain.connect(getFxOutputV2176());
+          gain.connect(getFxOutput());
           osc.start(now + idx * 0.09);
           osc.stop(now + idx * 0.09 + 0.25);
         });
@@ -98,7 +98,7 @@ function playChiptuneSynth(slotId) {
             now + idx * 0.08 + 0.35,
           );
           osc.connect(gain);
-          gain.connect(getFxOutputV2176());
+          gain.connect(getFxOutput());
           osc.start(now + idx * 0.08);
           osc.stop(now + idx * 0.08 + 0.35);
         });
@@ -113,7 +113,7 @@ function playChiptuneSynth(slotId) {
         gain.gain.setValueAtTime(0.3, now);
         gain.gain.linearRampToValueAtTime(0.001, now + 0.5);
         osc.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         osc.start(now);
         osc.stop(now + 0.5);
         break;
@@ -132,7 +132,7 @@ function playChiptuneSynth(slotId) {
         );
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
         osc.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         osc.start(now);
         osc.stop(now + 0.03);
         break;
@@ -145,7 +145,7 @@ function playChiptuneSynth(slotId) {
         gain.gain.setValueAtTime(0.08, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
         osc.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         osc.start(now);
         osc.stop(now + 0.025);
         break;
@@ -159,7 +159,7 @@ function playChiptuneSynth(slotId) {
           gain.gain.setValueAtTime(0.2, now + idx * 0.1);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
           osc.connect(gain);
-          gain.connect(getFxOutputV2176());
+          gain.connect(getFxOutput());
           osc.start(now + idx * 0.1);
           osc.stop(now + idx * 0.1 + 0.35);
         });
@@ -170,6 +170,23 @@ function playChiptuneSynth(slotId) {
 }
 
 async function playSound(slotId) {
+  if (
+    ActionSounds.isClick(slotId) &&
+    typeof ClassroomFeedback !== "undefined" &&
+    !ClassroomFeedback.allowClickSound()
+  )
+    return;
+  if (
+    typeof playPerItemSoundHook === "function" &&
+    (await playPerItemSoundHook(slotId))
+  )
+    return;
+  if (
+    typeof playItemSoundBindingHook === "function" &&
+    (await playItemSoundBindingHook(slotId))
+  )
+    return;
+
   try {
     await getAudioContext();
     if (!fxSoundsLoaded) await loadFxSounds();
@@ -188,9 +205,9 @@ async function playSound(slotId) {
         const gain = audioCtx.createGain();
         gain.gain.value = ClassroomFeedback.getOptions().clickVolume;
         source.connect(gain);
-        gain.connect(getFxOutputV2176());
+        gain.connect(getFxOutput());
         ClassroomFeedback.ownClickVoice(source, gain);
-      } else source.connect(getFxOutputV2176());
+      } else source.connect(getFxOutput());
       source.start(0);
     } else {
       playChiptuneSynth(

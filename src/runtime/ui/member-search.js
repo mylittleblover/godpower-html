@@ -28,42 +28,45 @@ function searchMemberGroups() {
   const input = document.getElementById("memberSearchInput");
   const results = document.getElementById("memberSearchResults");
   if (!input || !results) return;
-
-  const keyword = input.value.trim().toLowerCase();
-  if (!keyword) {
+  const q = input.value.trim().toLowerCase();
+  if (!q) {
     results.innerHTML =
-      '<div class="member-search-empty">输点姓名或学号吧，读心术模块还没获批。</div>';
+      '<div class="member-search-empty">请输入姓名或学号开始查询</div>';
     return;
   }
 
   const matches = [];
-  state.groups.forEach((g) => {
-    const members = Array.isArray(g.members) ? g.members : [];
-    members.forEach((member) => {
-      const name = String(member).trim();
-      if (name && name.toLowerCase().includes(keyword)) {
-        matches.push({ name, group: g });
-      }
-    });
-  });
+  state.groups.forEach((g) =>
+    (g.members || []).forEach((member) => {
+      const p =
+        typeof parseStudentEntry === "function"
+          ? parseStudentEntry(member)
+          : {
+              number: null,
+              name: String(member ?? "").trim(),
+              raw: String(member ?? "").trim(),
+            };
+      const numberHit =
+        p.number != null && String(p.number).includes(q.replace(/\D/g, ""));
+      const nameHit =
+        p.name.toLowerCase().includes(q) ||
+        String(member).toLowerCase().includes(q);
+      if (nameHit || (/\d/.test(q) && numberHit))
+        matches.push({ member, p, group: g });
+    }),
+  );
 
   if (!matches.length) {
     results.innerHTML = `<div class="member-search-empty">没有找到“${escapeHtml(input.value.trim())}”</div>`;
     return;
   }
-
   results.innerHTML = matches
-    .map((item) => {
-      const g = item.group;
-      const memberList = (Array.isArray(g.members) ? g.members : [])
-        .map(escapeHtml)
-        .join("、");
-      return `
-      <div class="member-search-result">
-        <div class="member-search-result-name">${escapeHtml(item.name)}</div>
-        <div class="member-search-result-group">${escapeHtml(g.name)}</div>
-        <div class="member-search-result-members">成员：${memberList || "暂无成员"}</div>
-      </div>`;
-    })
+    .map(
+      ({ member, p, group: g }) => `
+    <div class="member-search-result">
+      <div class="member-search-result-name">${typeof studentLabelHTML === "function" ? studentLabelHTML(member, g) : escapeHtml(p.name)}</div>
+      <div class="member-search-result-group" style="color:${g.color}">${escapeHtml(g.name)}</div>
+    </div>`,
+    )
     .join("");
 }

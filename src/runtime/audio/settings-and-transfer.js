@@ -29,6 +29,7 @@ function syncSettingsControls() {
     .map((g) => `${g.name}: ${(g.members || []).join(", ")}`)
     .join("\n");
   document.getElementById("settingsBatchMemberText").value = summaryText;
+  if (typeof syncSfxVolumeControl === "function") syncSfxVolumeControl();
 }
 
 function updateMasterVolume(vol) {
@@ -41,7 +42,14 @@ function updateMasterVolume(vol) {
       audioCtx.currentTime,
     );
   }
-  saveState();
+  if (
+    globalThis.SaveManager?.enabled?.() &&
+    typeof SaveManager.savePreferences === "function"
+  ) {
+    SaveManager.savePreferences();
+  } else {
+    saveState();
+  }
 }
 
 function updateBgmVolume(value) {
@@ -287,7 +295,11 @@ function handleSoundFileUpload(event) {
               );
             renderBgmSlotList();
             renderFxSlotList();
-            renderItemFxSoundListV26();
+            if (typeof renderItemFxSoundList === "function") {
+              try {
+                renderItemFxSoundList();
+              } catch (e) {}
+            }
             resolve(saved);
           };
           reader.readAsArrayBuffer(file);
@@ -340,7 +352,11 @@ async function deleteFxTrack(idbKey, fxKey) {
     delete customFxVariants[fxKey];
     showToast("已还原全部候选音效");
     renderFxSlotList();
-    renderItemFxSoundListV26();
+    if (typeof renderItemFxSoundList === "function") {
+      try {
+        renderItemFxSoundList();
+      } catch (e) {}
+    }
   } catch (error) {
     showToast("还原失败，原音效保留");
   }
@@ -456,7 +472,7 @@ function handleBundleFilePicked(event) {
         await loadFxSounds();
         renderBgmSlotList();
         renderFxSlotList();
-        renderItemFxSoundListV26();
+        renderItemFxSoundList();
         showToast("音频包导入成功");
       };
     } catch (err) {

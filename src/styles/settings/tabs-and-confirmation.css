@@ -1,4 +1,4 @@
-/* Settings legacy tabs, custom UI icon cards, and Animal Island program confirmation dialog (#programConfirmV28). */
+/* Settings legacy tabs, custom UI icon cards, and Animal Island program confirmation dialog (#programConfirm). */
 
 .legacy-settings-tabs {
   display: flex;
@@ -91,8 +91,8 @@
   vertical-align: -0.18em;
 }
 
-/* Program confirmation modal (#programConfirmV28) */
-#programConfirmV28,
+/* Program confirmation modal (#programConfirm) */
+#programConfirm,
 .program-confirm-overlay {
   position: fixed;
   inset: 0;
@@ -103,7 +103,7 @@
   padding: 20px;
   background: var(--window-overlay, rgba(61, 52, 40, 0.36));
 }
-#programConfirmV28 .program-confirm-window,
+#programConfirm .program-confirm-window,
 .program-confirm-window {
   display: flex;
   flex-direction: column;
@@ -118,7 +118,7 @@
   animation: pcPopIn 0.24s
     var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
 }
-#programConfirmV28 .program-confirm-titlebar,
+#programConfirm .program-confirm-titlebar,
 .program-confirm-titlebar {
   flex: none;
   padding: 20px 56px 16px 24px;
@@ -138,7 +138,7 @@
   letter-spacing: 0.1em;
   color: #b85d38;
 }
-#programConfirmV28 .program-confirm-body,
+#programConfirm .program-confirm-body,
 .program-confirm-body {
   display: flex;
   gap: 16px;
@@ -149,7 +149,7 @@
   overscroll-behavior: contain;
   background: var(--ui-panel, #fffdf7);
 }
-#programConfirmV28 .program-confirm-icon,
+#programConfirm .program-confirm-icon,
 .program-confirm-icon {
   flex: 0 0 42px;
   width: 42px;
@@ -164,7 +164,7 @@
   font-size: 22px;
   font-weight: 900;
 }
-#programConfirmV28 .program-confirm-text,
+#programConfirm .program-confirm-text,
 .program-confirm-text {
   min-width: 0;
   font-size: 14px;
@@ -173,7 +173,7 @@
   color: var(--animal-text-color-body, #725d42);
   overflow-wrap: anywhere;
 }
-#programConfirmV28 .program-confirm-actions,
+#programConfirm .program-confirm-actions,
 .program-confirm-actions {
   flex: none;
   display: flex;

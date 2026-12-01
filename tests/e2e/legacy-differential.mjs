@@ -114,12 +114,12 @@ try {
               g.itemEffect = { type: "bullet", roundsLeft: 1 };
             if (defense === "timed-boo") {
               g.booShield = 1;
-              g.booRoundsLeftV218 = 3;
+              g.booRoundsLeft = 3;
             }
             if (defense === "boo") g.booShield = 1;
             if (defense === "feather") g.itemEffect = { featherDodge: 1 };
             if (defense === "ice")
-              g.itemEffect = { iceLock: 1, iceRoundsLeftV218: 3 };
+              g.itemEffect = { iceLock: 1, iceRoundsLeft: 3 };
             if (defense === "green-horn")
               g.inventory = [
                 { key: "green", charges: 1, acquiredAt: 123 },
@@ -149,11 +149,11 @@ try {
               })),
               effect: g.itemEffect,
               boo: g.booShield,
-              booRounds: g.booRoundsLeftV218,
+              booRounds: g.booRoundsLeft,
               used: g.itemStats.used,
               allIn: g.allIn,
               itemUsed: g.itemUsedThisRound,
-              continuation: g.roundItemContinuationKeyV218,
+              continuation: g.roundItemContinuationKey,
             })),
             masked: state.itemGlobal.blooperUntil > Date.now(),
             history: historyStack.length,

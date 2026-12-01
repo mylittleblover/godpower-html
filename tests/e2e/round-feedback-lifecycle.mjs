@@ -52,7 +52,7 @@ try {
       },
     ]);
     historyStack = [];
-    ensureV2State();
+    ensureClassroomExtendedState();
     const accepted = judgeRound();
     const completion = await classroomCommands.whenIdle();
     const before = {

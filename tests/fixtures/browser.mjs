@@ -24,7 +24,7 @@ export async function dismissStartup(page) {
   if (await intro.isVisible()) {
     await page.locator("#gpIntroSkip").click();
     await page.waitForFunction(
-      () => window.WelcomeV2?.getStatus().introFinished,
+      () => window.WelcomeDashboard?.getStatus().introFinished,
     );
   }
   const legacy = page.locator("#welcomeModal");
@@ -80,7 +80,7 @@ export async function setup(page, n = 4) {
     state.hasStartedOnce = true;
     state.correctAns = "";
     historyStack = [];
-    ensureV2State();
+    ensureClassroomExtendedState();
     switchView("battle");
     renderAll();
   }, n);

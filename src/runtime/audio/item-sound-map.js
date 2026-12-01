@@ -1,10 +1,10 @@
-/* ===== V2.17.4：28 种道具独立音效 =====
+/* ===== ：28 种道具独立音效 =====
    抽取启动 / 滚动 / 定格和“防御成功”仍保留为公共事件音效；
    每一种具体道具的发动音效则完全拆分，可分别上传、试听、还原。 */
 
-const PER_ITEM_SOUND_IDS_V2174 = new Set(ITEM_KEYS.map((k) => `item_${k}`));
+const PER_ITEM_SOUND_IDS = new Set(ITEM_KEYS.map((k) => `item_${k}`));
 
-const GENERIC_ITEM_USE_SOUNDS_V2174 = new Set([
+const GENERIC_ITEM_USE_SOUNDS = new Set([
   "item_use",
   "item_attack",
   "item_buff",
@@ -14,7 +14,7 @@ const GENERIC_ITEM_USE_SOUNDS_V2174 = new Set([
 
 /* 每个道具没有自定义音频时，也给一个彼此不同的合成兜底声。
    不是拿 26 个“哔”复制粘贴，只是做人类能分辨的最小差异。 */
-function playPerItemFallbackV2174(key) {
+function playPerItemFallback(key) {
   if (!audioCtx || !masterGainNode) return;
 
   const idx = Math.max(0, ITEM_DRAW_KEYS.indexOf(key));
@@ -50,7 +50,7 @@ function playPerItemFallbackV2174(key) {
       g.gain.setValueAtTime(gain, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       osc.connect(g);
-      g.connect(getFxOutputV2176());
+      g.connect(getFxOutput());
       osc.start(t);
       osc.stop(t + dur + 0.02);
     } catch (e) {}
@@ -74,74 +74,55 @@ function playPerItemFallbackV2174(key) {
   }
 }
 
-/* 最终音效入口：
+/* 独立道具音效钩子：
    1. 具体 item_xxx -> 读取该道具独立上传音频；
    2. 没上传 -> 播放该道具自己的合成兜底；
    3. 旧的“发动通用/攻击/强化/状态/偷取”不再叠加播放。 */
-const _v2174PlaySound = playSound;
-playSound = async function (slotId) {
-  if (
-    ActionSounds.isClick(slotId) &&
-    typeof ClassroomFeedback !== "undefined" &&
-    !ClassroomFeedback.allowClickSound()
-  )
-    return;
-  if (GENERIC_ITEM_USE_SOUNDS_V2174.has(slotId)) {
-    return;
+async function playPerItemSoundHook(slotId) {
+  if (GENERIC_ITEM_USE_SOUNDS.has(slotId)) {
+    return true;
   }
 
-  if (PER_ITEM_SOUND_IDS_V2174.has(slotId)) {
-    try {
-      if (
-        !customFxBuffers?.[slotId] &&
-        !fxSoundsLoaded &&
-        typeof loadFxSounds === "function"
-      ) {
-        await loadFxSounds();
-      }
-      await getAudioContext();
+  if (!PER_ITEM_SOUND_IDS.has(slotId)) {
+    return false;
+  }
 
-      const custom = selectFxBuffer(slotId);
-      if (custom) {
-        const source = audioCtx.createBufferSource();
-        source.buffer = custom;
-        source.connect(getFxOutputV2176());
-        source.start(0);
-        return;
-      }
-
-      playPerItemFallbackV2174(slotId.slice(5));
-      return;
-    } catch (e) {
-      try {
-        await getAudioContext();
-        playPerItemFallbackV2174(slotId.slice(5));
-      } catch (_) {}
-      return;
+  try {
+    if (
+      !customFxBuffers?.[slotId] &&
+      !fxSoundsLoaded &&
+      typeof loadFxSounds === "function"
+    ) {
+      await loadFxSounds();
     }
-  }
+    await getAudioContext();
 
-  return _v2174PlaySound.call(this, slotId);
-};
+    const custom = selectFxBuffer(slotId);
+    if (custom) {
+      const source = audioCtx.createBufferSource();
+      source.buffer = custom;
+      source.connect(getFxOutput());
+      source.start(0);
+      return true;
+    }
 
-/* 最终 showItemUseFx 前播放对应道具自己的音效。
-   内层旧包装仍然会尝试 item_use / item_attack 等，但上面的 playSound 已将它们静音。 */
-const _v2174ShowItemUseFx = showItemUseFx;
-showItemUseFx = function (key, casterId = null, targetText = "") {
-  if (ITEM_DEFS[key]) {
+    playPerItemFallback(slotId.slice(5));
+    return true;
+  } catch (e) {
     try {
-      playSound(`item_${key}`);
-    } catch (e) {}
+      await getAudioContext();
+      playPerItemFallback(slotId.slice(5));
+    } catch (_) {}
+    return true;
   }
-  return _v2174ShowItemUseFx.call(this, key, casterId, targetText);
-};
+}
 
 /* 设置页重做：
    公共事件音效仅留下抽取三件套 + 防御成功；
    下面单独列出 26 个道具，每一个都可独立试听 / 上传 / 还原。 */
 const itemFxSoundSigCache = new WeakMap();
-function renderItemFxSoundListV26() {
-  const box = document.getElementById("itemFxSoundListV26");
+function renderItemFxSoundList() {
+  const box = document.getElementById("itemFxSoundList");
   if (!box) return;
 
   const common = [
@@ -190,7 +171,7 @@ function renderItemFxSoundListV26() {
       <div class="sound-controls">
         <button class="btn btn-sm" data-sound-preview onclick="playSound('${id}')">试听</button>
         <button class="btn btn-sm btn-primary" onclick="triggerUploadAudio('fx_${id}')">上传</button>
-        ${custom ? `<button class="btn btn-sm btn-danger" onclick="deleteFxTrack('fx_${id}','${id}');setTimeout(renderItemFxSoundListV26,100)">还原</button>` : ""}
+        ${custom ? `<button class="btn btn-sm btn-danger" onclick="deleteFxTrack('fx_${id}','${id}');setTimeout(renderItemFxSoundList,100)">还原</button>` : ""}
       </div>
       ${renderFxChoices(id)}
     </div>`;
@@ -217,26 +198,3 @@ function renderItemFxSoundListV26() {
   `;
   itemFxSoundSigCache.set(box, { sig: listSig, firstChild: box.firstChild });
 }
-
-/* 上传 / 删除后立即刷新独立道具音效列表。 */
-const _v2174HandleSoundFileUpload = handleSoundFileUpload;
-handleSoundFileUpload = function (event) {
-  const result = _v2174HandleSoundFileUpload.call(this, event);
-  setTimeout(() => {
-    try {
-      renderItemFxSoundListV26();
-    } catch (e) {}
-  }, 180);
-  return result;
-};
-
-const _v2174DeleteFxTrack = deleteFxTrack;
-deleteFxTrack = function (idbKey, fxKey) {
-  const result = _v2174DeleteFxTrack.call(this, idbKey, fxKey);
-  setTimeout(() => {
-    try {
-      renderItemFxSoundListV26();
-    } catch (e) {}
-  }, 120);
-  return result;
-};

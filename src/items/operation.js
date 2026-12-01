@@ -104,9 +104,9 @@ const ItemOperationBlocks = (() => {
       // Free the caster's consumed slot before distributing; one session, one transaction.
       consumeInventoryItem(c.group, c.index, 1);
       c.consumed = true;
-      const previous = activeDrawSessionV21710;
-      const t = ensureDrawSessionThrottleV21710();
-      activeDrawSessionV21710 = {
+      const previous = activeGlobalDrawSession;
+      const t = ensureDrawSessionThrottle();
+      activeGlobalDrawSession = {
         no: ++t.sessionNo,
         kind: "item-box",
         selectedGlobalUnique: new Set(),
@@ -122,7 +122,7 @@ const ItemOperationBlocks = (() => {
             ),
           );
         for (const group of recipients) {
-          const key = pickItemForGroupV281(group, batch);
+          const key = pickItemForGroup(group, batch);
           if (!key) continue;
           if (!addItemToGroup(group, key)) throw Error("道具箱分发失败");
           batch.add(key);
@@ -140,33 +140,26 @@ const ItemOperationBlocks = (() => {
           );
         }
       } finally {
-        activeDrawSessionV21710 = previous;
+        activeGlobalDrawSession = previous;
       }
       return true;
     },
     fraction(c) {
+      const denom =
+        Number.isFinite(Number(c.blueprint.denominator)) &&
+        Number(c.blueprint.denominator) > 0
+          ? Math.round(Number(c.blueprint.denominator))
+          : 4;
       for (const target of c.targets) {
-        let result;
-        if (c.blueprint.denominator === 5) {
-          const amount = Math.round(Math.max(0, Number(target.score) || 0) / 5);
-          result =
-            amount > 0
-              ? applyItemScore(target, -amount, c.group.id, c.key)
-              : { blocked: tryDefend(target, c.key) };
-        } else
-          result = damageFraction(
-            target,
-            c.blueprint.denominator,
-            c.group.id,
-            c.key,
-          );
-        if (
-          c.key === "fire_flower" &&
-          !result?.blocked &&
-          !result?.changed &&
-          roundQuarter(target.score) === 0
-        )
-          result = { ...result, blocked: tryDefend(target, c.key) };
+        const amount = Math.round(
+          Math.max(0, Number(target.score) || 0) / denom,
+        );
+        const result =
+          amount > 0
+            ? damageFraction(target, denom, c.group.id, c.key)
+            : c.key === "fire_flower" || c.key === "boomerang_flower"
+              ? { changed: false, blocked: tryDefend(target, c.key) }
+              : damageFraction(target, denom, c.group.id, c.key);
         if (result?.blocked) c.blocked.add(target.id);
         if (!result?.blocked) {
           if (c.key === "fire_flower") CompetitionEffects.apply(target, "burn");
@@ -178,11 +171,72 @@ const ItemOperationBlocks = (() => {
       return true;
     },
     boost(c) {
-      c.targets.forEach((t) => boostFraction(t, c.blueprint.denominator));
+      const denom =
+        Number.isFinite(Number(c.blueprint.denominator)) &&
+        Number(c.blueprint.denominator) > 0
+          ? Math.round(Number(c.blueprint.denominator))
+          : 4;
+      const applyAdd = (target, rawAdd) => {
+        if (!eligibleForItems(target)) return;
+        const add = globalThis.ItemModules
+          ? ItemModules.scoreDelta(c.key, rawAdd)
+          : rawAdd;
+        target.score += add;
+        target.displayScore = target.score;
+      };
+      c.targets.forEach((t) => {
+        if (c.key === "coin_shell") {
+          const rawAdd =
+            t.id === c.group.id
+              ? Math.max(4, Math.round(Math.max(0, Number(t.score) || 0) / 3))
+              : 2;
+          applyAdd(t, rawAdd);
+          return;
+        }
+        if (c.key === "triple_mushroom") {
+          const rawAdd = Math.max(
+            2,
+            Math.round(Math.max(0, Number(t.score) || 0) / denom),
+          );
+          applyAdd(t, rawAdd);
+          return;
+        }
+        if (c.key === "mushroom") {
+          const rawAdd = Math.max(
+            2,
+            Math.round(Math.max(0, Number(t.score) || 0) / 3),
+          );
+          applyAdd(t, rawAdd);
+          return;
+        }
+        boostFraction(t, denom);
+      });
       return true;
     },
     flat(c) {
-      c.group.score += ItemModules.scoreDelta(c.key, c.blueprint.amount);
+      let amount = Number(c.blueprint.amount) || 2;
+      if (c.key === "coin") {
+        const list =
+          Array.isArray(c.groups) && c.groups.length
+            ? c.groups
+            : Array.isArray(c.ranking) && c.ranking.length
+              ? c.ranking
+              : [];
+        if (list.length) {
+          const sumPositive = list.reduce(
+            (sum, g) => sum + Math.max(0, Number(g?.score) || 0),
+            0,
+          );
+          const avgPositiveScore = sumPositive / list.length;
+          amount = Math.max(2, Math.round(avgPositiveScore * 0.08));
+        } else {
+          amount = 2;
+        }
+      }
+      const delta = globalThis.ItemModules
+        ? ItemModules.scoreDelta(c.key, amount)
+        : amount;
+      c.group.score += delta;
       c.group.displayScore = c.group.score;
       return true;
     },
@@ -250,7 +304,7 @@ const ItemOperationBlocks = (() => {
         })
         .filter(Boolean);
       c.targets.forEach((t) => {
-        if (!applyLightningHitV2116(c.group, t)) c.blocked.add(t.id);
+        if (!applyLightningHit(c.group, t)) c.blocked.add(t.id);
       });
       if (targetParams.length) {
         const mkw = ensureMkwRuntimeState();
@@ -344,42 +398,35 @@ const ItemOperationBlocks = (() => {
       }
       c.group.score = Number(c.targets[0].score) + 1;
       c.group.displayScore = c.group.score;
-      c.group.itemEffect = null;
+      const featherDodge = Number(c.group.itemEffect?.featherDodge || 0);
+      c.group.itemEffect = featherDodge > 0 ? { featherDodge } : null;
       return true;
     },
     steal(c) {
       const above = c.targets[0];
-      if (!above || !above.inventory?.length) {
+      const ix = above?.inventory?.length ? above.inventory.length - 1 : -1;
+      const blockedPersistent =
+        ix === 0 &&
+        above.itemEffect?.type === above.inventory[0]?.key &&
+        ["star", "mega", "power"].includes(above.itemEffect.type);
+      if (ix < 0 || blockedPersistent) {
         consumeInventoryItem(c.group, c.index, 1);
         c.consumed = true;
         c.booAlternateMushroom = true;
         if (
+          eligibleForItems(c.group) &&
           !c.group.inventory.some((it) => it.key === "mushroom") &&
           c.group.inventory.length < 3
         )
           c.group.inventory.push(ItemModules.inventory("mushroom"));
       } else {
-        const ix = above.inventory.length - 1;
-        if (
-          ix === 0 &&
-          above.itemEffect?.type === above.inventory[0]?.key &&
-          ["star", "mega", "power"].includes(above.itemEffect.type)
-        ) {
-          // Compatibility: an occupied persistent slot cannot be stolen; the old
-          // handler still grants timed protection without consuming boo or used stats.
-          c.group.booShield = 1;
-          c.group.booRoundsLeftV218 = 3;
-          c.consumed = true;
-          c.noStats = true;
-          return true;
-        }
         const stolen = above.inventory.splice(ix, 1)[0];
         consumeInventoryItem(c.group, c.index, 1);
         c.consumed = true;
         c.group.inventory.push(stolen);
       }
       c.group.booShield = 1;
-      c.group.booRoundsLeftV218 = 3;
+      c.group.booRoundsLeft = 3;
       return true;
     },
   };
@@ -440,6 +487,7 @@ const ItemOperationBlocks = (() => {
       group,
       index,
       blueprint,
+      groups: state.groups,
       ranking: ordered,
       position,
       others: state.groups.filter(
@@ -454,6 +502,21 @@ const ItemOperationBlocks = (() => {
     context.targets =
       targets[blueprint.target](context).filter(eligibleForItems);
     if (!context.targets.length && !blueprint.allowEmpty) {
+      if (blueprint.discardOnEmpty) {
+        const item = group.inventory?.[index];
+        const charges = Math.max(1, Number(item?.charges) || 1);
+        consumeInventoryItem(group, index, charges);
+        const itemName =
+          (typeof ITEM_DEFS !== "undefined" && ITEM_DEFS[key]?.name) || key;
+        Object.assign(presentation, {
+          key,
+          discarded: true,
+          caster: { id: group.id, groupUid: group.groupUid, name: group.name },
+          targets: [],
+        });
+        showToast(`当前无可作用目标，已弃置【${itemName}】腾出主道具栏`);
+        return true;
+      }
       showToast("当前没有可用目标");
       return false;
     }
@@ -474,20 +537,20 @@ const ItemOperationBlocks = (() => {
         context.chaosDivertedTo = diverted[0]?.name || "";
       }
     }
-    const before = snapshotScoresV21732();
+    const before = snapshotScores();
     const beforeEffects = new Map(
       state.groups.map((g) => [
         g.id,
         snapshotGroupEffects(g.competitionEffects),
       ]),
     );
-    itemScoreBatchDepthV21732++;
+    itemScoreBatchDepth++;
     try {
       if (effects[blueprint.effect](context) === false) return false;
       const mkw = ensureMkwRuntimeState();
       mkw.lastUsedAt[key] = Date.now();
       mkw.lastUsedSession[key] = Number(
-        state.itemGlobal?.drawSessionThrottleV21710?.sessionNo || 0,
+        state.itemGlobal?.drawSessionThrottle?.sessionNo || 0,
       );
       Object.assign(presentation, {
         key,
@@ -529,8 +592,8 @@ const ItemOperationBlocks = (() => {
     } finally {
       if (context.redirectedItem)
         RedirectedItemInstances.delete(context.redirectedItem);
-      itemScoreBatchDepthV21732 = Math.max(0, itemScoreBatchDepthV21732 - 1);
-      queueItemScoreChangesV21732(before);
+      itemScoreBatchDepth = Math.max(0, itemScoreBatchDepth - 1);
+      queueItemScoreChanges(before);
     }
   }
   return { run, blueprints: () => ItemBlueprints };

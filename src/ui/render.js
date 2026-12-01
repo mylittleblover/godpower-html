@@ -1,20 +1,20 @@
 /* Single refresh owner. This module never calculates scores or item outcomes. */
-let pendingRenderGridV21726 = false;
+let pendingRenderGrid = false;
 
 function renderAll() {
-  if (!attackRenderFlushingV21713 && attackRenderGateV21713) {
-    attackRenderGateV21713 = false;
-    clearTimeout(attackRenderTimerV21713);
-    attackRenderTimerV21713 = setTimeout(() => {
-      attackRenderTimerV21713 = null;
-      attackRenderFlushingV21713 = true;
+  if (!attackRenderFlushing && attackRenderGate) {
+    attackRenderGate = false;
+    clearTimeout(attackRenderTimer);
+    attackRenderTimer = setTimeout(() => {
+      attackRenderTimer = null;
+      attackRenderFlushing = true;
       try {
         refreshPages();
       } finally {
-        pendingRenderArgsV21713 = null;
-        attackRenderFlushingV21713 = false;
+        pendingRenderArgs = null;
+        attackRenderFlushing = false;
       }
-    }, ATTACK_REORDER_DELAY_V21713);
+    }, ATTACK_REORDER_DELAY_MS);
     return;
   }
   refreshPages();
@@ -34,12 +34,12 @@ function refreshPages() {
 }
 
 function renderGrid() {
-  applyHeldDisplayScoresV21732();
-  if (roundStateFlipBusyV21726) {
-    if (!pendingRenderGridV21726) {
-      pendingRenderGridV21726 = true;
+  applyHeldDisplayScores();
+  if (roundStateFlipBusy) {
+    if (!pendingRenderGrid) {
+      pendingRenderGrid = true;
       setTimeout(() => {
-        pendingRenderGridV21726 = false;
+        pendingRenderGrid = false;
         // Match the original FLIP callback: don't restart the outer score phase.
         refreshBattleGrid();
       }, 810);
@@ -47,17 +47,16 @@ function renderGrid() {
   } else {
     refreshBattleGrid();
   }
-  applyHeldDisplayScoresV21732();
-  restoreHeldScoreElementsV21732();
+  applyHeldDisplayScores();
+  restoreHeldScoreElements();
 }
 
 function refreshBattleGrid() {
   if (!(state.roundActive && !state.evaluated)) {
-    v213SuppressReorderAnimation = false;
+    suppressReorderAnimation = false;
   }
   const attackPending =
-    !attackRenderFlushingV21713 &&
-    (attackRenderGateV21713 || attackRenderTimerV21713);
+    !attackRenderFlushing && (attackRenderGate || attackRenderTimer);
   if (!attackPending) {
     const changedCount = renderBattleGridCards();
     decorateBattleRanks(changedCount > 0);
@@ -65,7 +64,7 @@ function refreshBattleGrid() {
   }
   // Rankings still update while the original attack position is held.
   try {
-    renderBattleRankPreviewV21721();
+    renderBattleRankPreview();
   } catch (error) {
     console.warn("Battle rank preview could not refresh", error);
   }

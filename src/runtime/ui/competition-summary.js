@@ -150,7 +150,7 @@ function renderChart() {
 
     const curScore = g.displayScore !== undefined ? g.displayScore : g.score;
     if (entry.scoreEl) {
-      const scoreText = `${formatChartScoreV294(curScore)}分`;
+      const scoreText = `${formatChartScore(curScore)}分`;
       const scoreTitle = `${curScore}分`;
       if (entry.scoreEl.textContent !== scoreText) {
         entry.scoreEl.textContent = scoreText;

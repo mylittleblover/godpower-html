@@ -72,7 +72,7 @@ try {
               const exported = JSON.stringify(exportedGroups) === before;
               // Actual render/normalization must not make the held main item stale.
               renderAll();
-              ensureV2State();
+              ensureClassroomExtendedState();
               if (scenario === "undo") undoLast();
               if (scenario === "round") finishStartRound();
               if (scenario === "new-command")
@@ -199,10 +199,10 @@ try {
       saveState();
       useItem(1, 0);
     }, key);
-    await page.locator("#themeDialogV21727.active").waitFor();
+    await page.locator("#themeDialog.active").waitFor();
     await page.screenshot({ path: `artifacts/refactor/defense-${key}.png` });
     await page
-      .locator("#themeDialogActionsV21727 button")
+      .locator("#themeDialogActions button")
       .nth(accept ? 1 : 0)
       .click();
     await page.waitForFunction(() => !classroomCommands.isPending());

@@ -146,14 +146,10 @@
   0% {
     transform: translateX(18px) scale(0.84);
     opacity: 0.45;
-    box-shadow: 0 0 0 2px rgba(25, 200, 185, 0);
   }
   38% {
     transform: translateX(0) scale(1.14);
     opacity: 1;
-    box-shadow:
-      0 0 0 4px rgba(25, 200, 185, 0.36),
-      0 0 18px rgba(25, 200, 185, 0.48);
   }
   100% {
     transform: translateX(0) scale(1);

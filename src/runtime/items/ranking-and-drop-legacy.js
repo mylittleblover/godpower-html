@@ -23,6 +23,14 @@ function consumeInventoryItem(g, index, amount = 1) {
   if (it.charges <= 0) g.inventory.splice(index, 1);
 }
 function addItemToGroup(g, key) {
+  if (
+    (key === "blooper" || key === "lightning") &&
+    typeof itemExistsOnField === "function" &&
+    itemExistsOnField(key)
+  ) {
+    showToast(`${ITEM_DEFS[key]?.name || "该道具"}场上只能同时存在一个`);
+    return false;
+  }
   if (!g || !ITEM_DEFS[key] || g.inventory.length >= 3 || !eligibleForItems(g))
     return false;
   g.inventory.push(
@@ -37,13 +45,6 @@ function addItemToGroup(g, key) {
   g.itemStats.draws++;
   state.itemGlobal.totalDraws++;
   return true;
-}
-function tinyDefenseToast(msg) {
-  const d = document.createElement("div");
-  d.className = "item-defense-toast";
-  d.textContent = msg;
-  document.body.appendChild(d);
-  setTimeout(() => d.remove(), 1900);
 }
 
 function defenseCandidates(g, attackType) {
@@ -81,12 +82,11 @@ function defenseCandidates(g, attackType) {
 }
 
 function damageFraction(target, denom, sourceId, type = "normal") {
-  const loss =
-    denom === 2
-      ? roundHalf(target.score)
-      : denom === 3
-        ? roundThird(target.score)
-        : roundQuarter(target.score);
+  const safeDenom =
+    Number.isFinite(Number(denom)) && Number(denom) > 0
+      ? Math.round(Number(denom))
+      : 4;
+  const loss = Math.round(Math.max(0, Number(target.score) || 0) / safeDenom);
   return applyItemScore(target, -loss, sourceId, type);
 }
 function boostFraction(target, denom = 4) {

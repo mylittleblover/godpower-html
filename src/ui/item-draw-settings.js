@@ -31,9 +31,9 @@ const ItemDrawSettings = (() => {
     try {
       if (typeof saveState === "function") saveState();
     } catch (_) {}
-    if (typeof refreshDrawCooldownInfoV21710 === "function") {
+    if (typeof refreshDrawCooldownInfo === "function") {
       try {
-        refreshDrawCooldownInfoV21710();
+        refreshDrawCooldownInfo();
       } catch (_) {}
     }
     if (announceText && typeof showToast === "function") {
@@ -68,7 +68,7 @@ const ItemDrawSettings = (() => {
       ),
     );
     const sessionNo = Number(
-      state?.itemGlobal?.drawSessionThrottleV21710?.sessionNo || 0,
+      state?.itemGlobal?.drawSessionThrottle?.sessionNo || 0,
     );
     const groups = Array.isArray(state?.groups) ? state.groups : [];
     const total = Math.max(1, Number(panelState.total) || groups.length || 12);
@@ -351,18 +351,18 @@ const ItemDrawSettings = (() => {
           <label class="idraw-field">
             <span class="idraw-field-label">开局延迟与冷却计时基准</span>
             <select data-idraw-cfg="timingMode">
+              <option value="rounds" ${cfg.timingMode === "rounds" ? "selected" : ""}>rounds — 按课堂抽取轮次冷却（默认推荐，每轮约 1080 帧）</option>
               <option value="realtime" ${cfg.timingMode === "realtime" ? "selected" : ""}>realtime — 实时秒数换算 60fps 帧率</option>
-              <option value="rounds" ${cfg.timingMode === "rounds" ? "selected" : ""}>rounds — 课堂抽取轮次（每轮约 600 帧）</option>
             </select>
             <small data-idraw-timing-note>${E(timingDesc.note || "")}</small>
           </label>
           <label class="idraw-field">
             <span class="idraw-field-label">课堂顺位映射 (24 列矩阵)</span>
             <select data-idraw-cfg="positionMapping">
-              <option value="auto" ${cfg.positionMapping === "auto" ? "selected" : ""}>auto — 按小组总数等比例铺满 1～24 列</option>
+              <option value="auto" ${cfg.positionMapping === "auto" ? "selected" : ""}>auto — 2～23 组线性映射至第 1～12 核心全道具列（消除末位断层）</option>
               <option value="exact" ${cfg.positionMapping === "exact" ? "selected" : ""}>exact — 按精确名次直查前 N 列</option>
             </select>
-            <small>课堂 4～16 组建议使用 auto，才能触发后段补偿列。</small>
+            <small>2～23 组建议使用 auto，线性映射至第 1～12 核心全道具列以消除末位断层；24 组按全列直查。</small>
           </label>
         </div>
         <div class="idraw-toggles-grid">
@@ -462,8 +462,8 @@ const ItemDrawSettings = (() => {
           lastUsedAt: {},
           lastUsedSession: {},
         };
-        if (state.itemGlobal.drawSessionThrottleV21710) {
-          state.itemGlobal.drawSessionThrottleV21710.nextEligibleSession = {
+        if (state.itemGlobal.drawSessionThrottle) {
+          state.itemGlobal.drawSessionThrottle.nextEligibleSession = {
             lightning: 0,
             blooper: 0,
             spiny: 0,
@@ -484,7 +484,7 @@ const ItemDrawSettings = (() => {
           "已恢复 MKWorld Product.180 默认抽取配置",
         );
         panelState.status =
-          "已恢复默认配置（24KartRace · 预设 ALL · realtime）。";
+          "已恢复默认配置（24KartRace · 预设 ALL · rounds 按轮次冷却）。";
         syncConfigControls(panelState);
       });
 

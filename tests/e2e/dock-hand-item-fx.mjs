@@ -35,7 +35,7 @@ try {
     g.inventory = [ItemModules.inventory("lightning")];
     handRaiseGroupId = g.id;
     // Drive the exact function the dock button calls.
-    handUseOneV218();
+    handUseOne();
     await new Promise((r) => setTimeout(r, 400));
     await classroomCommands.whenIdle();
     await new Promise((r) => setTimeout(r, 400));

@@ -1,7 +1,7 @@
 /* 弹窗可见文案同步：保留模板内的 SVG 图标节点，不注入 emoji，不叠加函数包装器。 */
-function polishVisibleCopyV2187() {
+function polishVisibleCopy() {
   const qp = document.querySelector(
-    "#quickPersonBackdropV218 .quick-person-head b",
+    "#quickPersonBackdrop .quick-person-head b",
   );
   if (!qp) return;
   const label = qp.querySelector(":scope > span:not([data-md3-icon])");
@@ -13,9 +13,9 @@ function polishVisibleCopyV2187() {
 }
 
 if (document.readyState === "loading") {
-  window.addEventListener("DOMContentLoaded", polishVisibleCopyV2187, {
+  window.addEventListener("DOMContentLoaded", polishVisibleCopy, {
     once: true,
   });
 } else {
-  polishVisibleCopyV2187();
+  polishVisibleCopy();
 }

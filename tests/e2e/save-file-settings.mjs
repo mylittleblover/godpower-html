@@ -133,7 +133,7 @@ try {
     // The panel confirms through the in-page dialog; answer it as a user would.
     const pending = loadFromSaveFile();
     for (let i = 0; i < 60; i++) {
-      const ok = document.getElementById("pcOkV28");
+      const ok = document.getElementById("programConfirmOk");
       if (ok) {
         ok.click();
         break;

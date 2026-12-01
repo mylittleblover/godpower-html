@@ -31,7 +31,7 @@ try {
       g.itemEffect = null;
       g.competitionEffects = {};
       g.booShield = 0;
-      g.booRoundsLeftV218 = 0;
+      g.booRoundsLeft = 0;
     }
     state.roundActive = false;
     state.evaluated = true;

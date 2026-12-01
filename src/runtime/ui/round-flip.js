@@ -1,8 +1,8 @@
-/* ===== V2.17.25：答题状态切换专用 0.75s FLIP =====
+/* ===== ：答题状态切换专用 0.75s FLIP =====
    解决普通 renderGrid 包装层在 state.evaluated / roundActive 改变后的第一次刷新
    抢先重建 DOM，导致“排名 <-> 编号”的切换动画消失。 */
 
-function captureCardRectsV21725() {
+function captureCardRects() {
   const map = new Map();
   document
     .querySelectorAll("#groupList .group-row-card[data-group-id]")
@@ -15,10 +15,10 @@ function captureCardRectsV21725() {
   return map;
 }
 
-let roundStateFlipBusyV21726 = false;
-let roundStateFlipTimerV21726 = null;
+let roundStateFlipBusy = false;
+let roundStateFlipTimer = null;
 
-function animateCardsFromSnapshotV21725(oldRects) {
+function animateCardsFromSnapshot(oldRects) {
   if (!(oldRects instanceof Map) || oldRects.size === 0) return;
 
   const grid = document.getElementById("groupList");
@@ -50,8 +50,8 @@ function animateCardsFromSnapshotV21725(oldRects) {
     moved[i] = card;
   }
 
-  roundStateFlipBusyV21726 = true;
-  if (roundStateFlipTimerV21726) clearTimeout(roundStateFlipTimerV21726);
+  roundStateFlipBusy = true;
+  if (roundStateFlipTimer) clearTimeout(roundStateFlipTimer);
 
   void (grid || moved[0]).offsetWidth;
 
@@ -66,7 +66,7 @@ function animateCardsFromSnapshotV21725(oldRects) {
       card.style.transform = "translate(0px,0px)";
     }
 
-    roundStateFlipTimerV21726 = setTimeout(() => {
+    roundStateFlipTimer = setTimeout(() => {
       for (let i = 0; i < moved.length; i++) {
         const card = moved[i];
         card.style.setProperty("transition", "none", "important");
@@ -78,8 +78,8 @@ function animateCardsFromSnapshotV21725(oldRects) {
           moved[i].style.removeProperty("transition");
         }
       });
-      roundStateFlipBusyV21726 = false;
-      roundStateFlipTimerV21726 = null;
+      roundStateFlipBusy = false;
+      roundStateFlipTimer = null;
     }, 790);
   });
 }

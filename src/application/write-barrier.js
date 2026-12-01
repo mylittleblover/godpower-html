@@ -1,6 +1,6 @@
 /* Shared application guard; cancellable defense waits remain distinct from durable commits. */
 const ClassroomWriteBarrier = {
-  conflict() {
+  conflict({ allowActiveTransfer = false } = {}) {
     if (window.classroomClosing)
       return {
         ok: false,
@@ -25,7 +25,7 @@ const ClassroomWriteBarrier = {
         reason: "settlement-pending",
         error: "正在归档课堂，请等待保存完成。",
       };
-    if (globalThis.SaveTransferProgress?.isActive?.())
+    if (!allowActiveTransfer && globalThis.SaveTransferProgress?.isActive?.())
       return {
         ok: false,
         reason: "transfer-in-progress",
@@ -48,8 +48,8 @@ const ClassroomWriteBarrier = {
       error: "课堂正在保存，请稍后再试。",
     };
   },
-  allow() {
-    const conflict = this.conflict();
+  allow(options) {
+    const conflict = this.conflict(options);
     if (conflict) showToast(conflict.error);
     return !conflict;
   },

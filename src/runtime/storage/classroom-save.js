@@ -33,7 +33,7 @@ function saveState(transaction) {
       SaveManager.scheduleLegacySave();
     return { ok: true, deferred: true };
   }
-  ensureV2State();
+  ensureClassroomExtendedState();
   if (Array.isArray(transaction?.events) && transaction.events.length) {
     const ledgerResult = AchievementLedger.apply(
       state.achievementLedger,
@@ -43,6 +43,17 @@ function saveState(transaction) {
     state.achievementLedger = ledgerResult.ledger;
     if (ledgerResult.unlocked.length)
       transaction.unlockedAchievements = ledgerResult.unlocked;
+  }
+  if (globalThis.ClassroomSandbox?.isActive?.()) {
+    window.classroomUnsavedChanges = false;
+    return {
+      ok: true,
+      persisted: true,
+      sandbox: true,
+      ...(Array.isArray(transaction?.events) && transaction.events.length
+        ? { eventsPersisted: true }
+        : {}),
+    };
   }
   const useOwnedSaveManager = !!globalThis.SaveManager?.enabled();
   const payload =
@@ -76,7 +87,7 @@ function saveState(transaction) {
   window.classroomUnsavedChanges = false;
   const saveWarning = document.getElementById("classroomSaveWarning");
   if (saveWarning) saveWarning.hidden = true;
-  // Legacy keys remain readable by V2.18.13. The single envelope is authoritative.
+  // Legacy keys remain readable by The single envelope is authoritative.
   const mirrors = [
     ["politics_groups_data", payload.groups],
     ["politics_picker_state", state.picker],

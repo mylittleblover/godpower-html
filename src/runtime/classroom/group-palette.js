@@ -1,4 +1,4 @@
-function selectGroupPresetColorV21716(id, color) {
+function selectGroupPresetColor(id, color) {
   if (state.isLocked) {
     openPwdModal();
     return;
@@ -9,8 +9,8 @@ function selectGroupPresetColorV21716(id, color) {
   activeItemTab = "detail";
   renderItemWindow();
 }
-function previewItemDetailColorV21716(value) {
+function previewGroupDetailColor(value) {
   previewItemDetailColor(value);
-  const hex = document.getElementById("groupDetailColorHexV21716");
+  const hex = document.getElementById("groupDetailColorHex");
   if (hex) hex.textContent = String(value || "").toUpperCase();
 }

@@ -4,6 +4,7 @@ const UI_ICON_TARGETS = [
   ["nav_history", "历史", '[data-view="history"]', "history"],
   ["nav_archives", "档案", '[data-view="archives"]', "archive"],
   ["nav_plugins", "玩法", '[data-view="gameplay"]', "gift"],
+  ["nav_ai", "顶部导航：AI 助手", '.nav-tab[data-view="ai"]', "spark"],
   ["nav_settings", "设置", '[data-view="settings"]', "settings"],
   ["dock_item", "全局道具抽取", 'button[onclick="globalItemDraw()"]', "gift"],
   ["dock_hand", "举手办案处", 'button[onclick="openHandRaise()"]', "hand"],
@@ -22,24 +23,24 @@ const UI_ICON_TARGETS = [
   ["dock_zoomout", "缩小", 'button[onclick="zoomOut()"]', "zoom_out"],
   ["dock_zoomreset", "复位缩放", 'button[onclick="zoomReset()"]', "restart"],
 ];
-let pendingUiIconV26 = null;
-let uiIconsCacheV26 = null;
-function uiIconsV26(forceReload = false) {
-  if (!forceReload && uiIconsCacheV26 !== null) return uiIconsCacheV26;
-  uiIconsCacheV26 = STORAGE.getJSON("politics_ui_icons_v26", {}) || {};
-  return uiIconsCacheV26;
+let pendingUiIcon = null;
+let uiIconsCache = null;
+function readUiIcons(forceReload = false) {
+  if (!forceReload && uiIconsCache !== null) return uiIconsCache;
+  uiIconsCache = STORAGE.getJSON("politics_ui_icons_v26", {}) || {};
+  return uiIconsCache;
 }
-function applyUiIconsV26() {
-  const map = uiIconsV26(true);
+function applyUiIcons() {
+  const map = readUiIcons(true);
   UI_ICON_TARGETS.forEach(([id, label, sel]) => {
     const el = document.querySelector(sel);
     if (!el) return;
-    if (!el.dataset.v26Original) el.dataset.v26Original = el.innerHTML;
+    if (!el.dataset.uiIconOriginal) el.dataset.uiIconOriginal = el.innerHTML;
     const data = Reliability.safeImage(map[id]);
-    let nextHtml = el.dataset.v26Original;
+    let nextHtml = el.dataset.uiIconOriginal;
     if (data) {
       const template = document.createElement("template");
-      template.innerHTML = el.dataset.v26Original;
+      template.innerHTML = el.dataset.uiIconOriginal;
       template.content.querySelector("svg,.custom-ui-icon")?.remove();
       const text = template.innerHTML.trim() || escapeHtml(label);
       nextHtml = `<img class="custom-ui-icon" src="${data}" alt=""> ${text}`;
@@ -50,37 +51,37 @@ function applyUiIconsV26() {
   });
 }
 
-function chooseUiIconV26(id) {
-  pendingUiIconV26 = id;
-  const f = document.getElementById("uiIconInputV26");
+function chooseUiIcon(id) {
+  pendingUiIcon = id;
+  const f = document.getElementById("uiIconInput");
   f.value = "";
   f.click();
 }
-function handleUiIconV26(e) {
+function handleUiIcon(e) {
   const f = e.target.files?.[0];
-  if (!f || !pendingUiIconV26) return;
+  if (!f || !pendingUiIcon) return;
   normalizeItemIconFile(f, (data) => {
-    const m = { ...uiIconsV26(true) };
-    m[pendingUiIconV26] = data;
+    const m = { ...readUiIcons(true) };
+    m[pendingUiIcon] = data;
     STORAGE.setJSON("politics_ui_icons_v26", m);
-    uiIconsCacheV26 = m;
-    applyUiIconsV26();
-    renderUiIconManagerV26();
+    uiIconsCache = m;
+    applyUiIcons();
+    renderUiIconManager();
   });
 }
-function resetUiIconV26(id) {
-  const m = { ...uiIconsV26(true) };
+function resetUiIcon(id) {
+  const m = { ...readUiIcons(true) };
   delete m[id];
   STORAGE.setJSON("politics_ui_icons_v26", m);
-  uiIconsCacheV26 = m;
-  applyUiIconsV26();
-  renderUiIconManagerV26();
+  uiIconsCache = m;
+  applyUiIcons();
+  renderUiIconManager();
 }
-function renderUiIconManagerV26() {
-  const box = document.getElementById("uiIconManagerV26");
+function renderUiIconManager() {
+  const box = document.getElementById("uiIconManager");
   if (!box) return;
-  const m = uiIconsV26();
-  box.innerHTML = `<div class="icon-custom-grid">${UI_ICON_TARGETS.map(([id, label, , fallback]) => `<div class="icon-custom-card"><div class="icon-preview">${m[id] ? `<img src="${m[id]}">` : typeof GodpowerTheme !== "undefined" && GodpowerTheme.icon ? GodpowerTheme.icon(fallback) : fallback}</div><div style="flex:1"><b>${label}</b><div style="font-size:11px;color:var(--animal-text-color-muted-aa, #725d42)">支持 PNG / JPG / WebP</div></div><button class="btn btn-sm btn-primary" onclick="chooseUiIconV26('${id}')">上传</button>${m[id] ? `<button class="btn btn-sm" onclick="resetUiIconV26('${id}')">还原</button>` : ""}</div>`).join("")}</div>`;
+  const m = readUiIcons();
+  box.innerHTML = `<div class="icon-custom-grid">${UI_ICON_TARGETS.map(([id, label, , fallback]) => `<div class="icon-custom-card"><div class="icon-preview">${m[id] ? `<img src="${m[id]}">` : typeof GodpowerTheme !== "undefined" && GodpowerTheme.icon ? GodpowerTheme.icon(fallback) : fallback}</div><div style="flex:1"><b>${label}</b><div style="font-size:11px;color:var(--animal-text-color-muted-aa, #725d42)">支持 PNG / JPG / WebP</div></div><button class="btn btn-sm btn-primary" onclick="chooseUiIcon('${id}')">上传</button>${m[id] ? `<button class="btn btn-sm" onclick="resetUiIcon('${id}')">还原</button>` : ""}</div>`).join("")}</div>`;
 }
 
 /* 5. 重建设置页标签，真正做到互斥显示 */

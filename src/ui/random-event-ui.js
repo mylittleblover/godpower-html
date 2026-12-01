@@ -172,7 +172,7 @@
 
     card.innerHTML = `
       <h4>${icon("casino")}<span>全自动随机事件（EV01–EV16）</span></h4>
-      <p class="ui-muted">每 ${cfg.minInterval}～${cfg.maxInterval} 轮正式判题自动触发，无阻塞弹窗；撤销答题会同步回滚随机状态与 RNG。</p>
+      <p class="ui-muted" data-re-interval-summary>每 ${cfg.minInterval}～${cfg.maxInterval} 轮正式判题自动触发，无阻塞弹窗；撤销答题会同步回滚随机状态与 RNG。</p>
       <div class="re-settings-controls">
         <div class="setting-item ui-rule-card">
           <div class="ui-rule-copy">
@@ -187,11 +187,11 @@
         <div class="setting-item ui-rule-card">
           <div class="ui-rule-copy">
             <span class="ui-rule-title">触发回合间隔（正式判题轮数）</span>
-            <p class="setting-note">跳过题目、仅使用道具或撤销均不计入回合间隔。</p>
+            <p class="setting-note">跳过题目、仅使用道具或撤销均不计入回合间隔；修改后即时保存并同步下一次倒计时。</p>
           </div>
           <div class="re-interval-inputs">
-            <label>最短 <input type="number" id="cfgRandomEventMin" min="1" max="20" value="${cfg.minInterval}"> 轮</label>
-            <label>最长 <input type="number" id="cfgRandomEventMax" min="1" max="30" value="${cfg.maxInterval}"> 轮</label>
+            <label>最短 <input type="number" id="cfgRandomEventMin" min="1" max="20" step="1" inputmode="numeric" value="${cfg.minInterval}"> 轮</label>
+            <label>最长 <input type="number" id="cfgRandomEventMax" min="1" max="30" step="1" inputmode="numeric" value="${cfg.maxInterval}"> 轮</label>
           </div>
         </div>
         <div class="re-weight-grid">
@@ -202,7 +202,7 @@
           <div class="re-weight-row">${categoryInputs}</div>
         </div>
         <details class="ui-settings-disclosure re-pool-disclosure">
-          <summary><b>事件池开关 (${RandomEvents.CATALOG.length - disabled.size} / ${RandomEvents.CATALOG.length} 已启用)</b><span>按课堂需要启停单个随机事件（仅对下一次抽取生效）</span></summary>
+          <summary><b data-re-pool-count>事件池开关 (${RandomEvents.CATALOG.length - disabled.size} / ${RandomEvents.CATALOG.length} 已启用)</b><span>按课堂需要启停单个随机事件（仅对下一次抽取生效）</span></summary>
           <div class="re-event-check-grid">${eventToggles}</div>
         </details>
       </div>
@@ -213,29 +213,45 @@
       ?.addEventListener("change", (e) => {
         updateRandomEventConfig({ enabled: !!e.target.checked });
       });
-    const commitIntervals = () => {
-      const minVal = Math.max(
-        1,
-        Math.min(
-          20,
-          Number(card.querySelector("#cfgRandomEventMin")?.value) || 4,
-        ),
-      );
-      const maxVal = Math.max(
-        minVal,
-        Math.min(
-          30,
-          Number(card.querySelector("#cfgRandomEventMax")?.value) || 8,
-        ),
-      );
+    const minInput = card.querySelector("#cfgRandomEventMin");
+    const maxInput = card.querySelector("#cfgRandomEventMax");
+    const commitIntervals = (editedField = "both") => {
+      const curCfg = state?.randomEventConfig || RandomEvents.defaultConfig();
+      const rawMin = Number.parseInt(String(minInput?.value ?? "").trim(), 10);
+      const rawMax = Number.parseInt(String(maxInput?.value ?? "").trim(), 10);
+      let minVal = Number.isSafeInteger(rawMin)
+        ? Math.max(1, Math.min(20, rawMin))
+        : curCfg.minInterval;
+      let maxVal = Number.isSafeInteger(rawMax)
+        ? Math.max(1, Math.min(30, rawMax))
+        : curCfg.maxInterval;
+      if (editedField === "max" && maxVal < minVal) {
+        minVal = Math.min(20, maxVal);
+      } else if (maxVal < minVal) {
+        maxVal = minVal;
+      }
+      if (minInput) minInput.value = String(minVal);
+      if (maxInput) maxInput.value = String(maxVal);
+      if (minVal === curCfg.minInterval && maxVal === curCfg.maxInterval)
+        return;
       updateRandomEventConfig({ minInterval: minVal, maxInterval: maxVal });
+      if (typeof showToast === "function")
+        showToast(`随机事件触发间隔已保存（每 ${minVal}～${maxVal} 轮）`);
     };
-    card
-      .querySelector("#cfgRandomEventMin")
-      ?.addEventListener("change", commitIntervals);
-    card
-      .querySelector("#cfgRandomEventMax")
-      ?.addEventListener("change", commitIntervals);
+    const bindIntervalInput = (el, field) => {
+      if (!el) return;
+      el.addEventListener("change", () => commitIntervals(field));
+      el.addEventListener("blur", () => commitIntervals(field));
+      el.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          commitIntervals(field);
+          el.blur();
+        }
+      });
+    };
+    bindIntervalInput(minInput, "min");
+    bindIntervalInput(maxInput, "max");
     card.querySelectorAll("[data-re-cat-weight]").forEach((input) => {
       input.addEventListener("change", () => {
         const key = input.dataset.reCatWeight;
@@ -270,6 +286,35 @@
       });
   }
 
+  function updateSettingsInPlace(card) {
+    if (!card || typeof RandomEvents === "undefined") return false;
+    const enabledEl = card.querySelector("#cfgRandomEventsEnabled");
+    const minEl = card.querySelector("#cfgRandomEventMin");
+    const maxEl = card.querySelector("#cfgRandomEventMax");
+    if (!enabledEl || !minEl || !maxEl) return false;
+    if (typeof ensureRandomEventState === "function") ensureRandomEventState();
+    const cfg = state?.randomEventConfig || RandomEvents.defaultConfig();
+    const disabled = new Set(cfg.disabledIds || []);
+    enabledEl.checked = !!cfg.enabled;
+    if (document.activeElement !== minEl) minEl.value = String(cfg.minInterval);
+    if (document.activeElement !== maxEl) maxEl.value = String(cfg.maxInterval);
+    const summary = card.querySelector("[data-re-interval-summary]");
+    if (summary)
+      summary.textContent = `每 ${cfg.minInterval}～${cfg.maxInterval} 轮正式判题自动触发，无阻塞弹窗；撤销答题会同步回滚随机状态与 RNG。`;
+    card.querySelectorAll("[data-re-cat-weight]").forEach((input) => {
+      const key = input.dataset.reCatWeight;
+      if (document.activeElement !== input)
+        input.value = String(cfg.categoryWeights[key] ?? 0);
+    });
+    card.querySelectorAll("[data-re-ev-toggle]").forEach((checkbox) => {
+      checkbox.checked = !disabled.has(checkbox.dataset.reEvToggle);
+    });
+    const poolCount = card.querySelector("[data-re-pool-count]");
+    if (poolCount)
+      poolCount.textContent = `事件池开关 (${RandomEvents.CATALOG.length - disabled.size} / ${RandomEvents.CATALOG.length} 已启用)`;
+    return true;
+  }
+
   function mountSettings(rulesSection) {
     if (!rulesSection || document.getElementById("uiSettingsRandomEvents"))
       return;
@@ -281,8 +326,10 @@
   }
 
   function syncSettingsControls() {
-    if (settingsHost && document.contains(settingsHost))
-      renderSettingsBody(settingsHost);
+    if (settingsHost && document.contains(settingsHost)) {
+      if (!updateSettingsInPlace(settingsHost))
+        renderSettingsBody(settingsHost);
+    }
   }
 
   root.RandomEventUI = Object.freeze({

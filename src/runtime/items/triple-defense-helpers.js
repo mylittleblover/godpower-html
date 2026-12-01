@@ -1,4 +1,4 @@
-const TRIPLE_KEYS_V218 = new Set([
+const TRIPLE_ITEM_KEYS = new Set([
   "triple_green",
   "triple_red",
   "triple_banana",

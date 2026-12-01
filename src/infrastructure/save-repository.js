@@ -135,7 +135,10 @@
       if (expected !== undefined && index.generation !== expected)
         throw failure("GENERATION_CONFLICT");
     };
-    async function importPreview(preview, { activate = false } = {}) {
+    async function importPreview(
+      preview,
+      { activate = false, forceCopy = false } = {},
+    ) {
       // Hashing is outside the transaction: crypto promises must not make IDB inactive.
       let documents, assets;
       try {
@@ -169,7 +172,7 @@
       return transact(stores, "readwrite", async (api) => {
         const index = await indexOf(api);
         const prior = await api.get("receipts", preview.sourceDigest);
-        if (prior)
+        if (prior && !forceCopy)
           return { ok: true, idempotent: true, saveIds: prior.saveIds };
         for (const doc of documents)
           if (await api.get("documents", doc.saveId))
@@ -202,10 +205,12 @@
           sourceDigest: preview.sourceDigest,
           raw: new Blob([preview.sourceText], { type: "application/json" }),
         });
-        await api.put("receipts", preview.sourceDigest, {
-          saveIds: documents.map((d) => d.saveId),
-          createdAt: new Date().toISOString(),
-        });
+        if (!prior) {
+          await api.put("receipts", preview.sourceDigest, {
+            saveIds: documents.map((d) => d.saveId),
+            createdAt: new Date().toISOString(),
+          });
+        }
         await api.put("meta", "index", root.SaveSchema.validateIndex(index));
         return {
           ok: true,

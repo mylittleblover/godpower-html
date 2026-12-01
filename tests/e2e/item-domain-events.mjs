@@ -26,9 +26,9 @@ try {
     const group = state.groups[0];
     const groupUid = group.groupUid;
     const originalDraw = drawItemForGroup;
-    const originalFinalPick = pickItemForGroupV281;
+    const originalFinalPick = pickItemForGroup;
     drawItemForGroup = () => "coin";
-    pickItemForGroupV281 = () => "coin";
+    pickItemForGroup = () => "coin";
     handRaiseGroupId = group.id;
     const events = [];
     window.addEventListener("godpower:domain-commit", (event) =>
@@ -39,7 +39,7 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 200));
     const completion = await classroomCommands.whenIdle();
     drawItemForGroup = originalDraw;
-    pickItemForGroupV281 = originalFinalPick;
+    pickItemForGroup = originalFinalPick;
     return {
       completion,
       groupUid,
@@ -98,10 +98,10 @@ try {
     historyStack = [];
     const group = state.groups[0];
     const originalDraw = drawItemForGroup;
-    const originalFinalPick = pickItemForGroupV281;
+    const originalFinalPick = pickItemForGroup;
     const originalWrite = Reliability.writeVerified;
     drawItemForGroup = () => "coin";
-    pickItemForGroupV281 = () => "coin";
+    pickItemForGroup = () => "coin";
     Reliability.writeVerified = () => ({ ok: false, error: "injected quota" });
     handRaiseGroupId = group.id;
     const events = [];
@@ -114,7 +114,7 @@ try {
     const completion = await classroomCommands.whenIdle();
     Reliability.writeVerified = originalWrite;
     drawItemForGroup = originalDraw;
-    pickItemForGroupV281 = originalFinalPick;
+    pickItemForGroup = originalFinalPick;
     return {
       completion,
       inventory: group.inventory.map((item) => item.key),
@@ -199,7 +199,7 @@ try {
     state.achievementLedger = AchievementLedger.empty();
     historyStack = [];
     const group = state.groups[0];
-    group.itemEffect = { iceLock: 1, iceRoundsLeftV218: 1 };
+    group.itemEffect = { iceLock: 1, iceRoundsLeft: 1 };
     addItemToGroup(group, "ice_flower");
     const events = [];
     window.addEventListener("godpower:domain-commit", (event) =>

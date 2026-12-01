@@ -18,7 +18,7 @@ const ITEM_FX_SOUND_SLOTS = [
   { id: "item_steal", name: "害羞幽灵·偷取", desc: "成功偷取道具" },
 ];
 
-function itemSoundCategoryV26(k) {
+function itemSoundCategory(k) {
   if (
     [
       "green",
@@ -44,16 +44,5 @@ function itemSoundCategoryV26(k) {
   if (k === "boo") return "item_steal";
   return "item_status";
 }
-const _v26ShowItemUseFx = showItemUseFx;
-showItemUseFx = function (k, g, t) {
-  playSound("item_use");
-  setTimeout(() => playSound(itemSoundCategoryV26(k)), 55);
-  return _v26ShowItemUseFx(k, g, t);
-};
-const _v26TinyDefense = tinyDefenseToast;
-tinyDefenseToast = function (m) {
-  playSound("item_defend");
-  return _v26TinyDefense(m);
-};
 
 /* 4. 顶部导航 + 底部主要功能按钮图标自定义 */

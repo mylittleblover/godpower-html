@@ -30,7 +30,7 @@ export function battle14(zoom) {
       i === 3
         ? { type: "mega", hitsLeft: 3 }
         : i === 4
-          ? { iceLock: 1, iceRoundsLeftV218: 3 }
+          ? { iceLock: 1, iceRoundsLeft: 3 }
           : null;
   });
   document.querySelector("#heightResizerDock").style.display = "block";

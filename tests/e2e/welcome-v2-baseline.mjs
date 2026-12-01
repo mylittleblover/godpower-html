@@ -64,7 +64,7 @@ try {
     document.getElementById("uiPref-motion").value = "off";
     document.getElementById("uiPref-motion").dispatchEvent(new Event("change"));
     switchView("welcome");
-    WelcomeV2.replay();
+    WelcomeDashboard.replay();
     document
       .getElementById("gpSlideTrack")
       .dispatchEvent(
@@ -79,7 +79,7 @@ try {
   findings.push({
     case: "motion-off-exit",
     actual: await p.evaluate(() => ({
-      status: WelcomeV2.getStatus(),
+      status: WelcomeDashboard.getStatus(),
       animations: document.getElementById("gpIntroLogo").getAnimations().length,
     })),
   });

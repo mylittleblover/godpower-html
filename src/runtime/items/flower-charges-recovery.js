@@ -1,5 +1,5 @@
-/* ===== V2.17.19：多次使用花类道具持久化保护 ===== */
-function repairFlowerChargesV21719() {
+/* ===== ：多次使用花类道具持久化保护 ===== */
+function repairFlowerCharges() {
   const keys = new Set(["fire_flower", "ice_flower", "boomerang_flower"]);
   let changed = false;
 
@@ -37,5 +37,5 @@ function repairFlowerChargesV21719() {
 /* 所有脚本加载完成后再做一次最终校验。
    此时 ITEM_DEFS 与三种花的行为扩展都已经完整存在。 */
 window.addEventListener("DOMContentLoaded", () => {
-  setTimeout(repairFlowerChargesV21719, 40);
+  setTimeout(repairFlowerCharges, 40);
 });

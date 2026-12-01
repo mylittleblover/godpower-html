@@ -44,12 +44,18 @@ const GodPowerSettingsLayout = (() => {
     const marked = (name) => [
       ...shell.querySelectorAll(`[data-settings-group="${name}"]`),
     ];
+    const legacyFunctionPane = $("#settingsPane_function");
+    const ruleNodes = [
+      ...(legacyFunctionPane ? [...legacyFunctionPane.children] : []),
+      ...marked("rules"),
+    ];
+    legacyFunctionPane?.remove();
     group(
       sections.rules,
       "uiSettingsRules",
       "课堂行为",
-      "沿用原道具开关与 All In 保留规则。",
-      [$("#settingsV26_function"), ...marked("rules")],
+      "跨局 All In 保留等全局课堂行为规则，修改后即时保存。",
+      ruleNodes,
     );
     group(
       sections.appearance,
@@ -64,10 +70,10 @@ const GodPowerSettingsLayout = (() => {
       sections.appearance,
       "uiSettingsLayout",
       "比赛显示与空间",
-      "沿用原分栏、缩放与可拖拽高度垫片，不改变比赛页尺寸。",
+      "调整分栏列数、大屏垫片与比赛视图缩放比例。",
       marked("layout"),
     );
-    const icons = $("#uiIconManagerV26")?.parentElement;
+    const icons = $("#uiIconManager")?.parentElement;
     if (icons)
       group(
         sections.appearance,
@@ -90,14 +96,14 @@ const GodPowerSettingsLayout = (() => {
       "#uiSettingsRoster [data-settings-group='roster']:not(.setting-item)",
     );
     rosterTitle?.remove();
-    const sound = $("#settingsV26_sound");
+    const sound = $("#settingsPane_sound");
 
     group(
       sound,
       "uiSettingsVolume",
       "日常音量",
-      "主音量控制全部声音，音效音量在主音量基础上单独调整。",
-      [...marked("volume"), $("#sfxVolumeRowV2176")],
+      "主音量控制全部声音，背景音乐与音效音量可在主音量基础上独立微调。",
+      [...marked("volume"), $("#sfxVolumeRow")],
     );
     group(
       sound,
@@ -115,7 +121,7 @@ const GodPowerSettingsLayout = (() => {
       marked("basefx"),
       true,
     );
-    const itemSounds = $("#itemFxSoundListV26")?.parentElement;
+    const itemSounds = $("#itemFxSoundList")?.parentElement;
     if (itemSounds)
       group(
         sound,
@@ -127,15 +133,16 @@ const GodPowerSettingsLayout = (() => {
       );
     // Keep transfer at the end and never promote it into the global header.
     sound.append($("#uiAudioTransfer"));
-    const itemLibrary = $("#settingsV26_items");
+    const itemLibrary = $("#settingsPane_items");
     group(
       sections.items,
       "uiSettingsItemLibrary",
-      "道具百科与自定义图片",
-      "28 种实际道具 · 图标包与单项图片维护",
+      "道具自定义图标",
+      "28 种道具图标包与单项图片维护（完整百科与交互演示请前往「玩法」页）",
       [itemLibrary],
       true,
     );
+    $("#uiSettingsItemLibrary .setting-section-title")?.remove();
     const editor = $("#uiBankEditor");
     const bankNodes = [
       editor.previousElementSibling.previousElementSibling,
@@ -152,7 +159,7 @@ const GodPowerSettingsLayout = (() => {
       bankNodes,
       true,
     );
-    const data = $("#settingsV26_data");
+    const data = $("#settingsPane_data");
     group(
       data,
       "uiSettingsBackup",
@@ -167,12 +174,25 @@ const GodPowerSettingsLayout = (() => {
       "仅用于本机防误操作。",
       marked("lock"),
     );
+    const saveFileNodes = marked("savefile");
+    if (saveFileNodes.length) {
+      group(
+        data,
+        "uiSettingsLegacyDesktopFile",
+        "旧版桌面 JSON 存档来源",
+        "低频兼容 · 仅桌面版可用，读取旧文件会建立独立恢复副本",
+        saveFileNodes,
+        true,
+      );
+    }
+    const migrationTools = $("#storageMigrationTools");
+    if (migrationTools) data.append(migrationTools);
     group(
       data,
       "uiSettingsDanger",
       "危险操作",
       "积分清零与道具清空 · 操作前请备份",
-      [...marked("danger"), $("#clearAllItemsV2172")],
+      [...marked("danger"), $("#clearAllItemsCard")],
       true,
       true,
     );

@@ -26,21 +26,21 @@ try {
   const result = await page.evaluate(() => {
     switchView("settings");
     DesktopUI.selectSettings("sound");
-    renderItemFxSoundListV26();
-    const box = document.getElementById("itemFxSoundListV26"),
+    renderItemFxSoundList();
+    const box = document.getElementById("itemFxSoundList"),
       button = box.querySelector("button");
     const before = performance.now();
-    renderItemFxSoundListV26();
+    renderItemFxSoundList();
     const ms = performance.now() - before,
       reused = button === box.querySelector("button");
     const previous = customFxVariants.item_coin;
     customFxVariants.item_coin = [
       { id: "fx_item_coin::variant::fixture", name: "测试候选" },
     ];
-    renderItemFxSoundListV26();
+    renderItemFxSoundList();
     const updated = box.textContent.includes("测试候选");
     customFxVariants.item_coin = previous;
-    renderItemFxSoundListV26();
+    renderItemFxSoundList();
     return {
       reused,
       ms,

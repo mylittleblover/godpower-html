@@ -13,7 +13,7 @@ async function run(version,failure){
  const context=await browser.newContext({viewport:{width:1920,height:1080}}),p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));await context.route('**/*',r=>r.continue());
  if(failure==='startup-denied')await context.addInitScript(()=>{Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('storage denied','SecurityError')}})});
  await p.goto(`http://127.0.0.1:${server.address().port}/${version}`,{waitUntil:'domcontentloaded'});
- if(failure==='startup-denied'){await p.waitForTimeout(1200);await p.evaluate(()=>closeThemeDialogV21727())}
+ if(failure==='startup-denied'){await p.waitForTimeout(1200);await p.evaluate(()=>closeThemeDialog())}
  await dismissStartup(p);
  await p.locator('button[onclick="enterBattleFromWelcome()"]').click();
  await p.locator('#btnMainAction').click();await p.waitForFunction(()=>state.roundActive);

@@ -187,8 +187,7 @@
     const meta = document.getElementById("handFlowMeta");
     if (meta) {
       meta.hidden = !group;
-      if (group)
-        meta.textContent = `${groupNoTextV213(group)} · ${group.score} 分`;
+      if (group) meta.textContent = `${groupNoText(group)} · ${group.score} 分`;
     }
     const avatar = document.getElementById("handFlowAvatar");
     const src = root.ClassroomAvatarDisplay?.ownGroupUrl(group) || "";

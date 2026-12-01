@@ -30,6 +30,7 @@ function load(source) {
     window: { classroomReady: false },
     Reliability: { schemaVersion: 2 },
     AchievementLedger: { normalize: copy },
+    firstHandDrawPendingFlag: false,
     firstHandDrawPendingV218: false,
     Date: class {
       toISOString() {

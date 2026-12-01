@@ -97,12 +97,12 @@
         effectsBefore: {
           ...(x?.itemEffect || {}),
           booShield: x?.booShield || 0,
-          booRoundsLeftV218: x?.booRoundsLeftV218 || 0,
+          booRoundsLeft: x?.booRoundsLeft || 0,
         },
         effectsAfter: {
           ...(y?.itemEffect || {}),
           booShield: y?.booShield || 0,
-          booRoundsLeftV218: y?.booRoundsLeftV218 || 0,
+          booRoundsLeft: y?.booRoundsLeft || 0,
         },
         added: !x,
         removed: !y,

@@ -124,7 +124,7 @@ const AIKnowledgeUI = (() => {
       remove.textContent = "删除这份资料";
       remove.onclick = async () => {
         if (
-          !(await programConfirmV28("只删除这份导入资料，课堂数据不受影响。", {
+          !(await programConfirm("只删除这份导入资料，课堂数据不受影响。", {
             title: "删除资料",
             okText: "删除",
           }))

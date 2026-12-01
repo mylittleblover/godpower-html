@@ -50,6 +50,7 @@ const ItemDrawPolicy = (() => {
     "blooper",
     "kamek",
     "item_box",
+    "lightning",
   ]);
 
   const RACING_TABLES = new Set([
@@ -89,7 +90,7 @@ const ItemDrawPolicy = (() => {
     useComTable: false,
     enableSame: false,
     ignorePenalty: false,
-    timingMode: "realtime",
+    timingMode: "rounds",
     positionMapping: "auto",
     includeClassroomItemBox: true,
     applyPostDrawRankParams: true,
@@ -265,13 +266,18 @@ const ItemDrawPolicy = (() => {
     }
     if (SINGLE_COL_MODES.has(modeId)) return 1;
     if (BATTLE_MODES.has(modeId)) return Math.min(12, pos);
+    if (count <= 1 || pos <= 1) return 1;
     if (count === 24) return pos;
     if (count > 24) {
-      return 1 + Math.round(((pos - 1) / Math.max(1, count - 1)) * 23);
+      return Math.max(
+        1,
+        Math.min(24, Math.round(1 + ((pos - 1) * 23) / (count - 1))),
+      );
     }
-    if (count >= 12) return pos;
-    if (count <= 1 || pos <= 1) return 1;
-    return Math.min(12, 1 + Math.round(((pos - 1) / (count - 1)) * 11));
+    return Math.max(
+      1,
+      Math.min(12, Math.round(1 + ((pos - 1) * 11) / (count - 1))),
+    );
   }
 
   function activeTableName(spec, useComTable) {
@@ -377,11 +383,38 @@ const ItemDrawPolicy = (() => {
     );
     const pos = context.position ?? 1;
     const total = context.total ?? 1;
+    const hasNow = Number.isFinite(Number(context.nowMs));
+    const nowMs = hasNow ? Number(context.nowMs) : 0;
+    const startedAt = Number.isFinite(Number(context.matchStartedAt))
+      ? Number(context.matchStartedAt)
+      : nowMs;
+    const statelessRoundsPreview =
+      config.timingMode === "rounds" &&
+      (context.sessionNo == null ||
+        (context.matchStartedAt != null && !hasNow));
+    const hasSession =
+      !statelessRoundsPreview && Number.isFinite(Number(context.sessionNo));
+    const sessionNo = hasSession
+      ? Math.max(1, Math.floor(Number(context.sessionNo)))
+      : Infinity;
+    const bypassStartDelay =
+      context.elapsedFrames === Infinity || statelessRoundsPreview;
+    const elapsedFrames = Number.isFinite(Number(context.elapsedFrames))
+      ? Math.max(0, Number(context.elapsedFrames))
+      : bypassStartDelay
+        ? Infinity
+        : config.timingMode === "rounds"
+          ? hasSession
+            ? sessionNo * FRAMES_PER_ROUND
+            : Infinity
+          : hasNow
+            ? Math.max(0, ((nowMs - startedAt) / 1000) * FRAMES_PER_SECOND)
+            : Infinity;
     const rankInfo = resolveRank(pos, total, {
       mode: spec?.id,
       nowMs: context.nowMs,
       matchStartedAt: context.matchStartedAt,
-      elapsedFrames: context.elapsedFrames,
+      elapsedFrames,
       applyRankClamp: context.applyRankClamp,
     });
 
@@ -422,19 +455,8 @@ const ItemDrawPolicy = (() => {
     const batchSet = new Set(context.batch || []);
     const fieldCounts = buildFieldCountMap(context.field);
 
-    const hasNow = Number.isFinite(Number(context.nowMs));
-    const nowMs = hasNow ? Number(context.nowMs) : 0;
-    const startedAt = Number.isFinite(Number(context.matchStartedAt))
-      ? Number(context.matchStartedAt)
-      : nowMs;
-    const elapsedFrames = Number.isFinite(Number(context.elapsedFrames))
-      ? Math.max(0, Number(context.elapsedFrames))
-      : hasNow
-        ? Math.max(0, ((nowMs - startedAt) / 1000) * FRAMES_PER_SECOND)
-        : Infinity;
     const lastUsedAt = context.lastUsedAt || {};
     const lastUsedSession = context.lastUsedSession || {};
-    const sessionNo = Math.max(1, Math.floor(Number(context.sessionNo) || 1));
 
     const blockedReasons = {};
     for (const key of ITEM_KEYS_CANONICAL) {
@@ -454,11 +476,20 @@ const ItemDrawPolicy = (() => {
         if (rule) {
           if (config.timingMode === "rounds") {
             const startRounds = framesToSessions(rule.startFrame);
-            if (startRounds > 0 && sessionNo <= startRounds)
+            if (
+              !bypassStartDelay &&
+              startRounds > 0 &&
+              sessionNo <= startRounds
+            )
               reasons.push("start_delay");
             const cdRounds = framesToSessions(rule.intervalFrame);
             const lastSess = Number(lastUsedSession[key]) || 0;
-            if (cdRounds > 0 && lastSess > 0 && sessionNo < lastSess + cdRounds)
+            if (
+              hasSession &&
+              cdRounds > 0 &&
+              lastSess > 0 &&
+              sessionNo < lastSess + cdRounds
+            )
               reasons.push("cooldown");
           } else {
             if (rule.startFrame > 0 && elapsedFrames < rule.startFrame)
@@ -504,7 +535,8 @@ const ItemDrawPolicy = (() => {
             if (!allowStartDelay && rule.startFrame > 0) {
               const blocked =
                 config.timingMode === "rounds"
-                  ? sessionNo <= framesToSessions(rule.startFrame)
+                  ? !bypassStartDelay &&
+                    sessionNo <= framesToSessions(rule.startFrame)
                   : elapsedFrames < rule.startFrame;
               if (blocked) continue;
             }
@@ -513,7 +545,8 @@ const ItemDrawPolicy = (() => {
               if (config.timingMode === "rounds") {
                 const cdRounds = framesToSessions(rule.intervalFrame);
                 const lastSess = Number(lastUsedSession[key]) || 0;
-                blocked = lastSess > 0 && sessionNo < lastSess + cdRounds;
+                blocked =
+                  hasSession && lastSess > 0 && sessionNo < lastSess + cdRounds;
               } else if (hasNow) {
                 const lastMs = Number(lastUsedAt[key]) || 0;
                 const sinceFrames = Math.max(
@@ -643,7 +676,10 @@ const ItemDrawPolicy = (() => {
     };
   }
 
-  function describeGateTiming(modeId = "24KartRace", timingMode = "realtime") {
+  function describeGateTiming(
+    modeId = "24KartRace",
+    timingMode = DEFAULT_CONFIG.timingMode,
+  ) {
     const spec = modeSpec(modeId);
     const items = [];
     for (const key of ITEM_KEYS_CANONICAL) {

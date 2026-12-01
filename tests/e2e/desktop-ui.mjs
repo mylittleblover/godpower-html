@@ -90,7 +90,7 @@ try {
     assert.ok((await p.locator("#toast").boundingBox()).width > 0);
     await shot(p, "toast-over-confirmation");
     await p.evaluate(() => {
-      closeThemeDialogV21727(false);
+      closeThemeDialog(false);
       closePickerModal();
     });
   });
@@ -172,9 +172,9 @@ try {
           .locator("summary")
           .click();
         await p.locator("[data-restore]").first().click();
-        assert.equal(await p.locator("#themeDialogV21727").isVisible(), true);
+        assert.equal(await p.locator("#themeDialog").isVisible(), true);
         await shot(p, `history-${count}-restore-confirm`);
-        await p.evaluate(() => closeThemeDialogV21727(false));
+        await p.evaluate(() => closeThemeDialog(false));
         assert.equal(await p.evaluate(() => historyStack.length), count);
       }
       await shot(p, `history-${count}`);
@@ -190,7 +190,7 @@ try {
     });
     await p.locator(".ui-history details").first().locator("summary").click();
     await p.locator('[data-restore="1"]').click();
-    await p.locator("#themeDialogActionsV21727 .danger").click();
+    await p.locator("#themeDialogActions .danger").click();
     assert.equal(await p.evaluate(() => state.groups[0].score), 109);
     assert.equal(await p.evaluate(() => historyStack.length), 1);
   });
@@ -240,7 +240,7 @@ try {
       await readFile("artifacts/ui-baseline/settings-controls.json", "utf8"),
     );
     const important = before.filter(
-      (x) => x.id && !/^settingsV26Tabs/.test(x.id),
+      (x) => x.id && !/^legacySettingsTabBar/.test(x.id),
     );
     const ids = await p
       .locator("#view-settings [id]")
@@ -428,11 +428,9 @@ try {
     await p.keyboard.press("Escape");
     await p.waitForFunction(
       () =>
-        !document
-          .querySelector("#themeDialogV21727")
-          ?.classList.contains("active"),
+        !document.querySelector("#themeDialog")?.classList.contains("active"),
     );
-    assert.equal(await p.locator("#themeDialogV21727").isVisible(), false);
+    assert.equal(await p.locator("#themeDialog").isVisible(), false);
     assert.equal(await p.locator("#pickerModal").isVisible(), true);
     await p.keyboard.press("Escape");
     await p.waitForFunction(

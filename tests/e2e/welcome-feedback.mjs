@@ -122,7 +122,7 @@ try {
     await p.mouse.move(0, 0);
     await p.evaluate(() => switchView("history"));
     assert.equal(
-      await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+      await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
       false,
     );
     return { samples, period, after };
@@ -146,7 +146,7 @@ try {
       await p.emulateMedia({ reducedMotion: "reduce" });
       await p.waitForTimeout(50);
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         false,
       );
       await p.emulateMedia({ reducedMotion: "no-preference" });
@@ -262,8 +262,8 @@ try {
     ["handRaiseBackdrop", "openHandRaise"],
     ["aboutBackdrop", "openAbout"],
     ["batchImportModal", "openBatchImportModal"],
-    ["quickPersonBackdropV218", "openQuickPersonScoreV218"],
-    ["themeDialogV21727", "themeAlert", "动画测试"],
+    ["quickPersonBackdrop", "openQuickPersonScore"],
+    ["themeDialog", "themeAlert", "动画测试"],
     ["grandModalOverlay", "confirmFinalSettlement"],
   ];
   for (const [id, fn, arg] of modals)
@@ -317,15 +317,15 @@ try {
   await test("Dynamic warning closes with exit and repeated confirmation cannot fire twice", async () => {
     await p.evaluate(() => {
       window.confirmResult = [];
-      programConfirmV28("测试警告").then((v) => confirmResult.push(v));
+      programConfirm("测试警告").then((v) => confirmResult.push(v));
     });
-    await p.waitForSelector("#programConfirmV28[data-ui-modal-open]");
-    await p.locator("#pcCancelV28").click();
+    await p.waitForSelector("#programConfirm[data-ui-modal-open]");
+    await p.locator("#programConfirmCancel").click();
     assert.equal(
-      await p.locator("#programConfirmV28").getAttribute("data-ui-closing"),
+      await p.locator("#programConfirm").getAttribute("data-ui-closing"),
       "true",
     );
-    await p.waitForSelector("#programConfirmV28", { state: "detached" });
+    await p.waitForSelector("#programConfirm", { state: "detached" });
     assert.deepEqual(await p.evaluate(() => confirmResult), [false]);
   });
   await test("Rapid reopen cancels stale close; reduced motion closes immediately", async () => {

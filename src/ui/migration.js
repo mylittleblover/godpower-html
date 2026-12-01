@@ -14,16 +14,16 @@ const MigrationPanel = (() => {
   });
   const element = (id) => document.getElementById(id);
   function status(code, message) {
-    const output = element("v3MigrationStatus");
+    const output = element("migrationStatus");
     if (!output) return;
     output.dataset.status = code;
     output.textContent = message;
   }
   function refresh() {
-    element("v3MigrationInspect").disabled = busy;
-    element("v3MigrationStage").disabled = busy || !selected;
-    element("v3MigrationDownload").disabled = busy || !report;
-    element("v3MigrationTools").setAttribute("aria-busy", String(busy));
+    element("migrationInspectBtn").disabled = busy;
+    element("migrationStageBtn").disabled = busy || !selected;
+    element("migrationDownloadBtn").disabled = busy || !report;
+    element("storageMigrationTools").setAttribute("aria-busy", String(busy));
   }
   function available(staging) {
     if (window.classroomUnsavedChanges || window.classroomRecoveryRequired) {
@@ -118,10 +118,10 @@ const MigrationPanel = (() => {
       GodpowerTheme.downloadJson(report, "GodPower_迁移校验报告.json");
   }
   function init() {
-    if (!element("v3MigrationTools")) return;
-    element("v3MigrationInspect").addEventListener("click", inspect);
-    element("v3MigrationStage").addEventListener("click", stage);
-    element("v3MigrationDownload").addEventListener("click", download);
+    if (!element("storageMigrationTools")) return;
+    element("migrationInspectBtn").addEventListener("click", inspect);
+    element("migrationStageBtn").addEventListener("click", stage);
+    element("migrationDownloadBtn").addEventListener("click", download);
     window.addEventListener("beforeunload", () => cancellation?.abort(), {
       once: true,
     });

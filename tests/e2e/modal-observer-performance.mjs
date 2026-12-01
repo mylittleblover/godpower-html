@@ -23,7 +23,7 @@ try {
     const ids = new Set([
       "componentLibraryModal",
       "classroomShowcase",
-      "programConfirmV28",
+      "programConfirm",
       "welcomeModal",
       "scoreModalBackdrop",
       "pwdModal",
@@ -35,8 +35,8 @@ try {
       "handRaiseBackdrop",
       "aboutBackdrop",
       "batchImportModal",
-      "themeDialogV21727",
-      "quickPersonBackdropV218",
+      "themeDialog",
+      "quickPersonBackdrop",
     ]);
     const original = document.getElementById;
     let lookups = 0;
@@ -65,24 +65,24 @@ try {
     "unrelated battle mutations must not rescan modal registry",
   );
   await p.evaluate(() => {
-    window.probeConfirm = programConfirmV28("窗口观察器回归检查");
+    window.probeConfirm = programConfirm("窗口观察器回归检查");
   });
-  await p.locator("#programConfirmV28 [data-ui-window-close]").waitFor();
+  await p.locator("#programConfirm [data-ui-window-close]").waitFor();
   assert.equal(
-    await p.locator("#programConfirmV28 [data-ui-window-close]").count(),
+    await p.locator("#programConfirm [data-ui-window-close]").count(),
     1,
   );
   await p.evaluate(() => {
     const surface = document.querySelector(
-      "#programConfirmV28 .ui-function-surface",
+      "#programConfirm .ui-function-surface",
     );
     surface.querySelector("[data-ui-window-close]").remove();
     surface.append(document.createElement("span"));
   });
-  await p.locator("#programConfirmV28 [data-ui-window-close]").waitFor();
+  await p.locator("#programConfirm [data-ui-window-close]").waitFor();
   await p.keyboard.press("Escape");
   assert.equal(await p.evaluate(() => probeConfirm), false);
-  await p.locator("#programConfirmV28").waitFor({ state: "detached" });
+  await p.locator("#programConfirm").waitFor({ state: "detached" });
   await p.evaluate(() => openPickerModal());
   await p.locator("#pickerModal [data-ui-window-close]").waitFor();
   await p.keyboard.press("Escape");

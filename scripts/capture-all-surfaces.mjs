@@ -189,7 +189,7 @@ async function snap(page, name, rootSelector = "body", fullPage = false) {
 
 async function seedClassroom14(page) {
   await page.evaluate(async () => {
-    if (window.WelcomeV2 && !window.WelcomeV2.getStatus().introFinished) {
+    if (window.WelcomeDashboard && !window.WelcomeDashboard.getStatus().introFinished) {
       document.getElementById("gpIntroSkip")?.click();
     }
     if (typeof closeWelcomeModal === "function") closeWelcomeModal();
@@ -563,7 +563,7 @@ async function seedClassroom14(page) {
       ],
     };
 
-    ensureV2State();
+    ensureClassroomExtendedState();
     renderAll();
     if (typeof RandomEventUI !== "undefined")
       RandomEventUI.renderBattleStrip?.();
@@ -626,8 +626,8 @@ async function seedClassroom14(page) {
     dock.style.display = "block";
     dock.style.height = "140px";
     renderAll();
-    if (typeof renderBattleRankPreviewV21721 === "function")
-      renderBattleRankPreviewV21721();
+    if (typeof renderBattleRankPreview === "function")
+      renderBattleRankPreview();
   });
   await snap(page, "05-battle-14-double-resizer-evaluated", "#view-battle");
 
@@ -852,9 +852,9 @@ async function seedClassroom14(page) {
   await page.evaluate(() => closeScoreModal());
 
   // Quick Person Score modal
-  await page.evaluate(() => openQuickPersonScoreV218());
-  await snap(page, "20-modal-quick-person", "#quickPersonBackdropV218");
-  await page.evaluate(() => closeQuickPersonScoreV218());
+  await page.evaluate(() => openQuickPersonScore());
+  await snap(page, "20-modal-quick-person", "#quickPersonBackdrop");
+  await page.evaluate(() => closeQuickPersonScore());
 
   // Member Search modal
   await page.evaluate(() => openMemberSearchModal());
@@ -892,18 +892,18 @@ async function seedClassroom14(page) {
       },
     );
   });
-  await snap(page, "23-modal-theme-confirm", "#themeDialogV21727");
-  await page.evaluate(() => closeThemeDialogV21727(false));
+  await snap(page, "23-modal-theme-confirm", "#themeDialog");
+  await page.evaluate(() => closeThemeDialog(false));
 
   // Program Confirmation dialog
   await page.evaluate(() => {
-    void programConfirmV28(
+    void programConfirm(
       "检测到本地存在未提交的旧版课堂配置，是否继续执行兼容确认？",
     );
   });
-  await snap(page, "24-modal-program-confirm", "#programConfirmV28");
+  await snap(page, "24-modal-program-confirm", "#programConfirm");
   await page.evaluate(() => {
-    const d = document.getElementById("programConfirmV28");
+    const d = document.getElementById("programConfirm");
     d?.querySelector("button")?.click();
   });
 

@@ -36,7 +36,7 @@ for (const [name, expected] of [
   ["aheadInclusive", [1, 2, 3]],
   ["behindInclusive", [3, 4, 5]],
   ["allAhead", [1, 2]],
-  ["threeAhead", [1]],
+  ["threeAhead", [2]],
   ["randomOther", [1]],
   ["randomUnfrozen", [1]],
   ["blast", [1, 2]],
@@ -51,6 +51,61 @@ for (const [name, expected] of [
       assert.equal(JSON.stringify(context), before);
     },
   );
+test("threeAhead (Bullet Bill) scales jump distance by floor(N/4), min 1, capped at leader", () => {
+  for (const [n, pos, expectedIdx] of [
+    [4, 3, 2],
+    [7, 6, 5],
+    [8, 7, 5],
+    [11, 10, 8],
+    [12, 11, 8],
+    [14, 13, 10],
+    [16, 15, 11],
+    [14, 1, 0],
+  ]) {
+    const list = Array.from({ length: n }, (_, i) => ({
+      id: i + 1,
+      score: 100 - i,
+    }));
+    const res = api.select(
+      "threeAhead",
+      { group: list[pos], ranking: list, position: pos, others: list },
+      policy,
+    );
+    assert.deepEqual(ids(res), [expectedIdx + 1], `n=${n} pos=${pos}`);
+  }
+});
+test("randomAhead selects from all valid ahead groups and blast includes actual adjacent neighbors even near bottom 2", () => {
+  const list = Array.from({ length: 14 }, (_, i) => ({
+    id: i + 1,
+    score: 100 - i,
+  }));
+  // Rank #14 using hammer can hit mid-ranks and rank #13
+  const aheadRes = api.select(
+    "randomAhead",
+    {
+      group: list[13],
+      ranking: list,
+      position: 13,
+      others: list.slice(0, 13),
+    },
+    { random: () => 0.99, eligible: (g) => g.score >= 0 },
+  );
+  assert.deepEqual(ids(aheadRes), [13, 12, 11]);
+
+  // Rank #1 using bomb with random -> 0.99 picks rank #12 (last non-protected)
+  // and blasts its actual adjacent neighbors #11, #12, #13
+  const blastRes = api.select(
+    "blast",
+    {
+      group: list[0],
+      ranking: list,
+      position: 0,
+      others: list.slice(1),
+    },
+    { random: () => 0.99, eligible: (g) => g.score >= 0 },
+  );
+  assert.deepEqual(ids(blastRes), [11, 12, 13]);
+});
 test("empty and all-frozen pools consume no random values", () => {
   let calls = 0;
   const p = {

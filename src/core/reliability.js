@@ -56,11 +56,39 @@ const Reliability = (() => {
         )
       )
         throw Error("道具格式无效");
+      for (const prefix of [
+        "booRoundsLeft",
+        "roundItemContinuationKey",
+      ]) {
+        for (const k of Object.keys(g)) {
+          if (
+            k.length > prefix.length &&
+            k.startsWith(prefix) &&
+            /^V\d+$/.test(k.slice(prefix.length))
+          ) {
+            if (!Object.hasOwn(g, prefix)) g[prefix] = g[k];
+            delete g[k];
+          }
+        }
+      }
       if (
         g.itemEffect != null &&
         (typeof g.itemEffect !== "object" || Array.isArray(g.itemEffect))
       )
         throw Error("持续状态格式无效");
+      if (g.itemEffect) {
+        for (const k of Object.keys(g.itemEffect)) {
+          if (
+            k.length > 13 &&
+            k.startsWith("iceRoundsLeft") &&
+            /^V\d+$/.test(k.slice(13))
+          ) {
+            if (!Object.hasOwn(g.itemEffect, "iceRoundsLeft"))
+              g.itemEffect.iceRoundsLeft = g.itemEffect[k];
+            delete g.itemEffect[k];
+          }
+        }
+      }
       if (g.competitionEffects != null) {
         if (
           typeof g.competitionEffects !== "object" ||
@@ -114,6 +142,18 @@ const Reliability = (() => {
       const global = data.itemGlobal;
       if (typeof global !== "object" || Array.isArray(global))
         throw Error("全局道具数据格式无效");
+      for (const prefix of ["drawThrottle", "drawSessionThrottle"]) {
+        for (const k of Object.keys(global)) {
+          if (
+            k.length > prefix.length &&
+            k.startsWith(prefix) &&
+            /^V\d+$/.test(k.slice(prefix.length))
+          ) {
+            if (!Object.hasOwn(global, prefix)) global[prefix] = global[k];
+            delete global[k];
+          }
+        }
+      }
       for (const key of [
         "blooperUntil",
         "totalDraws",
@@ -156,8 +196,8 @@ const Reliability = (() => {
         }
       }
       for (const [key, sequenceKey, eligibleKey] of [
-        ["drawThrottleV2179", "sequence", "nextEligible"],
-        ["drawSessionThrottleV21710", "sessionNo", "nextEligibleSession"],
+        ["drawThrottle", "sequence", "nextEligible"],
+        ["drawSessionThrottle", "sessionNo", "nextEligibleSession"],
       ]) {
         const throttle = global[key];
         if (throttle == null) continue;
@@ -181,7 +221,7 @@ const Reliability = (() => {
         )
           throw Error("道具可用序号无效");
         if (
-          key === "drawThrottleV2179" &&
+          key === "drawThrottle" &&
           throttle.groupStrongSkip != null &&
           (typeof throttle.groupStrongSkip !== "object" ||
             Array.isArray(throttle.groupStrongSkip) ||
@@ -192,7 +232,7 @@ const Reliability = (() => {
         )
           throw Error("小组道具冷却数据无效");
         if (
-          key === "drawSessionThrottleV21710" &&
+          key === "drawSessionThrottle" &&
           throttle.activeDrawSession != null
         ) {
           const session = throttle.activeDrawSession;
@@ -421,7 +461,7 @@ const Reliability = (() => {
       "targetId",
       "featherDodge",
       "iceLock",
-      "iceRoundsLeftV218",
+      "iceRoundsLeft",
     ])
       if (Object.hasOwn(raw, k)) out[k] = count(raw[k]);
     return Object.keys(out).length ? out : null;

@@ -16,7 +16,7 @@ test("obsolete per-group strong skips no longer suppress a subsequent draw while
       lightning: 10,
       blooper: 10,
     }),
-    itemExistsOnFieldV2172: () => false,
+    itemExistsOnField: () => false,
   });
   vm.runInContext(
     readFileSync("src/runtime/items/draw-throttle-legacy.js", "utf8").split(
@@ -30,10 +30,10 @@ test("obsolete per-group strong skips no longer suppress a subsequent draw while
     )[0],
     c,
   );
-  c.ensureDrawThrottleV2179().groupStrongSkip = { 1: 1 };
+  c.ensureDrawThrottle().groupStrongSkip = { 1: 1 };
   for (const weights of [
-    c.restrictedItemWeightsV2179(group).weights,
-    c.sessionRestrictedWeightsV21710(group),
+    c.restrictedItemWeights(group).weights,
+    c.sessionRestrictedWeights(group),
   ])
     for (const key of ["bullet", "power", "mega", "star"])
       assert.equal(
@@ -41,11 +41,11 @@ test("obsolete per-group strong skips no longer suppress a subsequent draw while
         10,
         key + " must remain eligible despite the retired flag",
       );
-  c.commitSessionDrawV21710(group, "star");
+  c.commitSessionDraw(group, "star");
   for (const key of ["bullet", "power", "mega", "star"])
-    assert.equal(c.sessionRestrictedWeightsV21710(group)[key], 10);
-  c.commitSessionDrawV21710(group, "lightning");
-  assert.equal(c.sessionRestrictedWeightsV21710(group).lightning, 0);
-  c.ensureDrawSessionThrottleV21710().sessionNo += 5;
-  assert.equal(c.sessionRestrictedWeightsV21710(group).lightning, 10);
+    assert.equal(c.sessionRestrictedWeights(group)[key], 10);
+  c.commitSessionDraw(group, "lightning");
+  assert.equal(c.sessionRestrictedWeights(group).lightning, 0);
+  c.ensureDrawSessionThrottle().sessionNo += 5;
+  assert.equal(c.sessionRestrictedWeights(group).lightning, 10);
 });

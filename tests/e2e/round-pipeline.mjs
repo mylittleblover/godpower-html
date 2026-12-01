@@ -27,8 +27,8 @@ try {
       renderAll = () => {};
       renderGrid = () => {};
       renderControls = () => {};
-      captureCardRectsV21725 = () => ({});
-      animateCardsFromSnapshotV21725 = () => {};
+      captureCardRects = () => ({});
+      animateCardsFromSnapshot = () => {};
       showItemUseFx = () => {};
       showMilestoneBanner = () => {};
       let sounds = [],
@@ -77,7 +77,7 @@ try {
               type === "power"
                 ? { type: "power", roundsLeft: (scenario % 3) + 1 }
                 : type === "ice"
-                  ? { iceLock: 1, iceRoundsLeftV218: (scenario % 3) + 1 }
+                  ? { iceLock: 1, iceRoundsLeft: (scenario % 3) + 1 }
                   : null;
             const key =
               type === "power"
@@ -107,10 +107,10 @@ try {
               ],
               itemEffect: effect,
               booShield: type === "boo" ? 1 : 0,
-              booRoundsLeftV218: type === "boo" ? (scenario % 3) + 1 : 0,
+              booRoundsLeft: type === "boo" ? (scenario % 3) + 1 : 0,
               itemStats: { correct: index, wrong: 1, draws: 2, used: 1 },
               itemUsedThisRound: true,
-              roundItemContinuationKeyV218: "triple_green",
+              roundItemContinuationKey: "triple_green",
             };
           }),
         );
@@ -129,7 +129,7 @@ try {
           handRaiseHistory: [],
         };
         historyStack = [];
-        ensureV2State();
+        ensureClassroomExtendedState();
         const result = judgeRound();
         if (typeof classroomCommands.whenIdle === "function")
           await classroomCommands.whenIdle();
@@ -147,8 +147,8 @@ try {
             stats: group.itemStats,
             effect: group.itemEffect,
             booShield: group.booShield,
-            booRounds: group.booRoundsLeftV218 || 0,
-            continuation: group.roundItemContinuationKeyV218 || "",
+            booRounds: group.booRoundsLeft || 0,
+            continuation: group.roundItemContinuationKey || "",
             used: group.itemUsedThisRound,
             selectedOpt: group.selectedOpt,
             allIn: group.allIn,

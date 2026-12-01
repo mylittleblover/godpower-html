@@ -65,6 +65,23 @@ test("held items, unique field caps, and ineligible negative scores are gated co
   );
 });
 
+test("14-group classroom mapping spans core columns 1..12 smoothly without a cols 13-14 cliff", () => {
+  const f = load();
+  const cols = [];
+  for (let pos = 1; pos <= 14; pos++) {
+    const res = f.evaluate({ position: pos, total: 14, score: 100 });
+    cols.push(res.column);
+  }
+  assert.equal(cols[0], 1);
+  assert.equal(cols[13], 12);
+  assert.ok(cols.every((c, i) => i === 0 || c >= cols[i - 1]));
+  const last = f.weights({ position: 14, total: 14, score: 100 });
+  assert.ok(last.triple_mushroom > 0, "rank 14/14 has triple_mushroom");
+  assert.ok(last.star > 0, "rank 14/14 has star");
+  assert.ok(last.boo > 0, "rank 14/14 has boo");
+  assert.ok(last.bullet > 0 && last.bullet < 50, "bullet weight reduced in col 12");
+});
+
 test("the build contains one ordinary draw weight entry and no old wrapper chain", () => {
   const blocks = JSON.parse(
     readFileSync("src/manifest.json", "utf8"),

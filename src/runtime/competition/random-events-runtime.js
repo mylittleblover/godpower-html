@@ -73,23 +73,49 @@
         ? mutatorOrPatch(JSON.parse(JSON.stringify(current)))
         : { ...current, ...(mutatorOrPatch || {}) };
     const nextConfig = root.RandomEvents.normalizeConfig(nextRaw);
+    const intervalChanged =
+      nextConfig.minInterval !== current.minInterval ||
+      nextConfig.maxInterval !== current.maxInterval;
     state.randomEventConfig = nextConfig;
-    try {
-      if (typeof root.STORAGE?.setJSON === "function")
-        root.STORAGE.setJSON(CONFIG_KEY, nextConfig);
-    } catch (_) {}
-    if (typeof state.randomEvents === "object" && state.randomEvents)
+    if (!root.ClassroomSandbox?.isActive?.()) {
+      try {
+        if (typeof root.STORAGE?.setJSON === "function")
+          root.STORAGE.setJSON(CONFIG_KEY, nextConfig);
+      } catch (_) {}
+    }
+    if (typeof state.randomEvents === "object" && state.randomEvents) {
       state.randomEvents = root.RandomEvents.normalizeState(
         state.randomEvents,
         nextConfig,
       );
-    else ensureRandomEventState();
-    if (typeof saveState === "function" && root.classroomReady) saveState();
+      if (intervalChanged) {
+        const curUntil = Number(state.randomEvents.roundsUntilNext);
+        if (
+          !Number.isSafeInteger(curUntil) ||
+          curUntil < nextConfig.minInterval ||
+          curUntil > nextConfig.maxInterval
+        ) {
+          state.randomEvents.roundsUntilNext = Math.max(
+            nextConfig.minInterval,
+            Math.min(nextConfig.maxInterval, Number.isFinite(curUntil) ? curUntil : nextConfig.minInterval),
+          );
+        }
+      }
+    } else {
+      ensureRandomEventState();
+    }
+    if (typeof saveState === "function" && root.classroomReady) {
+      const saved = saveState();
+      if (saved?.deferred && root.SaveManager?.enabled?.()) {
+        root.SaveManager.scheduleLegacySave?.();
+      }
+    }
     root.RandomEventUI?.renderBattleStrip?.();
     root.RandomEventUI?.syncSettingsControls?.();
     return nextConfig;
   }
 
+  root.loadStoredRandomEventConfig = loadStoredConfig;
   root.ensureRandomEventState = ensureRandomEventState;
   root.resetRandomEventSeason = resetRandomEventSeason;
   root.updateRandomEventConfig = updateRandomEventConfig;

@@ -17,7 +17,7 @@ test("failed new-library initialization cannot report a successful legacy save",
     document: { getElementById: () => null },
     showClassroomSaveWarning: () => {},
     showToast: () => {},
-    ensureV2State: () => {},
+    ensureClassroomExtendedState: () => {},
     buildClassroomBackup: () => ({ groups: [] }),
     Reliability: {
       stateKey: "save",

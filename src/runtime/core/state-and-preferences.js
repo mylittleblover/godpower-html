@@ -73,7 +73,7 @@ const FX_SOUND_SLOTS = [
   { id: "allin_lose", name: "All in 失败 (清零)", desc: "急坠爆炸杂音" },
   {
     id: "big_win",
-    name: "🏆 分数位数突破 / 大题大额加分 (>=4)",
+    name: "分数位数突破 / 大题大额加分 (>=4)",
     desc: "大额欢庆长琶音（支持自定义上传）",
   },
   { id: "rewind", name: "撤销与历史回溯", desc: "急速反转扫频音" },
@@ -140,7 +140,7 @@ const SET_TRACK_TYPES = [
   },
 ];
 
-// ===== v2 核心基础设施 =====
+// ===== 核心基础设施 =====
 const STORAGE = {
   get(key, fallback = null) {
     try {
@@ -274,10 +274,10 @@ if (!Array.isArray(state.groups) || state.groups.length === 0) {
 
 /* A group avatar must be a small, local raster image reference. Anything else
    (remote URL, SVG, oversized payload) is dropped rather than trusted. */
-const GROUP_AVATAR_MAX_BYTES_V2200 = 512 * 1024;
-function normalizeGroupAvatarV2200(value) {
+const GROUP_AVATAR_MAX_BYTES = 512 * 1024;
+function normalizeGroupAvatar(value) {
   if (typeof value !== "string" || !value) return "";
-  if (value.length > GROUP_AVATAR_MAX_BYTES_V2200 * 1.4) return "";
+  if (value.length > GROUP_AVATAR_MAX_BYTES * 1.4) return "";
   if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value))
     return "";
   return value;
@@ -316,10 +316,10 @@ function normalizeGroup(raw, index = 0) {
     members,
     /* Group avatar: a small local data URL chosen by the teacher. Empty means the
        card keeps showing its member stack as before. */
-    groupAvatar: normalizeGroupAvatarV2200(source.groupAvatar),
+    groupAvatar: normalizeGroupAvatar(source.groupAvatar),
     ...(source.avatarResourceId !== undefined ? {avatarResourceId:source.avatarResourceId} : {}),
     ...(Array.isArray(source.memberStudentUids) ? {memberStudentUids:[...source.memberStudentUids]} : {}),
-    /* V2.8: these fields are persistent classroom data, not session-only UI state. */
+    /* : these fields are persistent classroom data, not session-only UI state. */
     inventory: Array.isArray(source.inventory)
       ? source.inventory.map((it) => ({ ...it }))
       : [],
@@ -337,12 +337,12 @@ function normalizeGroup(raw, index = 0) {
       Number.isSafeInteger(Number(source.groupNo)) && Number(source.groupNo) > 0
         ? Number(source.groupNo)
         : index + 1,
-    booRoundsLeftV218: Math.max(
+    booRoundsLeft: Math.max(
       0,
-      Math.trunc(Number(source.booRoundsLeftV218) || 0),
+      Math.trunc(Number(source.booRoundsLeft) || 0),
     ),
-    roundItemContinuationKeyV218: String(
-      source.roundItemContinuationKeyV218 || "",
+    roundItemContinuationKey: String(
+      source.roundItemContinuationKey || "",
     ),
     itemUsedThisRound: !!source.itemUsedThisRound,
     roundItemInstanceId: StableIdentity.isValidItemInstanceId(source.roundItemInstanceId) ? source.roundItemInstanceId : "",

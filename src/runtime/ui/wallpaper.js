@@ -24,8 +24,23 @@ async function uiDbReq(mode, fn) {
     try {
       const tx = d.transaction("kv", mode);
       const req = fn(tx.objectStore("kv"));
-      req.onsuccess = () => res(req.result === undefined ? null : req.result);
-      req.onerror = () => res(null);
+      let result = null;
+      let done = false;
+      const finish = (value) => {
+        if (done) return;
+        done = true;
+        res(value);
+      };
+      req.onsuccess = () => {
+        result = req.result === undefined ? null : req.result;
+        if (mode === "readonly") finish(result);
+      };
+      req.onerror = () => finish(null);
+      if (mode !== "readonly") {
+        tx.oncomplete = () => finish(result);
+      }
+      tx.onerror = () => finish(null);
+      tx.onabort = () => finish(null);
     } catch (_) {
       res(null);
     }

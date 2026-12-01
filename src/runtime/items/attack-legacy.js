@@ -1,26 +1,3 @@
-function detectOvertakePunish(actorId, beforeOrder) {
-  const actor = state.groups.find((g) => g.id === actorId);
-  if (
-    !actor ||
-    !actor.itemEffect ||
-    !["star", "mega"].includes(actor.itemEffect.type)
-  )
-    return;
-  const after = ranking().map((g) => g.id),
-    beforeIdx = beforeOrder.indexOf(actorId),
-    afterIdx = after.indexOf(actorId);
-  if (afterIdx < 0 || beforeIdx < 0 || afterIdx >= beforeIdx) return;
-  const passed = beforeOrder
-    .slice(afterIdx, beforeIdx)
-    .filter((id) => id !== actorId);
-  passed.forEach((id) => {
-    const t = state.groups.find((g) => g.id === id);
-    if (t && eligibleForItems(t) && !tryDefend(t, "normal")) {
-      t.score -= roundQuarter(t.score);
-      t.displayScore = t.score;
-    }
-  });
-}
 /* Deprecated compatibility entry; public item commands own validation and execution. */
 function legacyUseItem(groupId, index) {
   return useItem(groupId, index);
@@ -112,16 +89,34 @@ function startBulletTimer() {
     }
   }, 350);
 }
+let blooperClockTimer = null;
+let blooperMaskApplied = null;
 function startBlooperClock() {
-  applyBlooperMask();
-  if (state.itemGlobal.blooperUntil > Date.now())
-    setTimeout(startBlooperClock, 500);
+  if (blooperClockTimer) {
+    clearTimeout(blooperClockTimer);
+    blooperClockTimer = null;
+  }
+  applyBlooperMask(true);
+  const remaining = (state.itemGlobal?.blooperUntil || 0) - Date.now();
+  if (remaining > 0) {
+    blooperClockTimer = setTimeout(
+      startBlooperClock,
+      Math.min(1000, Math.max(80, remaining + 20)),
+    );
+  }
 }
-function applyBlooperMask() {
-  const on = (state.itemGlobal?.blooperUntil || 0) > Date.now(),
-    v = document.getElementById("squidVeil");
+function applyBlooperMask(force = false) {
+  const on = (state.itemGlobal?.blooperUntil || 0) > Date.now();
+  if (!force && blooperMaskApplied === on) return;
+  blooperMaskApplied = on;
+  const v = document.getElementById("squidVeil");
   if (v) v.classList.toggle("active", on);
   document
     .querySelectorAll(".row-score,.chart-score,.podium-score,.w-stat-num")
     .forEach((el) => el.classList.toggle("squid-hidden-score", on));
+  if (typeof renderBattleRankPreview === "function") {
+    try {
+      renderBattleRankPreview();
+    } catch (e) {}
+  }
 }

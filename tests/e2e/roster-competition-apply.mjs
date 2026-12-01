@@ -98,7 +98,7 @@ try {
       return window.__originalSetItem.call(this, key, value);
     };
   });
-  await page.locator("#themeDialogActionsV21727 button.danger").click();
+  await page.locator("#themeDialogActions button.danger").click();
   await page.evaluate(() => {
     Storage.prototype.setItem = window.__originalSetItem;
   });
@@ -124,8 +124,8 @@ try {
 
   await page.locator("#rosterPreviewApply").click();
   await page.locator("#rosterApplyConfirm").click();
-  await page.locator("#themeDialogV21727").waitFor({ state: "visible" });
-  await page.locator("#themeDialogActionsV21727 button.danger").click();
+  await page.locator("#themeDialog").waitFor({ state: "visible" });
+  await page.locator("#themeDialogActions button.danger").click();
   await page.waitForFunction(() =>
     /已应用|应用失败|预览已过期/.test(
       document.querySelector("#rosterStatus").textContent,
@@ -199,7 +199,7 @@ try {
     });
   });
   await page.locator("#rosterApplyConfirm").click();
-  await page.locator("#themeDialogActionsV21727 button.danger").click();
+  await page.locator("#themeDialogActions button.danger").click();
   await page.getByText(/预览已过期|名单已变化/, { exact: false }).waitFor();
   assert.equal(
     await page.evaluate(() => state.groups[0].members[0]),

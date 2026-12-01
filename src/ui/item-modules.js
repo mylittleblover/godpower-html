@@ -60,9 +60,11 @@ const ItemModuleSettings = (() => {
     search.type = "search";
     search.placeholder = "搜索道具名称或类型";
     search.setAttribute("aria-label", "搜索道具");
+    let searchTimer = null;
     search.addEventListener("input", () => {
       query = search.value.trim().toLowerCase();
-      renderList();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderList, 100);
     });
     file.type = "file";
     file.accept = ".json,application/json";

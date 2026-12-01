@@ -152,7 +152,7 @@ test("NumLimit field caps, EnableSame toggle, and ItemParamByRankGParam lookups 
     position: 12,
     total: 24,
     elapsedFrames: Infinity,
-    field: { lightning: 3 },
+    field: { lightning: 1 },
   });
   assert.equal(lightningCapped.weights.lightning, 0);
   assert.ok(lightningCapped.blockedReasons.lightning.includes("field_cap"));
@@ -184,4 +184,46 @@ test("NumLimit field caps, EnableSame toggle, and ItemParamByRankGParam lookups 
   assert.equal(pLast.thunderFrame, 45);
   assert.equal(pFirst.killerTargetRank, 1);
   assert.equal(pLast.killerTargetRank, 12);
+});
+
+test("default timingMode is rounds, lightning is unique, stateless previews bypass start_delay, and 14 groups map linearly onto cols 1..12", () => {
+  const { data, policy } = loadMkw();
+  assert.equal(policy.defaultConfig().timingMode, "rounds");
+  assert.ok(policy.unique.includes("lightning"));
+
+  // 14-group mapping eliminates cols 13-14 Bullet/Power cliff
+  assert.equal(policy.resolveColumn("24KartRace", 1, 14), 1);
+  assert.equal(policy.resolveColumn("24KartRace", 14, 14), 12);
+  assert.equal(policy.resolveColumn("24KartRace", 13, 14), 11);
+  assert.equal(policy.resolveColumn("24KartRace", 1, 1), 1);
+  assert.equal(policy.resolveColumn("24KartRace", 24, 24), 24);
+  assert.equal(policy.resolveColumn("24KartRace", 30, 30), 24);
+
+  // Stateless preview (sessionNo omitted) in default rounds mode is NOT blocked by start_delay
+  const preview = policy.evaluate({ position: 14, total: 14 });
+  assert.equal(preview.column, 12);
+  assert.ok(preview.weights.bullet > 0);
+  assert.ok(preview.weights.triple_mushroom > 0);
+  assert.ok(preview.weights.star > 0);
+  assert.ok(preview.weights.lightning > 0);
+
+  // Explicit sessionNo=1 enforces opening start_delay in rounds mode
+  const round1 = policy.evaluate({ position: 14, total: 14, sessionNo: 1 });
+  assert.equal(round1.weights.lightning, 0);
+  assert.ok(round1.blockedReasons.lightning.includes("start_delay"));
+  assert.equal(round1.weights.bullet, 0);
+  assert.ok(round1.blockedReasons.bullet.includes("start_delay"));
+
+  // Rebalanced ItemTableStandard weights: col 1, mega cols 9..12, col 12 redistribution
+  const std = data.WEIGHT_TABLES.ItemTableStandard;
+  assert.equal(std.coin[0], 30);
+  assert.equal(std.horn[0], 4);
+  assert.equal(std.feather[0], 8);
+  assert.equal(std.banana[0], 13);
+  for (let i = 8; i <= 11; i++) assert.equal(std.mega[i], 5);
+  assert.equal(std.bullet[11], 25);
+  assert.equal(std.triple_mushroom[11], 20);
+  assert.equal(std.boo[11], 5);
+  assert.equal(std.star[11], 4);
+  assert.equal(std.lightning[11], 4);
 });

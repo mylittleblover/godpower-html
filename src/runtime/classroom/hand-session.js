@@ -16,16 +16,16 @@
     eligible: (group) => eligibleForItems(group),
     planScore: (group, delta) => ScoreAdjustments.delta(group, delta),
     captureRuntime: () => ({
-      session: activeDrawSessionV21710,
+      session: activeGlobalDrawSession,
       pending:
-        typeof firstHandDrawPendingV218 !== "undefined"
-          ? firstHandDrawPendingV218
+        typeof firstHandDrawPendingFlag !== "undefined"
+          ? firstHandDrawPendingFlag
           : null,
     }),
     restoreRuntime: (runtime) => {
       if (!runtime) return;
-      activeDrawSessionV21710 = runtime.session;
-      if (runtime.pending !== null) firstHandDrawPendingV218 = runtime.pending;
+      activeGlobalDrawSession = runtime.session;
+      if (runtime.pending !== null) firstHandDrawPendingFlag = runtime.pending;
     },
     draw: (group, context) => drawHandRewardForPort(group, context),
     /* Using an item from the hand panel runs the same classroom command as the

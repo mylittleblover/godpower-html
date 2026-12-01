@@ -38,9 +38,37 @@ test("no instance identity is guessed from a same-name or old key-only lock", ()
   const f = api();
   assert.equal(
     f.canContinue(
-      { itemUsedThisRound: true, roundItemContinuationKeyV218: "triple_green" },
+      { itemUsedThisRound: true, roundItemContinuationKey: "triple_green" },
       { key: "triple_green", charges: 2 },
     ),
+    false,
+  );
+});
+test("thawing freeze during an active round marks round item use and blocks immediate reuse or All In", () => {
+  const group = {
+    id: 1,
+    name: "一组",
+    allIn: false,
+    itemUsedThisRound: false,
+    inventory: [{ key: "coin", itemInstanceId: "inst-coin", charges: 1 }],
+    competitionEffects: {},
+  };
+  const state = { roundActive: true, evaluated: false, groups: [group] };
+  const c = vm.createContext({
+    state,
+    showToast: () => {},
+    refreshAllInMusicAfterItemUse: () => {},
+  });
+  vm.runInContext(readFileSync("src/domain/items/round-use.js", "utf8"), c);
+  vm.runInContext(readFileSync("src/runtime/items/round-use-lock.js", "utf8"), c);
+  vm.runInContext(readFileSync("src/domain/competition/effects.js", "utf8"), c);
+
+  c.CompetitionEffects.apply(group, "freeze");
+  assert.equal(c.CompetitionEffects.cancelUse(group), true);
+  assert.equal(c.CompetitionEffects.has(group, "freeze"), false);
+  assert.equal(group.itemUsedThisRound, true);
+  assert.equal(
+    vm.runInContext("ItemRoundUse", c).canContinue(group, group.inventory[0]),
     false,
   );
 });

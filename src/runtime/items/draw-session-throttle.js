@@ -1,5 +1,5 @@
-/* ===== V2.17.10：修复闪电 / 鱿鱿冷却计数单位 =====
-   V2.17.9 的问题：
+/* ===== ：修复闪电 / 鱿鱿冷却计数单位 =====
+   的问题：
    “全局抽取一次”会给很多小组各发 1 个道具，但旧逻辑把“每个小组拿到 1 个道具”
    都计成一次抽取。因此 16 组一次全局抽取里，冷却序号会连续 +16，
    闪电 / 鱿鱿甚至可能在同一轮全局抽取里重新解禁。
@@ -12,20 +12,20 @@
    - 同一个全局抽取轮次内，闪电 / 鱿鱿各最多出现 1 次。
 */
 
-function ensureDrawSessionThrottleV21710() {
+function ensureDrawSessionThrottle() {
   ensureItemState();
 
   if (
-    !state.itemGlobal.drawSessionThrottleV21710 ||
-    typeof state.itemGlobal.drawSessionThrottleV21710 !== "object"
+    !state.itemGlobal.drawSessionThrottle ||
+    typeof state.itemGlobal.drawSessionThrottle !== "object"
   ) {
-    state.itemGlobal.drawSessionThrottleV21710 = {
+    state.itemGlobal.drawSessionThrottle = {
       sessionNo: 0,
       nextEligibleSession: { lightning: 0, blooper: 0 },
     };
   }
 
-  const t = state.itemGlobal.drawSessionThrottleV21710;
+  const t = state.itemGlobal.drawSessionThrottle;
   t.sessionNo = Math.max(0, Math.floor(Number(t.sessionNo) || 0));
 
   if (!t.nextEligibleSession || typeof t.nextEligibleSession !== "object") {
@@ -41,13 +41,13 @@ function ensureDrawSessionThrottleV21710() {
   return t;
 }
 
-let activeDrawSessionV21710 = null;
+let activeGlobalDrawSession = null;
 
-function beginDrawSessionV21710(kind) {
-  const t = ensureDrawSessionThrottleV21710();
+function beginDrawSession(kind) {
+  const t = ensureDrawSessionThrottle();
   t.sessionNo += 1;
 
-  activeDrawSessionV21710 = {
+  activeGlobalDrawSession = {
     no: t.sessionNo,
     kind,
     selectedGlobalUnique: new Set(),
@@ -57,16 +57,16 @@ function beginDrawSessionV21710(kind) {
   try {
     saveState();
   } catch (e) {}
-  return activeDrawSessionV21710;
+  return activeGlobalDrawSession;
 }
 
-function sessionRestrictedWeightsV21710(g) {
+function sessionRestrictedWeights(g) {
   const r = ranking();
   const pos = Math.max(1, r.findIndex((x) => x.id === g.id) + 1);
   const W = { ...itemDropWeights(pos, r.length) };
 
-  const t = ensureDrawSessionThrottleV21710();
-  const sessionNo = activeDrawSessionV21710?.no || t.sessionNo;
+  const t = ensureDrawSessionThrottle();
+  const sessionNo = activeGlobalDrawSession?.no || t.sessionNo;
 
   for (const key of ["lightning", "blooper"]) {
     const next = Math.max(0, Number(t.nextEligibleSession[key]) || 0);
@@ -78,29 +78,29 @@ function sessionRestrictedWeightsV21710(g) {
     }
 
     /* 同一轮全局抽取里已经有人拿过，就绝不再出现第二个。 */
-    if (activeDrawSessionV21710?.selectedGlobalUnique?.has(key)) {
+    if (activeGlobalDrawSession?.selectedGlobalUnique?.has(key)) {
       W[key] = 0;
     }
   }
 
   /* 原有场上唯一性仍继续生效。 */
-  if (itemExistsOnFieldV2172("lightning")) W.lightning = 0;
-  if (itemExistsOnFieldV2172("blooper")) W.blooper = 0;
+  if (itemExistsOnField("lightning")) W.lightning = 0;
+  if (itemExistsOnField("blooper")) W.blooper = 0;
 
   return W;
 }
 
-function commitSessionDrawV21710(g, key) {
-  const t = ensureDrawSessionThrottleV21710();
-  const sessionNo = activeDrawSessionV21710?.no || t.sessionNo;
+function commitSessionDraw(g, key) {
+  const t = ensureDrawSessionThrottle();
+  const sessionNo = activeGlobalDrawSession?.no || t.sessionNo;
 
-  if (GLOBAL_FIVE_DRAW_ITEMS_V2179.has(key)) {
+  if (GLOBAL_COOLDOWN_ITEMS.has(key)) {
     /* 本轮抽中后，第 1~4 个后续轮次禁用，第 5 个后续轮次恢复。
        例如第 10 轮抽中，则 11~14 禁用，第 15 轮重新开放。 */
     t.nextEligibleSession[key] = sessionNo + 5;
 
-    if (activeDrawSessionV21710) {
-      activeDrawSessionV21710.selectedGlobalUnique.add(key);
+    if (activeGlobalDrawSession) {
+      activeGlobalDrawSession.selectedGlobalUnique.add(key);
     }
   }
 }
@@ -114,11 +114,11 @@ function commitSessionDrawV21710(g, key) {
 /* 举手奖励同样算一个抽取轮次。 */
 
 /* 数据页说明改成“Product.180 + 抽取轮次”，避免再把“发了几个道具”误认为“抽了几次”。 */
-function refreshDrawCooldownInfoV21710() {
-  const host = document.getElementById("drawCooldownInfoV2179");
+function refreshDrawCooldownInfo() {
+  const host = document.getElementById("drawCooldownInfo");
   if (!host) return;
 
-  const t = ensureDrawSessionThrottleV21710();
+  const t = ensureDrawSessionThrottle();
   const cfg = globalThis.ItemDrawPolicy?.normalizeConfig?.(
     state.itemGlobal?.drawConfig,
   );
@@ -138,32 +138,14 @@ function refreshDrawCooldownInfoV21710() {
     <small>${text("lightning", "闪电")}</small>
     <small>${text("blooper", "鱿鱿")}</small>
   `;
-}
-
-/* 设置页面被重建时更新冷却状态说明。 */
-if (typeof installDrawCooldownInfoV2179 === "function") {
-  const _v21710InstallInfo = installDrawCooldownInfoV2179;
-  installDrawCooldownInfoV2179 = function (...args) {
-    const r = _v21710InstallInfo.apply(this, args);
-    refreshDrawCooldownInfoV21710();
-    return r;
-  };
-}
-
-if (typeof showSettingsV26 === "function") {
-  const _v21710ShowSettings = showSettingsV26;
-  showSettingsV26 = function (which, ...args) {
-    const r = _v21710ShowSettings.call(this, which, ...args);
-    if (which === "data") {
-      setTimeout(refreshDrawCooldownInfoV21710, 0);
-    }
-    return r;
-  };
+  if (typeof updateSpinyCooldownLine === "function") {
+    updateSpinyCooldownLine();
+  }
 }
 
 /* 旧抽取序号和单组强力禁抽记录不参与现行候选判定。 */
 setTimeout(() => {
   try {
-    refreshDrawCooldownInfoV21710();
+    refreshDrawCooldownInfo();
   } catch (e) {}
 }, 300);

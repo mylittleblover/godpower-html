@@ -40,6 +40,10 @@ function submitPassword() {
 }
 
 function updateAdminPin() {
+  if (state.isLocked) {
+    openPwdModal();
+    return;
+  }
   const newPin = document.getElementById("newPwdInput").value.trim();
   if (newPin.length < 3) {
     themeAlert("新密码长度不能少于 3 位");

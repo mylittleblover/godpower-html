@@ -1,4 +1,3 @@
-function showItemUseFx() {}
 function itemFxTargetText(key, gid) {
   const r = ranking(),
     i = r.findIndex((g) => g.id === gid),
@@ -36,7 +35,7 @@ function closeItemWindowForFx() {
   } catch (e) {}
 }
 
-/* ===== V2.4：图片规范化 + 更平滑的排名道具轮盘 ===== */
+/* ===== ：图片规范化 + 更平滑的排名道具轮盘 ===== */
 
 /* 上传时将图片归一化到透明正方形画布。
    无论用户导入的是横图、竖图还是带巨大留白的图片，都不会再撑满小组卡片。 */
@@ -70,19 +69,6 @@ function normalizeItemIconFile(file, done) {
   };
   reader.readAsDataURL(file);
 }
-handleItemIconUpload = function (e) {
-  const f = e.target.files?.[0];
-  if (!f || !pendingItemIconKey) return;
-  normalizeItemIconFile(f, (data) => {
-    ensureV2State();
-    state.itemGlobal.customIcons[pendingItemIconKey] = data;
-    STORAGE.setJSON("politics_item_icons", state.itemGlobal.customIcons);
-    saveState();
-    renderItemEncyclopedia();
-    renderAll();
-    showToast("道具图片已自动适配为统一图标尺寸");
-  });
-};
 
 function applyCardRouletteIconContent(icon, key) {
   const def = ITEM_DEFS[key];
@@ -154,18 +140,4 @@ function updateCardRouletteVisualBatch(updates, reflowRoot = null) {
 
 /* 举手抽取也改成先快后慢，不再固定 82ms 疯狂闪烁。 */
 
-/* V2.4 的 handItemDrawTimer 不再总是数字 interval，兼容取消函数。 */
-cancelHandItemDraw = function (silent = false) {
-  if (handItemDrawFinishTimer) {
-    clearTimeout(handItemDrawFinishTimer);
-    handItemDrawFinishTimer = null;
-  }
-  const wasPending = handItemDrawGroupId != null && handItemPendingKey == null;
-  handItemDrawTimer = null;
-  handItemDrawGroupId = null;
-  handItemPendingKey = null;
-  handItemDrawStartedAt = 0;
-  if (wasPending && !silent) showToast("本次道具抽取已取消");
-};
-
-/* ===== V2.5：道具发动时，比赛页对应小组卡片同步演出 ===== */
+/* ===== ：道具发动时，比赛页对应小组卡片同步演出 ===== */

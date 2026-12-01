@@ -40,18 +40,18 @@ try {
           }
         }
       assert(
-        ITEM_ORDER_V218.includes("kamek") &&
-          GROUP_ITEM_ORDER_V2182.includes("item_box") &&
-          itemKeysV283().includes("kamek"),
+        ITEM_ENCYCLOPEDIA_ORDER.includes("kamek") &&
+          GROUP_ITEM_ORDER.includes("item_box") &&
+          catalogItemKeys().includes("kamek"),
         "all lists",
       );
       assert(
-        BUILTIN_ITEM_ICONS_V2121.kamek.startsWith("data:image/png;base64,"),
+        BUILTIN_ITEM_ICONS.kamek.startsWith("data:image/png;base64,"),
         "icon",
       );
       assert(
-        PER_ITEM_SOUND_IDS_V2174.has("item_kamek") &&
-          PER_ITEM_SOUND_IDS_V2174.has("item_item_box"),
+        PER_ITEM_SOUND_IDS.has("item_kamek") &&
+          PER_ITEM_SOUND_IDS.has("item_item_box"),
         "new sound slots",
       );
       for (const g of state.groups) {
@@ -61,7 +61,7 @@ try {
         g.itemEffect = null;
         g.competitionEffects = {};
         g.booShield = 0;
-        g.booRoundsLeftV218 = 0;
+        g.booRoundsLeft = 0;
         g.itemUsedThisRound = false;
       }
       state.roundActive = false;
@@ -111,7 +111,7 @@ try {
         g.itemEffect = null;
         g.competitionEffects = {};
         g.booShield = 0;
-        g.booRoundsLeftV218 = 0;
+        g.booRoundsLeft = 0;
         g.itemUsedThisRound = false;
       }
       state.roundActive = false;
@@ -284,7 +284,7 @@ try {
       g.score = 100;
       g.itemEffect = null;
       g.booShield = 0;
-      g.booRoundsLeftV218 = 0;
+      g.booRoundsLeft = 0;
       g.inventory = [
         ItemModules.inventory("green"),
         ItemModules.inventory("coin"),
@@ -321,7 +321,7 @@ try {
         g.itemEffect = null;
         g.competitionEffects = {};
         g.booShield = 0;
-        g.booRoundsLeftV218 = 0;
+        g.booRoundsLeft = 0;
         g.itemUsedThisRound = false;
       }
       state.roundActive = false;

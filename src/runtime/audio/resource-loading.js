@@ -194,7 +194,7 @@ async function deleteFxCandidate(id) {
     );
     soundIdCache.delete(id);
     renderFxSlotList();
-    renderItemFxSoundListV26();
+    renderItemFxSoundList();
     showToast("候选音效已移除");
   } catch (error) {
     showToast("移除失败，原音效保留");

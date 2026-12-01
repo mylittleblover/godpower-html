@@ -140,7 +140,7 @@ const AchievementCatalog = (() => {
       "金钱的力量",
       "collection",
       "普通",
-      "使用金币，使自身实际增加 2 分",
+      "使用金币，使自身实际增加至少 2 分",
       "coin",
     ],
     [

@@ -5,12 +5,12 @@ const DefensePolicy = (() => {
     attackType,
     { eligible, shellAttack, ignorePrimary = false },
   ) {
-    if (Number(g?.booRoundsLeftV218 || 0) > 0 && Number(g?.booShield || 0) > 0)
+    if (Number(g?.booRoundsLeft || 0) > 0 && Number(g?.booShield || 0) > 0)
       return "timed-ghost";
     const main = ignorePrimary ? undefined : g?.inventory?.[0];
     if (
       attackType === "spiny" &&
-      g?.__spinyHornDeclinedV218 &&
+      g?.__spinyHornDeclined &&
       main?.key === "horn"
     )
       return "none";
@@ -21,8 +21,10 @@ const DefensePolicy = (() => {
     if (g.itemEffect && ["star", "mega"].includes(g.itemEffect.type))
       return "persistent";
     if (Number(g.booShield || 0) > 0) return "ghost";
-    if (main?.key === "bomb" && shellAttack) return "bomb";
+    if (main?.key === "bomb" && shellAttack && attackType !== "lightning")
+      return "bomb";
     if (
+      attackType !== "lightning" &&
       main &&
       [
         "green",
@@ -40,7 +42,7 @@ const DefensePolicy = (() => {
       attackType === "spiny" &&
       main &&
       ["mushroom", "triple_mushroom"].includes(main.key) &&
-      !g.__spinyMushroomDeclinedV21727
+      !g.__spinyMushroomDeclined
     )
       return "pending-mushroom";
     return "none";

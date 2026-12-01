@@ -276,28 +276,34 @@
     } catch (_) {
       return;
     }
-    await Promise.all(
-      [...resourceIds].map(async (resourceId) => {
-        if (urls.has(resourceId)) return;
-        try {
-          const resource = await resourceRepository.get(resourceId);
-          if (
-            indexGeneration !== generation ||
-            !resource ||
-            resource.profileId !== context.userProfileId ||
-            resource.classroomId !== context.classroomId ||
-            resource.subjectId !== "student-avatar" ||
-            !["image/png", "image/jpeg", "image/webp"].includes(
-              resource.mimeType,
+    try {
+      await Promise.all(
+        [...resourceIds].map(async (resourceId) => {
+          if (urls.has(resourceId)) return;
+          try {
+            const resource = await resourceRepository.get(resourceId);
+            if (
+              indexGeneration !== generation ||
+              !resource ||
+              resource.profileId !== context.userProfileId ||
+              resource.classroomId !== context.classroomId ||
+              resource.subjectId !== "student-avatar" ||
+              !["image/png", "image/jpeg", "image/webp"].includes(
+                resource.mimeType,
+              )
             )
-          )
-            return;
-          urls.set(resourceId, root.URL.createObjectURL(resource.blob));
-        } catch (_) {
-          // Missing or unavailable optional avatars never block the classroom UI.
-        }
-      }),
-    );
+              return;
+            urls.set(resourceId, root.URL.createObjectURL(resource.blob));
+          } catch (_) {
+            // Missing or unavailable optional avatars never block the classroom UI.
+          }
+        }),
+      );
+    } finally {
+      try {
+        resourceRepository?.close?.();
+      } catch (_) {}
+    }
     if (indexGeneration === generation) scheduleIdleWarmup(indexGeneration);
   }
 
@@ -472,7 +478,7 @@
       image.draggable = false;
       const number = root.document.createElement("span");
       number.className = "battle-group-number-below-avatar";
-      number.textContent = groupNoTextV213(group);
+      number.textContent = groupNoText(group);
       badge.append(image, number);
     }
     readIndex().then(() => {
@@ -502,7 +508,7 @@
         }
         const number = root.document.createElement("span");
         number.className = "battle-group-number-below-avatar";
-        number.textContent = groupNoTextV213(group);
+        number.textContent = groupNoText(group);
         badge.append(stack, number);
       }
     });
@@ -517,8 +523,8 @@
     const wrapper = root.document.createElement("span");
     wrapper.className = "picker-avatar-reel-content";
     const label = root.document.createElement("span");
-    if (studentName && typeof root.parseStudentV218 === "function") {
-      const parsed = root.parseStudentV218(studentName);
+    if (studentName && typeof root.parseStudentEntry === "function") {
+      const parsed = root.parseStudentEntry(studentName);
       if (parsed.numberText) {
         const number = root.document.createElement("span");
         number.className = "student-no-inline";

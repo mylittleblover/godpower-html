@@ -1,48 +1,48 @@
-/* ===== V2.17.12：课堂快速道具流程 ===== */
-const ITEM_DRAW_DURATION_V21712 = 1500;
-const ITEM_DRAW_RESULT_HOLD_V21712 = 900;
-const ITEM_DRAW_FADE_V21712 = 620;
-const ITEM_FX_DURATION_V21712 = 1700;
+/* ===== ：课堂快速道具流程 ===== */
+const ITEM_DRAW_DURATION_MS = 1500;
+const ITEM_DRAW_RESULT_HOLD_MS = 900;
+const ITEM_DRAW_FADE_MS = 620;
+const ITEM_FX_DURATION_MS = 1700;
 let activeGlobalItemDraw = null;
 
 /* 抽取音效与新的 1.5s 抽取动画同步。 */
-startDrawSoundBedV2164 = function () {
+function startDrawSoundBed() {
   try {
-    stopActiveDrawAudioV2171();
+    stopActiveDrawAudio();
   } catch (e) {}
 
-  const generation = ++drawAudioGenerationV2171;
-  const duration = ITEM_DRAW_DURATION_V21712;
+  const generation = ++drawAudioGeneration;
+  const duration = ITEM_DRAW_DURATION_MS;
 
-  playTrackedDrawSoundV2171("item_draw_start", generation);
+  playTrackedDrawSound("item_draw_start", generation);
 
   let tickCount = 0;
   const tickInterval = 110;
-  drawTickTimerV2171 = setInterval(() => {
-    if (generation !== drawAudioGenerationV2171) {
-      clearInterval(drawTickTimerV2171);
-      drawTickTimerV2171 = null;
+  drawTickTimer = setInterval(() => {
+    if (generation !== drawAudioGeneration) {
+      clearInterval(drawTickTimer);
+      drawTickTimer = null;
       return;
     }
     if (tickCount++ < 11) {
-      playTrackedDrawSoundV2171("item_draw_tick", generation);
+      playTrackedDrawSound("item_draw_tick", generation);
     } else {
-      clearInterval(drawTickTimerV2171);
-      drawTickTimerV2171 = null;
+      clearInterval(drawTickTimer);
+      drawTickTimer = null;
     }
   }, tickInterval);
 
-  drawRevealTimerV2171 = setTimeout(() => {
-    drawRevealTimerV2171 = null;
-    finishDrawAudioV2171(generation);
+  drawRevealTimer = setTimeout(() => {
+    drawRevealTimer = null;
+    finishDrawAudio(generation);
   }, duration);
-};
+}
 
 /* 全局抽取：
    原流程约 3.6s 滚动 + 3s 定格等待 + 淡出。
    现行流程约 1.5s 滚动 + 0.9s 看结果 + 0.62s 淡出。 */
 function globalItemDraw() {
-  ensureV2State();
+  ensureClassroomExtendedState();
   if (
     itemDrawBusy ||
     (typeof handItemDrawTimer !== "undefined" && handItemDrawTimer)
@@ -96,21 +96,21 @@ function globalItemDraw() {
       if (
         restoreSession &&
         state === context.state &&
-        activeDrawSessionV21710 === context.session
+        activeGlobalDrawSession === context.session
       ) {
-        activeDrawSessionV21710 = context.previousSession;
+        activeGlobalDrawSession = context.previousSession;
       }
       activeGlobalItemDraw = null;
       itemDrawBusy = false;
-      v213SuppressReorderAnimation = false;
-      stopActiveDrawAudioV2171();
+      suppressReorderAnimation = false;
+      stopActiveDrawAudio();
       return true;
     }
     return false;
   }
 
   const start = performance.now();
-  const total = ITEM_DRAW_DURATION_V21712;
+  const total = ITEM_DRAW_DURATION_MS;
 
   function mountOverlays() {
     eligible.forEach((g) => {
@@ -152,7 +152,7 @@ function globalItemDraw() {
         lastUpdate.set(g.id, now);
         due.push({
           node: overlays.get(g.id),
-          key: roulettePreviewPickV282(),
+          key: roulettePreviewPick(),
         });
       }
     }
@@ -218,17 +218,17 @@ function globalItemDraw() {
         for (let i = 0; i < entries.length; i++) {
           removeOverlay(entries[i][0], entries[i][1]);
         }
-      }, ITEM_DRAW_FADE_V21712 + 20);
+      }, ITEM_DRAW_FADE_MS + 20);
 
       setTimeout(() => {
         if (!isCurrent()) return;
         activeGlobalItemDraw = null;
         itemDrawBusy = false;
-        v213SkipNextReorderAnimation = true;
+        skipNextReorderAnimation = true;
         renderAll();
-        v213SuppressReorderAnimation = false;
-      }, ITEM_DRAW_FADE_V21712 + 35);
-    }, ITEM_DRAW_RESULT_HOLD_V21712);
+        suppressReorderAnimation = false;
+      }, ITEM_DRAW_FADE_MS + 35);
+    }, ITEM_DRAW_RESULT_HOLD_MS);
   }
 
   const accepted = runClassroomCommand(
@@ -246,12 +246,12 @@ function globalItemDraw() {
         state,
         groups: state.groups,
         seasonId: state.seasonId,
-        previousSession: activeDrawSessionV21710,
+        previousSession: activeGlobalDrawSession,
       };
       activeGlobalItemDraw = context;
-      if (typeof beginDrawSessionV21710 === "function")
-        beginDrawSessionV21710("global");
-      context.session = activeDrawSessionV21710;
+      if (typeof beginDrawSession === "function")
+        beginDrawSession("global");
+      context.session = activeGlobalDrawSession;
       classroomCommands.defer(
         revealReady,
         () => {
@@ -267,7 +267,7 @@ function globalItemDraw() {
           }
           const batchUsed = new Set();
           for (const group of eligible) {
-            const key = pickItemForGroupV281(group, batchUsed);
+            const key = pickItemForGroup(group, batchUsed);
             if (!key) continue;
             if (!addItemToGroup(group, key)) throw Error("道具加入失败");
             batchUsed.add(key);
@@ -289,13 +289,13 @@ function globalItemDraw() {
       );
 
       // Suppress FLIP before switching to the battle page, preserving geometry.
-      v213SuppressReorderAnimation = true;
+      suppressReorderAnimation = true;
       if (!document.getElementById("view-battle")?.classList.contains("active"))
         switchView("battle");
       if (typeof DesktopUI !== "undefined")
         DesktopUI.visualEvent("ITEM_DRAW_START", { scope: "global" });
       try {
-        startDrawSoundBedV2164();
+        startDrawSoundBed();
       } catch (_) {}
       itemDrawBusy = true;
       renderGrid();
@@ -332,12 +332,12 @@ function handDrawItem() {
 }
 
 /* Presentation delegates to one cancellable layer; rules remain in the item engine. */
-playCasterCardFx = function (key, gid) {
+function playCasterCardFx(key, gid) {
   BattleMotion.show("use", gid, key);
-};
-playTargetCardFx = function (id, key, type = "hit") {
+}
+function playTargetCardFx(id, key, type = "hit") {
   BattleMotion.show(type, id, key);
-};
-playAttackTargetFxV2116 = function (groupId, key, defended = false) {
+}
+function playAttackTargetFx(groupId, key, defended = false) {
   BattleMotion.show(defended ? "defend" : "hit", groupId, key);
-};
+}

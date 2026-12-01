@@ -1,18 +1,18 @@
-/* ===== V2.17.35：防御提示统一顶部样式，并避免被上一条提示遮挡 ===== */
+/* ===== ：防御提示统一顶部样式，并避免被上一条提示遮挡 ===== */
 
-function getTopNoticeStackV21735() {
-  let stack = document.getElementById("topNoticeStackV21735");
+function getTopNoticeStack() {
+  let stack = document.getElementById("topNoticeStack");
   if (stack) return stack;
 
   stack = document.createElement("div");
-  stack.id = "topNoticeStackV21735";
+  stack.id = "topNoticeStack";
   stack.className = "top-notice-stack";
   document.body.appendChild(stack);
   return stack;
 }
 
-function appendTopNoticeV21735(node, duration = 3800) {
-  const stack = getTopNoticeStackV21735();
+function appendTopNotice(node, duration = 3800) {
+  const stack = getTopNoticeStack();
   stack.appendChild(node);
 
   const remove = () => {
@@ -26,9 +26,8 @@ function appendTopNoticeV21735(node, duration = 3800) {
 }
 
 /* 最终统一道具使用提示：不再删除上一条，而是在顶部堆栈中向下排列。 */
-const _v21735ShowItemUseFx = showItemUseFx;
-showItemUseFx = function (key, casterId = null, targetText = "") {
-  /* 保留 V2.17.7 等外层逻辑，但绕过旧版 banner 的 DOM 输出。
+function showItemUseFx(key, casterId = null, targetText = "") {
+  /* 保留 等外层逻辑，但绕过旧版 banner 的 DOM 输出。
      这里重新实现最终视觉，同时保留音效和卡片特效。 */
   if (typeof DesktopUI !== "undefined") {
     if (!globalThis.ItemModules || ItemModules.feedback(key))
@@ -39,8 +38,8 @@ showItemUseFx = function (key, casterId = null, targetText = "") {
       DesktopUI.getPreferences().motion === "off"
     ) {
       playSound("item_use");
-      if (typeof itemSoundCategoryV26 === "function")
-        setTimeout(() => playSound(itemSoundCategoryV26(key)), 55);
+      if (typeof itemSoundCategory === "function")
+        setTimeout(() => playSound(itemSoundCategory(key)), 55);
       return;
     }
   }
@@ -50,8 +49,8 @@ showItemUseFx = function (key, casterId = null, targetText = "") {
   try {
     if (typeof playSound === "function") {
       playSound("item_use");
-      if (typeof itemSoundCategoryV26 === "function") {
-        setTimeout(() => playSound(itemSoundCategoryV26(key)), 55);
+      if (typeof itemSoundCategory === "function") {
+        setTimeout(() => playSound(itemSoundCategory(key)), 55);
       }
     }
   } catch (e) {}
@@ -88,15 +87,15 @@ showItemUseFx = function (key, casterId = null, targetText = "") {
     `${targetText ? `<div class="iub-sub">${escapeHtml(targetText)}</div>` : ""}` +
     `</span>`;
 
-  appendTopNoticeV21735(
+  appendTopNotice(
     banner,
-    typeof NOTICE_DURATION_V21734 === "number" ? NOTICE_DURATION_V21734 : 3800,
+    typeof NOTICE_DURATION_MS === "number" ? NOTICE_DURATION_MS : 3800,
   );
-};
+}
 
 /* 防御提示：同样使用顶部道具提示样式。
    不覆盖已有提示，而是排在其下方，因此不会被上一条挡住。 */
-tinyDefenseToast = function (msg) {
+function tinyDefenseToast(msg) {
   try {
     if (typeof playSound === "function") playSound("item_defend");
   } catch (e) {}
@@ -112,8 +111,8 @@ tinyDefenseToast = function (msg) {
     `<div class="iub-sub">防御触发</div>` +
     `</span>`;
 
-  appendTopNoticeV21735(
+  appendTopNotice(
     banner,
-    typeof NOTICE_DURATION_V21734 === "number" ? NOTICE_DURATION_V21734 : 3800,
+    typeof NOTICE_DURATION_MS === "number" ? NOTICE_DURATION_MS : 3800,
   );
-};
+}

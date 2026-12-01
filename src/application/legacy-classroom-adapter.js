@@ -91,7 +91,7 @@ function projectClassroomBackup(
             : clone(source.rosterSnapshot),
         }
       : {}),
-    firstHandDrawPending: firstHandDrawPendingV218,
+    firstHandDrawPending: firstHandDrawPendingFlag,
     adminPin: source.adminPin,
     masterVolume: source.masterVolume,
     sfxVolume: source.sfxVolume,
@@ -195,10 +195,18 @@ function applyClassroomBackup(raw) {
       ),
     );
   }
-  if (data.randomEventConfig && typeof RandomEvents !== "undefined")
-    state.randomEventConfig = RandomEvents.normalizeConfig(
-      data.randomEventConfig,
-    );
+  if (typeof RandomEvents !== "undefined") {
+    if (data.randomEventConfig) {
+      state.randomEventConfig = RandomEvents.normalizeConfig(
+        data.randomEventConfig,
+      );
+    } else if (typeof loadStoredRandomEventConfig === "function") {
+      state.randomEventConfig =
+        loadStoredRandomEventConfig() || RandomEvents.defaultConfig();
+    } else {
+      state.randomEventConfig = RandomEvents.defaultConfig();
+    }
+  }
   if (data.randomEvents && typeof RandomEvents !== "undefined")
     state.randomEvents = RandomEvents.normalizeState(
       data.randomEvents,
@@ -216,7 +224,7 @@ function applyClassroomBackup(raw) {
       : "";
     state.lastRoundAllIn = r.lastRoundAllIn ? clone(r.lastRoundAllIn) : null;
   } else {
-    // Unversioned V2 backups have no round metadata. Resume as an idle classroom.
+    // Unversioned Legacy backups have no round metadata. Resume as an idle classroom.
     state.roundActive = false;
     state.evaluated = false;
     state.hasStartedOnce = false;
@@ -242,28 +250,28 @@ function applyClassroomBackup(raw) {
   if (["single", "double"].includes(data.columnMode))
     state.columnMode = data.columnMode;
   if (typeof data.firstHandDrawPending === "boolean")
-    firstHandDrawPendingV218 = data.firstHandDrawPending;
+    firstHandDrawPendingFlag = data.firstHandDrawPending;
   if (Array.isArray(data.history)) {
     const slice = data.history
       .filter((h) => h && Array.isArray(h.groups))
       .slice(-MAX_HISTORY);
     historyStack = alreadyCurrentVersion ? slice.map(clone) : slice;
   }
-  ensureV2State();
-  ensureGroupNumbersV213(false);
+  ensureClassroomExtendedState();
+  ensureGroupNumbers(false);
 }
-function importClassroomData(data) {
+function importClassroomData(data, { allowActiveTransfer = false } = {}) {
   if (globalThis.SaveManager?.enabled())
     return SaveManager.previewSource(JSON.stringify(data), "导入课堂").then(
-      (preview) => SaveManager.importSource(preview),
+      (preview) => SaveManager.importSource(preview, { allowActiveTransfer }),
     );
-  const conflict = ClassroomWriteBarrier.conflict();
+  const conflict = ClassroomWriteBarrier.conflict({ allowActiveTransfer });
   if (conflict) return conflict;
   if (state.isLocked) return { ok: false, error: "请先解锁" };
   Reliability.invalidateDefenseDecisions();
   const old = clone(state),
     history = clone(historyStack),
-    first = firstHandDrawPendingV218;
+    first = firstHandDrawPendingFlag;
   const wasRecovering = !!window.classroomRecoveryRequired;
   try {
     Reliability.validateBackup(data);
@@ -291,7 +299,7 @@ function importClassroomData(data) {
   } catch (error) {
     state = old;
     historyStack = history;
-    firstHandDrawPendingV218 = first;
+    firstHandDrawPendingFlag = first;
     window.classroomRecoveryRequired = wasRecovering;
     renderAll();
     return { ok: false, error: String(error.message || error) };
@@ -472,7 +480,7 @@ function useItem(groupId, index) {
   const accepted = runClassroomCommand(
     `${g.name} 使用道具：${ITEM_DEFS[key]?.name || key}`,
     (context) => {
-      ensureV2State();
+      ensureClassroomExtendedState();
       const beforeValue = itemCommandSnapshot();
       const beforeGroups = JSON.parse(beforeValue).groups;
       const orderedBefore = ranking();
@@ -523,7 +531,7 @@ function useItem(groupId, index) {
       }
       if (g.itemEffect?.iceLock) {
         delete g.itemEffect.iceLock;
-        delete g.itemEffect.iceRoundsLeftV218;
+        delete g.itemEffect.iceRoundsLeft;
         if (!Object.keys(g.itemEffect).length) g.itemEffect = null;
         showToast(`${g.name} 冰冻已解除，本次道具使用取消`);
         return true;
@@ -541,7 +549,7 @@ function useItem(groupId, index) {
       }
       if (result === false || itemCommandSnapshot() === beforeValue)
         return false;
-      markItemUsedThisRoundV2177(groupId, usedItem);
+      markItemUsedThisRound(groupId, usedItem);
       const chargesAfter = Number(g.inventory[index]?.charges) || 0;
       context.onCommit((commit) => {
         const casterBefore = beforeGroups.find((group) => group.id === groupId);
@@ -658,7 +666,7 @@ function useItem(groupId, index) {
     classroomCommands.whenIdle().then((result) => {
       if (!result.ok) return;
       playSound("item_use");
-      playSound(itemSoundCategoryV26(key));
+      playSound(itemSoundCategory(key));
       HandItemCinematic.present(presentation);
     });
   }
@@ -790,7 +798,7 @@ function judgeRound() {
     themeAlert(error.message);
     return false;
   }
-  v213SuppressReorderAnimation = true;
+  suppressReorderAnimation = true;
   const accepted = runClassroomCommand(
     `自动判定结算 (正解: ${state.correctAns})`,
     (context) => {
@@ -834,10 +842,10 @@ function judgeRound() {
     },
     { retainOnPersistenceFailure: true },
   );
-  if (!accepted) v213SuppressReorderAnimation = false;
+  if (!accepted) suppressReorderAnimation = false;
   else
     classroomCommands.whenIdle().then((result) => {
-      v213SuppressReorderAnimation = false;
+      suppressReorderAnimation = false;
       if (result?.ok) {
         RoundSettlement.present(window.pendingRoundPresentation);
         window.pendingRoundPresentation = null;

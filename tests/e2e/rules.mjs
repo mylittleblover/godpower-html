@@ -76,7 +76,7 @@ for (const [key, scores] of Object.entries(expected)) {
         scores: state.groups.map((g) => g.score),
         inventory: g.inventory,
         effect: g.itemEffect,
-        ghost: g.booRoundsLeftV218,
+        ghost: g.booRoundsLeft,
         targetEffect: state.groups[0].itemEffect,
         targetStatuses: state.groups[0].competitionEffects,
         masked: state.itemGlobal.blooperUntil > Date.now(),

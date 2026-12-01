@@ -87,7 +87,7 @@ try {
       switchView("settings");
       DesktopUI.selectSettings("sound");
       renderFxSlotList();
-      renderItemFxSoundListV26();
+      renderItemFxSoundList();
     });
     assert.equal(
       await page.locator(".cf-audio-choices").count(),
@@ -182,7 +182,7 @@ try {
   });
   await test("Per-item and looping sounds share selection; removing one candidate preserves others", async () => {
     const checks = await page.evaluate(async () => {
-      const keys = [...PER_ITEM_SOUND_IDS_V2174],
+      const keys = [...PER_ITEM_SOUND_IDS],
         base = customFxBuffers.ui_click,
         extra = customFxVariants.ui_click[0].buffer;
       const original = crypto.getRandomValues.bind(crypto),

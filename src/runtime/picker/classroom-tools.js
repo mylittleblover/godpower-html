@@ -1,7 +1,7 @@
 let pickerInfoTab = "history",
   handRaiseGroupId = null,
   pendingItemIconKey = null;
-function ensureV2State() {
+function ensureClassroomExtendedState() {
   ensureItemState();
   if (!state.itemGlobal.pickerHistory) state.itemGlobal.pickerHistory = [];
   if (!state.itemGlobal.handRaiseHistory)
@@ -12,8 +12,8 @@ function ensureV2State() {
     state.itemGlobal.customIcons = STORAGE.getJSON("politics_item_icons", {});
   if (typeof ensureRandomEventState === "function") ensureRandomEventState();
 }
-ensureV2State();
-const BUILTIN_ITEM_ICONS_V2121 = {
+ensureClassroomExtendedState();
+const BUILTIN_ITEM_ICONS = {
   item_box: "@@RESOURCE:item_box.txt@@",
   kamek: "@@RESOURCE:kamek.txt@@",
   green: "@@RESOURCE:asset-000.txt@@",
@@ -43,12 +43,12 @@ const BUILTIN_ITEM_ICONS_V2121 = {
   ice_flower: "@@RESOURCE:asset-024.txt@@",
   boomerang_flower: "@@RESOURCE:asset-025.txt@@",
 };
-const BUILTIN_ITEM_BOX_V2121 = "@@RESOURCE:asset-026.txt@@";
+const BUILTIN_ITEM_BOX_ICON = "@@RESOURCE:asset-026.txt@@";
 const ITEM_ICON_BLOB_MAX = 96;
 const itemIconBlobUrlCache = new Map();
-const BUILTIN_ICON_VALUES_V2121 = new Set([
-  ...Object.values(BUILTIN_ITEM_ICONS_V2121),
-  BUILTIN_ITEM_BOX_V2121,
+const BUILTIN_ICON_VALUES = new Set([
+  ...Object.values(BUILTIN_ITEM_ICONS),
+  BUILTIN_ITEM_BOX_ICON,
 ]);
 function itemIconDisplayUrl(raw) {
   if (
@@ -83,7 +83,7 @@ function itemIconDisplayUrl(raw) {
     if (itemIconBlobUrlCache.size >= ITEM_ICON_BLOB_MAX) {
       let evicted = false;
       for (const [evictRaw, evictUrl] of itemIconBlobUrlCache) {
-        if (!BUILTIN_ICON_VALUES_V2121.has(evictRaw)) {
+        if (!BUILTIN_ICON_VALUES.has(evictRaw)) {
           itemIconBlobUrlCache.delete(evictRaw);
           try {
             URL.revokeObjectURL?.(evictUrl);
@@ -96,7 +96,7 @@ function itemIconDisplayUrl(raw) {
         const oldest = itemIconBlobUrlCache.entries().next().value;
         if (oldest) {
           itemIconBlobUrlCache.delete(oldest[0]);
-          if (!BUILTIN_ICON_VALUES_V2121.has(oldest[0])) {
+          if (!BUILTIN_ICON_VALUES.has(oldest[0])) {
             try {
               URL.revokeObjectURL?.(oldest[1]);
             } catch (_) {}
@@ -114,7 +114,7 @@ const itemIconPresentationCache = new Map();
 function itemIconPresentation(key) {
   const d = ITEM_DEFS[key],
     custom = state.itemGlobal?.customIcons?.[key],
-    builtin = BUILTIN_ITEM_ICONS_V2121[key];
+    builtin = BUILTIN_ITEM_ICONS[key];
   let entry = itemIconPresentationCache.get(key);
   if (
     !entry ||
@@ -158,9 +158,9 @@ function itemVisual(key, cls = "") {
 function itemIconDataUrl(key) {
   return itemIconPresentation(key).src || "";
 }
-function itemBoxVisualV2121(cls = "") {
-  if (!BUILTIN_ITEM_BOX_V2121) return "❔";
-  const src = itemIconDisplayUrl(BUILTIN_ITEM_BOX_V2121);
+function itemBoxVisual(cls = "") {
+  if (!BUILTIN_ITEM_BOX_ICON) return "❔";
+  const src = itemIconDisplayUrl(BUILTIN_ITEM_BOX_ICON);
   return `<img class="${escapeHtml(cls)}" src="${escapeHtml(src)}" alt="道具箱">`;
 }
 function setPickerInfoTab(tab) {
@@ -174,7 +174,7 @@ function setPickerInfoTab(tab) {
   renderPickerInfo();
 }
 function renderPickerInfo() {
-  ensureV2State();
+  ensureClassroomExtendedState();
   const box = document.getElementById("pickerInfoBox");
   if (!box) return;
   if (pickerInfoTab === "stats") {
@@ -197,24 +197,17 @@ function renderPickerInfo() {
       : "暂无抽签记录";
   }
 }
-const _v2OpenPicker = openPickerModal;
-openPickerModal = function (...args) {
-  ensureV2State();
-  pickerInfoTab = "history";
-  _v2OpenPicker(...args);
-  setPickerInfoTab("history");
-  syncPickerScoreTarget();
-};
 function syncPickerScoreTarget() {
   const el = document.getElementById("pickerScoreTarget"),
     w = slotEngine.chosenResult;
   if (!el) return;
+  if (typeof DesktopUI !== "undefined") DesktopUI.pickerChanged();
   if (!w) {
     el.textContent = "抽中学生或小组后，可直接给所属小组赋分。";
     return;
   }
   const g = state.picker.mode === "group" ? w : w.group;
-  el.innerHTML = `<b>${escapeHtml(g.name)}</b>${state.picker.mode === "group" ? "" : `<br>${escapeHtml(w.memberName)}`}<br>当前 ${g.score} 分`;
+  el.innerHTML = `<b style="color:${g.color}">${escapeHtml(g.name)}</b>${state.picker.mode === "group" ? "" : `<br>${typeof studentLabelHTML === "function" ? studentLabelHTML(w.memberName, g) : escapeHtml(w.memberName)}`}<br>当前 ${g.score} 分`;
 }
 function pickerTargetGroup() {
   const w = slotEngine.chosenResult;
@@ -237,6 +230,129 @@ function scorePickerCustom() {
   if (!Number.isFinite(n) || n === 0) return;
   scorePickerTarget(n);
 }
+
+let pickerItemActionBusy = false;
+const PICKER_ITEM_ERROR_TEXT = {
+  BUSY: "当前有操作正在进行，请稍候",
+  LOCKED: "课堂已锁定，请先解锁管理口令",
+  STALE_RESULT: "请先完成一次抽签",
+  ITEMS_DISABLED: "当前已关闭道具系统",
+  NO_DRAW: "该组当前不可抽取道具（负分保护或道具槽已满）",
+  NO_ITEM: "该组当前没有可立即使用的主要道具",
+  ITEM_NOT_USED: "道具未能发动，请检查当前条件",
+  COMMAND_REJECTED: "操作被拒绝，请检查课堂状态",
+  SETTLEMENT_RECOVERY: "课堂正在恢复结算状态，请稍候",
+  SAVE_FAILED: "保存未完成，操作已回退",
+};
+function setPickerActionButtonLabel(btn, text) {
+  if (!btn) return;
+  const labelSpan = btn.querySelector(
+    "[data-picker-btn-label], span:not([data-md3-icon]):not(.btn-icon)",
+  );
+  if (labelSpan) labelSpan.textContent = text;
+  else btn.textContent = text;
+}
+function syncPickerItemActions() {
+  const container = document.getElementById("pickerItemActions");
+  const drawBtn = document.getElementById("btnPickerDrawItem");
+  const useBtn = document.getElementById("btnPickerUseItem");
+  const meta = document.getElementById("pickerItemMeta");
+  if (!container && !drawBtn && !useBtn && !meta) return;
+  const snap = window.GodpowerPicker?.getSnapshot?.() || null;
+  const itemsEnabled =
+    snap && typeof snap.itemsEnabled === "boolean"
+      ? snap.itemsEnabled
+      : typeof isCommunismMode === "function"
+        ? !!isCommunismMode()
+        : true;
+  if (container) container.hidden = !itemsEnabled;
+  if (!itemsEnabled) {
+    if (drawBtn) drawBtn.disabled = true;
+    if (useBtn) useBtn.disabled = true;
+    if (meta) meta.textContent = "";
+    return;
+  }
+  const revealed = snap
+    ? snap.phase === "revealed" && !!snap.result
+    : !!pickerTargetGroup() && !slotEngine.isSpinning;
+  const res = revealed ? snap?.result : null;
+  if (!revealed || !res) {
+    if (drawBtn) {
+      drawBtn.disabled = true;
+      setPickerActionButtonLabel(drawBtn, "抽取道具");
+      drawBtn.title = "抽中后可用";
+    }
+    if (useBtn) {
+      useBtn.disabled = true;
+      setPickerActionButtonLabel(useBtn, "使用道具");
+      useBtn.title = "抽中后可用";
+    }
+    if (meta) meta.textContent = "抽中后可抽取或使用道具";
+    return;
+  }
+  if (drawBtn) {
+    drawBtn.disabled = pickerItemActionBusy || !res.canDraw;
+    setPickerActionButtonLabel(drawBtn, "抽取道具");
+    drawBtn.title = res.canDraw
+      ? "为当前小组抽取 1 件道具"
+      : res.drawReason || "当前不可抽取道具";
+  }
+  if (useBtn) {
+    useBtn.disabled = pickerItemActionBusy || !res.canUse;
+    setPickerActionButtonLabel(
+      useBtn,
+      res.mainItemName ? `使用：${res.mainItemName}` : "使用道具",
+    );
+    useBtn.title = res.useLabel || "使用主要道具";
+  }
+  if (meta) {
+    const invText = `道具栏 ${res.inventoryCount}/3`;
+    const mainText = res.mainItemName
+      ? `主道具：${res.mainItemName}${res.mainItemCharges > 1 ? ` ×${res.mainItemCharges}` : ""}`
+      : "暂无道具";
+    const reasonText =
+      !res.canDraw && res.drawReason ? ` · ${res.drawReason}` : "";
+    meta.textContent = `${invText} · ${mainText}${reasonText}`;
+  }
+}
+async function runPickerItemAction(action) {
+  if (pickerItemActionBusy) return { ok: false, error: "BUSY" };
+  const snap = window.GodpowerPicker?.getSnapshot?.();
+  if (!snap || snap.phase !== "revealed" || !snap.result?.id) {
+    showToast("请先完成一次抽签");
+    return { ok: false, error: "STALE_RESULT" };
+  }
+  pickerItemActionBusy = true;
+  syncPickerItemActions();
+  try {
+    const res = await window.GodpowerPicker.command(action, {
+      resultId: snap.result.id,
+    });
+    if (!res?.ok) {
+      showToast(
+        PICKER_ITEM_ERROR_TEXT[res?.error] ||
+          res?.reason ||
+          res?.error ||
+          "操作未能完成",
+      );
+    } else if (action === "pickerDraw" && res.itemName) {
+      showToast(`抽到「${res.itemName}」并已存入道具栏`);
+    }
+    return res;
+  } finally {
+    pickerItemActionBusy = false;
+    syncPickerItemActions();
+  }
+}
+function pickerDrawTargetItem() {
+  return runPickerItemAction("pickerDraw");
+}
+function pickerUseTargetItem() {
+  return runPickerItemAction("pickerUse");
+}
+window.syncPickerItemActions = syncPickerItemActions;
+window.pickerDrawTargetItem = pickerDrawTargetItem;
+window.pickerUseTargetItem = pickerUseTargetItem;
 
 /* 手动举手 */
 function openHandRaise() {

@@ -65,7 +65,7 @@
         <h3>${ic("casino")}<span>全自动随机事件机制说明（EV01–EV16）</span></h3>
         <div class="gameplay-mech-rules-grid">
           <div><b>触发节奏</b><p>每局以可序列化 PRNG 在 <code>4～8</code> 个正式判题回合间随机触发；跳过题目、单独使用道具及撤销均不推进计数。关闭机制时倒计时自动暂停。</p></div>
-          <div><b>生效与公平</b><p>持续类事件（如双倍狂欢、黄金时刻、和平协定）均从<strong>触发后的下一轮</strong>正式判题生效，触发当轮不享加成（CR-03），全流程无阻塞确认弹窗。</p></div>
+          <div><b>生效、顺位权重与公平</b><p>持续类事件（如双倍狂欢、黄金时刻、和平协定）均从<strong>触发后的下一轮</strong>正式判题生效，触发当轮不享加成（CR-03）；道具类事件（<code>EV05</code> / <code>EV06</code> / <code>EV08</code>）均已接入 MKW 顺位权重表发放，全流程无阻塞确认弹窗。</p></div>
           <div><b>冷却、互斥与撤销</b><p>同一事件禁止连续触发；<code>EV05 道具雨</code> 与 <code>EV09 魔法风暴</code> 触发后各冷却 2 次成功事件；<code>EV10 和平协定</code> 与 <code>EV12 混乱磁场</code> 互斥；撤销答题会原子回滚事件效果与随机数序列。</p></div>
         </div>
       </div>
@@ -206,7 +206,7 @@
       .querySelector("[data-mkw-goto-settings]")
       ?.addEventListener("click", () => {
         if (typeof switchView === "function") switchView("settings");
-        if (typeof showSettingsV26 === "function") showSettingsV26("items");
+        if (typeof showSettingsTab === "function") showSettingsTab("items");
       });
 
     const stepsEl = document.createElement("div");
@@ -215,9 +215,9 @@
       <h4>Product.180 六步抽取与参数管线</h4>
       <div class="gameplay-mkw-steps">
         <div class="gameplay-mkw-step"><b>1. 模式表与预设门控</b><p>从 <code>ItemGParam</code> 选定当前模式对应的 9+3 张官方权重表（标准赛/动态/COM/生存/气球/金币/纯蘑菇等），再叠加 <code>SwitchPreset P00–P14</code> 开关筛选。</p></div>
-        <div class="gameplay-mkw-step"><b>2. 顺位映射与 ItemRankTable</b><p>小组名次映射至第 <code>1～24</code> 列，并查 <code>24×24</code> 阶梯表按开局经过时间限幅，避免开局即抽高顺位逆转大招。</p></div>
-        <div class="gameplay-mkw-step"><b>3. 开局禁用延迟 (startFrame)</b><p><b>刺刺龟壳</b>（35s / 2100f）、<b>闪电</b>（45s / 2700f）、<b>鱿鱿</b>（25s / 1500f）、<b>炮弹刺客</b> 等强力道具在开局禁用期内锁权重；后顺位自带兜底回落，绝不空抽。</p></div>
-        <div class="gameplay-mkw-step"><b>4. 间隔冷却与场上总上限</b><p>受 <code>IntervalLimit</code> 与 <code>NumLimit</code> 双控：<b>刺刺龟壳</b> 全局 90s 冷却且全场最多 1 个；<b>闪电</b> 冷却 45～90s 且全场最多 1 个；<b>鱿鱿</b> 冷却 12～45s 且全场最多 1 个。</p></div>
+        <div class="gameplay-mkw-step"><b>2. 顺位映射与 ItemRankTable</b><p><code>auto</code> 模式下 2～23 组线性映射至第 <code>1～12</code> 核心全道具列以消除末位断层（24 组直查 1～24 列），并查 <code>24×24</code> 阶梯表按开局经过时间限幅，避免开局即抽高顺位逆转大招。</p></div>
+        <div class="gameplay-mkw-step"><b>3. 开局禁用延迟 (startFrame)</b><p>默认采用 <code>rounds</code> 按轮次冷却基准（每轮约 1080 帧，亦可切回实时秒数）；<b>刺刺龟壳</b>（35s / 2100f）、<b>闪电</b>（45s / 2700f）、<b>鱿鱿</b>（30s / 1800f）、<b>炮弹刺客</b> 等强力道具在开局禁用期内锁权重；后顺位自带兜底回落，绝不空抽。</p></div>
+        <div class="gameplay-mkw-step"><b>4. 间隔冷却与场上总上限</b><p>受 <code>IntervalLimit</code>（默认按轮次冷却）与 <code>NumLimit</code> 双控：<b>刺刺龟壳</b> 全局 90s（按轮次换算）冷却且全场最多 1 个；<b>闪电</b> 冷却 90s 且全场最多 1 个；<b>鱿鱿</b> 冷却 12～45s 且全场最多 1 个。</p></div>
         <div class="gameplay-mkw-step"><b>5. 加权归一化与防重</b><p>按有效 <code>Ratio / sum</code> 概率抽选；<code>EnableSame</code> 关闭时自动避开本组当前手牌，保留官方 28 道具译名（如 <b>冲刺蘑菇</b>、<b>刺刺龟壳</b>、<b>黄金龟壳</b>、<b>？砖块</b>）。</p></div>
         <div class="gameplay-mkw-step"><b>6. 使用期 Rank 动态参数</b><p><b>鱿鱿</b>按 Rank 调整 <code>InkLevel (3/2/1)</code> 时长系数（1.0× / 0.75× / 0.5×）；<b>炮弹刺客</b>记录 <code>KillerTargetRank</code>；<b>闪电</b>记录各目标 <code>ThunderFrame</code> 缩小帧。</p></div>
       </div>
@@ -328,7 +328,7 @@
     const extra = document.createElement("p");
     extra.className = "gameplay-mkw-section";
     extra.textContent =
-      "随机事件每 4～8 轮正式判题自动触发（可在「设置 → 规则」启停或调权）；成就与荣誉仅记录课堂正式对抗事件，撤销时与本步状态原子回滚。";
+      "随机事件每 4～8 轮正式判题自动触发（可在「设置 → 规则」启停或调权，其中 EV05/EV06/EV08 均已接入 MKW 顺位权重表）；成就与荣誉仅记录课堂正式对抗事件，撤销时与本步状态原子回滚。";
 
     rules.append(header, stepsEl, modeGridEl, paramTableEl, lookupEl, extra);
     return rules;
@@ -468,7 +468,7 @@
   function mountAbout(parent) {
     if (!parent || document.getElementById("aboutMain")) return;
     const section = document.createElement("section");
-    section.className = "ui-settings-card gameplay-about-settings";
+    section.className = "ui-settings-group gameplay-about-settings";
     section.innerHTML = `<nav class="gameplay-about-tabs" aria-label="关于与帮助"><button type="button" class="btn" data-about="info">${ic("info")}<span>项目与版本</span></button><button type="button" class="btn" data-about="guide">${ic("book")}<span>操作帮助</span></button></nav><div id="aboutMain" class="about-main"></div>`;
     section.addEventListener("click", (event) => {
       const button = event.target.closest("[data-about]");

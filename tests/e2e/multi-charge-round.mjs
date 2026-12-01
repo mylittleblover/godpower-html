@@ -52,7 +52,7 @@ try {
       const id = g.inventory[0].itemInstanceId;
       const accepted = [];
       for (let i = 0; i < 3; i++) {
-        const before = queueUseStateV2120(g, 0);
+        const before = queueUseState(g, 0);
         if (!before.usable)
           throw Error(key + " unexpectedly disabled: " + before.label);
         accepted.push(await useItem(g.id, 0));
@@ -63,7 +63,7 @@ try {
       const before = g.score,
         blocked = await useItem(g.id, 0);
       await classroomCommands.whenIdle();
-      const otherBlocked = !queueUseStateV2120(g, 0).usable;
+      const otherBlocked = !queueUseState(g, 0).usable;
       g.inventory = [];
       addItemToGroup(g, key);
       const sameTypeNew = Reliability.validateItem(state, g, 0, true);

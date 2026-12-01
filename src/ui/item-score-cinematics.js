@@ -2,6 +2,8 @@
 globalThis.HandItemCinematic = (() => {
   let origin = null,
     timer = null,
+    spinTimer = null,
+    revealTimer = null,
     dialog = null,
     priorFocus = null;
   function mark(id) {
@@ -14,6 +16,11 @@ globalThis.HandItemCinematic = (() => {
   }
   function dismiss() {
     clearTimeout(timer);
+    clearInterval(spinTimer);
+    clearTimeout(revealTimer);
+    timer = null;
+    spinTimer = null;
+    revealTimer = null;
     if (dialog) {
       dialog.close();
       dialog.remove();
@@ -42,6 +49,55 @@ globalThis.HandItemCinematic = (() => {
       ? `<img class="hic-group-avatar" src="${escapeHtml(url)}" alt="小组头像">`
       : "";
   }
+  function sampleReelKeys(finalKey, maxCount = 10) {
+    const pool =
+      typeof ITEM_KEYS !== "undefined" && Array.isArray(ITEM_KEYS)
+        ? ITEM_KEYS.filter((k) => k && k !== finalKey)
+        : [];
+    if (!pool.length) return finalKey ? [finalKey] : [];
+    const step = Math.max(1, Math.floor(pool.length / maxCount));
+    const chosen = [];
+    for (let i = 0; i < pool.length && chosen.length < maxCount; i += step) {
+      chosen.push(pool[i]);
+    }
+    return chosen;
+  }
+  function sampleReelIcons(finalKey, maxCount = 10) {
+    if (typeof itemIconDataUrl !== "function") return [];
+    const pool =
+      typeof ITEM_KEYS !== "undefined" && Array.isArray(ITEM_KEYS)
+        ? ITEM_KEYS.filter((k) => k && k !== finalKey)
+        : [];
+    const icons = [];
+    const fallbackIcons = [];
+    for (let i = 0; i < pool.length; i++) {
+      const url = itemIconDataUrl(pool[i]);
+      if (typeof url !== "string" || !url.startsWith("data:image/")) continue;
+      if (url.length <= 160000) icons.push(url);
+      else if (url.length <= 400000) fallbackIcons.push(url);
+    }
+    const merged = icons.length >= 8 ? icons : [...icons, ...fallbackIcons];
+    if (merged.length <= maxCount) return merged;
+    const step = Math.max(1, Math.floor(merged.length / maxCount));
+    const sampled = [];
+    for (let i = 0; i < merged.length && sampled.length < maxCount; i += step) {
+      sampled.push(merged[i]);
+    }
+    return sampled;
+  }
+  function drawVisualMarkup(key, fallbackIcon, altName) {
+    if (
+      typeof itemVisual === "function" &&
+      typeof ITEM_DEFS !== "undefined" &&
+      ITEM_DEFS[key]
+    ) {
+      return itemVisual(key);
+    }
+    if (fallbackIcon) {
+      return `<img src="${escapeHtml(fallbackIcon)}" alt="${escapeHtml(altName || "道具")}">`;
+    }
+    return `<span>${escapeHtml(altName || "道具")}</span>`;
+  }
   function payload(result) {
     const targets = result.targets?.length
       ? result.targets
@@ -67,6 +123,15 @@ globalThis.HandItemCinematic = (() => {
   }
   function present(result) {
     dismiss();
+    if (
+      result?.fromHand &&
+      typeof playSound === "function" &&
+      result?.key &&
+      typeof ITEM_DEFS !== "undefined" &&
+      ITEM_DEFS[result.key]
+    ) {
+      void playSound(`item_${result.key}`);
+    }
     const p = DesktopUI.getPreferences();
     if (!p.itemFx || p.motion === "off" || !ItemModules.feedback(result.key))
       return;
@@ -122,11 +187,98 @@ globalThis.HandItemCinematic = (() => {
     dialog.showModal();
     timer = setTimeout(dismiss, ClassroomFeedback.getOptions().duration);
   }
+  function presentDraw({ group, key, itemName, icon } = {}) {
+    if (!group || !key) return;
+    dismiss();
+    const p = DesktopUI.getPreferences();
+    if (!p.itemFx || p.motion === "off") return;
+    const resolvedName =
+      itemName ||
+      (typeof ITEM_DEFS !== "undefined" ? ITEM_DEFS[key]?.name : "") ||
+      key;
+    const resolvedIcon =
+      icon ||
+      (typeof itemIconDataUrl === "function" ? itemIconDataUrl(key) : "");
+    const holdDuration = ClassroomFeedback.getOptions().duration;
+    priorFocus = document.activeElement;
+    if (
+      window.godpowerDesktop?.role === "main" &&
+      typeof window.godpowerDesktop.showItemDrawFx === "function"
+    ) {
+      window.godpowerDesktop.showItemDrawFx({
+        groupName: String(group.name || ""),
+        groupAvatarDataUrl: avatarFor(group),
+        key: String(key),
+        itemName: String(resolvedName),
+        icon: resolvedIcon,
+        reelIcons: sampleReelIcons(key, 10),
+        effects: {
+          style:
+            typeof globalThis.randomEffectStyle === "function"
+              ? globalThis.randomEffectStyle()
+              : "aurora",
+          duration: holdDuration,
+        },
+      });
+      return;
+    }
+    const reduced =
+      p.systemMotion &&
+      typeof matchMedia === "function" &&
+      matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dialog = document.createElement("dialog");
+    dialog.className = "hand-item-cinematic item-draw-cinematic";
+    dialog.setAttribute("aria-label", "道具抽取结果");
+    dialog.innerHTML = `<div class="idc-surface"><small class="idc-eyebrow">ITEM DRAW · 点名抽道具</small><div class="idc-group">${avatarMarkup(avatarFor(group))}<h2>${escapeHtml(group.name || "")}</h2></div><div class="idc-reel${reduced ? " revealed" : ""}" aria-live="polite"></div><strong class="idc-name">${reduced ? escapeHtml(resolvedName) : "正在抽取道具…"}</strong><p class="idc-sub">${reduced ? "已存入道具栏" : "命运转盘滚动中"}</p></div><button type="button" class="btn ui-cinematic-skip">继续课堂 · 跳过特效</button>`;
+    dialog.querySelector(".ui-cinematic-skip").onclick = dismiss;
+    dialog.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      dismiss();
+    });
+    document.body.append(dialog);
+    const reel = dialog.querySelector(".idc-reel");
+    const nameNode = dialog.querySelector(".idc-name");
+    const subNode = dialog.querySelector(".idc-sub");
+    const revealFinal = () => {
+      clearInterval(spinTimer);
+      spinTimer = null;
+      if (!dialog) return;
+      reel.innerHTML = drawVisualMarkup(key, resolvedIcon, resolvedName);
+      reel.classList.add("revealed");
+      nameNode.textContent = resolvedName;
+      subNode.textContent = "已存入道具栏";
+      if (typeof playSound === "function") void playSound("item_draw_reveal");
+      timer = setTimeout(dismiss, holdDuration);
+    };
+    dialog.showModal();
+    if (reduced) {
+      revealFinal();
+      return;
+    }
+    const spinKeys = sampleReelKeys(key, 10);
+    let idx = 0;
+    reel.innerHTML = drawVisualMarkup(
+      spinKeys[0] || key,
+      resolvedIcon,
+      resolvedName,
+    );
+    if (typeof playSound === "function") void playSound("item_draw_start");
+    if (spinKeys.length > 1) {
+      spinTimer = setInterval(() => {
+        idx = (idx + 1) % spinKeys.length;
+        if (dialog) reel.innerHTML = drawVisualMarkup(spinKeys[idx], "", "");
+      }, 85);
+    }
+    revealTimer = setTimeout(() => {
+      revealTimer = null;
+      revealFinal();
+    }, 900);
+  }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) dismiss();
   });
   Reliability.onDefenseInvalidation(dismiss);
-  return { mark, take, present, dismiss, payload };
+  return { mark, take, present, presentDraw, dismiss, payload };
 })();
 
 globalThis.ScoreCardMotion = (() => {
@@ -234,7 +386,7 @@ globalThis.ScoreCardMotion = (() => {
     if (g) g.displayScore = g.score;
     const score = document.getElementById("score-val-" + session.id);
     if (score && g) score.textContent = g.score + "分";
-    itemScoreDisplayHoldV21732.delete(String(session.id));
+    itemScoreDisplayHold.delete(String(session.id));
     // A multi-target attack completes as one visual batch.
     if (!sessions.size) {
       renderChart();
@@ -271,7 +423,7 @@ globalThis.ScoreCardMotion = (() => {
             finish(prior);
           }
           g.displayScore = g.score;
-          itemScoreDisplayHoldV21732.delete(String(g.id));
+          itemScoreDisplayHold.delete(String(g.id));
           const score = document.getElementById("score-val-" + g.id);
           if (score) score.textContent = g.score + "分";
         }
@@ -300,7 +452,7 @@ globalThis.ScoreCardMotion = (() => {
       };
       sessions.set(String(g.id), session);
       g.displayScore = update.start;
-      itemScoreDisplayHoldV21732.set(String(g.id), update.start);
+      itemScoreDisplayHold.set(String(g.id), update.start);
       const point = positions.get(g.id);
       mount(
         session,

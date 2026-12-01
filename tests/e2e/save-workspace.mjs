@@ -270,7 +270,7 @@ try {
     } finally {
       IDBObjectStore.prototype.put = original;
     }
-    closeThemeDialogV21727();
+    closeThemeDialog();
     return {
       ok: failed.ok,
       before,
@@ -296,7 +296,7 @@ try {
     } finally {
       IDBObjectStore.prototype.put = original;
     }
-    closeThemeDialogV21727();
+    closeThemeDialog();
     closeGrandSettlementModal();
     const attempted = runClassroomCommand("已归档赛季不得继续计分", () => {
       state.groups[0].score += 99;

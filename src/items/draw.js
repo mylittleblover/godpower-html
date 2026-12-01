@@ -20,14 +20,14 @@ const ItemDrawBlocks = (() => {
             lastUsedSession: {},
           });
     const sessionState =
-      typeof ensureDrawSessionThrottleV21710 === "function"
-        ? ensureDrawSessionThrottleV21710()
+      typeof ensureDrawSessionThrottle === "function"
+        ? ensureDrawSessionThrottle()
         : { sessionNo: 1 };
     const sessionNo = Math.max(
       1,
       Number(
-        (typeof activeDrawSessionV21710 !== "undefined" &&
-          activeDrawSessionV21710?.no) ||
+        (typeof activeGlobalDrawSession !== "undefined" &&
+          activeGlobalDrawSession?.no) ||
           sessionState.sessionNo ||
           1,
       ),
@@ -64,11 +64,11 @@ const ItemDrawBlocks = (() => {
       options.random || (() => Math.random()),
     );
     if (
-      typeof firstHandDrawPendingV218 !== "undefined" &&
+      typeof firstHandDrawPendingFlag !== "undefined" &&
       typeof handItemDrawGroupId !== "undefined" &&
       handItemDrawGroupId === group.id
     ) {
-      firstHandDrawPendingV218 = false;
+      firstHandDrawPendingFlag = false;
     }
     if (!key) return null;
     mkw.lastUsedAt[key] = nowMs;
@@ -87,8 +87,8 @@ const ItemDrawBlocks = (() => {
       activeGates: evaluation.activeGates,
       at: nowMs,
     };
-    if (typeof commitSessionDrawV21710 === "function") {
-      commitSessionDrawV21710(group, key);
+    if (typeof commitSessionDraw === "function") {
+      commitSessionDraw(group, key);
     }
     return key;
   }

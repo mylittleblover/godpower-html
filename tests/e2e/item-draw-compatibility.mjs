@@ -12,7 +12,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const browser = await launch();
 const results = {};
 try {
-  for (const runner of ["ItemDrawBlocks.pick", "pickItemForGroupV281"]) {
+  for (const runner of ["ItemDrawBlocks.pick", "pickItemForGroup"]) {
     const p = await browser.newPage({
       viewport: { width: 1920, height: 1080 },
       deviceScaleFactor: 1,
@@ -56,7 +56,7 @@ try {
                     lastUsedSession: {},
                   },
                 };
-                ensureV2State();
+                ensureClassroomExtendedState();
                 const g = state.groups[index];
                 if (held)
                   g.inventory = [{ key: "horn", charges: 1, acquiredAt: 123 }];
@@ -66,20 +66,20 @@ try {
                   return value / 4294967296;
                 };
                 handItemDrawGroupId = hand ? g.id : null;
-                firstHandDrawPendingV218 = hand;
-                activeDrawSessionV21710 = null;
-                beginDrawSessionV21710(hand ? "hand" : "global");
+                firstHandDrawPendingFlag = hand;
+                activeGlobalDrawSession = null;
+                beginDrawSession(hand ? "hand" : "global");
                 const key =
                   mode === "ItemDrawBlocks.pick"
                     ? ItemDrawBlocks.pick(g, new Set(["green"]))
-                    : pickItemForGroupV281(g, new Set(["green"]));
+                    : pickItemForGroup(g, new Set(["green"]));
                 output.push({
                   seed,
                   index,
                   hand,
                   held,
                   key,
-                  session: state.itemGlobal.drawSessionThrottleV21710,
+                  session: state.itemGlobal.drawSessionThrottle,
                 });
               }
       } finally {
@@ -91,7 +91,7 @@ try {
     await p.close();
   }
   assert.deepEqual(
-    results["pickItemForGroupV281"],
+    results["pickItemForGroup"],
     results["ItemDrawBlocks.pick"],
   );
   assert.ok(

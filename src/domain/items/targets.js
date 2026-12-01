@@ -1,20 +1,19 @@
 /* Target policy only: no mutation, effects, UI or ambient random generator. */
 const ItemTargets = (() => {
-  const randomKinds = Object.freeze([
-    "randomOther",
-    "randomUnfrozen",
-    "randomAhead",
-    "blast",
-  ]);
+  const randomKinds = Object.freeze(["randomOther", "randomUnfrozen", "blast"]);
   function randomCandidates(context, eligible) {
-    const ids = new Set(
-      [...context.ranking.slice(0, 3), ...context.ranking.slice(-2)].map(
-        (g) => g.id,
-      ),
+    const check =
+      typeof eligible === "function"
+        ? eligible
+        : (g) => !!g && Number(g.score) >= 0;
+    const validOthers = (context.others || []).filter(
+      (g) => g && g.id !== context.group?.id && check(g),
     );
-    return context.others.filter(
-      (g) => g.id !== context.group.id && ids.has(g.id) && eligible(g),
-    );
+    if (validOthers.length < 6) return validOthers;
+    const rankedEligible = (context.ranking || []).filter((g) => g && check(g));
+    const bottomTwo = new Set(rankedEligible.slice(-2).map((g) => g.id));
+    const filtered = validOthers.filter((g) => !bottomTwo.has(g.id));
+    return filtered.length ? filtered : validOthers;
   }
   function select(kind, context, { random, eligible }) {
     if (randomKinds.includes(kind))
@@ -32,14 +31,21 @@ const ItemTargets = (() => {
       aheadInclusive: (c) => c.ranking.slice(0, c.position + 1),
       behindInclusive: (c) => c.ranking.slice(c.position),
       allAhead: (c) => c.ranking.slice(0, c.position),
-      threeAhead: (c) =>
-        [c.ranking[Math.max(0, c.position - 3)]].filter(Boolean),
-      randomAhead: (c) =>
-        c.ranking
+      threeAhead: (c) => {
+        const jump = Math.max(1, Math.floor(c.ranking.length / 4));
+        return [c.ranking[Math.max(0, c.position - jump)]].filter(Boolean);
+      },
+      randomAhead: (c) => {
+        const pool = c.ranking
           .slice(0, c.position)
-          .filter((g) => context.others.some((t) => t.id === g.id))
-          .sort(() => random() - 0.5)
-          .slice(0, 3),
+          .filter((g) => g && g.id !== c.group.id && eligible(g));
+        const out = [];
+        while (pool.length && out.length < 3) {
+          const idx = Math.floor(random() * pool.length);
+          out.push(pool.splice(idx, 1)[0]);
+        }
+        return out;
+      },
       randomUnfrozen: (c) =>
         randomOne(
           c.others.filter(
@@ -53,8 +59,7 @@ const ItemTargets = (() => {
         if (!center) return [];
         const i = c.ranking.indexOf(center);
         return [c.ranking[i - 1], center, c.ranking[i + 1]].filter(
-          (t) =>
-            t && t.id !== c.group.id && c.others.some((g) => g.id === t.id),
+          (t) => t && t.id !== c.group.id && eligible(t),
         );
       },
     };

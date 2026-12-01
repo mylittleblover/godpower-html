@@ -1,5 +1,4 @@
-function refresh26ItemInterfacesV284() {
-  ITEM_KEYS = Object.keys(ITEM_DEFS);
+function refreshItemInterfaces() {
   document.querySelectorAll(".custom-item-icon-row").forEach((x) => x.remove());
 
   // 设置页标题
@@ -13,12 +12,12 @@ function refresh26ItemInterfacesV284() {
       x.textContent = (x.textContent || "").replace(/22\s*种/, "26 种");
   });
 
-  // 使用原本设计好的 encyclopedia renderer，它现在读取的是刷新后的 ITEM_KEYS。
+  // 使用原本设计好的 encyclopedia renderer，它现在读取的是统一的 ITEM_KEYS。
   try {
     renderItemEncyclopedia();
   } catch (e) {}
 
-  // 如果小组战术窗口正开着，原 renderer 也会自然生成 26 个管理按钮。
+  // 如果小组战术窗口正开着，原 renderer 也会自然生成管理按钮。
   try {
     if (
       typeof renderItemWindow === "function" &&
@@ -28,22 +27,14 @@ function refresh26ItemInterfacesV284() {
   } catch (e) {}
 }
 
-/* V2.8.3 的 append patch 会制造重复/突兀 UI，改为空操作。 */
-appendMissingEncyclopediaV283 = function () {};
-patchItemIconSettingsV283 = function () {};
-
-/* 强制管理员按钮走原 godAddItem，不再维护第二套 DOM。 */
-patchVisibleGodManagerV283 = function () {};
-renderGroupModalV283 = function () {};
-
 window.addEventListener("DOMContentLoaded", () =>
-  setTimeout(refresh26ItemInterfacesV284, 120),
+  setTimeout(refreshItemInterfaces, 120),
 );
 
 /* About 每次切到百科时，修正标题；原静态百科后追加四项，但保持完全相同 guide-block 样式。 */
 
 
 
-/* ===== V2.9.1 共产主义模式：道具功能总开关 =====
+/* ===== 共产主义模式：道具功能总开关 =====
    名称按产品设定保留；实际行为只是控制整个道具系统是否启用/显示。
 */

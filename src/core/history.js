@@ -1,4 +1,4 @@
-/* One snapshot owner, retaining V2 pre-operation snapshots and legacy keys. */
+/* One snapshot owner, retaining Pre-operation snapshots and legacy keys. */
 const HistorySnapshots = {
   capture(s, desc, time) {
     const copy = (value) => JSON.parse(JSON.stringify(value));
@@ -50,16 +50,21 @@ function recordHistory(actionDesc) {
   );
   historyStack.push(snapshot);
   if (historyStack.length > MAX_HISTORY) historyStack.shift();
-  persistHistoryV26();
+  persistHistoryStack();
 }
-function persistHistoryV26() {
+function persistHistoryStack() {
+  if (globalThis.ClassroomSandbox?.isActive?.())
+    return { ok: true, sandbox: true };
   if (
     window.itemCommandActive ||
     window.classroomRecordingCommand ||
     (window.classroomReady && classroomCommands.isPending())
   )
     return;
-  const ok = STORAGE.setJSON(V26_HISTORY_KEY, historyStack.slice(-MAX_HISTORY));
+  const ok = STORAGE.setJSON(
+    LEGACY_HISTORY_STACK_KEY,
+    historyStack.slice(-MAX_HISTORY),
+  );
   if (!ok) console.warn("旧版历史兼容副本保存失败，主存档结果另行报告");
   return { ok };
 }

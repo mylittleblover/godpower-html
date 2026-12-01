@@ -17,6 +17,8 @@ function handleConfettiVisibilityChange() {
 }
 
 function getSettlementHistory() {
+  if (globalThis.ClassroomSandbox?.isActive?.())
+    return ClassroomSandbox.archivesView();
   if (globalThis.SaveManager?.enabled())
     return SaveManager.archivesView
       ? SaveManager.archivesView()
@@ -26,8 +28,10 @@ function getSettlementHistory() {
 
 function saveSettlementRecord(record) {
   if (!record.clearedData)
-    record.clearedData = buildSettlementClearedDataV21813();
+    record.clearedData = buildSettlementClearedData();
   record.schemaVersion = Reliability.schemaVersion;
+  if (globalThis.ClassroomSandbox?.isActive?.())
+    return ClassroomSandbox.appendArchive(record);
   return Reliability.appendArchive(CLASSROOM_STORAGE, record);
 }
 
@@ -91,7 +95,7 @@ async function resumeFinalSettlement() {
     history = clone(historyStack);
   try {
     Reliability.invalidateDefenseDecisions();
-    resetCompetitionDataAfterSettlementV21812();
+    resetCompetitionDataAfterSettlement();
     const pending = saveState();
     const result = await (pending?.completion || pending);
     if (!result?.ok) {
@@ -235,7 +239,7 @@ async function performFinalSettlement() {
     achievementLedger: archiveEvaluation.ledger,
   };
   if (globalThis.SaveManager?.enabled())
-    record.clearedData = buildSettlementClearedDataV21813();
+    record.clearedData = buildSettlementClearedData();
   const archiveResult = globalThis.SaveManager?.enabled()
     ? await SaveManager.archive(record)
     : saveSettlementRecord(record);
@@ -290,12 +294,13 @@ async function performFinalSettlement() {
   showClassroomWindow(document.getElementById("grandModalOverlay"));
   initConfetti();
 
-  resetCompetitionDataAfterSettlementV21812();
+  resetCompetitionDataAfterSettlement();
   const pendingReset = saveState();
   const resetResult = pendingReset?.completion
     ? await pendingReset.completion
     : await pendingReset;
   if (!resetResult.ok) {
+    closeGrandSettlementModal();
     state = beforeReset;
     historyStack = beforeHistory;
     renderAll();
@@ -391,27 +396,6 @@ function closeGrandSettlementModal() {
 
 function renderSettlementHistoryList() {
   if (typeof DesktopUI !== "undefined") DesktopUI.renderArchives();
-}
-
-function exportSingleSettlementCSV(index) {
-  const list = getSettlementHistory();
-  const record = list[index];
-  if (!record) return;
-
-  let csvContent = "\uFEFF排名,小组名称,最终得分,组员名单\n";
-  record.groups.forEach((g, r) => {
-    const members = (g.members || []).join(" / ");
-    csvContent += `${r + 1},"${g.name.replace(/"/g, '""')}",${g.score},"${members.replace(/"/g, '""')}"\n`;
-  });
-
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${(record.title || "课堂最终结算").replace(/[\/\s:]/g, "_")}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast("表格导出成功");
 }
 
 function exportLatestSettlementCSV() {

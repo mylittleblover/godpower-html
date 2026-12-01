@@ -65,7 +65,7 @@ function fixture({
       })),
       itemGlobal: {
         totalDraws: 0,
-        drawSessionThrottleV21710: {
+        drawSessionThrottle: {
           sessionNo: 0,
           nextEligibleSession: { lightning: 0, blooper: 0 },
         },
@@ -74,12 +74,12 @@ function fixture({
     historyStack: [],
     itemDrawBusy: false,
     activeGlobalItemDraw: null,
-    activeDrawSessionV21710: null,
-    v213SuppressReorderAnimation: false,
-    v213SkipNextReorderAnimation: false,
-    ITEM_DRAW_DURATION_V21712: 1500,
-    ITEM_DRAW_RESULT_HOLD_V21712: 900,
-    ITEM_DRAW_FADE_V21712: 620,
+    activeGlobalDrawSession: null,
+    suppressReorderAnimation: false,
+    skipNextReorderAnimation: false,
+    ITEM_DRAW_DURATION_MS: 1500,
+    ITEM_DRAW_RESULT_HOLD_MS: 900,
+    ITEM_DRAW_FADE_MS: 620,
     document: {
       getElementById: () => ({ classList: classes() }),
       querySelector: (selector) =>
@@ -103,20 +103,20 @@ function fixture({
       timers.push({ callback, at: now + delay });
       return timers.length;
     },
-    ensureV2State() {},
+    ensureClassroomExtendedState() {},
     eligibleForItems: (group) => group.score >= 0,
     switchView() {},
     renderGrid() {},
     renderAll() {},
     showToast() {},
-    startDrawSoundBedV2164() {},
-    stopActiveDrawAudioV2171() {},
+    startDrawSoundBed() {},
+    stopActiveDrawAudio() {},
     DesktopUI: { visualEvent() {} },
     BattleMotion: { trackDraw() {}, releaseDraw() {}, fadeDraw() {} },
-    roulettePreviewPickV282: () => "coin",
+    roulettePreviewPick: () => "coin",
     updateCardRouletteVisual() {},
-    pickItemForGroupV281: (group) => {
-      scope.state.itemGlobal.drawSessionThrottleV21710.nextEligibleSession.lightning = 6;
+    pickItemForGroup: (group) => {
+      scope.state.itemGlobal.drawSessionThrottle.nextEligibleSession.lightning = 6;
       return "coin";
     },
     addItemToGroup(group, key) {
@@ -191,9 +191,9 @@ function fixture({
       resolveSave = () => resolve(complete());
     });
   };
-  scope.beginDrawSessionV21710 = () => {
-    const no = ++scope.state.itemGlobal.drawSessionThrottleV21710.sessionNo;
-    scope.activeDrawSessionV21710 = {
+  scope.beginDrawSession = () => {
+    const no = ++scope.state.itemGlobal.drawSessionThrottle.sessionNo;
+    scope.activeGlobalDrawSession = {
       no,
       kind: "global",
       selectedGlobalUnique: new Set(),
@@ -291,7 +291,7 @@ test("storage rejection restores inventory, cooldowns, counters, ledger and hist
   assert.equal(f.published.length, 0);
   assert.equal(f.scope.itemDrawBusy, false);
   assert.equal(f.overlays(), 0);
-  assert.equal(f.scope.activeDrawSessionV21710, null);
+  assert.equal(f.scope.activeGlobalDrawSession, null);
 });
 test("mid-batch award failure rolls back the first award without a partial save", async () => {
   const f = fixture({ failGroup: 2 });

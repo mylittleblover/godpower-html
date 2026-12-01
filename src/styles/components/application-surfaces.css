@@ -1033,7 +1033,7 @@
   gap: 12px;
 }
 
-#themeDialogV21727[data-ui-notice="danger"] .theme-dialog-icon {
+#themeDialog[data-ui-notice="danger"] .theme-dialog-icon {
   background: var(--animal-error-color-bg);
   border-color: var(--animal-error-color);
   color: var(--animal-error-color-active);
@@ -1094,8 +1094,7 @@
   #view-gameplay,
   #view-ai,
   #view-history,
-  #view-archives,
-  #view-settings
+  #view-archives
 ).active {
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -1116,7 +1115,7 @@ body[data-current-view="archives"] {
   color: var(--animal-text-color);
 }
 
-:is(#view-history, #view-archives, #view-settings) {
+:is(#view-history, #view-archives) {
   padding: var(--page-pad-top) 0 0;
 }
 
@@ -1124,17 +1123,14 @@ body[data-current-view="archives"] {
   #view-history > .ui-collection-header,
   #view-history > .ui-collection-body,
   #view-archives > .ui-collection-header,
-  #view-archives > .ui-collection-body,
-  #view-settings > .ui-settings-header,
-  #view-settings > .settings-scroll
+  #view-archives > .ui-collection-body
 ) {
   width: min(var(--page-max-width), calc(100% - var(--page-pad-x) * 2));
   margin-inline: auto;
   box-sizing: border-box;
 }
 
-:is(#view-history, #view-archives) .ui-collection-header,
-#view-settings .ui-settings-header {
+:is(#view-history, #view-archives) .ui-collection-header {
   margin: 0 auto var(--page-gap);
 }
 

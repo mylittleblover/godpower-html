@@ -51,7 +51,7 @@ const DesktopUI = (() => {
     ClassroomFeedback.cancel();
     BattleMotion.clear();
     document.body.dataset.motion = preferences.motion;
-    window.WelcomeV2?.preferencesChanged();
+    window.WelcomeDashboard?.preferencesChanged();
     document.body.dataset.itemFx = preferences.itemFx ? "on" : "off";
     document.body.dataset.systemMotion = String(preferences.systemMotion);
     if (!canAnimate()) {
@@ -106,8 +106,7 @@ const DesktopUI = (() => {
     animations.clear();
     document.querySelectorAll("#groupList .group-row-card").forEach((card) => {
       if (typeof clearCardFx === "function") clearCardFx(card);
-      if (typeof clearAttackHitFxV2116 === "function")
-        clearAttackHitFxV2116(card);
+      if (typeof clearAttackHitFx === "function") clearAttackHitFx(card);
     });
     document
       .querySelectorAll(".card-fx-badge,.attack-hit-badge")
@@ -122,7 +121,8 @@ const DesktopUI = (() => {
   }
 
   let viewportSignature = "",
-    viewportRawKey = "";
+    viewportRawKey = "",
+    viewportFrame = null;
   function syncViewport() {
     const rawKey = `${innerWidth}/${innerHeight}/${state?.zoomLevel ?? ""}`;
     if (rawKey === viewportRawKey && viewportSignature) return;
@@ -140,6 +140,13 @@ const DesktopUI = (() => {
       `${innerWidth / zoom}px`,
     );
   }
+  function scheduleSyncViewport() {
+    if (viewportFrame !== null) return;
+    viewportFrame = requestAnimationFrame(() => {
+      viewportFrame = null;
+      syncViewport();
+    });
+  }
   let historyEntryPending = false,
     archiveEntryPending = false;
   function viewChanged(name) {
@@ -150,9 +157,9 @@ const DesktopUI = (() => {
     BattleMotion.clear();
     cancelItemScoreAnimations();
     cancelScoreAnimationAndSync();
-    window.WelcomeV2?.viewChanged(name);
+    window.WelcomeDashboard?.viewChanged(name);
     for (const m of [...openStack].reverse()) {
-      if (!["themeDialogV21727", "grandModalOverlay"].includes(m.id)) m.close();
+      if (!["themeDialog", "grandModalOverlay"].includes(m.id)) m.close();
     }
     document.body.dataset.currentView = name;
     const dock = $(".bottom-dock");
@@ -227,7 +234,8 @@ const DesktopUI = (() => {
     syncViewport();
     if (!canAnimate()) document.getAnimations().forEach((a) => a.cancel());
     const groups = state.groups || [],
-      sorted = [...groups].sort((a, b) => Number(b.score) - Number(a.score));
+      sorted = [...groups].sort((a, b) => Number(b.score) - Number(a.score)),
+      rankById = new Map(sorted.map((item, idx) => [item.id, idx + 1]));
     const mask = Number(state.itemGlobal?.blooperUntil || 0) > Date.now();
     const signature =
       JSON.stringify(
@@ -239,7 +247,7 @@ const DesktopUI = (() => {
           g.inventory,
           g.itemEffect,
           g.booShield,
-          g.booRoundsLeftV218,
+          g.booRoundsLeft,
         ]),
       ) +
       "|" +
@@ -261,7 +269,7 @@ const DesktopUI = (() => {
       const x = track.scrollLeft;
       track.innerHTML = groups.length
         ? groups
-            .map((g) => {
+            .map((g, idx) => {
               const item = g.inventory?.[0],
                 states = Object.entries(g.itemEffect || {})
                   .filter(
@@ -284,9 +292,9 @@ const DesktopUI = (() => {
                       })[k === "type" ? v : k] ||
                       (k === "iceLock" ? "冻结" : k),
                   );
-              if (g.booShield > 0 || g.booRoundsLeftV218 > 0)
+              if (g.booShield > 0 || g.booRoundsLeft > 0)
                 states.push("幽灵保护");
-              return `<button class="ui-group-card" data-group="${Number(g.id)}" style="--group-color:${/^#[a-f\d]{3,8}$/i.test(g.color) ? g.color : "#19c8b9"}" aria-label="查看${E(g.name)}的小组详情"><span class="ui-chip">第 ${E(g.groupNo || groups.indexOf(g) + 1)} 组</span><span class="ui-muted" style="float:right">排名 ${mask ? "—" : sorted.findIndex((x) => x.id === g.id) + 1}</span><span class="ui-group-title">${E(g.name)}</span><span class="ui-group-score score-capsule"${Number(g.score) < 0 ? ' data-negative="true"' : ""} style="--score-capsule-bg:${GodpowerUIModel.scoreColors(g.color).background}">${mask ? "???" : E(g.score)}</span><span class="ui-muted"> 分</span><footer>${item ? itemVisual(item.key) : icon("gift")}<span>${E(item ? ITEM_DEFS[item.key]?.name || "未知道具" : "暂无主要道具")}</span></footer>${states.length ? `<div class="ui-muted">${E(states.join(" · "))}</div>` : ""}</button>`;
+              return `<button class="ui-group-card" data-group="${Number(g.id)}" style="--group-color:${/^#[a-f\d]{3,8}$/i.test(g.color) ? g.color : "#19c8b9"}" aria-label="查看${E(g.name)}的小组详情"><span class="ui-chip">第 ${E(g.groupNo || idx + 1)} 组</span><span class="ui-muted" style="float:right">排名 ${mask ? "—" : rankById.get(g.id) || idx + 1}</span><span class="ui-group-title">${E(g.name)}</span><span class="ui-group-score score-capsule"${Number(g.score) < 0 ? ' data-negative="true"' : ""} style="--score-capsule-bg:${GodpowerUIModel.scoreColors(g.color).background}">${mask ? "???" : E(g.score)}</span><span class="ui-muted"> 分</span><footer>${item ? itemVisual(item.key) : icon("gift")}<span>${E(item ? ITEM_DEFS[item.key]?.name || "未知道具" : "暂无主要道具")}</span></footer>${states.length ? `<div class="ui-muted">${E(states.join(" · "))}</div>` : ""}</button>`;
             })
             .join("")
         : empty(
@@ -304,8 +312,11 @@ const DesktopUI = (() => {
       requestAnimationFrame(() => updateArrows(true));
     }
     renderDaily();
-    if (window.WelcomeV2 && typeof window.WelcomeV2.render === "function")
-      window.WelcomeV2.render();
+    if (
+      window.WelcomeDashboard &&
+      typeof window.WelcomeDashboard.render === "function"
+    )
+      window.WelcomeDashboard.render();
   }
   function updateArrows(force = false) {
     const t = $("#uiGroupTrack");
@@ -606,7 +617,7 @@ const DesktopUI = (() => {
       const fx = g.itemEffect
         ? `${g.itemEffect.type || ""}:${g.itemEffect.roundsLeft || 0}:${g.itemEffect.iceLock ? 1 : 0}`
         : "";
-      sig += `|${g.id}:${g.name}:${g.score}:${g.booShield || 0}:${g.booRoundsLeftV218 || 0}:${inv}:${fx}`;
+      sig += `|${g.id}:${g.name}:${g.score}:${g.booShield || 0}:${g.booRoundsLeft || 0}:${inv}:${fx}`;
     }
     return sig;
   }
@@ -850,13 +861,50 @@ const DesktopUI = (() => {
   }
   const downloadJson = GodpowerTheme.downloadJson;
   const categories = GodPowerSettingsLayout.categories;
+  const settingsNavGroups = [
+    ["课堂与体验", ["rules", "appearance", "motion", "sound"]],
+    ["内容与人员", ["items", "students", "welcome"]],
+    ["系统与安全", ["data", "ai", "about"]],
+  ];
+  function syncSettingsZoomBadge() {
+    const badge = $("#uiSettingsZoomValue");
+    if (!badge) return;
+    const zoom = Number(state?.zoomLevel) || 1;
+    badge.textContent = `${Math.round(zoom * 100)}%`;
+  }
   function setupSettings() {
     const sc = $("#view-settings .settings-scroll");
     if (!sc || $("#uiSettingsShell")) return;
+    const categoryMap = Object.fromEntries(
+      categories.map((row) => [row[0], row]),
+    );
+    const navMarkup = settingsNavGroups
+      .map(
+        ([groupTitle, ids]) =>
+          `<div class="ui-settings-nav-group"><div class="ui-settings-nav-section">${E(groupTitle)}</div>${ids
+            .map((id) => {
+              const row = categoryMap[id];
+              if (!row) return "";
+              const [, glyph, title] = row;
+              return `<button type="button" data-category="${id}">${icon(glyph)}<span class="ui-settings-nav-label">${title}</span><span class="ui-settings-nav-count" hidden></span></button>`;
+            })
+            .join("")}</div>`,
+      )
+      .join("");
     const shell = document.createElement("div");
     shell.className = "ui-settings-shell";
     shell.id = "uiSettingsShell";
-    shell.innerHTML = `<nav class="ui-settings-nav" aria-label="设置分类">${categories.map(([id, glyph, title]) => `<button data-category="${id}">${icon(glyph)}<span>${title}</span></button>`).join("")}</nav><main class="ui-settings-body">${categories.map(([id, glyph, title, desc]) => `<section class="ui-settings-category" data-category-panel="${id}" hidden><header class="ui-settings-title"><h3>${icon(glyph)}<span>${title}</span></h3><div class="ui-muted">${desc}</div></header></section>`).join("")}</main>`;
+    shell.innerHTML = `<aside class="ui-settings-sidebar" aria-label="设置侧边栏"><div class="ui-settings-sidebar-top"></div><div class="ui-settings-search"><span class="ui-settings-search-icon" aria-hidden="true">${icon("search")}</span><input id="uiSettingsSearch" type="search" placeholder="搜索设置项..." aria-label="搜索设置项" autocomplete="off"><button type="button" id="uiSettingsSearchClear" class="ui-settings-search-clear" aria-label="清空搜索" hidden>×</button></div><nav class="ui-settings-nav" aria-label="设置分类">${navMarkup}</nav><div class="ui-settings-sidebar-footer"><button type="button" id="uiSettingsSandboxBtn" class="btn btn-sm ui-settings-sandbox-btn">${icon("spark")}<span>进入沙盒体验</span></button></div></aside><main class="ui-settings-body"><p id="uiSettingsSearchEmpty" class="ui-snapshot-note ui-settings-search-empty" hidden>未找到匹配的设置项，换个关键词试试。</p>${categories.map(([id, glyph, title, desc]) => `<section class="ui-settings-category" data-category-panel="${id}" hidden><header class="ui-settings-title"><h3>${icon(glyph)}<span>${title}</span></h3><div class="ui-muted">${desc}</div></header></section>`).join("")}</main>`;
+    const legacyHeader = $("#view-settings > .ui-settings-header");
+    if (legacyHeader) {
+      const statusNode = legacyHeader.querySelector(".ui-settings-status");
+      shell.querySelector(".ui-settings-sidebar-top").append(legacyHeader);
+      if (statusNode) {
+        statusNode.innerHTML =
+          "<span>● 偏好即时保存</span><span>离线可用 · 数据留在本机</span>";
+        shell.querySelector(".ui-settings-sidebar-footer").append(statusNode);
+      }
+    }
     const sections = Object.fromEntries(
       [...shell.querySelectorAll("[data-category-panel]")].map((p) => [
         p.dataset.categoryPanel,
@@ -865,11 +913,11 @@ const DesktopUI = (() => {
     );
     // Complete delayed legacy UI installers before moving their existing nodes.
     installCommunismModeSetting();
-    installSfxVolumeSliderV2176();
-    installClearItemsSettingV2172();
+    installSfxVolumeSlider();
+    installClearItemsSetting();
     const classified = [...sc.querySelectorAll("[data-settings-category]")];
     for (const pane of sc.querySelectorAll(".legacy-settings-pane")) {
-      const id = pane.id.replace("settingsV26_", "");
+      const id = pane.id.replace("settingsPane_", "");
 
       (sections[id === "function" ? "rules" : id] || sections.rules).append(
         pane,
@@ -878,17 +926,27 @@ const DesktopUI = (() => {
     }
     for (const el of classified)
       sections[el.dataset.settingsCategory].append(el);
-    const buttonIcons = $("#uiIconManagerV26")?.parentElement;
+    const buttonIcons = $("#uiIconManager")?.parentElement;
     if (buttonIcons) sections.appearance.append(buttonIcons);
-    $("#settingsV26Tabs")?.remove();
+    $("#legacySettingsTabBar")?.remove();
     sc.append(shell);
     sc.classList.add("ui-settings-host");
     shell
       .querySelectorAll("[data-category]")
       .forEach((b) => (b.onclick = () => selectSettings(b.dataset.category)));
+    const sandboxBtn = shell.querySelector("#uiSettingsSandboxBtn");
+    if (sandboxBtn) {
+      sandboxBtn.onclick = () => {
+        if (globalThis.ClassroomSandbox?.isActive?.()) {
+          globalThis.SandboxUI?.confirmExit?.();
+        } else {
+          globalThis.SandboxUI?.confirmEnter?.();
+        }
+      };
+    }
     sections.appearance.insertAdjacentHTML(
       "beforeend",
-      `<div class="ui-settings-row" data-settings-group="layout"><span id="uiSettingsZoomLabel">比赛视图缩放</span><div role="group" aria-labelledby="uiSettingsZoomLabel"><button class="btn btn-sm" aria-label="缩小视图" onclick="zoomOut()">${icon("zoom_out")}</button> <button class="btn btn-sm" onclick="zoomReset()">${icon("restart")}<span>复位 100%</span></button> <button class="btn btn-sm" aria-label="放大视图" onclick="zoomIn()">${icon("zoom_in")}</button></div></div>`,
+      `<div class="ui-settings-row" data-settings-group="layout"><span id="uiSettingsZoomLabel">比赛视图缩放 <strong id="uiSettingsZoomValue" class="ui-settings-zoom-badge">100%</strong></span><div role="group" aria-labelledby="uiSettingsZoomLabel" class="settings-inline-actions"><button type="button" class="btn btn-sm" aria-label="缩小视图" onclick="zoomOut()">${icon("zoom_out")}</button><button type="button" class="btn btn-sm" onclick="zoomReset()">${icon("restart")}<span>复位 100%</span></button><button type="button" class="btn btn-sm" aria-label="放大视图" onclick="zoomIn()">${icon("zoom_in")}</button></div></div>`,
     );
     function row(title, id, content) {
       return `<div class="ui-settings-row"><label for="${id}">${title}</label>${content}</div>`;
@@ -1010,17 +1068,122 @@ const DesktopUI = (() => {
     SaveWorkspace.mount(sections.students);
     GameplayPage.mountAbout(sections.about);
     LegacyTeachingBackupView.mount(sections.data);
+    const legacyBackup = sections.data.querySelector(
+      "[data-legacy-teaching-backup]",
+    );
+    const dangerBox = $("#uiSettingsDanger");
+    if (legacyBackup && dangerBox?.parentElement) {
+      dangerBox.parentElement.insertBefore(legacyBackup, dangerBox);
+    }
 
     GodpowerTheme.mount(sections.appearance);
-    UIComponentLibrary.mount(sections.appearance);
+    UIComponentLibrary.mount(sections.about);
     if (window.ItemModuleSettings) ItemModuleSettings.mount(sections.items);
     if (window.ItemDrawSettings) ItemDrawSettings.mount(sections.items);
     const bankBody = $("#uiSettingsBank .ui-settings-detail-body");
+    const rawJsonNodes = [...bankBody.children];
     const structured = document.createElement("div");
     structured.id = "uiStructuredBank";
-    bankBody.prepend(structured);
+    const rawJsonWrap = document.createElement("details");
+    rawJsonWrap.className = "ui-settings-subdisclosure";
+    rawJsonWrap.innerHTML =
+      '<summary><b>高级 · 直接编辑题库 JSON</b><span>批量粘贴或导出导入原始题库文件</span></summary><div class="ui-settings-subdisclosure-body"></div>';
+    const rawJsonBody = rawJsonWrap.lastElementChild;
+    rawJsonNodes.forEach((node) => rawJsonBody.append(node));
+    bankBody.append(structured, rawJsonWrap);
     renderBankEditor();
+    setupSettingsSearch(shell, sections);
+    syncSettingsZoomBadge();
+    globalThis.SaveFileSettings?.syncVisibility?.();
     selectSettings(activeSettings);
+  }
+  function setupSettingsSearch(shell, sections) {
+    const input = shell.querySelector("#uiSettingsSearch");
+    const clearBtn = shell.querySelector("#uiSettingsSearchClear");
+    const emptyNote = shell.querySelector("#uiSettingsSearchEmpty");
+    if (!input) return;
+    let savedFilterTerm = "";
+    function applyFilter(raw) {
+      const term = String(raw || "")
+        .trim()
+        .toLowerCase();
+      savedFilterTerm = term;
+      if (clearBtn) clearBtn.hidden = !term;
+      let totalMatches = 0;
+      let firstMatchingCategory = "";
+      let activeHasMatch = false;
+      for (const [id, , title, desc] of categories) {
+        const panel = sections[id];
+        if (!panel) continue;
+        const navBtn = shell.querySelector(
+          `.ui-settings-nav button[data-category="${id}"]`,
+        );
+        const countBadge = navBtn?.querySelector(".ui-settings-nav-count");
+        const blocks = [...panel.children]
+          .flatMap((node) =>
+            node.matches(".legacy-settings-pane") ? [...node.children] : [node],
+          )
+          .filter((node) => !node.matches(".ui-settings-title"));
+        if (!term) {
+          blocks.forEach((b) => {
+            if (b.dataset.searchHidden === "1") {
+              b.hidden = false;
+              delete b.dataset.searchHidden;
+            }
+          });
+          if (navBtn) navBtn.classList.remove("is-dimmed");
+          if (countBadge) {
+            countBadge.hidden = true;
+            countBadge.textContent = "";
+          }
+          continue;
+        }
+        const categoryMatched = `${title} ${desc}`.toLowerCase().includes(term);
+        let hits = 0;
+        for (const block of blocks) {
+          if (block.hidden && block.dataset.searchHidden !== "1") continue;
+          const text = (block.textContent || "").toLowerCase();
+          const matched = categoryMatched || text.includes(term);
+          if (matched) {
+            hits++;
+            if (block.dataset.searchHidden === "1") {
+              block.hidden = false;
+              delete block.dataset.searchHidden;
+            }
+          } else {
+            block.hidden = true;
+            block.dataset.searchHidden = "1";
+          }
+        }
+        totalMatches += hits;
+        if (hits > 0 && !firstMatchingCategory) firstMatchingCategory = id;
+        if (hits > 0 && id === activeSettings) activeHasMatch = true;
+        if (navBtn) navBtn.classList.toggle("is-dimmed", hits === 0);
+        if (countBadge) {
+          countBadge.hidden = hits === 0;
+          countBadge.textContent = String(hits);
+        }
+      }
+      if (emptyNote) emptyNote.hidden = !term || totalMatches > 0;
+      if (term && !activeHasMatch && firstMatchingCategory) {
+        selectSettings(firstMatchingCategory, false);
+      }
+    }
+    input.addEventListener("input", () => applyFilter(input.value));
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && input.value) {
+        event.stopPropagation();
+        input.value = "";
+        applyFilter("");
+      }
+    });
+    clearBtn?.addEventListener("click", () => {
+      input.value = "";
+      applyFilter("");
+      input.focus();
+    });
+    shell.dataset.searchReady = "true";
+    void savedFilterTerm;
   }
   function saveContentBank(candidate) {
     const next = M.validateBank(candidate);
@@ -1169,23 +1332,28 @@ const DesktopUI = (() => {
       );
     const settingsView = $("#view-settings");
     if (settingsView) settingsView.scrollTop = 0;
-    $(".ui-settings-body").scrollTop = 0;
+    const body = $(".ui-settings-body");
+    if (body) body.scrollTop = 0;
     // Category entry owns refresh; compatibility navigation delegates here once.
     if (activeSettings === "sound") {
       renderBgmSlotList();
       renderFxSlotList();
-      renderItemFxSoundListV26();
+      renderItemFxSoundList();
     } else if (activeSettings === "items") {
       if (typeof renderItemEncyclopedia === "function")
         renderItemEncyclopedia();
-    } else if (activeSettings === "students" || activeSettings === "data") {
+    } else if (activeSettings === "students") {
       globalThis.SaveWorkspace?.flush?.();
+    } else if (activeSettings === "data") {
+      globalThis.SaveWorkspace?.flush?.();
+      globalThis.SaveFileSettings?.refresh?.();
     } else if (activeSettings === "appearance") {
+      syncSettingsZoomBadge();
       if (
-        typeof renderUiIconManagerV26 === "function" &&
-        !$("#uiIconManagerV26")?.firstElementChild
+        typeof renderUiIconManager === "function" &&
+        !$("#uiIconManager")?.firstElementChild
       )
-        renderUiIconManagerV26();
+        renderUiIconManager();
     }
     revealSettings(entering);
   }
@@ -1247,7 +1415,7 @@ const DesktopUI = (() => {
                         ? "search"
                         : /openAbout/.test(action)
                           ? "info"
-                          : b.id === "quickPersonBtnV218"
+                          : b.id === "quickPersonBtn"
                             ? "bolt"
                             : "book",
           ) + `<span>${E(label)}</span>`;
@@ -1273,13 +1441,13 @@ const DesktopUI = (() => {
   function refreshLockControl(button) {
     if (!ready) return;
     const label = state.isLocked ? "解锁管理口令" : "管理已解锁";
-    const image = Reliability.safeImage(uiIconsV26().dock_lock);
+    const image = Reliability.safeImage(readUiIcons().dock_lock);
     const sig = `${state.isLocked ? 1 : 0}|${image || ""}`;
     if (button.dataset.lockSig === sig && button.firstElementChild) return;
     button.dataset.lockSig = sig;
     const original =
       icon(state.isLocked ? "lock" : "lock_open") + `<span>${label}</span>`;
-    button.dataset.v26Original = original;
+    button.dataset.uiIconOriginal = original;
     button.innerHTML = image
       ? `<img class="custom-ui-icon" src="${image}" alt=""><span>${label}</span>`
       : original;
@@ -1296,7 +1464,8 @@ const DesktopUI = (() => {
       document.getElementById("aiKnowledgeClose")?.click(),
     componentLibraryModal: () => UIComponentLibrary.close(),
     classroomShowcase: () => ClassroomFeedback.dismiss(),
-    programConfirmV28: () => document.getElementById("pcCancelV28")?.click(),
+    programConfirm: () =>
+      document.getElementById("programConfirmCancel")?.click(),
     scoreModalBackdrop: () => closeScoreModal(),
     pwdModal: () => closePwdModal(),
     memberSearchBackdrop: () => closeMemberSearchModal(),
@@ -1306,8 +1475,8 @@ const DesktopUI = (() => {
     itemModalBackdrop: () => closeItemWindow(),
     handRaiseBackdrop: () => closeHandRaise(),
     batchImportModal: () => closeBatchImportModal(),
-    themeDialogV21727: () => closeThemeDialogV21727(false),
-    quickPersonBackdropV218: () => closeQuickPersonScoreV218(),
+    themeDialog: () => closeThemeDialog(false),
+    quickPersonBackdrop: () => closeQuickPersonScore(),
   };
   const windowMotion = GodPowerWindowMotion.create({
     animate,
@@ -1448,7 +1617,7 @@ const DesktopUI = (() => {
             el.classList.contains("active") ||
             el.classList.contains("show") ||
             el.style.display === "flex" ||
-            (id === "programConfirmV28" && el.getClientRects().length > 0));
+            (id === "programConfirm" && el.getClientRects().length > 0));
         if (visible) {
           const surface =
             el.querySelector(".ui-function-surface") || el.firstElementChild;
@@ -1824,7 +1993,7 @@ const DesktopUI = (() => {
           row.textContent = candidate.raw;
         } else {
           // Reuse the existing escaped student/colored-number renderer.
-          row.innerHTML = studentLabelHTMLV218(candidate.raw, candidate.group);
+          row.innerHTML = studentLabelHTML(candidate.raw, candidate.group);
         }
         row.style.height = height + "px";
         strip.append(row);
@@ -1872,6 +2041,7 @@ const DesktopUI = (() => {
     document
       .querySelectorAll('#pickerModal button[onclick^="scorePicker"]')
       .forEach((b) => (b.disabled = !valid));
+    if (typeof syncPickerItemActions === "function") syncPickerItemActions();
     if (valid)
       animate(
         $("#slotResultPanel"),
@@ -1935,7 +2105,7 @@ const DesktopUI = (() => {
           status.textContent = "已取消，未执行归档。";
         return { ok: false, reason: "cancelled" };
       }
-      const result = confirmFinalSettlement();
+      const result = await confirmFinalSettlement();
       if (status)
         status.textContent = result?.ok
           ? "完整档案已保存。"
@@ -1950,7 +2120,7 @@ const DesktopUI = (() => {
   }
   function syncModalIcons() {
     const entries = [
-      ["#quickPersonBackdropV218 .quick-person-head b", "bolt"],
+      ["#quickPersonBackdrop .quick-person-head b", "bolt"],
       ["#pickerModal .picker-left h3", "casino"],
       ["#memberSearchBackdrop .member-search-title", "search"],
       ["#pwdModal h3", "lock"],
@@ -1994,7 +2164,7 @@ const DesktopUI = (() => {
     }
     applyPreferences();
     syncViewport();
-    window.addEventListener("resize", syncViewport);
+    window.addEventListener("resize", scheduleSyncViewport);
     matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
       "change",
       () => {
@@ -2030,9 +2200,9 @@ const DesktopUI = (() => {
     setupDock();
     UI_ICON_TARGETS.forEach(([, , selector]) => {
       const el = $(selector);
-      if (el) el.dataset.v26Original = el.innerHTML;
+      if (el) el.dataset.uiIconOriginal = el.innerHTML;
     });
-    applyUiIconsV26();
+    applyUiIcons();
     setupSettings();
     setupPicker();
     setupModals();

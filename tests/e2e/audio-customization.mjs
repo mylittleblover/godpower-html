@@ -244,13 +244,13 @@ try {
         mimeType: "audio/wav",
         buffer: Buffer.from("invalid audio"),
       });
-    await p.waitForSelector("#themeDialogV21727.active");
+    await p.waitForSelector("#themeDialog.active");
     assert.equal(
       await p.evaluate(() => previousUiClick === customFxBuffers.ui_click),
       true,
     );
     await p.keyboard.press("Escape");
-    await p.locator("#themeDialogV21727").waitFor({ state: "hidden" });
+    await p.locator("#themeDialog").waitFor({ state: "hidden" });
   });
   await test("Default loop preview produces a fallback sound when no upload exists", async () => {
     const count = await p.evaluate(async () => {

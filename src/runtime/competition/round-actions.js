@@ -146,15 +146,15 @@ async function nextRound() {
     if (overlay) overlay.style.display = "none";
     playSound("ui_click");
 
-    const flipSnapshotV21725 = captureCardRectsV21725();
+    const roundFlipSnapshot = captureCardRects();
 
-    v213SuppressReorderAnimation = true;
+    suppressReorderAnimation = true;
     let committed;
     try {
       committed = runClassroomCommand(
         "进入下一题",
         () => {
-          resetRoundItemUseLocksV2177();
+          resetRoundItemUseLocks();
           state.correctAns = "";
           state.evaluated = false;
           state.roundActive = true;
@@ -169,7 +169,7 @@ async function nextRound() {
         { recordHistory: false },
       );
     } finally {
-      v213SuppressReorderAnimation = false;
+      suppressReorderAnimation = false;
     }
     if (!committed) return false;
     const result = await classroomCommands.whenIdle();
@@ -184,7 +184,7 @@ async function nextRound() {
     ) {
       bgmTransitionBattleToThinking();
     }
-    animateCardsFromSnapshotV21725(flipSnapshotV21725);
+    animateCardsFromSnapshot(roundFlipSnapshot);
     showToast("初始化完毕");
   } finally {
     isSwitchingRound = false;

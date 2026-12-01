@@ -31,6 +31,7 @@ function buildBattleCardFastKey(g, badge, globalCardKey, editingThisCard) {
     badge.background,
     g.animState || "",
     g.booShield ? 1 : 0,
+    g.booRoundsLeft || 0,
     g.itemUsedThisRound ? 1 : 0,
     g.roundItemInstanceId || "",
     g.avatarResourceId || "",
@@ -46,12 +47,11 @@ let battleGridFlipSettleTimer = null;
 function renderBattleGridCards() {
   const grid = document.getElementById("groupList");
   if (!grid) return 0;
-  ensureGroupNumbersV213(true);
-  const animateReorder =
-    !v213SkipNextReorderAnimation && !v213SuppressReorderAnimation;
-  v213SkipNextReorderAnimation = false;
+  ensureGroupNumbers(true);
+  const animateReorder = !skipNextReorderAnimation && !suppressReorderAnimation;
+  skipNextReorderAnimation = false;
 
-  /* V2.17.22：记录旧 DOM 顺序。
+  /* ：记录旧 DOM 顺序。
      FLIP 只服务于“排名顺序 ↔ 编号顺序”这种真正的重排，
      不再把道具使用造成的行高变化误判成卡片位移动画。 */
   const oldOrderIds = [];
@@ -66,7 +66,7 @@ function renderBattleGridCards() {
     }
   }
 
-  const ordered = desiredGroupsV213();
+  const ordered = desiredGroups();
   const domOrderChanged =
     oldOrderIds.length !== ordered.length ||
     ordered.some((g, i) => String(g.id) !== oldOrderIds[i]);
@@ -96,10 +96,10 @@ function renderBattleGridCards() {
     cardById = new Map();
 
   /* 非答题阶段是排名视图。这里明确恢复 0.75s 排名重排动画；
-     答题阶段由于 desiredGroupsV213() 固定按编号，普通道具状态变化不会触发该条件。 */
-  const rankReorderAnimationV21723 = orderActuallyChanged;
+     答题阶段由于 desiredGroups() 固定按编号，普通道具状态变化不会触发该条件。 */
+  const rankReorderAnimation = orderActuallyChanged;
 
-  const sortLabel = currentCardSortLabelV213();
+  const sortLabel = currentCardSortLabel();
   const customIconsObj = state.itemGlobal?.customIcons;
   let customIconSig = "";
   if (customIconsObj) {
@@ -154,7 +154,7 @@ function renderBattleGridCards() {
         escapeHtml,
         itemVisual,
         itemName: (key) => ITEM_DEFS[key]?.name,
-        groupNumber: groupNoTextV213,
+        groupNumber: groupNoText,
       },
     );
     const rowCard = document.createElement("div");
@@ -265,10 +265,7 @@ function renderBattleGridCards() {
      纯 READ 阶段先收集全部位移，再纯 WRITE 施加起点 transform，
      用单次 offsetWidth + 单次 rAF + 单次批量 settle timer 消除逐卡片 layout thrashing。 */
   const moved = [];
-  if (
-    rankReorderAnimationV21723 ||
-    (orderActuallyChanged && v213ForceRankSort)
-  ) {
+  if (rankReorderAnimation || (orderActuallyChanged && forceRankSort)) {
     const deltas = [];
     for (let i = 0; i < grid.children.length; i++) {
       const card = grid.children[i];
@@ -303,7 +300,7 @@ function renderBattleGridCards() {
         const card = moved[i];
         card.style.setProperty(
           "transition",
-          `transform ${V213_CARD_REORDER_MS}ms cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .35s ease`,
+          `transform ${CARD_REORDER_MS}ms cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .35s ease`,
           "important",
         );
         card.style.transform = "translate(0px,0px)";
@@ -322,7 +319,7 @@ function renderBattleGridCards() {
             moved[i].style.removeProperty("transition");
           }
         });
-      }, V213_CARD_REORDER_SETTLE_MS);
+      }, CARD_REORDER_SETTLE_MS);
     });
   }
   return changedGroups.length;
@@ -332,7 +329,7 @@ function decorateBattleRanks(forceRefresh = true) {
   const grid = document.getElementById("groupList");
   if (!grid) return;
   const rankedList = ranking();
-  const nextSubText = `当前按${currentCardSortLabelV213()}排列`;
+  const nextSubText = `当前按${currentCardSortLabel()}排列`;
   let rankSig = nextSubText + "|" + grid.children.length + "|";
   const ranks = new Map();
   for (let i = 0; i < rankedList.length; i++) {

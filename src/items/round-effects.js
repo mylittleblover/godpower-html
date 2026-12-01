@@ -3,6 +3,29 @@ const RoundItemEffects = (() => {
   function settle(context) {
     const { rankingsBefore, groupsBefore, answersBefore } = context;
     context.powerCompletedById = context.powerCompletedById || {};
+    const defensiveBeforeById = new Map();
+    const statusBeforeById = new Map(
+      state.groups.map((g) => [
+        g.id,
+        {
+          freeze: CompetitionEffects.has(g, "freeze") || !!g.itemEffect?.iceLock,
+          paralysis: CompetitionEffects.has(g, "paralysis"),
+          star: CompetitionEffects.has(g, "invincible"),
+        },
+      ]),
+    );
+    const runOvertakePunish = (groupId) => {
+      const group = state.groups.find((g) => g.id === groupId);
+      const prevEffect = defensiveBeforeById.get(groupId);
+      const restore = !!(group && prevEffect && !group.itemEffect?.type);
+      const savedEffect = restore ? group.itemEffect : null;
+      if (restore) group.itemEffect = prevEffect;
+      try {
+        detectOvertakePunish(groupId, rankingsBefore);
+      } finally {
+        if (restore) group.itemEffect = savedEffect;
+      }
+    };
     const powerIds = state.groups
       .filter(
         (g) =>
@@ -35,18 +58,18 @@ const RoundItemEffects = (() => {
             (item) => item.key === "power",
           );
           if (index >= 0) group.inventory.splice(index, 1);
-          group.itemEffect = null;
+          const featherDodge = Number(group.itemEffect?.featherDodge || 0);
+          group.itemEffect = featherDodge > 0 ? { featherDodge } : null;
         }
       }
+      const wasStar = CompetitionEffects.has(group, "invincible");
+      const wasMega = CompetitionEffects.has(group, "mega");
       if (
-        CompetitionEffects.has(group, "invincible") ||
-        CompetitionEffects.has(group, "mega")
-      )
-        group.resultText = answer.correct
-          ? answer.allIn
-            ? "状态答对（总分×3）"
-            : "状态答对（总分×2）"
-          : "状态保护（答错保分）";
+        group.itemEffect &&
+        (group.itemEffect.type === "star" || group.itemEffect.type === "mega")
+      ) {
+        defensiveBeforeById.set(group.id, { ...group.itemEffect });
+      }
       const result = CompetitionEffects.answer(
         group,
         answer.scoreBefore,
@@ -54,9 +77,18 @@ const RoundItemEffects = (() => {
         () => Math.random(),
         answer,
       );
+      if (wasStar) {
+        group.resultText = answer.correct
+          ? answer.allIn
+            ? `无敌答对（×2保底，+${result.answerDelta}）`
+            : `无敌答对（+${result.answerDelta}）`
+          : "无敌保护（答错保分）";
+      } else if (wasMega && answer.correct && !answer.allIn) {
+        group.resultText = `巨大化答对（+${result.answerDelta}）`;
+      }
       group.score = result.score;
       group.displayScore = group.score;
-      if (!powerIds.length) detectOvertakePunish(group.id, rankingsBefore);
+      if (!powerIds.length) runOvertakePunish(group.id);
     });
     const before =
       groupsBefore ||
@@ -64,10 +96,21 @@ const RoundItemEffects = (() => {
         id,
         score: answersBefore.find((a) => a.id === id)?.scoreBefore || 0,
       }));
+    const powerAnswers = answersBefore.map((a) => {
+      const snap = statusBeforeById.get(a.id);
+      return snap
+        ? {
+            ...a,
+            freeze: !!(a.freeze || snap.freeze),
+            paralysis: !!(a.paralysis || snap.paralysis),
+            star: !!(a.star || snap.star),
+          }
+        : a;
+    });
     const updates = PowerRound.calculate({
       before,
       after: state.groups,
-      answers: answersBefore,
+      answers: powerAnswers,
       activeIds: powerIds,
     });
     for (const update of updates) {
@@ -76,7 +119,7 @@ const RoundItemEffects = (() => {
     }
     if (powerIds.length)
       for (const answer of answersBefore)
-        if (answer.answered) detectOvertakePunish(answer.id, rankingsBefore);
+        if (answer.answered) runOvertakePunish(answer.id);
     return true;
   }
   function expire({ answersBefore }) {
@@ -85,23 +128,23 @@ const RoundItemEffects = (() => {
     );
     state.groups.forEach((group) => {
       if (group.itemEffect?.iceLock && answered.get(group.id)) {
-        const left = Number(group.itemEffect.iceRoundsLeftV218 || 3) - 1;
-        group.itemEffect.iceRoundsLeftV218 = left;
+        const left = Number(group.itemEffect.iceRoundsLeft || 3) - 1;
+        group.itemEffect.iceRoundsLeft = left;
         if (left <= 0) {
           delete group.itemEffect.iceLock;
-          delete group.itemEffect.iceRoundsLeftV218;
+          delete group.itemEffect.iceRoundsLeft;
           if (!Object.keys(group.itemEffect).length) group.itemEffect = null;
           showToast(`${group.name} 的冰冻状态已自然解除`);
         }
       }
-      if (Number(group.booRoundsLeftV218 || 0) > 0 && answered.get(group.id)) {
-        group.booRoundsLeftV218 = Math.max(
+      if (Number(group.booRoundsLeft || 0) > 0 && answered.get(group.id)) {
+        group.booRoundsLeft = Math.max(
           0,
-          Number(group.booRoundsLeftV218) - 1,
+          Number(group.booRoundsLeft) - 1,
         );
-        if (group.booRoundsLeftV218 <= 0) {
+        if (group.booRoundsLeft <= 0) {
           group.booShield = 0;
-          delete group.booRoundsLeftV218;
+          delete group.booRoundsLeft;
         }
       }
       ItemRoundUse.reset(group);

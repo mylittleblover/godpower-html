@@ -44,7 +44,7 @@ try {
   await page.locator("#uiBankRowForm button[type=submit]").click();
   assert.equal((await bankRead()).knowledge.at(-1).title, "已编辑知识");
   await page.locator('[data-bank-delete="knowledge"]').last().click();
-  await page.locator("#themeDialogActionsV21727 button").last().click();
+  await page.locator("#themeDialogActions button").last().click();
   assert.equal((await bankRead()).knowledge.length, 2);
   await page.locator('[data-bank-add="challenges"]').click();
   for (const [key, value] of Object.entries({
@@ -65,7 +65,7 @@ try {
   await page.locator("#uiBankRowForm button[type=submit]").click();
   assert.equal((await bankRead()).challenges.at(-1).options[1], "编辑后的选项");
   await page.locator('[data-bank-delete="challenges"]').last().click();
-  await page.locator("#themeDialogActionsV21727 button").last().click();
+  await page.locator("#themeDialogActions button").last().click();
   assert.equal((await bankRead()).challenges.length, 2);
   const original = await bankRead();
   const invalid = structuredClone(original);

@@ -81,7 +81,7 @@ try {
     v.items.fire_flower.draw.charges = 1;
     ItemModules.update(v);
     ensureItemState();
-    repairFlowerChargesV21719();
+    repairFlowerCharges();
     return {
       ok,
       score: t.score,
@@ -155,7 +155,7 @@ try {
     ItemModules.update(v);
     return {
       single: drawItemForGroup(state.groups[0]),
-      session: pickItemForGroupV281(state.groups[0]),
+      session: pickItemForGroup(state.groups[0]),
     };
   });
   assert.deepEqual(empty, { single: null, session: null });

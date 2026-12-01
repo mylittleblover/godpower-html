@@ -239,7 +239,7 @@ test("supports all 16 event behaviors (EV01-EV16) and edge cases", () => {
     const g = makeGroups([10, 10, 10, 10]);
     const s9 = forceSingleEvent(RE, g, "EV09");
     assert.ok(s9.outcome.statusChanges.length >= 2 && s9.outcome.statusChanges.length <= 3);
-    g[0].itemEffect = { iceLock: 1, iceRoundsLeftV218: 2 };
+    g[0].itemEffect = { iceLock: 1, iceRoundsLeft: 2 };
     const s11 = forceSingleEvent(RE, g, "EV11");
     assert.equal(s11.outcome.id, "EV11");
     assert.equal(g.some((x) => Object.keys(x.competitionEffects || {}).length > 0), false);
@@ -301,4 +301,52 @@ test("supports all 16 event behaviors (EV01-EV16) and edge cases", () => {
     assert.equal(g16[0].inventory[0].key, "coin");
     assert.equal(g16[1].inventory[0].key, "green");
   }
+});
+
+test("EV05/EV06/EV08 use rank-based MKW ItemDrawPolicy weights when available so rank #1 never receives Star/Lightning/Spiny", () => {
+  const scope = vm.createContext({});
+  vm.runInContext(
+    readFileSync("src/domain/items/mkw-tables.js", "utf8") +
+      "\n" +
+      readFileSync("src/domain/items/draw-policy.js", "utf8") +
+      "\n" +
+      readFileSync("src/domain/competition/effects.js", "utf8") +
+      "\n" +
+      readFileSync("src/domain/competition/random-events.js", "utf8"),
+    scope,
+  );
+  const RE = scope.RandomEvents;
+  const bannedForLeader = new Set([
+    "star",
+    "lightning",
+    "spiny",
+    "bullet",
+    "power",
+    "mega",
+  ]);
+  const leaderDrops = new Set();
+  for (let seed = 1; seed <= 40; seed++) {
+    const groups = makeGroups([100, 80, 60, 40, 20, 10]);
+    const res = forceSingleEvent(RE, groups, "EV05", { seed });
+    const leaderItem = groups[0].inventory[0]?.key;
+    assert.ok(leaderItem, "leader receives an item from EV05");
+    assert.equal(
+      bannedForLeader.has(leaderItem),
+      false,
+      `rank #1 must not receive ${leaderItem} from EV05`,
+    );
+    leaderDrops.add(leaderItem);
+
+    // EV08 reorganization for rank #1 also obeys col 1 rank weights
+    const g8 = makeGroups([100, 10]);
+    g8[0].inventory = [{ key: "coin", charges: 1 }];
+    forceSingleEvent(RE, g8, "EV08", { seed: seed + 100 });
+    const newKey = g8[0].inventory[0]?.key;
+    assert.equal(
+      bannedForLeader.has(newKey),
+      false,
+      `rank #1 EV08 must not reorganize into ${newKey}`,
+    );
+  }
+  assert.ok(leaderDrops.size >= 2, "leader receives varied col-1 items");
 });

@@ -1,8 +1,8 @@
-/* ===== V2.17.5：音效可独立打包为 BIN =====
+/* ===== ：音效可独立打包为 BIN =====
    保留原“全部音频打包”，另外增加“仅音效”导出。
    使用与现有 BGMP 音频包相同的容器，因此原来的导入音频包功能可以直接导回。 */
 
-async function exportFxBundleV2175() {
+async function exportFxBundle() {
   if (state.isLocked) {
     openPwdModal();
     return;
@@ -100,10 +100,10 @@ async function exportFxBundleV2175() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     showToast(`音效包导出成功：${fxRecords.length} 轨`);
   } catch (e) {
-    console.error("exportFxBundleV2175", e);
+    console.error("exportFxBundle", e);
     themeAlert("音效包导出失败");
   }
 }
 
 /* 音效包维护入口由 DesktopUI 设置页统一持有。
-   exportFxBundleV2175 保留原 BGMP 格式和权限行为，不再包装渲染器追加重复工具栏。 */
+   exportFxBundle 保留原 BGMP 格式和权限行为，不再包装渲染器追加重复工具栏。 */

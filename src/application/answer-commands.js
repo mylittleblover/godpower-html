@@ -26,6 +26,10 @@ const AnswerCommands = (() => {
       return false;
     }
     if (!state.roundActive || state.evaluated || !group) return;
+    if (!group.allIn && Number(group.score) <= 0) {
+      showToast("0 分或负分时无法开启 All In");
+      return false;
+    }
     if (!group.allIn && CompetitionEffects.blockedAllIn(group)) {
       showToast(group.name + " 冰冻或麻痹期间不能 All In");
       return false;
@@ -78,15 +82,35 @@ const AnswerCommands = (() => {
       return false;
     }
     playSound("ui_click");
-    const targetState = !state.groups.every((group) => group.allIn);
+    const eligible = state.groups.filter(
+      (group) =>
+        Number(group.score) > 0 &&
+        !CompetitionEffects.blockedAllIn(group) &&
+        !group.itemUsedThisRound,
+    );
+    if (!eligible.length) {
+      if (state.groups.some((group) => group.allIn)) {
+        runClassroomCommand(
+          "清理无效 All In",
+          () => {
+            state.groups.forEach((group) => {
+              group.allIn = false;
+            });
+            return true;
+          },
+          { recordHistory: false },
+        );
+      }
+      showToast("当前没有可开启 All In 的小组");
+      return false;
+    }
+    const targetState = !eligible.every((group) => group.allIn);
+    const eligibleIds = new Set(eligible.map((group) => group.id));
     const committed = runClassroomCommand(
       "批量切换 All In",
       () => {
         state.groups.forEach((group) => {
-          group.allIn =
-            targetState &&
-            !CompetitionEffects.blockedAllIn(group) &&
-            !group.itemUsedThisRound;
+          group.allIn = targetState && eligibleIds.has(group.id);
         });
         return true;
       },
@@ -102,7 +126,16 @@ const AnswerCommands = (() => {
     ) {
       bgmTransitionBattleToThinking();
     }
-    showToast(targetState ? "已全All" : "已取消");
+    const excluded = state.groups.length - eligible.length;
+    if (targetState) {
+      showToast(
+        excluded > 0
+          ? `已快速 All；${excluded} 个小组因已用道具、负/零分或受控被排除`
+          : "已全All",
+      );
+    } else {
+      showToast("已取消");
+    }
     return true;
   }
 
@@ -122,7 +155,7 @@ const AnswerCommands = (() => {
       const unanswered = state.groups.filter((g) => g.selectedOpt === "");
       if (unanswered.length) {
         const names = unanswered.map((g) => g.name).join("、");
-        const accepted = await programConfirmV28(
+        const accepted = await programConfirm(
           `仍有 ${unanswered.length} 个小组尚未完成作答：${names}\n现在选定正确答案后，未作答小组将保持“未作答”状态。`,
           {
             title: "作答尚未完成",

@@ -1,4 +1,4 @@
-const DOCK_HUMOR_V2185 = {
+const DOCK_HUMOR_COPY = {
   roundStatusBadge: {
     name: "战况播报",
     copy: "负责告诉你现在到底是在答题、结算，还是全班集体等待某个人终于按下按钮。",
@@ -73,23 +73,23 @@ const DOCK_HUMOR_V2185 = {
   },
 };
 
-let dockHumorTipV2185 = null;
-function ensureDockHumorTipV2185() {
-  if (dockHumorTipV2185) return dockHumorTipV2185;
+let dockHumorTip = null;
+function ensureDockHumorTip() {
+  if (dockHumorTip) return dockHumorTip;
   const el = document.createElement("div");
   el.className = "dock-humor-tip";
   document.body.appendChild(el);
-  dockHumorTipV2185 = el;
+  dockHumorTip = el;
   return el;
 }
-function bindDockHumorV2185(el, key) {
-  const d = DOCK_HUMOR_V2185[key];
-  if (!el || !d || el.dataset.humorBoundV2185) return;
-  el.dataset.humorBoundV2185 = "1";
+function bindDockHumor(el, key) {
+  const d = DOCK_HUMOR_COPY[key];
+  if (!el || !d || el.dataset.humorBound) return;
+  el.dataset.humorBound = "1";
   el.removeAttribute("title");
   el.addEventListener("mouseenter", () => {
     const r = el.getBoundingClientRect();
-    const tip = ensureDockHumorTipV2185();
+    const tip = ensureDockHumorTip();
     if (tip.dataset.humorKey !== key) {
       tip.dataset.humorKey = key;
       tip.innerHTML = `<b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.copy)}</span>`;
@@ -106,15 +106,15 @@ function bindDockHumorV2185(el, key) {
     tip.style.top = `${top}px`;
   });
   el.addEventListener("mouseleave", () =>
-    ensureDockHumorTipV2185().classList.remove("show"),
+    ensureDockHumorTip().classList.remove("show"),
   );
 }
 
-function applyDockHumorV2185() {
+function applyDockHumor() {
   const dock = document.querySelector(".bottom-dock");
   if (!dock) return;
 
-  bindDockHumorV2185(
+  bindDockHumor(
     document.getElementById("roundStatusBadge"),
     "roundStatusBadge",
   );
@@ -123,7 +123,7 @@ function applyDockHumorV2185() {
     x.querySelector(".ans-btn"),
   );
   if (ansWrap) {
-    bindDockHumorV2185(ansWrap, "correctAnswer");
+    bindDockHumor(ansWrap, "correctAnswer");
     const label = ansWrap.querySelector("span");
     if (label) label.textContent = "标准答案:";
     ansWrap
@@ -131,18 +131,18 @@ function applyDockHumorV2185() {
       .forEach((btn) => btn.removeAttribute("title"));
   }
 
-  bindDockHumorV2185(document.getElementById("btnMainAction"), "btnMainAction");
+  bindDockHumor(document.getElementById("btnMainAction"), "btnMainAction");
 
   const next = document.getElementById("btnNextRound");
   if (next) {
     if (next.textContent !== "翻篇") next.textContent = "翻篇";
-    bindDockHumorV2185(next, "btnNextRound");
+    bindDockHumor(next, "btnNextRound");
   }
 
   const force = document.getElementById("btnForceEnd");
   if (force) {
     if (force.textContent !== "到此为止") force.textContent = "到此为止";
-    bindDockHumorV2185(force, "btnForceEnd");
+    bindDockHumor(force, "btnForceEnd");
   }
 
   const finalBtn = document.getElementById("btnFinalSettlement");
@@ -154,44 +154,32 @@ function applyDockHumorV2185() {
           ? GodpowerTheme.icon("trophy")
           : "") + "<span>封神榜</span>";
     }
-    bindDockHumorV2185(finalBtn, "btnFinalSettlement");
+    bindDockHumor(finalBtn, "btnFinalSettlement");
   }
 
   const byOnclick = (needle) =>
     [...dock.querySelectorAll("button")].find((b) =>
       (b.getAttribute("onclick") || "").includes(needle),
     );
-  bindDockHumorV2185(byOnclick("globalItemDraw"), "globalItemDraw");
-  bindDockHumorV2185(byOnclick("openHandRaise"), "handRaise");
-  bindDockHumorV2185(byOnclick("openPickerModal"), "picker");
-  bindDockHumorV2185(byOnclick("openAbout"), "about");
-  bindDockHumorV2185(byOnclick("openMemberSearchModal"), "memberSearch");
-  bindDockHumorV2185(document.getElementById("btnUndo"), "undo");
-  bindDockHumorV2185(document.getElementById("lockBtn"), "godMode");
-  bindDockHumorV2185(byOnclick("addGroup"), "addGroup");
-  bindDockHumorV2185(byOnclick("zoomIn"), "zoomIn");
-  bindDockHumorV2185(byOnclick("zoomOut"), "zoomOut");
-  bindDockHumorV2185(byOnclick("zoomReset"), "zoomReset");
+  bindDockHumor(byOnclick("globalItemDraw"), "globalItemDraw");
+  bindDockHumor(byOnclick("openHandRaise"), "handRaise");
+  bindDockHumor(byOnclick("openPickerModal"), "picker");
+  bindDockHumor(byOnclick("openAbout"), "about");
+  bindDockHumor(byOnclick("openMemberSearchModal"), "memberSearch");
+  bindDockHumor(document.getElementById("btnUndo"), "undo");
+  bindDockHumor(document.getElementById("lockBtn"), "godMode");
+  bindDockHumor(byOnclick("addGroup"), "addGroup");
+  bindDockHumor(byOnclick("zoomIn"), "zoomIn");
+  bindDockHumor(byOnclick("zoomOut"), "zoomOut");
+  bindDockHumor(byOnclick("zoomReset"), "zoomReset");
 
-  const qp = document.getElementById("quickPersonBtnV218");
-  if (qp) bindDockHumorV2185(qp, "quickPerson");
+  const qp = document.getElementById("quickPersonBtn");
+  if (qp) bindDockHumor(qp, "quickPerson");
 }
 
-applyDockHumorV2185();
-setTimeout(applyDockHumorV2185, 0);
-setTimeout(applyDockHumorV2185, 250);
+applyDockHumor();
+setTimeout(applyDockHumor, 0);
+setTimeout(applyDockHumor, 250);
 
-/* V2.18.6：移除会自触发的底栏 MutationObserver。
+/* ：移除会自触发的底栏 MutationObserver。
    底栏按钮本身是固定结构，初始化 + 延时补绑已经足够。 */
-if (typeof renderLockState === "function") {
-  const _v2185RenderLockState = renderLockState;
-  renderLockState = function () {
-    const r = _v2185RenderLockState.apply(this, arguments);
-    const btn = document.getElementById("lockBtn");
-    if (btn) {
-      btn.dataset.humorBoundV2185 = "";
-      bindDockHumorV2185(btn, "godMode");
-    }
-    return r;
-  };
-}

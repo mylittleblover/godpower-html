@@ -117,7 +117,7 @@ try {
   await test("Student filter controls align in one content column even with 14 groups", async () => {
     await p.evaluate(() => {
       switchView("battle");
-      openQuickPersonScoreV218();
+      openQuickPersonScore();
     });
     await p.waitForTimeout(500);
     const x = await p
@@ -139,10 +139,10 @@ try {
       JSON.stringify(lefts),
     );
     await p.keyboard.press("Escape");
-    await p.locator("#quickPersonBackdropV218").waitFor({ state: "hidden" });
+    await p.locator("#quickPersonBackdrop").waitFor({ state: "hidden" });
   });
   await test("Student search helper stays beside its input instead of becoming a label row", async () => {
-    await p.evaluate(() => openQuickPersonScoreV218());
+    await p.evaluate(() => openQuickPersonScore());
     await p.waitForTimeout(450);
     const r = await p
       .locator(".quick-person-filters .quick-person-row")
@@ -153,7 +153,7 @@ try {
     assert.equal(r.length, 3);
     assert.ok(Math.abs(r[1].y - r[2].y) < 12, JSON.stringify(r));
     await p.keyboard.press("Escape");
-    await p.locator("#quickPersonBackdropV218").waitFor({ state: "hidden" });
+    await p.locator("#quickPersonBackdrop").waitFor({ state: "hidden" });
   });
   await test("Closing a partially entered window starts from its visible state and fades the backdrop", async () => {
     await p.evaluate(() => openPwdModal());
@@ -245,7 +245,7 @@ try {
     assert.ok((await contrast(".member-search-empty")) >= 4.5);
     await p.keyboard.press("Escape");
     await p.locator("#memberSearchBackdrop").waitFor({ state: "hidden" });
-    await p.evaluate(() => openQuickPersonScoreV218());
+    await p.evaluate(() => openQuickPersonScore());
     await p.waitForTimeout(450);
     assert.ok((await contrast(".quick-person-group")) >= 4.5);
     const label = await p
@@ -259,7 +259,7 @@ try {
     assert.match(label.title, /银河探索/);
     assert.ok(label.width < label.parent * 0.5);
     await p.keyboard.press("Escape");
-    await p.locator("#quickPersonBackdropV218").waitFor({ state: "hidden" });
+    await p.locator("#quickPersonBackdrop").waitFor({ state: "hidden" });
     await p.evaluate(() => openScoreModal(1));
     await p.waitForTimeout(450);
     assert.ok(

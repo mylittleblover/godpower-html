@@ -51,7 +51,7 @@ try {
         const card = document.querySelector('#groupList [data-group-id="1"]'),
           before = card.getBoundingClientRect().toJSON();
         playCasterCardFx(key, 1);
-        playAttackTargetFxV2116(1, key, false);
+        playAttackTargetFx(1, key, false);
         renderGrid();
         const live = document.querySelector('#groupList [data-group-id="1"]'),
           nodes = [...live.querySelectorAll(".bm-layer")];
@@ -80,7 +80,7 @@ try {
       audit.push({ key, ...r });
       await page.evaluate(() => BattleMotion.clear());
     }
-    await page.evaluate(() => playAttackTargetFxV2116(2, "ice_flower", true));
+    await page.evaluate(() => playAttackTargetFx(2, "ice_flower", true));
     await page.screenshot({ path: `${root}/item-defense.png` });
     await page.waitForFunction(() => BattleMotion.activeCount() === 0);
     assert.equal(await page.locator(".bm-layer").count(), 0);
@@ -97,8 +97,8 @@ try {
         g.displayScore = 99;
         g.color = "#b93b65";
         renderGrid();
-        itemScoreDisplayHoldV21732.set("1", 99);
-        rollThenCommitScoreV21732(1, 99, 999);
+        itemScoreDisplayHold.set("1", 99);
+        rollThenCommitScore(1, 99, 999);
         const el = document.querySelector("#score-val-1"),
           r = el.getBoundingClientRect(),
           before = { x: r.x, y: r.y, width: r.width, height: r.height };
@@ -287,22 +287,22 @@ try {
       g.score = 200;
       g.displayScore = 100;
       renderGrid();
-      itemScoreDisplayHoldV21732.set("1", 100);
-      rollThenCommitScoreV21732(1, 100, 200);
+      itemScoreDisplayHold.set("1", 100);
+      rollThenCommitScore(1, 100, 200);
       g.score = 350;
-      itemScoreDisplayHoldV21732.set("1", 200);
-      rollThenCommitScoreV21732(1, 200, 350);
+      itemScoreDisplayHold.set("1", 200);
+      rollThenCommitScore(1, 200, 350);
       return { actual: g.score };
     });
     assert.equal(r.actual, 350);
-    await page.waitForFunction(() => activeScoreRollsV21732.size === 0);
+    await page.waitForFunction(() => activeScoreRolls.size === 0);
     assert.equal(await page.locator("#score-val-1").textContent(), "350分");
     await page.evaluate(() => {
       const g = state.groups[0];
       g.score = 400;
       g.displayScore = 350;
-      itemScoreDisplayHoldV21732.set("1", 350);
-      rollThenCommitScoreV21732(1, 350, 400);
+      itemScoreDisplayHold.set("1", 350);
+      rollThenCommitScore(1, 350, 400);
       switchView("history");
       switchView("battle");
     });
@@ -313,8 +313,8 @@ try {
       const g = state.groups[0];
       g.score = 450;
       g.displayScore = 400;
-      itemScoreDisplayHoldV21732.set("1", 400);
-      rollThenCommitScoreV21732(1, 400, 450);
+      itemScoreDisplayHold.set("1", 400);
+      rollThenCommitScore(1, 400, 450);
       playCasterCardFx("star", 1);
       undoLast();
     });

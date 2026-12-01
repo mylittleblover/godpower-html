@@ -133,7 +133,7 @@ test("cooldown and picker history reject malformed nested records", () => {
     core.validateBackup({
       groups: [{ score: 0 }],
       itemGlobal: {
-        drawThrottleV2179: {
+        drawThrottle: {
           sequence: 1,
           nextEligible: { lightning: "javascript:alert(1)" },
         },
@@ -159,12 +159,12 @@ test("valid legacy picker cooldown and classroom histories remain importable", (
       preselectedGroupIds: [1],
     },
     itemGlobal: {
-      drawThrottleV2179: {
+      drawThrottle: {
         sequence: 2,
         nextEligible: { lightning: 7, blooper: 0 },
         groupStrongSkip: { 1: 1 },
       },
-      drawSessionThrottleV21710: {
+      drawSessionThrottle: {
         sessionNo: 3,
         nextEligibleSession: { lightning: 8, blooper: 0 },
       },

@@ -474,13 +474,18 @@ const AIChat = (() => {
   }
   async function loadConfig() {
     if (bridge()) {
-      const r = await bridge().status();
-      if (r.ok) {
-        config = r.config;
-        $("#aiProvider").value = config.provider;
-        $("#aiModel").value = config.model;
-        $("#aiModel").readOnly = config.provider === "amr";
-        $("#aiRemember").disabled = !config.encryptedStorage;
+      try {
+        const r = await bridge().status();
+        if (r?.ok) {
+          config = r.config;
+          $("#aiProvider").value = config.provider;
+          $("#aiModel").value = config.model;
+          $("#aiModel").readOnly = config.provider === "amr";
+          $("#aiRemember").disabled = !config.encryptedStorage;
+        }
+      } catch (error) {
+        $("#aiSettingsResult").textContent =
+          "读取连接状态失败：" + (error?.message || "未知错误");
       }
     }
     status();
@@ -498,7 +503,7 @@ const AIChat = (() => {
     const panel = document.querySelector('[data-category-panel="ai"]');
     const box = document.createElement("section");
     box.className = "ui-settings-group ai-model-settings";
-    box.innerHTML = `<h4>${ic("settings")}<span>模型连接</span></h4><p id="aiModelState" class="ui-muted"></p><form id="aiSettingsForm"><label>服务提供商<select id="aiProvider"><option value="amr">AMR · DeepSeek Flash</option><option value="opencode">OpenCode（首选）</option><option value="opencode_go">OpenCode Go</option><option value="opencode_zen">OpenCode Zen（旧地址兼容）</option><option value="opencode_go_legacy">OpenCode Go（旧地址兼容）</option><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama（本机127.0.0.1:11434）</option></select></label><label>模型标识（需在你的服务账户中可用）<input id="aiModel" value="glm-5.3-flash" maxlength="120" required></label><label>API密钥<input id="aiKey" type="password" maxlength="512" autocomplete="off" placeholder="同一提供商留空保留；切换提供商后重新输入"></label><label><input id="aiRemember" type="checkbox"> 使用系统安全存储记住密钥（不可用时禁用）</label><p class="ui-muted">配置连接不会自动发起模型请求。发送前逐次确认数据范围；请求可能由服务商计费。Ollama需另行安装并下载相应模型。</p><div class="ai-settings-actions"><button class="btn btn-primary" type="submit">${ic("check")}<span>保存连接设置</span></button><button class="btn btn-danger" type="button" id="aiForget">${ic("delete")}<span>清除模型密钥</span></button><button class="btn" type="button" id="aiReturn">${ic("arrow")}<span>返回AI助手</span></button></div><p id="aiSettingsResult" role="status"></p></form>`;
+    box.innerHTML = `<h4>${ic("settings")}<span>模型连接</span></h4><p id="aiModelState" class="ui-muted"></p><form id="aiSettingsForm"><label>服务提供商<select id="aiProvider"><option value="amr">AMR · DeepSeek Flash</option><option value="opencode">OpenCode（首选）</option><option value="opencode_go">OpenCode Go</option><option value="opencode_zen">OpenCode Zen（旧地址兼容）</option><option value="opencode_go_legacy">OpenCode Go（旧地址兼容）</option><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama（本机127.0.0.1:11434）</option></select></label><label>模型标识（需在你的服务账户中可用）<input id="aiModel" value="deepseek-v4.1-flash" maxlength="120" required readonly></label><label>API密钥<input id="aiKey" type="password" maxlength="512" autocomplete="off" placeholder="同一提供商留空保留；切换提供商后重新输入"></label><label><input id="aiRemember" type="checkbox"> 使用系统安全存储记住密钥（不可用时禁用）</label><p class="ui-muted">配置连接不会自动发起模型请求。发送前逐次确认数据范围；请求可能由服务商计费。Ollama需另行安装并下载相应模型。</p><div class="ai-settings-actions"><button class="btn btn-primary" type="submit">${ic("check")}<span>保存连接设置</span></button><button class="btn btn-danger" type="button" id="aiForget">${ic("delete")}<span>清除模型密钥</span></button><button class="btn" type="button" id="aiReturn">${ic("arrow")}<span>返回AI助手</span></button></div><p id="aiSettingsResult" role="status"></p></form>`;
     panel?.append(box);
     $("#aiComposer").onsubmit = send;
     $("#aiOpenKnowledge").onclick = () => AIKnowledgeUI.open();
@@ -546,7 +551,7 @@ const AIChat = (() => {
       if (!library) return;
       const id = library.activeId;
       if (
-        !(await programConfirmV28(
+        !(await programConfirm(
           "仅删除当前对话记录，不影响课堂数据。此操作不能撤销。",
           { title: "删除对话", okText: "删除" },
         ))
@@ -568,7 +573,7 @@ const AIChat = (() => {
       if (!library) return;
       const id = library.activeId;
       if (
-        !(await programConfirmV28("清空当前对话文字，课堂数据不受影响。", {
+        !(await programConfirm("清空当前对话文字，课堂数据不受影响。", {
           title: "清空对话",
           okText: "清空",
         }))
@@ -634,15 +639,21 @@ const AIChat = (() => {
       }
     };
     $("#aiForget").onclick = async () => {
-      const r = await bridge().clear();
-      if (r.ok) {
-        config = r.config;
-        $("#aiKey").value = "";
-        status();
-        $("#aiSettingsResult").textContent = "密钥已清除。";
-      } else
+      try {
+        const r = await bridge().clear();
+        if (r?.ok) {
+          config = r.config;
+          $("#aiKey").value = "";
+          status();
+          $("#aiSettingsResult").textContent = "密钥已清除。";
+        } else {
+          $("#aiSettingsResult").textContent =
+            r?.error || "密钥清除未完成，请重试";
+        }
+      } catch (error) {
         $("#aiSettingsResult").textContent =
-          r.error || "密钥清除未完成，请重试";
+          error?.message || "密钥清除未完成，请重试";
+      }
     };
     $("#aiExport").onclick = () => {
       const blob = new Blob(

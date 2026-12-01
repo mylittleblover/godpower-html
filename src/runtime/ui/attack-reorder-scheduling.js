@@ -1,4 +1,4 @@
-/* ===== V2.17.13：攻击动画 -> 积分重绘 -> 排名重排 =====
+/* ===== ：攻击动画 -> 积分重绘 -> 排名重排 =====
    旧问题：
    applyItemScore() 先修改积分，useItem() 紧接着 renderAll()，
    而受击动画要等约 110ms 才播放。
@@ -12,23 +12,20 @@
 
    这样不改道具数值逻辑，只修正视觉因果顺序。 */
 
-const ATTACK_REORDER_DELAY_V21713 = 340;
+const ATTACK_REORDER_DELAY_MS = 340;
 
-let attackRenderGateV21713 = false;
-let attackRenderTimerV21713 = null;
-let attackRenderFlushingV21713 = false;
-let pendingRenderArgsV21713 = null;
+let attackRenderGate = false;
+let attackRenderTimer = null;
+let attackRenderFlushing = false;
+let pendingRenderArgs = null;
 
 /* 所有经过 applyItemScore 的负向攻击，都需要“先受击，再重排”。 */
 
-/* 闪电有自己的直接扣分入口，不经过 applyItemScore，也纳入同一时序。 */
-const _v21713ApplyLightningHit = applyLightningHitV2116;
-applyLightningHitV2116 = function (caster, target) {
-  if (target && eligibleForItems(target)) {
-    attackRenderGateV21713 = true;
-  }
-  return _v21713ApplyLightningHit.call(this, caster, target);
-};
+/* 闪电有自己的直接扣分入口，不经过 applyItemScore，通过此门控入口纳入同一时序。 */
+function runWithAttackRenderGate(fn) {
+  attackRenderGate = true;
+  return typeof fn === "function" ? fn() : undefined;
+}
 
 /* renderAll 最终守门：
    攻击发生后第一次 renderAll 不立即重建卡片，先让旧位置上的 hit FX 出现。

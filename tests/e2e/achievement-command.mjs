@@ -63,7 +63,7 @@ try {
     ]);
     state.achievementLedger = AchievementLedger.empty();
     historyStack = [];
-    ensureV2State();
+    ensureClassroomExtendedState();
     const committed = [];
     window.addEventListener("godpower:domain-commit", (event) =>
       committed.push(event.detail),

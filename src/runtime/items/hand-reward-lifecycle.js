@@ -5,15 +5,15 @@ let handItemDrawTimer = null,
   handItemDrawStartedAt = 0;
 
 function cancelHandItemDraw(silent = false) {
-  if (handItemDrawTimer) {
-    clearInterval(handItemDrawTimer);
-    handItemDrawTimer = null;
+  if (typeof stopActiveDrawAudio === "function") {
+    stopActiveDrawAudio("cancel-hand");
   }
   if (handItemDrawFinishTimer) {
     clearTimeout(handItemDrawFinishTimer);
     handItemDrawFinishTimer = null;
   }
   const wasPending = handItemDrawGroupId != null && handItemPendingKey == null;
+  handItemDrawTimer = null;
   handItemDrawGroupId = null;
   handItemPendingKey = null;
   handItemDrawStartedAt = 0;
@@ -25,15 +25,16 @@ function cancelHandItemDraw(silent = false) {
 function drawHandRewardForPort(group, context) {
   if (!group || handItemDrawTimer || itemDrawBusy) return null;
   if (!eligibleForItems(group)) return null;
-  if (!Array.isArray(group.inventory) || group.inventory.length >= 3) return null;
-  if (typeof beginDrawSessionV21710 === "function")
-    beginDrawSessionV21710("hand");
+  if (!Array.isArray(group.inventory) || group.inventory.length >= 3)
+    return null;
+  if (typeof beginDrawSession === "function")
+    beginDrawSession("hand");
   const previousGroup = handItemDrawGroupId,
     previousKey = handItemPendingKey;
   handItemDrawGroupId = group.id;
   handItemPendingKey = null;
   try {
-    const key = pickItemForGroupV281(group, new Set());
+    const key = pickItemForGroup(group, new Set());
     if (!key || !addItemToGroup(group, key)) return null;
     const acquired = group.inventory[group.inventory.length - 1];
     context.emit(
@@ -53,6 +54,32 @@ function drawHandRewardForPort(group, context) {
   }
 }
 
+/* Picker item draw: same pool, throttle and eligibility rules as
+   drawHandRewardForPort, with formal "draw" acquisition provenance. */
+function drawPickerItemForPort(group, context) {
+  if (!group || handItemDrawTimer || itemDrawBusy) return null;
+  if (typeof isCommunismMode === "function" && !isCommunismMode()) return null;
+  if (!eligibleForItems(group)) return null;
+  if (!Array.isArray(group.inventory) || group.inventory.length >= 3)
+    return null;
+  if (typeof beginDrawSession === "function")
+    beginDrawSession("picker");
+  const key = pickItemForGroup(group, new Set());
+  if (!key || !addItemToGroup(group, key)) return null;
+  const acquired = group.inventory[group.inventory.length - 1];
+  context.emit(
+    "ITEM_ACQUIRED",
+    { type: "group", id: group.groupUid },
+    {
+      seasonId: state.seasonId,
+      itemKey: key,
+      itemInstanceId: acquired?.itemInstanceId || null,
+      source: "draw",
+    },
+  );
+  return { key, name: ITEM_DEFS[key]?.name || key };
+}
+
 function finishHandItemReward() {
   handItemDrawGroupId = null;
   handItemPendingKey = null;
@@ -64,31 +91,20 @@ function finishHandItemReward() {
 }
 
 function handUseNewItem() {
-  const gid = handItemDrawGroupId,
-    k = handItemPendingKey;
+  const gid = handItemDrawGroupId;
   const g = state.groups.find((x) => x.id === gid);
-  if (!g || !k) {
-    showToast("新道具已不存在");
-    return;
-  }
-  const idx = g.inventory.map((x) => x.key).lastIndexOf(k);
-  if (idx < 0) {
-    showToast("新道具已不存在");
-    return;
-  }
   handItemDrawGroupId = null;
   handItemPendingKey = null;
   handItemDrawStartedAt = 0;
+  if (!g) {
+    showToast("新道具已不存在");
+    return;
+  }
   closeHandRaise();
   openItemWindow(g.id, "items");
   globalThis.HandItemCinematic?.mark(g.id);
-  setTimeout(() => {
-    const cards = [...document.querySelectorAll("#itemWindowBody .item-card")];
-    if (cards[idx]) {
-      cards[idx].style.outline = "3px solid #38bdf8";
-      cards[idx].scrollIntoView({ block: "nearest" });
-    }
-  }, 80);
+  if (g.inventory.length > 1)
+    showToast("新道具已进入次要道具栏，需要等待主要道具用完");
 }
 
 /* 道具视觉事件入口：这里只负责识别一次成功使用，具体演出由最终实现统一处理。 */

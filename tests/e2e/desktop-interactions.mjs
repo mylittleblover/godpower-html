@@ -33,7 +33,7 @@ async function test(name, fn) {
     console.log("FAIL", name, e.message);
     await p
       .evaluate(() => {
-        closeThemeDialogV21727(false);
+        closeThemeDialog(false);
         closePickerModal();
         closeGrandSettlementModal();
       })
@@ -77,7 +77,7 @@ try {
     ["handRaiseBackdrop", "openHandRaise"],
     ["aboutBackdrop", "openAbout"],
     ["batchImportModal", "openBatchImportModal"],
-    ["quickPersonBackdropV218", "openQuickPersonScoreV218"],
+    ["quickPersonBackdrop", "openQuickPersonScore"],
   ];
   for (const [id, fn, arg] of modals)
     await test("Modal bounds, focus and Escape: " + id, async () => {
@@ -129,7 +129,7 @@ try {
       await p.evaluate((key) => {
         closeItemWindow();
         playCasterCardFx(key, 1);
-        playAttackTargetFxV2116(2, key);
+        playAttackTargetFx(2, key);
         playTargetCardFx(3, key, "defend");
       }, key);
       if (
@@ -176,7 +176,7 @@ try {
     await p.evaluate(() => {
       switchView("battle");
       playCasterCardFx("fire_flower", 1);
-      playAttackTargetFxV2116(2, "ice_flower");
+      playAttackTargetFx(2, "ice_flower");
       playTargetCardFx(3, "green", "defend");
     });
     assert.equal(
@@ -213,7 +213,7 @@ try {
     assert.equal(await p.locator("#grandModalOverlay").isVisible(), false);
     await p.evaluate(() => {
       Storage.prototype.setItem = window.uiOriginalSetItem;
-      closeThemeDialogV21727(false);
+      closeThemeDialog(false);
       triggerFinalSettlement();
     });
     await p
@@ -235,7 +235,7 @@ try {
   });
   await test("Welcome score masking and ghost/feather status survive UI redesign and expire", async () => {
     await p.evaluate(() => {
-      state.groups[0].booRoundsLeftV218 = 2;
+      state.groups[0].booRoundsLeft = 2;
       state.groups[1].itemEffect = { featherDodge: 1 };
       state.itemGlobal.blooperUntil = Date.now() + 20000;
       switchView("welcome");
@@ -286,7 +286,7 @@ try {
         dock_picker: image,
         dock_lock: image,
       });
-      applyUiIconsV26();
+      applyUiIcons();
       renderLockStatus();
     });
     assert.equal(
@@ -322,7 +322,7 @@ try {
         .count(),
       1,
     );
-    await p.evaluate(() => resetUiIconV26("nav_welcome"));
+    await p.evaluate(() => resetUiIcon("nav_welcome"));
     assert.equal(
       await p.locator('.nav-tab[data-view="welcome"] svg.ui-icon').count(),
       1,
@@ -332,8 +332,8 @@ try {
       /欢迎/,
     );
     await p.evaluate(() => {
-      resetUiIconV26("dock_picker");
-      resetUiIconV26("dock_lock");
+      resetUiIcon("dock_picker");
+      resetUiIcon("dock_lock");
     });
   });
   await test("Cancelling and immediately reopening queued settlement never executes stale save", async () => {

@@ -1,0 +1,205 @@
+/* Full-App Sandbox Mode entry pills and persistent status ribbon (Animal Island UI) */
+.sandbox-header-cluster {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sandbox-header-cluster .header-stats {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandbox-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--animal-border-radius-pill, 50px);
+  border: 2px solid
+    color-mix(in srgb, #e5a93c 55%, var(--animal-border-color-light));
+  background: color-mix(in srgb, #f7cd67 24%, var(--animal-bg-color-input));
+  color: #7a4b12;
+  font-family: var(--animal-font-family);
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.sandbox-top-btn svg,
+.gp-button-sandbox svg,
+.sandbox-ribbon svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sandbox-top-btn:hover {
+    background: color-mix(in srgb, #f7cd67 42%, var(--animal-bg-color-input));
+    border-color: #d99426;
+  }
+}
+
+.sandbox-top-btn:active {
+  transform: scale(0.97);
+}
+
+.sandbox-top-btn[data-active="true"] {
+  background: #e59324;
+  border-color: #b86c0e;
+  color: #fffdf7;
+}
+
+.gp-button-sandbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--animal-border-radius-pill, 50px);
+  border: 2.5px solid #d99426;
+  background: linear-gradient(180deg, #fff6d6 0%, #fce39a 100%);
+  color: #6b4110;
+  font-family: var(--animal-font-family);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(166, 111, 24, 0.25);
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gp-button-sandbox:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 rgba(166, 111, 24, 0.3);
+  }
+}
+
+.gp-button-sandbox:active {
+  transform: scale(0.97);
+  box-shadow: 0 2px 0 rgba(166, 111, 24, 0.25);
+}
+
+.sandbox-ribbon {
+  position: relative;
+  z-index: 45;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #fff2c2 0%, #fde69e 50%, #fff2c2 100%);
+  border-bottom: 2px solid #dfad45;
+  color: #643c0d;
+}
+
+.sandbox-ribbon[hidden] {
+  display: none;
+}
+
+.sandbox-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: var(--page-max-width, 1680px);
+  margin: 0 auto;
+  padding: 8px 24px;
+  flex-wrap: wrap;
+}
+
+.sandbox-ribbon-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.sandbox-ribbon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #d98218;
+  color: #fffdf7;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sandbox-ribbon-note {
+  color: #7d521a;
+  font-weight: 600;
+}
+
+.sandbox-ribbon-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+body[data-sandbox-mode="true"] .app-topnav {
+  border-bottom-color: #dfad45;
+}
+
+body[data-sandbox-mode="true"] #view-history.active,
+body[data-sandbox-mode="true"] #view-archives.active {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+body.theme-marx .sandbox-ribbon {
+  background: linear-gradient(90deg, #fcecc2 0%, #f8df9c 50%, #fcecc2 100%);
+  border-bottom-color: #c98f24;
+  color: #5b2812;
+}
+
+body.theme-marx .sandbox-ribbon-note {
+  color: #7c3f1c;
+}
+
+body.theme-marx .sandbox-top-btn {
+  background: #fdf2cf;
+  border-color: #c88e22;
+  color: #6e3711;
+}
+
+body.theme-marx .sandbox-top-btn[data-active="true"] {
+  background: #b83227;
+  border-color: #8f2119;
+  color: #fff8e6;
+}
+
+@media (max-width: 960px) {
+  .header-banner.app-topnav:has(.sandbox-header-cluster) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .sandbox-top-btn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .sandbox-ribbon-note {
+    display: none;
+  }
+  .sandbox-ribbon-inner {
+    padding: 8px 14px;
+  }
+}

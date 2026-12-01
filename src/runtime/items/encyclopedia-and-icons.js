@@ -2,16 +2,24 @@ function openItemEncyclopedia() {
   openAbout();
   renderAbout("items");
 }
+/* 百科重绘：圆底图标永远固定尺寸，右侧承载文字信息。 */
 function renderItemEncyclopedia() {
-  ensureV2State();
-  const box = document.getElementById("v2ItemEncyclopedia");
-  if (!box) return;
-  box.innerHTML = `<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="exportItemIconPack()">导出图标包</button><button class="btn btn-primary btn-sm" onclick="document.getElementById('itemPackInput').click()">导入图标包</button><button class="btn btn-sm" onclick="resetAllItemIcons()">恢复全部默认图标</button></div><div class="item-ency-grid">${ITEM_KEYS.map(
-    (k) => {
-      const d = ITEM_DEFS[k];
-      return `<div class="ency-card"><div class="ency-icon">${itemVisual(k)}</div><div><div class="ency-name">${d.name}</div><div class="ency-desc">${d.desc}</div></div><div class="ency-actions"><button class="btn btn-sm btn-primary" onclick="chooseItemIcon('${k}')">上传图片</button><button class="btn btn-sm" onclick="resetItemIcon('${k}')">恢复默认</button></div></div>`;
-    },
-  ).join("")}</div>`;
+  ensureClassroomExtendedState();
+  const box = document.getElementById("itemEncyclopediaList");
+  if (!box || (typeof currentView === "string" && currentView !== "settings"))
+    return;
+  box.innerHTML = `<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px">
+    <button class="btn btn-primary btn-sm" onclick="exportItemIconPack()">导出图标包</button>
+    <button class="btn btn-primary btn-sm" onclick="document.getElementById('itemPackInput').click()">导入图标包</button>
+    <button class="btn btn-sm" onclick="resetAllItemIcons()">恢复全部默认图标</button>
+  </div><div class="item-ency-grid">${ITEM_KEYS.map((k) => {
+    const d = ITEM_DEFS[k];
+    return `<div class="item-encyclopedia-card">
+    <div class="item-encyclopedia-icon-disc">${itemVisual(k, "item-encyclopedia-img")}</div>
+    <div class="item-encyclopedia-info"><div class="item-encyclopedia-name">${escapeHtml(d.name)}</div><div class="item-encyclopedia-desc">${escapeHtml(d.desc)}</div></div>
+    <div class="item-encyclopedia-actions"><button class="btn btn-sm btn-primary" onclick="chooseItemIcon('${k}')">上传图片</button><button class="btn btn-sm" onclick="resetItemIcon('${k}')">恢复默认</button></div>
+  </div>`;
+  }).join("")}</div>`;
 }
 function chooseItemIcon(k) {
   pendingItemIconKey = k;
@@ -21,20 +29,18 @@ function chooseItemIcon(k) {
 function handleItemIconUpload(e) {
   const f = e.target.files?.[0];
   if (!f || !pendingItemIconKey) return;
-  const rd = new FileReader();
-  rd.onload = () => {
-    ensureV2State();
-    state.itemGlobal.customIcons[pendingItemIconKey] = rd.result;
+  normalizeItemIconFile(f, (data) => {
+    ensureClassroomExtendedState();
+    state.itemGlobal.customIcons[pendingItemIconKey] = data;
     STORAGE.setJSON("politics_item_icons", state.itemGlobal.customIcons);
     saveState();
     renderItemEncyclopedia();
     renderAll();
-    showToast("道具图标已更新");
-  };
-  rd.readAsDataURL(f);
+    showToast("道具图片已自动适配为统一图标尺寸");
+  });
 }
 function resetItemIcon(k) {
-  ensureV2State();
+  ensureClassroomExtendedState();
   delete state.itemGlobal.customIcons[k];
   STORAGE.setJSON("politics_item_icons", state.itemGlobal.customIcons);
   saveState();
@@ -42,7 +48,7 @@ function resetItemIcon(k) {
   renderAll();
 }
 function resetAllItemIcons() {
-  ensureV2State();
+  ensureClassroomExtendedState();
   state.itemGlobal.customIcons = {};
   STORAGE.setJSON("politics_item_icons", {});
   saveState();
@@ -50,7 +56,7 @@ function resetAllItemIcons() {
   renderAll();
 }
 function exportItemIconPack() {
-  ensureV2State();
+  ensureClassroomExtendedState();
   const blob = new Blob(
     [
       JSON.stringify(
@@ -74,7 +80,7 @@ function importItemIconPack(e) {
   rd.onload = () => {
     try {
       const x = JSON.parse(rd.result);
-      ensureV2State();
+      ensureClassroomExtendedState();
       state.itemGlobal.customIcons = {
         ...state.itemGlobal.customIcons,
         ...(x.icons || {}),

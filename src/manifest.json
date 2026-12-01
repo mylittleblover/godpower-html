@@ -276,6 +276,11 @@
       "attributes": ""
     },
     {
+      "type": "style",
+      "path": "styles/components/sandbox-mode.css",
+      "attributes": " id=\"sandbox-mode-style\""
+    },
+    {
       "type": "script",
       "path": "ui/model.js",
       "attributes": ""
@@ -544,331 +549,331 @@
       "type": "script",
       "path": "runtime/ui/window-visibility.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/core/state-and-preferences.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/archives/settlement-actions.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/session-cache.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/history/compatibility-ui.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/resource-loading.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/sound-playback.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/battle-playback.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/toast.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/storage/classroom-save.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/battle-layout-controls.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/admin-lock.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/competition/round-actions.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/classroom/roster-settings-actions.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/score-dialog-and-animation.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/competition/answer-adapter.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/member-search.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/competition-summary.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/picker/selection-engine.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/classroom/roster-text-import.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/storage/classroom-transfer.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/classroom/group-actions.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/settings-and-transfer.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/navigation-and-clock.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/menu-patterns.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/menu-synthesis.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/menu-transport.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/menu-settings.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/picker-roll.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/wallpaper.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/bootstrap/classroom-startup.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/definitions-and-state.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/ranking-and-drop-legacy.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/attack-legacy.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/group-window.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/picker/classroom-tools.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/encyclopedia-and-icons.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/settings-and-about.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/hand-reward-lifecycle.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/feedback-and-icons.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/card-effects-legacy.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/history/boot-and-settings-compat.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/audio/item-sound-settings.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/icon-settings.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/settings-navigation-compat.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/persistent-state-repair.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/program-confirmation.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/weighted-selection.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/effect-palette-and-preview.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/catalog-adapters.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/catalog-refresh.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/feature-switch.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/ui/chart-and-window-polish.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/lightning-and-hit-legacy.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
       "path": "runtime/items/queue-adapters.js",
       "attributes": "",
-      "executionGroup": "script-108"
+      "executionGroup": "script-109"
     },
     {
       "type": "script",
@@ -888,223 +893,213 @@
     {
       "type": "script",
       "path": "runtime/audio/item-sound-bindings.js",
-      "attributes": " id=\"v2164PowerAndItemAudioFix\""
+      "attributes": " id=\"scriptPowerItemAudio\""
     },
     {
       "type": "script",
       "path": "runtime/items/defense-chain-compat.js",
-      "attributes": " id=\"v2170DefenseChainAndEncyclopedia\""
+      "attributes": " id=\"scriptDefenseChain\""
     },
     {
       "type": "script",
       "path": "runtime/audio/draw-audio-lifecycle.js",
-      "attributes": " id=\"v2171DrawAudioStopFix\""
+      "attributes": " id=\"scriptDrawAudioLifecycle\""
     },
     {
       "type": "script",
       "path": "runtime/items/drop-uniqueness-and-reset.js",
-      "attributes": " id=\"v2172ItemWeightsAndClear\""
+      "attributes": " id=\"scriptItemDropReset\""
     },
     {
       "type": "script",
       "path": "runtime/items/draw-policy-adapter.js",
-      "attributes": " id=\"v2173ItemWeightTuning\""
+      "attributes": " id=\"scriptItemDrawCooldownRules\""
     },
     {
       "type": "script",
       "path": "runtime/audio/item-sound-map.js",
-      "attributes": " id=\"v2174PerItemSounds\""
+      "attributes": " id=\"scriptPerItemSounds\""
     },
     {
       "type": "script",
       "path": "runtime/audio/fx-bundle-transfer.js",
-      "attributes": " id=\"v2175FxBinExport\""
+      "attributes": " id=\"scriptFxBundleTransfer\""
     },
     {
       "type": "script",
       "path": "runtime/audio/effects-volume.js",
-      "attributes": " id=\"v2176SfxVolume\""
+      "attributes": " id=\"scriptSfxVolume\""
     },
     {
       "type": "script",
       "path": "runtime/items/round-use-lock.js",
-      "attributes": " id=\"v2177RoundItemUseLimit\""
-    },
-    {
-      "type": "script",
-      "path": "runtime/competition/batch-all-in-guard.js",
-      "attributes": " id=\"v2178BatchAllInLimitFix\""
+      "attributes": " id=\"scriptRoundItemUseLock\""
     },
     {
       "type": "script",
       "path": "runtime/items/draw-throttle-legacy.js",
-      "attributes": " id=\"v2179ItemDrawCooldownRules\""
+      "attributes": " id=\"scriptDrawThrottle\""
     },
     {
       "type": "script",
       "path": "runtime/items/draw-session-throttle.js",
-      "attributes": " id=\"v21710GlobalDrawSessionCooldownFix\""
+      "attributes": " id=\"scriptDrawSessionThrottle\""
     },
     {
       "type": "script",
       "path": "runtime/items/draw-flow.js",
-      "attributes": " id=\"v21712FastItemFlow\""
+      "attributes": " id=\"scriptItemDrawFlow\""
     },
     {
       "type": "script",
       "path": "runtime/ui/attack-reorder-scheduling.js",
-      "attributes": " id=\"v21713AttackFxOrdering\""
+      "attributes": " id=\"scriptAttackReorderScheduling\""
     },
     {
       "type": "script",
       "path": "runtime/items/encyclopedia-effects.js",
-      "attributes": " id=\"v21715EncyclopediaEffectOnly\""
+      "attributes": " id=\"scriptEncyclopediaEffects\""
     },
     {
       "type": "script",
       "path": "runtime/classroom/group-palette.js",
-      "attributes": " id=\"v21716GroupPaletteLogic\""
+      "attributes": " id=\"scriptGroupPalette\""
     },
     {
       "type": "script",
       "path": "runtime/items/spiny-cooldown.js",
-      "attributes": " id=\"v21717SpinyCooldown\""
+      "attributes": " id=\"scriptSpinyCooldown\""
     },
     {
       "type": "script",
       "path": "runtime/items/inventory-recovery.js",
-      "attributes": " id=\"v21718NoDuplicateInventory\""
+      "attributes": " id=\"scriptInventoryRecovery\""
     },
     {
       "type": "script",
       "path": "runtime/items/flower-charges-recovery.js",
-      "attributes": " id=\"v21719FlowerPersistenceGuard\""
+      "attributes": " id=\"scriptFlowerChargesRecovery\""
     },
     {
       "type": "script",
       "path": "runtime/ui/card-transform-repair.js",
-      "attributes": " id=\"v21720CardReorderRepair\""
+      "attributes": " id=\"scriptCardTransformRepair\""
     },
     {
       "type": "script",
       "path": "runtime/ui/rank-preview.js",
-      "attributes": " id=\"v21721BattleRankPreviewLogic\""
+      "attributes": " id=\"scriptBattleRankPreview\""
     },
     {
       "type": "script",
       "path": "runtime/ui/battle-sort-contract.js",
-      "attributes": " id=\"v21724SortingContractFix\""
+      "attributes": " id=\"scriptBattleSortContract\""
     },
     {
       "type": "script",
       "path": "runtime/ui/round-flip.js",
-      "attributes": " id=\"v21725RoundStateFlip\""
+      "attributes": " id=\"scriptRoundStateFlip\""
     },
     {
       "type": "script",
       "path": "runtime/ui/theme-dialog.js",
-      "attributes": " id=\"v21727ThemeDialogLogic\""
+      "attributes": " id=\"scriptThemeDialog\""
     },
     {
       "type": "script",
       "path": "runtime/ui/score-motion.js",
-      "attributes": " id=\"v21732ItemScoreAnimation\""
+      "attributes": " id=\"scriptScoreMotion\""
     },
     {
       "type": "script",
       "path": "runtime/items/status-normalization.js",
-      "attributes": " id=\"v21731ItemStatusRepair\""
+      "attributes": " id=\"scriptStatusNormalization\""
     },
     {
       "type": "script",
       "path": "runtime/ui/notice-duration.js",
-      "attributes": " id=\"v21734NoticeDurationSync\""
+      "attributes": " id=\"scriptNoticeDuration\""
     },
     {
       "type": "script",
       "path": "runtime/ui/defense-notices.js",
-      "attributes": " id=\"v21735DefenseNoticeStack\""
+      "attributes": " id=\"scriptDefenseNotices\""
     },
     {
       "type": "script",
       "path": "runtime/classroom/student-labels-and-search.js",
-      "attributes": " id=\"v2180HandwrittenPlanLogic\"",
+      "attributes": " id=\"scriptClassroomEnhancements\"",
       "executionGroup": "script-140"
     },
     {
       "type": "script",
       "path": "runtime/classroom/quick-person-score.js",
-      "attributes": " id=\"v2180HandwrittenPlanLogic\"",
+      "attributes": " id=\"scriptClassroomEnhancements\"",
       "executionGroup": "script-140"
     },
     {
       "type": "script",
       "path": "runtime/items/triple-defense-helpers.js",
-      "attributes": " id=\"v2180HandwrittenPlanLogic\"",
+      "attributes": " id=\"scriptClassroomEnhancements\"",
       "executionGroup": "script-140"
     },
     {
       "type": "script",
       "path": "runtime/items/first-hand-pool.js",
-      "attributes": " id=\"v2180HandwrittenPlanLogic\"",
+      "attributes": " id=\"scriptClassroomEnhancements\"",
       "executionGroup": "script-140"
     },
     {
       "type": "script",
       "path": "runtime/classroom/hand-reward-controls.js",
-      "attributes": " id=\"v2180HandwrittenPlanLogic\"",
+      "attributes": " id=\"scriptClassroomEnhancements\"",
       "executionGroup": "script-140"
     },
     {
       "type": "script",
       "path": "runtime/items/encyclopedia-rules.js",
-      "attributes": " id=\"v2180HandwrittenPlanLogic\"",
+      "attributes": " id=\"scriptClassroomEnhancements\"",
       "executionGroup": "script-140"
     },
     {
       "type": "script",
       "path": "runtime/items/group-encyclopedia.js",
-      "attributes": " id=\"v2182GroupItemSync\""
+      "attributes": " id=\"scriptGroupEncyclopedia\""
     },
     {
       "type": "script",
       "path": "runtime/items/encyclopedia-copy.js",
-      "attributes": " id=\"v2184FunnyEncyclopediaCopy\""
+      "attributes": " id=\"scriptEncyclopediaCopy\""
     },
     {
       "type": "script",
       "path": "runtime/ui/dock-tooltips.js",
-      "attributes": " id=\"v2185DockHumor\""
+      "attributes": " id=\"scriptDockTooltips\""
     },
     {
       "type": "script",
       "path": "runtime/bootstrap/version.js",
-      "attributes": " id=\"v2186OpenFixMarker\""
+      "attributes": " id=\"scriptOpenFixMarker\""
     },
     {
       "type": "script",
       "path": "runtime/ui/interface-copy.js",
-      "attributes": " id=\"v2187CopyAuditAndHumor\""
-    },
-    {
-      "type": "script",
-      "path": "runtime/items/flower-copy-and-limits.js",
-      "attributes": " id=\"v2189FlowerBalancePatch\""
+      "attributes": " id=\"scriptInterfaceCopy\""
     },
     {
       "type": "script",
       "path": "ui/about-view.js",
-      "attributes": " id=\"v21811VisibleCopyGuard\""
+      "attributes": " id=\"scriptAboutView\""
     },
     {
       "type": "script",
       "path": "runtime/competition/season-cleanup.js",
-      "attributes": " id=\"v21812SettlementFullReset\""
+      "attributes": " id=\"scriptSeasonCleanup\""
     },
     {
       "type": "script",
       "path": "runtime/archives/full-settlement.js",
-      "attributes": " id=\"v21813FullSettlementArchive\""
+      "attributes": " id=\"scriptFullSettlement\""
     },
     {
       "type": "script",
@@ -1213,6 +1208,11 @@
     },
     {
       "type": "script",
+      "path": "application/sandbox-mode.js",
+      "attributes": ""
+    },
+    {
+      "type": "script",
       "path": "application/legacy-classroom-adapter.js",
       "attributes": ""
     },
@@ -1301,6 +1301,11 @@
     },
     {
       "type": "script",
+      "path": "domain/items/sandbox-demo.js",
+      "attributes": ""
+    },
+    {
+      "type": "script",
       "path": "ui/gameplay-item-dialog.js",
       "attributes": ""
     },
@@ -1362,6 +1367,11 @@
     {
       "type": "script",
       "path": "ui/desktop.js",
+      "attributes": ""
+    },
+    {
+      "type": "script",
+      "path": "ui/sandbox-ui.js",
       "attributes": ""
     },
     {

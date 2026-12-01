@@ -74,7 +74,7 @@ try {
     await p.locator("#handRaiseBackdrop").waitFor({ state: "hidden" });
     for (const [id, fn] of [
       ["pickerModal", "openPickerModal"],
-      ["quickPersonBackdropV218", "openQuickPersonScoreV218"],
+      ["quickPersonBackdrop", "openQuickPersonScore"],
       ["scoreModalBackdrop", "openScoreModal"],
     ]) {
       await p.evaluate((fn) => window[fn](1), fn);
@@ -324,13 +324,13 @@ try {
     });
     const audit = await p.evaluate(async () => {
       renderFxSlotList();
-      renderItemFxSoundListV26();
+      renderItemFxSoundList();
       const active = [
         ...FX_SOUND_SLOTS.map((x) => x.id),
         ...ITEM_FX_SOUND_SLOTS.filter(
-          (x) => !GENERIC_ITEM_USE_SOUNDS_V2174.has(x.id),
+          (x) => !GENERIC_ITEM_USE_SOUNDS.has(x.id),
         ).map((x) => x.id),
-        ...PER_ITEM_SOUND_IDS_V2174,
+        ...PER_ITEM_SOUND_IDS,
       ];
       const before = customFxBuffers;
       const results = [];

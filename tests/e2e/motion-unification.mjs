@@ -33,7 +33,7 @@ async function test(name, fn) {
       .catch(() => {});
     await p
       .evaluate(() => {
-        closeThemeDialogV21727(false);
+        closeThemeDialog(false);
         closePickerModal();
         closeItemWindow();
         closeAbout();
@@ -94,7 +94,7 @@ try {
     ["handRaiseBackdrop", "openHandRaise"],
     ["aboutBackdrop", "openAbout"],
     ["batchImportModal", "openBatchImportModal"],
-    ["quickPersonBackdropV218", "openQuickPersonScoreV218"],
+    ["quickPersonBackdrop", "openQuickPersonScore"],
   ])
     await test(`Window ${id}: upward nonlinear entry and single canonical round close`, async () => {
       await p.evaluate(
@@ -301,9 +301,9 @@ try {
     await p.evaluate(() => {
       void themeConfirm("测试取消", { danger: true });
     });
-    await p.locator("#themeDialogV21727 [data-ui-window-close]").click();
-    await p.locator("#themeDialogV21727").waitFor({ state: "hidden" });
-    assert.equal(await p.locator("#themeDialogV21727").isVisible(), false);
+    await p.locator("#themeDialog [data-ui-window-close]").click();
+    await p.locator("#themeDialog").waitFor({ state: "hidden" });
+    assert.equal(await p.locator("#themeDialog").isVisible(), false);
     await p.evaluate(() => confirmFinalSettlement());
     await p.locator("#grandModalOverlay [data-ui-window-close]").click();
     await p.locator("#grandModalOverlay").waitFor({ state: "hidden" });

@@ -165,7 +165,7 @@ const UIComponentLibrary = (() => {
       "quick-person",
       "课堂工具",
       "学生筛选与赋分",
-      "#quickPersonBackdropV218",
+      "#quickPersonBackdrop",
       "runtime/classroom/quick-person-score.js",
     ],
     [
@@ -207,7 +207,7 @@ const UIComponentLibrary = (() => {
       "sound",
       "设置与资源",
       "音效、音乐与音量",
-      "#settingsV26_sound",
+      "#settingsPane_sound",
       "runtime/audio/settings-and-transfer.js",
     ],
     [
@@ -291,14 +291,14 @@ const UIComponentLibrary = (() => {
       "theme-confirm",
       "窗口与反馈",
       "统一确认与警告",
-      "#themeDialogV21727",
+      "#themeDialog",
       "runtime/ui/theme-dialog.js",
     ],
     [
       "program-confirm",
       "窗口与反馈",
       "兼容确认窗口",
-      "#programConfirmV28",
+      "#programConfirm",
       "runtime/ui/program-confirmation.js",
     ],
     [
@@ -320,7 +320,7 @@ const UIComponentLibrary = (() => {
       "defense-notice",
       "窗口与反馈",
       "防御通知",
-      "#topNoticeStackV21735",
+      "#topNoticeStack",
       "runtime/ui/defense-notices.js",
     ],
   ].map(([id, category, name, selector, source, sample]) => ({
@@ -620,7 +620,7 @@ const UIComponentLibrary = (() => {
       const item = ITEM_DEFS[entry.key];
       const src =
         Reliability.safeImage(state.itemGlobal?.customIcons?.[entry.key]) ||
-        BUILTIN_ITEM_ICONS_V2121[entry.key];
+        BUILTIN_ITEM_ICONS[entry.key];
       if (src) {
         const image = create("img");
         image.src = src;

@@ -4,6 +4,17 @@ function clearAllLoopTimeouts() {
   activeLoopTimeouts = [];
 }
 
+function trackBgmNode(node) {
+  bgmEngine.activeNodes.push(node);
+  node.onended = () => {
+    const idx = bgmEngine.activeNodes.indexOf(node);
+    if (idx !== -1) bgmEngine.activeNodes.splice(idx, 1);
+    try {
+      node.disconnect();
+    } catch (e) {}
+  };
+}
+
 function scheduleDualLoopChunk(startTime, offsetSec) {
   if (
     bgmEngine.state === "IDLE" ||
@@ -30,7 +41,7 @@ function scheduleDualLoopChunk(startTime, offsetSec) {
     bSrc.connect(bgmEngine.battleGain);
     bSrc.start(actualStart, offsetSec);
     bSrc.stop(actualStart + chunkDuration);
-    bgmEngine.activeNodes.push(bSrc);
+    trackBgmNode(bSrc);
   }
 
   if (thinkBuf) {
@@ -39,7 +50,7 @@ function scheduleDualLoopChunk(startTime, offsetSec) {
     tSrc.connect(bgmEngine.thinkingGain);
     tSrc.start(actualStart, offsetSec);
     tSrc.stop(actualStart + chunkDuration);
-    bgmEngine.activeNodes.push(tSrc);
+    trackBgmNode(tSrc);
   }
 
   const nextStartTime = actualStart + chunkDuration;
@@ -49,6 +60,8 @@ function scheduleDualLoopChunk(startTime, offsetSec) {
   );
 
   const timerId = setTimeout(() => {
+    const idx = activeLoopTimeouts.indexOf(timerId);
+    if (idx !== -1) activeLoopTimeouts.splice(idx, 1);
     scheduleDualLoopChunk(nextStartTime, loopStartSec);
   }, delayMs);
 
@@ -369,6 +382,7 @@ function bgmTriggerVictory(callback) {
         }
       };
     } else {
+      bgmEngine.state = "VICTORY";
       bgmEngine.victoryTimer = setTimeout(
         () => {
           bgmEngine.victoryTimer = null;

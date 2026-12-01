@@ -647,6 +647,60 @@
     };
   }
 
+  function pickItemForRecipient(
+    rng,
+    recipient,
+    groups,
+    sorted,
+    itemPool,
+    excludeKeys = [],
+  ) {
+    const candidates = drawableKeysForGroup(
+      recipient,
+      groups,
+      itemPool,
+      excludeKeys,
+    );
+    if (!candidates.length) return null;
+    if (typeof root.ItemDrawPolicy?.evaluate === "function") {
+      const idx = sorted.findIndex(
+        (x) => x === recipient || groupIdentity(x) === groupIdentity(recipient),
+      );
+      const position = idx >= 0 ? idx + 1 : 1;
+      const total = Math.max(1, sorted.length);
+      const field = {};
+      for (const g of groups) {
+        for (const it of g?.inventory || []) {
+          if (it?.key) field[it.key] = (field[it.key] || 0) + 1;
+        }
+      }
+      const drawCfg =
+        root.state?.itemGlobal?.drawConfig ||
+        (typeof root.ItemDrawPolicy.defaultConfig === "function"
+          ? root.ItemDrawPolicy.defaultConfig()
+          : {});
+      const evalRes = root.ItemDrawPolicy.evaluate({
+        config: drawCfg,
+        position,
+        total,
+        score: recipient.score,
+        eligible: isEligibleGroup(recipient),
+        held: (recipient.inventory || []).map((it) => it?.key).filter(Boolean),
+        batch: excludeKeys,
+        field,
+        moduleConfig: root.ItemModules?.configuration?.()?.items || null,
+        elapsedFrames: Infinity,
+      });
+      const rankedKeys = candidates.filter(
+        (k) => Number(evalRes?.weights?.[k]) > 0,
+      );
+      if (rankedKeys.length) {
+        return weightedPickFromKeys(rng, rankedKeys, evalRes.weights);
+      }
+    }
+    return weightedPickFromKeys(rng, candidates, itemPool.weights);
+  }
+
   function executeEvent(def, { evState, groups, rng, config, itemPool }) {
     const sorted = sortGroups(groups);
     const n = groups.length;
@@ -705,8 +759,7 @@
           .sort((a, b) => groupIdentity(a).localeCompare(groupIdentity(b)));
         const names = [];
         for (const g of recipients) {
-          const candidates = drawableKeysForGroup(g, groups, itemPool);
-          const key = weightedPickFromKeys(rng, candidates, itemPool.weights);
+          const key = pickItemForRecipient(rng, g, groups, sorted, itemPool);
           if (!key) continue;
           const item = makeInventoryItem(key);
           g.inventory = Array.isArray(g.inventory) ? g.inventory : [];
@@ -732,8 +785,7 @@
             drawableKeysForGroup(g, groups, itemPool).length > 0,
         );
         const target = pickOne(rng, eligible);
-        const candidates = drawableKeysForGroup(target, groups, itemPool);
-        const key = weightedPickFromKeys(rng, candidates, itemPool.weights);
+        const key = pickItemForRecipient(rng, target, groups, sorted, itemPool);
         const item = makeInventoryItem(key);
         target.inventory = Array.isArray(target.inventory)
           ? target.inventory
@@ -791,16 +843,10 @@
         const target = pickOne(rng, holders);
         const slotIdx = pickOne(rng, exchangeableIndices(target));
         const oldItem = target.inventory[slotIdx];
-        const candidates = drawableKeysForGroup(target, groups, itemPool, [
-          oldItem.key,
-        ]);
         const newKey =
-          weightedPickFromKeys(rng, candidates, itemPool.weights) ||
-          weightedPickFromKeys(
-            rng,
-            drawableKeysForGroup(target, groups, itemPool),
-            itemPool.weights,
-          );
+          pickItemForRecipient(rng, target, groups, sorted, itemPool, [
+            oldItem.key,
+          ]) || pickItemForRecipient(rng, target, groups, sorted, itemPool);
         const newItem = makeInventoryItem(newKey);
         target.inventory.splice(slotIdx, 1, newItem);
         baseEntry.grantedItems.push({
@@ -842,7 +888,7 @@
             root.CompetitionEffects.cleanse(g);
           if (g.itemEffect?.iceLock) {
             delete g.itemEffect.iceLock;
-            delete g.itemEffect.iceRoundsLeftV218;
+            delete g.itemEffect.iceRoundsLeft;
             if (!Object.keys(g.itemEffect).length) g.itemEffect = null;
           }
           baseEntry.statusChanges.push({

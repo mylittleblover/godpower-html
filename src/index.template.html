@@ -61,6 +61,7 @@
 <style>@@SOURCE:styles/settings/item-modules.css@@</style>
 <style>@@SOURCE:styles/settings/component-library.css@@</style>
 <style>@@SOURCE:styles/settings/save-workspace.css@@</style>
+<style id="sandbox-mode-style">@@SOURCE:styles/components/sandbox-mode.css@@</style>
 </head>
 <body class="animal-island">
 <svg class="animal-svg-defs" aria-hidden="true" focusable="false">
@@ -192,7 +193,7 @@
         <span class="battle-rank-preview-title"><span data-md3-icon="leaderboard"></span><span>当前排名</span></span>
         <span class="battle-rank-preview-note">卡片保持按编号排列</span>
       </div>
-      <div id="battleRankPreviewGridV21721" class="battle-rank-preview-grid"></div>
+      <div id="battleRankPreviewGrid" class="battle-rank-preview-grid"></div>
     </div>
     <div class="resizer-handle" id="resizerHandle" title="按住上下拖拽调整排名预览高度">
       <span>上下拖拽调整排名预览高度 (大屏友好)</span>
@@ -203,7 +204,7 @@
 
   <div id="groupList" class="group-list"></div>
 
-  <!-- 快速操作栏：V2.17.14 移到小组卡片下方 -->
+  <!-- 快速操作栏：移到小组卡片下方 -->
   <div id="quickBatchBar" class="quick-batch-bar quick-batch-bar-bottom">
     <div class="batch-bar-title"><span data-md3-icon="bolt"></span><span>批量偷懒区</span></div>
     <div class="batch-buttons-group">
@@ -441,6 +442,14 @@
         <div id="pickerScoreTarget" class="picker-target">抽中学生或小组后，可直接给所属小组赋分。</div>
         <div class="picker-score-grid" data-score-slots="picker" role="group" aria-label="六个快捷赋分槽位"></div>
         <div class="picker-custom-row"><input id="pickerCustomScore" type="number" class="picker-custom-input" placeholder="自由分值"><button class="btn btn-primary" onclick="scorePickerCustom()">应用</button></div>
+        <div id="pickerItemActions" class="picker-item-actions">
+          <b class="picker-item-actions-title"><span data-md3-icon="gift"></span><span>当场道具</span></b>
+          <div class="picker-item-buttons">
+            <button type="button" id="btnPickerDrawItem" class="btn btn-primary" onclick="pickerDrawTargetItem()" disabled><span data-md3-icon="gift"></span><span>抽取道具</span></button>
+            <button type="button" id="btnPickerUseItem" class="btn btn-warning" onclick="pickerUseTargetItem()" disabled><span data-md3-icon="bolt"></span><span>使用道具</span></button>
+          </div>
+          <div id="pickerItemMeta" class="picker-item-meta">抽中后可抽取或使用道具</div>
+        </div>
       </aside>
     </div>
   </div>
@@ -598,16 +607,16 @@
       </div>
     </div>
 
-    <details id="v3MigrationTools" class="ui-settings-disclosure" data-settings-category="data">
+    <details id="storageMigrationTools" class="ui-settings-disclosure" data-settings-category="data">
       <summary><b>迁移预检与副本验证</b><span>高级维护 · 保留原数据，不切换当前课堂</span></summary>
       <div class="ui-settings-detail-body">
         <p class="ui-muted">检查本机课堂、历届档案与自定义资源，创建独立的迁移副本并核对完整性。请在完成本题和抽取后操作。</p>
         <div class="ui-toolbar">
-          <button id="v3MigrationInspect" type="button" class="btn">检查本机旧数据</button>
-          <button id="v3MigrationStage" type="button" class="btn btn-primary" disabled>创建副本并验证</button>
-          <button id="v3MigrationDownload" type="button" class="btn" disabled>导出校验报告</button>
+          <button id="migrationInspectBtn" type="button" class="btn">检查本机旧数据</button>
+          <button id="migrationStageBtn" type="button" class="btn btn-primary" disabled>创建副本并验证</button>
+          <button id="migrationDownloadBtn" type="button" class="btn" disabled>导出校验报告</button>
         </div>
-        <p id="v3MigrationStatus" role="status" aria-live="polite" class="ui-muted" data-status="IDLE">尚未检查。校验报告不包含音频等资源的原始内容，不能替代完整备份。</p>
+        <p id="migrationStatus" role="status" aria-live="polite" class="ui-muted" data-status="IDLE">尚未检查。校验报告不包含音频等资源的原始内容，不能替代完整备份。</p>
       </div>
     </details>
 
@@ -621,7 +630,7 @@
         <p class="ui-muted">只在换设备或恢复自定义音频时使用。全量包包含已上传的音乐和音效；仅音效包不包含音乐，默认合成音不会导出。两种包均使用同一个导入入口，不修改课堂积分。</p>
         <div class="ui-toolbar">
           <button class="btn btn-sm" onclick="exportAudioBundle()">导出全部自定义音频</button>
-          <button class="btn btn-sm" onclick="exportFxBundleV2175()">仅导出自定义音效</button>
+          <button class="btn btn-sm" onclick="exportFxBundle()">仅导出自定义音效</button>
           <button class="btn btn-sm" onclick="triggerImportAudioBundle()">导入音频包</button>
         </div>
         <p class="ui-muted">导入会替换包中同名的本机音频槽，建议先导出备份。</p>
@@ -697,175 +706,173 @@
 <script>@@SOURCE:runtime/ui/welcome-score-sync.js@@</script>
 
 
-<script id="v2164PowerAndItemAudioFix">@@SOURCE:runtime/audio/item-sound-bindings.js@@</script>
+<script id="scriptPowerItemAudio">@@SOURCE:runtime/audio/item-sound-bindings.js@@</script>
 
 
-<script id="v2170DefenseChainAndEncyclopedia">@@SOURCE:runtime/items/defense-chain-compat.js@@</script>
+<script id="scriptDefenseChain">@@SOURCE:runtime/items/defense-chain-compat.js@@</script>
 
 
-<script id="v2171DrawAudioStopFix">@@SOURCE:runtime/audio/draw-audio-lifecycle.js@@</script>
+<script id="scriptDrawAudioLifecycle">@@SOURCE:runtime/audio/draw-audio-lifecycle.js@@</script>
 
 
-<script id="v2172ItemWeightsAndClear">@@SOURCE:runtime/items/drop-uniqueness-and-reset.js@@</script>
+<script id="scriptItemDropReset">@@SOURCE:runtime/items/drop-uniqueness-and-reset.js@@</script>
 
 
-<script id="v2173ItemWeightTuning">@@SOURCE:runtime/items/draw-policy-adapter.js@@</script>
+<script id="scriptItemDrawCooldownRules">@@SOURCE:runtime/items/draw-policy-adapter.js@@</script>
 
 
-<script id="v2174PerItemSounds">@@SOURCE:runtime/audio/item-sound-map.js@@</script>
+<script id="scriptPerItemSounds">@@SOURCE:runtime/audio/item-sound-map.js@@</script>
 
 
-<script id="v2175FxBinExport">@@SOURCE:runtime/audio/fx-bundle-transfer.js@@</script>
+<script id="scriptFxBundleTransfer">@@SOURCE:runtime/audio/fx-bundle-transfer.js@@</script>
 
 
-<script id="v2176SfxVolume">@@SOURCE:runtime/audio/effects-volume.js@@</script>
+<script id="scriptSfxVolume">@@SOURCE:runtime/audio/effects-volume.js@@</script>
 
 
-<script id="v2177RoundItemUseLimit">@@SOURCE:runtime/items/round-use-lock.js@@</script>
+<script id="scriptRoundItemUseLock">@@SOURCE:runtime/items/round-use-lock.js@@</script>
 
 
-<script id="v2178BatchAllInLimitFix">@@SOURCE:runtime/competition/batch-all-in-guard.js@@</script>
 
 
-<script id="v2179ItemDrawCooldownRules">@@SOURCE:runtime/items/draw-throttle-legacy.js@@</script>
+<script id="scriptDrawThrottle">@@SOURCE:runtime/items/draw-throttle-legacy.js@@</script>
 
 
-<script id="v21710GlobalDrawSessionCooldownFix">@@SOURCE:runtime/items/draw-session-throttle.js@@</script>
+<script id="scriptDrawSessionThrottle">@@SOURCE:runtime/items/draw-session-throttle.js@@</script>
 
 
-<script id="v21712FastItemFlow">@@SOURCE:runtime/items/draw-flow.js@@</script>
+<script id="scriptItemDrawFlow">@@SOURCE:runtime/items/draw-flow.js@@</script>
 
 
-<script id="v21713AttackFxOrdering">@@SOURCE:runtime/ui/attack-reorder-scheduling.js@@</script>
+<script id="scriptAttackReorderScheduling">@@SOURCE:runtime/ui/attack-reorder-scheduling.js@@</script>
 
 
-<script id="v21715EncyclopediaEffectOnly">@@SOURCE:runtime/items/encyclopedia-effects.js@@</script>
+<script id="scriptEncyclopediaEffects">@@SOURCE:runtime/items/encyclopedia-effects.js@@</script>
 
 
-<script id="v21716GroupPaletteLogic">@@SOURCE:runtime/classroom/group-palette.js@@</script>
+<script id="scriptGroupPalette">@@SOURCE:runtime/classroom/group-palette.js@@</script>
 
 
-<script id="v21717SpinyCooldown">@@SOURCE:runtime/items/spiny-cooldown.js@@</script>
+<script id="scriptSpinyCooldown">@@SOURCE:runtime/items/spiny-cooldown.js@@</script>
 
 
-<script id="v21718NoDuplicateInventory">@@SOURCE:runtime/items/inventory-recovery.js@@</script>
+<script id="scriptInventoryRecovery">@@SOURCE:runtime/items/inventory-recovery.js@@</script>
 
 
-<script id="v21719FlowerPersistenceGuard">@@SOURCE:runtime/items/flower-charges-recovery.js@@</script>
+<script id="scriptFlowerChargesRecovery">@@SOURCE:runtime/items/flower-charges-recovery.js@@</script>
 
 
-<script id="v21720CardReorderRepair">@@SOURCE:runtime/ui/card-transform-repair.js@@</script>
+<script id="scriptCardTransformRepair">@@SOURCE:runtime/ui/card-transform-repair.js@@</script>
 
 
-<script id="v21721BattleRankPreviewLogic">@@SOURCE:runtime/ui/rank-preview.js@@</script>
+<script id="scriptBattleRankPreview">@@SOURCE:runtime/ui/rank-preview.js@@</script>
 
 
-<script id="v21724SortingContractFix">@@SOURCE:runtime/ui/battle-sort-contract.js@@</script>
+<script id="scriptBattleSortContract">@@SOURCE:runtime/ui/battle-sort-contract.js@@</script>
 
 
-<script id="v21725RoundStateFlip">@@SOURCE:runtime/ui/round-flip.js@@</script>
+<script id="scriptRoundStateFlip">@@SOURCE:runtime/ui/round-flip.js@@</script>
 
 
 <!-- 统一主题弹窗 -->
-<div id="themeDialogV21727" class="theme-dialog" aria-hidden="true">
-  <div class="theme-dialog-card animal-modal-blob ui-function-surface" role="dialog" aria-modal="true" aria-labelledby="themeDialogTitleV21727">
+<div id="themeDialog" class="theme-dialog" aria-hidden="true">
+  <div class="theme-dialog-card animal-modal-blob ui-function-surface" role="dialog" aria-modal="true" aria-labelledby="themeDialogTitle">
     <div class="theme-dialog-head">
-      <div id="themeDialogIconV21727" class="theme-dialog-icon"><span data-md3-icon="info"></span></div>
-      <div id="themeDialogTitleV21727" class="theme-dialog-title">提示</div>
+      <div id="themeDialogIcon" class="theme-dialog-icon"><span data-md3-icon="info"></span></div>
+      <div id="themeDialogTitle" class="theme-dialog-title">提示</div>
     </div>
-    <div id="themeDialogBodyV21727" class="theme-dialog-body"></div>
-    <div id="themeDialogActionsV21727" class="theme-dialog-actions"></div>
+    <div id="themeDialogBody" class="theme-dialog-body"></div>
+    <div id="themeDialogActions" class="theme-dialog-actions"></div>
   </div>
 </div>
 
 
-<script id="v21727ThemeDialogLogic">@@SOURCE:runtime/ui/theme-dialog.js@@</script>
+<script id="scriptThemeDialog">@@SOURCE:runtime/ui/theme-dialog.js@@</script>
 
 
-<script id="v21732ItemScoreAnimation">@@SOURCE:runtime/ui/score-motion.js@@</script>
+<script id="scriptScoreMotion">@@SOURCE:runtime/ui/score-motion.js@@</script>
 
 
-<script id="v21731ItemStatusRepair">@@SOURCE:runtime/items/status-normalization.js@@</script>
+<script id="scriptStatusNormalization">@@SOURCE:runtime/items/status-normalization.js@@</script>
 
 
-<script id="v21734NoticeDurationSync">@@SOURCE:runtime/ui/notice-duration.js@@</script>
+<script id="scriptNoticeDuration">@@SOURCE:runtime/ui/notice-duration.js@@</script>
 
 
-<script id="v21735DefenseNoticeStack">@@SOURCE:runtime/ui/defense-notices.js@@</script>
+<script id="scriptDefenseNotices">@@SOURCE:runtime/ui/defense-notices.js@@</script>
 
 
-<div id="quickPersonBackdropV218" class="quick-person-backdrop" onclick="if(event.target===this)closeQuickPersonScoreV218()">
+<div id="quickPersonBackdrop" class="quick-person-backdrop" onclick="if(event.target===this)closeQuickPersonScore()">
   <div class="quick-person-card ui-function-surface">
     <div class="quick-person-head">
       <b><span data-md3-icon="bolt"></span><span>快速按人加分</span></b>
-      <button class="btn" onclick="closeQuickPersonScoreV218()">关闭</button>
+      <button class="btn" onclick="closeQuickPersonScore()">关闭</button>
     </div>
     <div class="quick-person-filters">
       <div class="quick-person-row">
         <span>搜索</span>
-        <input id="qpSearchV218" class="quick-person-input" placeholder="姓名或学号" oninput="renderQuickPersonListV218()">
+        <input id="quickPersonSearch" class="quick-person-input" placeholder="姓名或学号" oninput="renderQuickPersonList()">
         <span class="quick-person-search-hint">支持直接输入学号</span>
       </div>
       <div class="quick-person-row">
         <span>学号段</span>
-        <div id="qpNumberBandsV218"></div>
+        <div id="quickPersonNumberBands"></div>
       </div>
       <div class="quick-person-row">
         <span>小组</span>
-        <div id="qpGroupFiltersV218"></div>
+        <div id="quickPersonGroupFilters"></div>
       </div>
       <div class="quick-person-row">
         <span>姓名首字母</span>
-        <div id="qpLetterFiltersV218"></div>
+        <div id="quickPersonLetterFilters"></div>
       </div>
     </div>
-    <div id="quickPersonListV218" class="quick-person-list"></div>
+    <div id="quickPersonList" class="quick-person-list"></div>
     <div class="quick-person-actions">
-      <div id="qpSelectedCountV218" class="quick-person-selected-count">已选择 0 人</div>
+      <div id="quickPersonSelectedCount" class="quick-person-selected-count">已选择 0 人</div>
       <div class="quick-person-score-actions">
         <div data-score-slots="person" class="cf-score-slots" role="group" aria-label="六个快捷赋分槽位"></div>
-        <input id="qpCustomScoreV218" type="number" class="quick-person-input quick-person-custom-input" placeholder="自定义">
-        <button class="btn btn-primary" onclick="applyQuickPersonCustomV218()">应用</button>
+        <input id="quickPersonCustomScore" type="number" class="quick-person-input quick-person-custom-input" placeholder="自定义">
+        <button class="btn btn-primary" onclick="applyQuickPersonCustom()">应用</button>
       </div>
     </div>
   </div>
 </div>
 
-<div id="handEffectOverlayV218" class="hand-effect-overlay">
-  <div id="handEffectCardV218" class="hand-effect-card"></div>
+<div id="handEffectOverlay" class="hand-effect-overlay">
+  <div id="handEffectCard" class="hand-effect-card"></div>
 </div>
 
 
-<script id="v2180HandwrittenPlanLogic">@@SOURCE:runtime/classroom/student-labels-and-search.js@@@@SOURCE:runtime/classroom/quick-person-score.js@@@@SOURCE:runtime/items/triple-defense-helpers.js@@@@SOURCE:runtime/items/first-hand-pool.js@@@@SOURCE:runtime/classroom/hand-reward-controls.js@@@@SOURCE:runtime/items/encyclopedia-rules.js@@</script>
+<script id="scriptClassroomEnhancements">@@SOURCE:runtime/classroom/student-labels-and-search.js@@@@SOURCE:runtime/classroom/quick-person-score.js@@@@SOURCE:runtime/items/triple-defense-helpers.js@@@@SOURCE:runtime/items/first-hand-pool.js@@@@SOURCE:runtime/classroom/hand-reward-controls.js@@@@SOURCE:runtime/items/encyclopedia-rules.js@@</script>
 
 
 
-<script id="v2182GroupItemSync">@@SOURCE:runtime/items/group-encyclopedia.js@@</script>
+<script id="scriptGroupEncyclopedia">@@SOURCE:runtime/items/group-encyclopedia.js@@</script>
 
 
-<script id="v2184FunnyEncyclopediaCopy">@@SOURCE:runtime/items/encyclopedia-copy.js@@</script>
+<script id="scriptEncyclopediaCopy">@@SOURCE:runtime/items/encyclopedia-copy.js@@</script>
 
 
 
-<script id="v2185DockHumor">@@SOURCE:runtime/ui/dock-tooltips.js@@</script>
+<script id="scriptDockTooltips">@@SOURCE:runtime/ui/dock-tooltips.js@@</script>
 
 
-<script id="v2186OpenFixMarker">@@SOURCE:runtime/bootstrap/version.js@@</script>
+<script id="scriptOpenFixMarker">@@SOURCE:runtime/bootstrap/version.js@@</script>
 
 
-<script id="v2187CopyAuditAndHumor">@@SOURCE:runtime/ui/interface-copy.js@@</script>
+<script id="scriptInterfaceCopy">@@SOURCE:runtime/ui/interface-copy.js@@</script>
 
 
-<script id="v2189FlowerBalancePatch">@@SOURCE:runtime/items/flower-copy-and-limits.js@@</script>
 
 
-<script id="v21811VisibleCopyGuard">@@SOURCE:ui/about-view.js@@</script>
+<script id="scriptAboutView">@@SOURCE:ui/about-view.js@@</script>
 
 
-<script id="v21812SettlementFullReset">@@SOURCE:runtime/competition/season-cleanup.js@@</script>
+<script id="scriptSeasonCleanup">@@SOURCE:runtime/competition/season-cleanup.js@@</script>
 
 
-<script id="v21813FullSettlementArchive">@@SOURCE:runtime/archives/full-settlement.js@@</script>
+<script id="scriptFullSettlement">@@SOURCE:runtime/archives/full-settlement.js@@</script>
 
 <script>@@SOURCE:ui/battle-card-view.js@@</script>
 <script>@@SOURCE:ui/battle-grid.js@@</script>
@@ -888,6 +895,7 @@
 <script>@@SOURCE:ui/item-score-cinematics.js@@</script>
 <script>@@SOURCE:infrastructure/save-file-bridge.js@@</script>
 <script>@@SOURCE:application/save-manager.js@@</script>
+<script>@@SOURCE:application/sandbox-mode.js@@</script>
 <script>@@SOURCE:application/legacy-classroom-adapter.js@@</script>
 <script>@@SOURCE:ui/classroom-recovery.js@@</script>
 <script>@@SOURCE:ui/classroom-feedback.js@@</script>
@@ -903,6 +911,7 @@
 <script>@@SOURCE:resources/avatar-presets.js@@</script>
 <script>@@SOURCE:ui/avatar-preset-picker.js@@</script>
 <script>@@SOURCE:ui/save-workspace.js@@</script>
+<script>@@SOURCE:domain/items/sandbox-demo.js@@</script>
 <script>@@SOURCE:ui/gameplay-item-dialog.js@@</script>
 <script>@@SOURCE:ui/gameplay-page.js@@</script>
 <script>@@SOURCE:ui/random-event-ui.js@@</script>
@@ -916,6 +925,7 @@
 <script>@@SOURCE:application/ai-tool-gateway.js@@</script>
 <script>@@SOURCE:ui/ai-chat.js@@</script>
 <script>@@SOURCE:ui/desktop.js@@</script>
+<script>@@SOURCE:ui/sandbox-ui.js@@</script>
 <script>@@SOURCE:ui/migration.js@@</script>
 <script>@@SOURCE:ui/welcome-dashboard.js@@</script>
 <script>@@SOURCE:ui/home-dashboard.js@@</script>

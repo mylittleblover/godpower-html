@@ -12,16 +12,16 @@
 }
 
 /* Unified item encyclopedia grid inside settings */
-#v2ItemEncyclopedia .item-ency-grid {
+#itemEncyclopediaList .item-ency-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 12px;
 }
-#v2ItemEncyclopedia .ency-card {
+#itemEncyclopediaList .ency-card {
   min-width: 0;
   height: auto;
 }
-#v2ItemEncyclopedia .ency-icon img {
+#itemEncyclopediaList .ency-icon img {
   max-width: 58px;
   max-height: 58px;
   object-fit: contain;
@@ -66,12 +66,12 @@
     padding-bottom: 88px;
   }
   #view-settings .legacy-settings-tabs,
-  #view-settings #settingsV2Tabs {
+  #view-settings #itemSettingsTabBar {
     position: sticky;
     bottom: 6px;
     z-index: 12;
   }
-  #v2ItemEncyclopedia .item-ency-grid {
+  #itemEncyclopediaList .item-ency-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -84,7 +84,7 @@ body.items-disabled .card-item-roulette,
 body.items-disabled .group-row-card.item-draw-spinning .card-item-roulette,
 body.items-disabled .god-item-tools,
 body.items-disabled .item-defense-toast,
-body.items-disabled #v2ItemPane,
+body.items-disabled #itemSettingsPane,
 body.items-disabled [data-sp="items"],
 body.items-disabled [data-about="items"],
 body.items-disabled [data-item-feature] {

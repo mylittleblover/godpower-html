@@ -58,7 +58,7 @@ try {
     ]);
     state.groups[0].itemEffect = { type: "power", roundsLeft: 2 };
     historyStack = [];
-    ensureV2State();
+    ensureClassroomExtendedState();
     const accepted = judgeRound();
     const completion = await classroomCommands.whenIdle();
     await new Promise((resolve) => setTimeout(resolve, 800));

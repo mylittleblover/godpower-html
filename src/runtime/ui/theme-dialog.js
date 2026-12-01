@@ -1,30 +1,30 @@
-/* ===== V2.17.27：统一主题弹窗 API ===== */
-let themeDialogResolveV21727 = null;
+/* ===== ：统一主题弹窗 API ===== */
+let themeDialogResolve = null;
 
-function closeThemeDialogV21727(result = false) {
-  const root = document.getElementById("themeDialogV21727");
+function closeThemeDialog(result = false) {
+  const root = document.getElementById("themeDialog");
   if (!root) return;
   hideClassroomWindow(root);
   root.setAttribute("aria-hidden", "true");
-  const resolve = themeDialogResolveV21727;
-  themeDialogResolveV21727 = null;
+  const resolve = themeDialogResolve;
+  themeDialogResolve = null;
   if (resolve) resolve(result);
 }
 
-function openThemeDialogV21727(message, opts = {}) {
-  const root = document.getElementById("themeDialogV21727");
-  const title = document.getElementById("themeDialogTitleV21727");
-  const body = document.getElementById("themeDialogBodyV21727");
-  const icon = document.getElementById("themeDialogIconV21727");
-  const actions = document.getElementById("themeDialogActionsV21727");
+function openThemeDialog(message, opts = {}) {
+  const root = document.getElementById("themeDialog");
+  const title = document.getElementById("themeDialogTitle");
+  const body = document.getElementById("themeDialogBody");
+  const icon = document.getElementById("themeDialogIcon");
+  const actions = document.getElementById("themeDialogActions");
   if (!root || !title || !body || !actions) {
     return Promise.resolve(false);
   }
 
   /* 如果极少数情况下两个弹窗同时触发，先结束前一个，避免 Promise 悬空。 */
-  if (themeDialogResolveV21727) {
-    const prev = themeDialogResolveV21727;
-    themeDialogResolveV21727 = null;
+  if (themeDialogResolve) {
+    const prev = themeDialogResolve;
+    themeDialogResolve = null;
     prev(false);
   }
 
@@ -49,21 +49,21 @@ function openThemeDialogV21727(message, opts = {}) {
   actions.innerHTML = "";
 
   return new Promise((resolve) => {
-    themeDialogResolveV21727 = resolve;
+    themeDialogResolve = resolve;
 
     if (opts.confirm) {
       const cancel = document.createElement("button");
       cancel.type = "button";
       cancel.className = "theme-dialog-btn secondary";
       cancel.textContent = opts.cancelText || "取消";
-      cancel.onclick = () => closeThemeDialogV21727(false);
+      cancel.onclick = () => closeThemeDialog(false);
       actions.appendChild(cancel);
 
       const ok = document.createElement("button");
       ok.type = "button";
       ok.className = `theme-dialog-btn ${opts.danger ? "danger" : "primary"}`;
       ok.textContent = opts.confirmText || "确认";
-      ok.onclick = () => closeThemeDialogV21727(true);
+      ok.onclick = () => closeThemeDialog(true);
       actions.appendChild(ok);
       setTimeout(() => ok.focus(), 30);
     } else {
@@ -71,7 +71,7 @@ function openThemeDialogV21727(message, opts = {}) {
       ok.type = "button";
       ok.className = "theme-dialog-btn primary";
       ok.textContent = opts.confirmText || "知道了";
-      ok.onclick = () => closeThemeDialogV21727(true);
+      ok.onclick = () => closeThemeDialog(true);
       actions.appendChild(ok);
       setTimeout(() => ok.focus(), 30);
     }
@@ -82,18 +82,18 @@ function openThemeDialogV21727(message, opts = {}) {
 }
 
 function themeAlert(message, opts = {}) {
-  return openThemeDialogV21727(message, { ...opts, confirm: false });
+  return openThemeDialog(message, { ...opts, confirm: false });
 }
 
 function themeConfirm(message, opts = {}) {
-  return openThemeDialogV21727(message, { ...opts, confirm: true });
+  return openThemeDialog(message, { ...opts, confirm: true });
 }
 
 document.addEventListener("keydown", (e) => {
-  const root = document.getElementById("themeDialogV21727");
+  const root = document.getElementById("themeDialog");
   if (!root?.classList.contains("active")) return;
   if (e.key === "Escape") {
     e.preventDefault();
-    closeThemeDialogV21727(false);
+    closeThemeDialog(false);
   }
 });

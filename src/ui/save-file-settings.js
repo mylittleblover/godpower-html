@@ -31,8 +31,17 @@
     );
   }
 
+  function syncVisibility() {
+    const available = Boolean(globalThis.ClassroomSaveFile?.available?.());
+    const disclosure = $("uiSettingsLegacyDesktopFile");
+    if (disclosure) disclosure.hidden = !available;
+    const row = document.querySelector('[data-settings-group="savefile"]');
+    if (row && !disclosure) row.hidden = !available;
+    return available;
+  }
+
   async function refresh() {
-    if (!globalThis.ClassroomSaveFile?.available?.()) {
+    if (!syncVisibility()) {
       status(
         "浏览器版把课堂保存在浏览器存储中，此项仅在桌面版可用。",
         "UNAVAILABLE",
@@ -105,7 +114,7 @@
 
   globalThis.loadFromSaveFile = async () => {
     if (!guard()) return;
-    const accepted = await programConfirmV28(
+    const accepted = await programConfirm(
       "从存档文件读取会替换当前课堂（小组、积分、道具、历史）。\n建议先导出备份。确定继续？",
       { title: "从文件读取课堂", okText: "读取并替换", cancelText: "取消" },
     );
@@ -127,7 +136,9 @@
           JSON.stringify(result.data),
           "旧文件恢复课堂",
         );
-        const imported = await SaveManager.importSource(preview);
+        const imported = await SaveManager.importSource(preview, {
+          allowActiveTransfer: true,
+        });
         if (!imported.ok)
           throw Error(imported.error || imported.message || imported.code);
       } else {
@@ -148,12 +159,15 @@
     }
   };
 
+  globalThis.SaveFileSettings = Object.freeze({
+    refresh,
+    syncVisibility,
+  });
+
   window.addEventListener(
     "DOMContentLoaded",
     () => {
-      refresh();
-      // The settings page may mount after this script runs.
-      setTimeout(refresh, 600);
+      syncVisibility();
     },
     { once: true },
   );

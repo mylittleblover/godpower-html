@@ -1,9 +1,14 @@
 let rollLoopNode = null;
 let rollLoopGain = null;
+let cachedRollLoopBuffer = null;
+let cachedRollLoopSampleRate = 0;
 
 function makeRollLoopBuffer() {
   if (!audioCtx) return null;
   const sr = audioCtx.sampleRate;
+  if (cachedRollLoopBuffer && cachedRollLoopSampleRate === sr) {
+    return cachedRollLoopBuffer;
+  }
   const dur = 0.5;
   const buf = audioCtx.createBuffer(1, Math.floor(sr * dur), sr);
   const d = buf.getChannelData(0);
@@ -18,16 +23,31 @@ function makeRollLoopBuffer() {
       d[i] = (Math.random() * 2 - 1) * 0.08;
     }
   }
+  cachedRollLoopBuffer = buf;
+  cachedRollLoopSampleRate = sr;
   return buf;
 }
 
 function startRollLoop() {
   if (!audioCtx) return;
+  if (rollLoopNode) {
+    try {
+      rollLoopNode.stop();
+    } catch (e) {}
+    try {
+      rollLoopNode.disconnect();
+    } catch (e) {}
+    try {
+      rollLoopGain?.disconnect();
+    } catch (e) {}
+    rollLoopNode = null;
+    rollLoopGain = null;
+  }
   try {
     const buffer = selectFxBuffer("roll_loop") || makeRollLoopBuffer();
     if (!buffer) return;
     rollLoopGain = audioCtx.createGain();
-    rollLoopGain.connect(getFxOutputV2176());
+    rollLoopGain.connect(getFxOutput());
     const now = audioCtx.currentTime;
     rollLoopGain.gain.setValueAtTime(0, now);
     rollLoopGain.gain.linearRampToValueAtTime(0.5, now + 0.05);
@@ -40,25 +60,33 @@ function startRollLoop() {
 }
 
 function stopRollLoop(cb) {
-  if (!rollLoopNode || !audioCtx) {
+  const node = rollLoopNode;
+  const gain = rollLoopGain;
+  rollLoopNode = null;
+  rollLoopGain = null;
+  if (!node || !audioCtx) {
     if (cb) cb();
     return;
   }
   try {
     const now = audioCtx.currentTime;
-    rollLoopGain.gain.cancelScheduledValues(now);
-    rollLoopGain.gain.setValueAtTime(
-      Math.max(0.0001, rollLoopGain.gain.value || 0.5),
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(
+      Math.max(0.0001, gain.gain.value || 0.5),
       now,
     );
-    rollLoopGain.gain.linearRampToValueAtTime(0.0001, now + 0.1);
+    gain.gain.linearRampToValueAtTime(0.0001, now + 0.1);
   } catch (e) {}
   setTimeout(() => {
     try {
-      rollLoopNode.stop();
+      node.stop();
     } catch (e) {}
-    rollLoopNode = null;
-    rollLoopGain = null;
+    try {
+      node.disconnect();
+    } catch (e) {}
+    try {
+      gain?.disconnect();
+    } catch (e) {}
     if (cb) cb();
   }, 160);
 }

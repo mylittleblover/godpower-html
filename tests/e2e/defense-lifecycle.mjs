@@ -18,7 +18,7 @@ if(scenario==='stale-state')state=clone(state);
 if(scenario==='changed-item')target.inventory[0]={key:'coin',charges:1};
 answer(scenario!=='declined');await new Promise(r=>setTimeout(r,0));
 const live=state.groups.find(g=>g.id===target.id);return {blocked:pending?.blocked,start,score:live.score,
-key:live.inventory[0]?.key||null,pending:!!(target.__spinyDecisionPendingV21727||target.__spinyHornDecisionPendingV218)};
+key:live.inventory[0]?.key||null,pending:!!(target.__spinyDecisionPending||target.__spinyHornDecisionPending)};
 }finally{themeConfirm=old;}},{key,scenario});
 try{assert.ok(r.blocked?.startsWith('pending-'));assert.equal(r.pending,false);
 if(scenario==='accepted'){assert.equal(r.score,r.start);assert.equal(r.key,null)}

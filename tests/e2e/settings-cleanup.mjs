@@ -341,7 +341,7 @@ try {
         assert.equal(after.find((x) => x.id === id).category, "appearance");
       assert.equal(
         await p
-          .locator("#uiIconManagerV26")
+          .locator("#uiIconManager")
           .evaluate(
             (e) => e.closest("[data-category-panel]").dataset.categoryPanel,
           ),
@@ -446,7 +446,7 @@ try {
       await category(p, "sound");
       for (const [id, steps] of [
         ["cfgMasterVolume", 7],
-        ["cfgSfxVolumeV2176", 13],
+        ["cfgSfxVolume", 13],
       ]) {
         await p.locator("#" + id).focus();
         await p.keyboard.press("Home");
@@ -494,7 +494,7 @@ try {
       assert.equal(
         await p
           .locator(
-            '#itemFxSoundListV26 button[onclick^="triggerUploadAudio"]:not([onclick*=",true"])',
+            '#itemFxSoundList button[onclick^="triggerUploadAudio"]:not([onclick*=",true"])',
           )
           .count(),
         30,
@@ -502,14 +502,14 @@ try {
       assert.equal(
         await p
           .locator(
-            '#itemFxSoundListV26 button[onclick^="triggerUploadAudio"][onclick*=",true"]',
+            '#itemFxSoundList button[onclick^="triggerUploadAudio"][onclick*=",true"]',
           )
           .count(),
         30,
       );
       assert.equal(
         await p
-          .locator('#itemFxSoundListV26 button[onclick^="triggerUploadAudio"]')
+          .locator('#itemFxSoundList button[onclick^="triggerUploadAudio"]')
           .count(),
         60,
       );
@@ -518,7 +518,7 @@ try {
         assert.equal(
           await p
             .locator(
-              `#itemFxSoundListV26 button[onclick="triggerUploadAudio('fx_item_${key}')"]`,
+              `#itemFxSoundList button[onclick="triggerUploadAudio('fx_item_${key}')"]`,
             )
             .count(),
           1,
@@ -533,7 +533,7 @@ try {
         assert.equal(
           await p
             .locator(
-              `#itemFxSoundListV26 button[onclick="triggerUploadAudio('fx_${id}',true)"]`,
+              `#itemFxSoundList button[onclick="triggerUploadAudio('fx_${id}',true)"]`,
             )
             .count(),
           1,
@@ -541,7 +541,7 @@ try {
         assert.equal(
           await p
             .locator(
-              `#itemFxSoundListV26 button[onclick="triggerUploadAudio('fx_${id}')"]`,
+              `#itemFxSoundList button[onclick="triggerUploadAudio('fx_${id}')"]`,
             )
             .count(),
           1,
@@ -550,7 +550,7 @@ try {
       for (let i = 0; i < 3; i++) {
         await category(p, "appearance");
         await category(p, "sound");
-        await p.evaluate(() => showSettingsV26("sound"));
+        await p.evaluate(() => showSettingsTab("sound"));
       }
       assert.equal(await p.locator("#v2175FxBundleToolbar").count(), 0);
       return { musicChoices: 9, itemEditors: 30, actualItems: keys };
@@ -565,10 +565,10 @@ try {
       const old = await p.evaluate(() => JSON.stringify(state.groups));
       await p.locator("#settingsBatchMemberText").fill("测试 1 组: 张三, 李四");
       await p.locator('button[onclick="applySettingsBatchMembers()"]').click();
-      await p.locator("#themeDialogActionsV21727 .secondary").click();
+      await p.locator("#themeDialogActions .secondary").click();
       assert.equal(await p.evaluate(() => JSON.stringify(state.groups)), old);
       await p.locator('button[onclick="applySettingsBatchMembers()"]').click();
-      await p.locator("#themeDialogActionsV21727 .danger").click();
+      await p.locator("#themeDialogActions .danger").click();
       assert.deepEqual(
         await p.evaluate(() =>
           state.groups.map((g) => ({
@@ -597,9 +597,9 @@ try {
       );
       const before = await p.evaluate(() => JSON.stringify(state.groups));
       await expand(p, "uiSettingsDanger");
-      for (const action of ["resetAllScores()", "clearAllItemsV2172()"]) {
+      for (const action of ["resetAllScores()", "clearAllItemsCard()"]) {
         await p.locator(`button[onclick="${action}"]`).click();
-        await p.locator("#themeDialogActionsV21727 .secondary").click();
+        await p.locator("#themeDialogActions .secondary").click();
         assert.equal(
           await p.evaluate(() => JSON.stringify(state.groups)),
           before,
@@ -622,12 +622,12 @@ try {
       }, data);
       assert.equal(
         await p
-          .locator('#v2ItemEncyclopedia button[onclick^="chooseItemIcon"]')
+          .locator('#itemEncyclopediaList button[onclick^="chooseItemIcon"]')
           .count(),
         26,
       );
       await p.locator('button[onclick="resetAllItemIcons()"]').click();
-      await p.locator("#themeDialogActionsV21727 .secondary").click();
+      await p.locator("#themeDialogActions .secondary").click();
       assert.equal(
         await p.evaluate(() => state.itemGlobal.customIcons.coin),
         data,
@@ -668,7 +668,7 @@ try {
         saved,
       );
       await p.locator("#uiResetBank").click();
-      await p.locator("#themeDialogActionsV21727 .secondary").click();
+      await p.locator("#themeDialogActions .secondary").click();
       assert.equal(
         await p.evaluate(() => localStorage.getItem("godpower_ui_bank_v1")),
         saved,
@@ -734,7 +734,7 @@ try {
       let archive;
       for (const [action, file] of [
         ["exportAudioBundle()", "audio-all.bin"],
-        ["exportFxBundleV2175()", "audio-fx.bin"],
+        ["exportFxBundle()", "audio-fx.bin"],
       ]) {
         const [download] = await Promise.all([
           p.waitForEvent("download"),
@@ -763,7 +763,7 @@ try {
       await other.p.waitForFunction(
         () => hasSound("fx_item_coin") && !!customFxBuffers.item_coin,
       );
-      const row = other.p.locator("#itemFxSoundListV26 .sound-row").filter({
+      const row = other.p.locator("#itemFxSoundList .sound-row").filter({
         has: other.p.locator(
           `button[onclick="triggerUploadAudio('fx_item_coin')"]`,
         ),

@@ -77,19 +77,19 @@ const cases = [
   ["batch-import", "batchImportModal", () => openBatchImportModal()],
   [
     "student-score",
-    "quickPersonBackdropV218",
-    () => openQuickPersonScoreV218(),
+    "quickPersonBackdrop",
+    () => openQuickPersonScore(),
   ],
   [
     "warning",
-    "programConfirmV28",
+    "programConfirm",
     () => {
-      void programConfirmV28("还有 14 个小组尚未完成作答。是否仍要公布答案？");
+      void programConfirm("还有 14 个小组尚未完成作答。是否仍要公布答案？");
     },
   ],
   [
     "danger",
-    "themeDialogV21727",
+    "themeDialog",
     () => {
       void themeConfirm("此操作将影响所有小组，请确认已经完成备份。", {
         title: "确认清零积分",
@@ -282,10 +282,10 @@ try {
         await p.evaluate((v) => switchView(v), view);
         await shot(p, `${view}-empty-${width}`);
       }
-      await p.evaluate(() => WelcomeV2.replay());
+      await p.evaluate(() => WelcomeDashboard.replay());
       await shot(p, `startup-${width}`, "#gpIntro");
       await p.locator("#gpIntroSkip").click();
-      await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
     }
     await context.close();
   }

@@ -83,7 +83,7 @@ try {
             handDrawItem();
           }
           if (scenario === "warning")
-            void openThemeDialogV21727("尚有小组未作答", {
+            void openThemeDialog("尚有小组未作答", {
               confirm: true,
               danger: true,
             });
@@ -174,7 +174,7 @@ try {
         await page.evaluate((scenario) => {
           if (scenario === "picker") closePickerModal();
           if (scenario === "inventory") closeItemWindow();
-          if (scenario === "warning") closeThemeDialogV21727();
+          if (scenario === "warning") closeThemeDialog();
           if (scenario === "hand") {
             cancelHandItemDraw();
             closeHandRaise();

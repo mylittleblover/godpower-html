@@ -61,8 +61,8 @@ function triggerImport() {
 function handleFileImport(event) {
   const file = event.target.files?.[0];
   if (!file) return;
-  if (file.size > 50 * 1024 * 1024) {
-    themeAlert("备份超过 50 MB，请检查文件");
+  if (file.size > 128 * 1024 * 1024) {
+    themeAlert("备份超过 128 MB，请检查文件");
     event.target.value = "";
     return;
   }
@@ -76,8 +76,9 @@ function handleFileImport(event) {
           },
           fn,
         )
-    : (fn) => fn({ update() {}, tick: async () => {}, finish: async () => {} });
+    : (fn) => fn({ update() {}, tick: async () => {}, pause: async () => {}, finish: async () => {} });
   void runTask(async (progress) => {
+    let alertMessage = "";
     try {
       const text = await new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -95,33 +96,43 @@ function handleFileImport(event) {
       });
       progress.update({ percent: 30, stage: "正在解析并校验数据…" });
       await progress.tick();
+      const displayName =
+        file.name.replace(/\.json$/i, "").trim() || "导入课堂";
       let result;
       if (globalThis.SaveManager?.enabled()) {
-        const preview = await SaveManager.previewSource(text, file.name, {
+        const preview = await SaveManager.previewSource(text, displayName, {
           onProgress: (p) => progress.update(p),
         });
         result = await SaveManager.importSource(preview, {
           onProgress: (p) => progress.update(p),
+          allowActiveTransfer: true,
         });
       } else {
         progress.update({ percent: 65, stage: "正在导入恢复课堂数据…" });
         await progress.tick();
-        result = await importClassroomData(JSON.parse(text));
+        result = await importClassroomData(JSON.parse(text), {
+          allowActiveTransfer: true,
+        });
       }
       if (result.ok) {
         await progress.finish("数据恢复成功");
         showToast("数据恢复成功");
       } else {
-        themeAlert("导入失败，原数据已保留：" + result.error);
+        alertMessage =
+          "导入失败，原数据已保留：" +
+          (result.error || result.message || result.code || "未知错误");
       }
     } catch (error) {
-      themeAlert(
+      alertMessage =
         (error?.message?.includes("文件读取失败")
           ? ""
-          : "JSON 无效，原数据已保留：") + error.message,
-      );
+          : "备份解析或导入失败，原数据已保留：") + (error?.message || error);
     } finally {
       event.target.value = "";
+    }
+    if (alertMessage) {
+      await progress.pause?.();
+      themeAlert(alertMessage);
     }
   });
 }

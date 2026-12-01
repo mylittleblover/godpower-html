@@ -36,7 +36,7 @@ test("reward draws stay inside one classroom transaction", () => {
   assert.doesNotMatch(port, /saveState\(|renderAll\(|localStorage/);
   assert.match(port, /retainOnPersistenceFailure: false/);
   assert.match(reward, /function drawHandRewardForPort/);
-  assert.match(reward, /beginDrawSessionV21710\("hand"\)/);
+  assert.match(reward, /beginDrawSession\("hand"\)/);
   assert.match(reward, /ITEM_ACQUIRED/);
   assert.match(reward, /source: "hand-raise-reward"/);
 });

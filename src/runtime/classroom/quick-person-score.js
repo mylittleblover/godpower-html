@@ -1,91 +1,97 @@
-const qpStateV218 = {
+const quickPersonState = {
   selected: new Set(),
   bands: new Set(),
   groups: new Set(),
   letters: new Set(),
+  cachedStudents: null,
+  listBound: false,
 };
-function allStudentsV218() {
+function allQuickStudents() {
+  if (quickPersonState.cachedStudents) return quickPersonState.cachedStudents;
   const out = [];
   state.groups.forEach((g) =>
     (g.members || []).forEach((member, index) => {
-      const p = parseStudentV218(member);
+      const p = parseStudentEntry(member);
       out.push({
         key: `${g.id}__${index}__${member}`,
         group: g,
         member,
         p,
-        initial: pinyinInitialV218(member),
+        initial: studentPinyinInitial(member),
       });
     }),
   );
   return out;
 }
-function numberBandV218(n) {
+function studentNumberBand(n) {
   if (!Number.isFinite(n)) return null;
   if (n <= 9) return "1-9";
   const start = Math.floor(n / 10) * 10;
   return `${start}-${start + 9}`;
 }
-function openQuickPersonScoreV218() {
-  qpStateV218.selected.clear();
-  qpStateV218.bands.clear();
-  qpStateV218.groups.clear();
-  qpStateV218.letters.clear();
-  const q = document.getElementById("qpSearchV218");
+function openQuickPersonScore() {
+  quickPersonState.selected.clear();
+  quickPersonState.bands.clear();
+  quickPersonState.groups.clear();
+  quickPersonState.letters.clear();
+  quickPersonState.cachedStudents = null;
+  quickPersonState.cachedStudents = allQuickStudents();
+  const q = document.getElementById("quickPersonSearch");
   if (q) q.value = "";
-  renderQuickPersonFiltersV218();
-  renderQuickPersonListV218();
-  showClassroomWindow(document.getElementById("quickPersonBackdropV218"));
+  renderQuickPersonFilters();
+  renderQuickPersonList();
+  showClassroomWindow(document.getElementById("quickPersonBackdrop"));
 }
-function closeQuickPersonScoreV218() {
-  hideClassroomWindow(document.getElementById("quickPersonBackdropV218"));
+function closeQuickPersonScore() {
+  quickPersonState.cachedStudents = null;
+  hideClassroomWindow(document.getElementById("quickPersonBackdrop"));
 }
-function toggleQPSetV218(type, val) {
-  const set = qpStateV218[type];
+function toggleQuickPersonFilter(type, val) {
+  const set = quickPersonState[type];
   set.has(val) ? set.delete(val) : set.add(val);
-  renderQuickPersonFiltersV218();
-  renderQuickPersonListV218();
+  renderQuickPersonFilters();
+  renderQuickPersonList();
 }
-function renderQuickPersonFiltersV218() {
-  const students = allStudentsV218();
+function renderQuickPersonFilters() {
+  const students = allQuickStudents();
   const bands = [
-    ...new Set(students.map((s) => numberBandV218(s.p.number)).filter(Boolean)),
+    ...new Set(students.map((s) => studentNumberBand(s.p.number)).filter(Boolean)),
   ].sort((a, b) => parseInt(a) - parseInt(b));
-  const bandBox = document.getElementById("qpNumberBandsV218");
+  const bandBox = document.getElementById("quickPersonNumberBands");
   if (bandBox)
     bandBox.innerHTML =
       bands
         .map(
           (x) =>
-            `<button class="quick-person-chip ${qpStateV218.bands.has(x) ? "active" : ""}" onclick="toggleQPSetV218('bands','${x}')">${x}</button>`,
+            `<button class="quick-person-chip ${quickPersonState.bands.has(x) ? "active" : ""}" onclick="toggleQuickPersonFilter('bands','${x}')">${x}</button>`,
         )
         .join(" ") ||
       '<span style="font-size:11px;color:var(--animal-text-color-muted-aa, #725d42)">名单未识别到学号</span>';
 
-  const gb = document.getElementById("qpGroupFiltersV218");
+  const gb = document.getElementById("quickPersonGroupFilters");
   if (gb)
     gb.innerHTML = state.groups
       .map(
         (g) =>
-          `<button class="quick-person-chip ${qpStateV218.groups.has(g.id) ? "active" : ""}" style="${qpStateV218.groups.has(g.id) ? `background:${g.color};border-color:${g.color}` : ""}" onclick="toggleQPSetV218('groups',${g.id})">${escapeHtml(g.name)}</button>`,
+          `<button class="quick-person-chip ${quickPersonState.groups.has(g.id) ? "active" : ""}" style="${quickPersonState.groups.has(g.id) ? `background:${g.color};border-color:${g.color}` : ""}" onclick="toggleQuickPersonFilter('groups',${g.id})">${escapeHtml(g.name)}</button>`,
       )
       .join(" ");
 
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-  const lb = document.getElementById("qpLetterFiltersV218");
+  const lb = document.getElementById("quickPersonLetterFilters");
   if (lb)
     lb.innerHTML = letters
       .map(
         (x) =>
-          `<button class="quick-person-chip quick-person-letter ${qpStateV218.letters.has(x) ? "active" : ""}" onclick="toggleQPSetV218('letters','${x}')">${x}</button>`,
+          `<button class="quick-person-chip quick-person-letter ${quickPersonState.letters.has(x) ? "active" : ""}" onclick="toggleQuickPersonFilter('letters','${x}')">${x}</button>`,
       )
       .join("");
 }
-function filteredStudentsV218() {
-  const q = (document.getElementById("qpSearchV218")?.value || "")
+function filteredQuickStudents() {
+  const q = (document.getElementById("quickPersonSearch")?.value || "")
     .trim()
     .toLowerCase();
-  return allStudentsV218().filter((s) => {
+  return allQuickStudents().filter((s) => {
     if (q) {
       const qNum = q.replace(/\D/g, "");
       const hitName =
@@ -96,26 +102,37 @@ function filteredStudentsV218() {
       if (!hitName && !hitNum) return false;
     }
     if (
-      qpStateV218.bands.size &&
-      !qpStateV218.bands.has(numberBandV218(s.p.number))
+      quickPersonState.bands.size &&
+      !quickPersonState.bands.has(studentNumberBand(s.p.number))
     )
       return false;
-    if (qpStateV218.groups.size && !qpStateV218.groups.has(s.group.id))
+    if (quickPersonState.groups.size && !quickPersonState.groups.has(s.group.id))
       return false;
-    if (qpStateV218.letters.size && !qpStateV218.letters.has(s.initial))
+    if (quickPersonState.letters.size && !quickPersonState.letters.has(s.initial))
       return false;
     return true;
   });
 }
-function renderQuickPersonListV218() {
-  const box = document.getElementById("quickPersonListV218");
+function ensureQuickPersonListBinding(box) {
+  if (!box || quickPersonState.listBound) return;
+  quickPersonState.listBound = true;
+  box.addEventListener("click", (event) => {
+    const btn = event.target.closest?.(".quick-person-entry");
+    if (!btn || !box.contains(btn)) return;
+    const key = btn.dataset.qpKey;
+    if (key != null) toggleQuickPerson(key, btn);
+  });
+}
+function renderQuickPersonList() {
+  const box = document.getElementById("quickPersonList");
   if (!box) return;
-  const list = filteredStudentsV218();
+  ensureQuickPersonListBinding(box);
+  const list = filteredQuickStudents();
   box.innerHTML = list.length
     ? list
         .map(
           (s) => `
-    <button class="quick-person-entry ${qpStateV218.selected.has(s.key) ? "selected" : ""}" data-qp-key="${escapeHtml(s.key)}" onclick="toggleQuickPersonV218('${escapeHtml(s.key).replace(/'/g, "&#39;")}',this)">
+    <button type="button" class="quick-person-entry ${quickPersonState.selected.has(s.key) ? "selected" : ""}" data-qp-key="${escapeHtml(s.key)}">
       ${s.p.number != null ? `<span class="student-no" style="background:${s.group.color}">${escapeHtml(s.p.numberText)}</span>` : '<span class="student-no" style="background:var(--animal-text-color-muted-aa, #725d42)">—</span>'}
       <span class="student-name">${escapeHtml(s.p.name)}</span>
       <span class="quick-person-group" title="${escapeHtml(s.group.name)}">${escapeHtml(s.group.name)}</span>
@@ -123,21 +140,21 @@ function renderQuickPersonListV218() {
         )
         .join("")
     : '<div class="member-search-empty">当前筛选条件下没有学生</div>';
-  const c = document.getElementById("qpSelectedCountV218");
-  if (c) c.textContent = `已选择 ${qpStateV218.selected.size} 人`;
+  const c = document.getElementById("quickPersonSelectedCount");
+  if (c) c.textContent = `已选择 ${quickPersonState.selected.size} 人`;
 }
-function toggleQuickPersonV218(key, btnEl = null) {
+function toggleQuickPerson(key, btnEl = null) {
   let isSelected;
-  if (qpStateV218.selected.has(key)) {
-    qpStateV218.selected.delete(key);
+  if (quickPersonState.selected.has(key)) {
+    quickPersonState.selected.delete(key);
     isSelected = false;
   } else {
-    qpStateV218.selected.add(key);
+    quickPersonState.selected.add(key);
     isSelected = true;
   }
   let targetBtn = btnEl;
   if (!targetBtn) {
-    const box = document.getElementById("quickPersonListV218");
+    const box = document.getElementById("quickPersonList");
     if (box) {
       const buttons = box.querySelectorAll(".quick-person-entry");
       for (let i = 0; i < buttons.length; i++) {
@@ -149,10 +166,10 @@ function toggleQuickPersonV218(key, btnEl = null) {
     }
   }
   if (targetBtn) targetBtn.classList.toggle("selected", isSelected);
-  const c = document.getElementById("qpSelectedCountV218");
-  if (c) c.textContent = `已选择 ${qpStateV218.selected.size} 人`;
+  const c = document.getElementById("quickPersonSelectedCount");
+  if (c) c.textContent = `已选择 ${quickPersonState.selected.size} 人`;
 }
-function applyQuickPersonScoreV218(points) {
+function applyQuickPersonScore(points) {
   if (state.isLocked) {
     openPwdModal();
     return false;
@@ -162,8 +179,8 @@ function applyQuickPersonScoreV218(points) {
     showToast("请输入非零整数分值");
     return false;
   }
-  const selected = allStudentsV218().filter((s) =>
-    qpStateV218.selected.has(s.key),
+  const selected = allQuickStudents().filter((s) =>
+    quickPersonState.selected.has(s.key),
   );
   if (!selected.length) {
     showToast("请先选择学生");
@@ -212,51 +229,28 @@ function applyQuickPersonScoreV218(points) {
   showToast("已为 " + selected.length + " 名学生完成加分");
   return true;
 }
-function applyQuickPersonCustomV218() {
-  const v = Number(document.getElementById("qpCustomScoreV218")?.value);
+function applyQuickPersonCustom() {
+  const v = Number(document.getElementById("quickPersonCustomScore")?.value);
   if (!Number.isFinite(v) || v === 0) {
     showToast("请输入有效的自定义分值");
     return;
   }
-  applyQuickPersonScoreV218(v);
+  applyQuickPersonScore(v);
 }
 /* 插入底栏按钮 */
 (function () {
   const right = document.querySelector(".bottom-dock .dock-right");
-  if (right && !document.getElementById("quickPersonBtnV218")) {
+  if (right && !document.getElementById("quickPersonBtn")) {
     const b = document.createElement("button");
-    b.id = "quickPersonBtnV218";
+    b.id = "quickPersonBtn";
     b.className = "icon-btn";
     b.title = "快速按人加分";
     b.innerHTML =
       window.GodpowerTheme?.icon ? window.GodpowerTheme.icon("bolt") : "";
-    b.onclick = openQuickPersonScoreV218;
+    b.onclick = openQuickPersonScore;
     const hand = [...right.querySelectorAll("button")].find((x) =>
       x.getAttribute("onclick")?.includes("openHandRaise"),
     );
     right.insertBefore(b, hand || right.firstChild);
   }
 })();
-
-/* ---------- 4. 道具定义 / 平衡性 ---------- */
-Object.assign(ITEM_DEFS, {
-  blooper: { ...ITEM_DEFS.blooper, name: "鱿鱿" },
-  power: {
-    ...ITEM_DEFS.power,
-    desc: "持续 3 次答题；每次答题都会消耗 1 次，答对时强制向前提升 1 名，答错则不发动效果。",
-  },
-  fire_flower: {
-    ...ITEM_DEFS.fire_flower,
-    desc: "3 发火球；每次随机命中一个其他小组并扣除当前积分的 1/5。",
-  },
-  ice_flower: {
-    ...ITEM_DEFS.ice_flower,
-    desc: "3 发冰球；每次随机命中一个其他小组并扣除当前积分的 1/5，同时冻结其主动道具。使用道具会强制解除；若一直不用，3 次答题后自动解除。",
-  },
-  boomerang_flower: {
-    ...ITEM_DEFS.boomerang_flower,
-    desc: "3 次回旋镖；每次攻击当前排名紧邻自己的上一组和下一组，各扣当前积分的 1/5。",
-  },
-});
-
-/* 火 / 冰 / 回旋镖最终行为直接在最外层接管，避免旧版 1/8 / 1/10 残留。 */

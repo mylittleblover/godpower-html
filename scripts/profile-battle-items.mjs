@@ -55,7 +55,7 @@ try {
         g.inventory = [];
         g.effects = {};
         g.itemUsedThisRound = false;
-        g.roundItemContinuationKeyV218 = null;
+        g.roundItemContinuationKey = null;
         g.itemEffect = null;
         delete g.roundItemInstanceId;
         delete g.roundItemKey;

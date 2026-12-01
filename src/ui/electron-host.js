@@ -19,6 +19,9 @@
     try {
       const ready = await globalThis.SaveManager?.ready();
       if (flushOwner !== owner) return;
+      if (globalThis.ClassroomSandbox?.isActive?.()) {
+        globalThis.ClassroomSandbox.exit({ silent: true });
+      }
       if (ready?.ok === false || globalThis.SaveManager?.blocked?.()) {
         desktop.saveFlushReply({ id, ok: true });
         return;
@@ -75,7 +78,8 @@
     let groupSig = String(groups.length);
     for (let i = 0; i < groups.length; i++) {
       const g = groups[i];
-      groupSig += `|${g.id}:${g.groupNo || i + 1}:${g.name}:${g.color}:${g.members?.length || 0}:${g.score}:${g.inventory?.length || 0}:${g.inventory?.[0]?.key || ""}`;
+      const main = g.inventory?.[0];
+      groupSig += `|${g.id}:${g.groupNo || i + 1}:${g.name}:${g.color}:${g.members?.length || 0}:${g.score}:${g.inventory?.length || 0}:${main?.key || ""}:${main?.charges || 0}:${g.itemUsedThisRound ? 1 : 0}:${g.itemEffect?.type || ""}:${g.itemEffect?.iceLock ? 1 : 0}:${g.competitionEffects?.freeze ? 1 : 0}`;
     }
     const picker = state?.picker || {};
     const pre = picker.preselectedGroupIds;
@@ -126,8 +130,15 @@
       typeof DesktopUI !== "undefined" ? DesktopUI.getPreferences?.() : null;
     const theme = window.GodpowerTheme?.get?.() || "classic";
     const extFx = window.GodpowerPicker?.effectsAllowed?.() ? 1 : 0;
+    const itemsEnabled =
+      typeof isCommunismMode === "function" ? (isCommunismMode() ? 1 : 0) : 1;
+    const drawBusy =
+      (typeof itemDrawBusy !== "undefined" && itemDrawBusy) ||
+      (typeof handItemDrawTimer !== "undefined" && handItemDrawTimer)
+        ? 1
+        : 0;
     return (
-      `${theme}#${state?.isLocked ? 1 : 0}#${window.classroomUnsavedChanges ? 1 : 0}` +
+      `${theme}#${state?.isLocked ? 1 : 0}#${window.classroomUnsavedChanges ? 1 : 0}#${itemsEnabled}:${drawBusy}` +
       `#${saveCtx?.saveId || ""}:${saveCtx?.generation || ""}:${saveStatus?.revision || ""}` +
       `#${picker.mode || ""}:${picker.antiRepeat ? 1 : 0}:${preSig}` +
       `#${spinning}:${settling}:${chosenSig}` +
@@ -195,6 +206,17 @@
     }
   };
 
+  let scheduledPublish = false;
+  const schedulePublish = () => {
+    if (scheduledPublish) return;
+    scheduledPublish = true;
+    queueMicrotask(() => {
+      scheduledPublish = false;
+      const fp = pollFingerprint();
+      if (fp !== lastPollFingerprint) publish();
+    });
+  };
+
   const handActions = new Set([
     "handSelect",
     "handJudge",
@@ -211,6 +233,8 @@
     mode: "settings",
     antiRepeat: "settings",
     preselect: "settings",
+    pickerDraw: "draw",
+    pickerUse: "use",
     handSelect: "ui_click",
     handJudge: "ui_click",
     handScore: "settings",
@@ -260,6 +284,7 @@
     // The shell switch gates native reveals; it is not the presentation marker
     // of the hidden in-page drawing engine.
     GodpowerPicker.setExternalEffectsEnabled(shell.effectsEnabled);
+    schedulePublish();
   });
   desktop.onUnlockRequest(() => {
     if (state.isLocked) openPwdModal();
@@ -270,7 +295,10 @@
     completed.clear();
     publish();
   });
-  window.addEventListener("godpower:save-status", publish);
+  window.addEventListener("godpower:save-status", schedulePublish);
+  window.addEventListener("godpower:theme", schedulePublish);
+  window.addEventListener("godpower:sandbox-changed", publish);
+  document.addEventListener("godpower:visual", schedulePublish);
   window.addEventListener(
     "DOMContentLoaded",
     () => {
@@ -290,7 +318,7 @@
         publish();
       };
       GodpowerPicker.subscribe(publish);
-      timer = setInterval(pollPublish, 350);
+      timer = setInterval(pollPublish, 1500);
       publish();
       desktop.ready();
     },

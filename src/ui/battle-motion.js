@@ -99,15 +99,29 @@ const BattleMotion = (() => {
             (family === "buff" ? "#20a47a" : "#e97359");
     return { family, color };
   }
-  function preview(card, key) {
+  function preview(card, key, options = {}) {
     if (!card || !ITEM_DEFS[key]) return () => {};
+    const opts = options && typeof options === "object" ? options : {};
+    const kind = typeof opts.kind === "string" && opts.kind ? opts.kind : "use";
+    const defaultLabel =
+      kind === "defend"
+        ? "防御成功 · " + ITEM_DEFS[key].name
+        : kind === "heal"
+          ? "恢复 · " + ITEM_DEFS[key].name
+          : kind === "hit"
+            ? "受到 · " + ITEM_DEFS[key].name
+            : ITEM_DEFS[key].name + " · 发动示例";
+    const label =
+      typeof opts.label === "string" && opts.label.trim()
+        ? opts.label
+        : defaultLabel;
     const node = mount(
       {
         id: "preview",
         key,
-        kind: "use",
-        ...styleFor(key, "use"),
-        label: ITEM_DEFS[key].name + " · 发动示例",
+        kind,
+        ...styleFor(key, kind),
+        label,
         started: performance.now(),
       },
       card,

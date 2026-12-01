@@ -61,7 +61,7 @@ async function shot(p, name) {
 }
 async function skip(p) {
   await p.locator("#gpIntroSkip").click();
-  await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+  await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
 }
 try {
   for (const [width, height] of [
@@ -111,7 +111,7 @@ try {
             "0",
           );
           assert.equal(
-            await p.evaluate(() => WelcomeV2.getStatus().introFinished),
+            await p.evaluate(() => WelcomeDashboard.getStatus().introFinished),
             false,
           );
           await p.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
@@ -144,13 +144,13 @@ try {
           );
           if (zoom === 1) await shot(p, `flip-endpoint-${width}`);
           await p.keyboard.press("Escape");
-          await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+          await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
           assert.deepEqual(
             await p.evaluate(() => ({
               same:
                 document.querySelector("#gpBrandMount svg") === window.testLogo,
-              locks: WelcomeV2.getStatus().backgroundLocks,
-              animations: WelcomeV2.getStatus().animations,
+              locks: WelcomeDashboard.getStatus().backgroundLocks,
+              animations: WelcomeDashboard.getStatus().animations,
               visible: !document.getElementById("gpIntro").hidden,
             })),
             { same: true, locks: 0, animations: 0, visible: false },
@@ -204,7 +204,7 @@ try {
       );
       await p.keyboard.press("End");
       await p.keyboard.press("Enter");
-      await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
       for (let i = 0; i < 5; i++) {
         await p.locator("#gpReplayIntro").click();
         await p.keyboard.press("End");
@@ -212,7 +212,7 @@ try {
         await p.evaluate(() => switchView("settings"));
         assert.equal(await p.locator("#gpIntro").isVisible(), false);
         assert.equal(
-          await p.evaluate(() => WelcomeV2.getStatus().backgroundLocks),
+          await p.evaluate(() => WelcomeDashboard.getStatus().backgroundLocks),
           0,
         );
         assert.equal(
@@ -250,7 +250,7 @@ try {
         "0",
       );
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().introFinished),
+        await p.evaluate(() => WelcomeDashboard.getStatus().introFinished),
         false,
       );
       await p.keyboard.press("Escape");
@@ -268,10 +268,10 @@ try {
       const { c, p } = await open({ prefs, reducedMotion });
       try {
         if (skipExpected) {
-          await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+          await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
           assert.equal(await p.locator("#gpIntro").isVisible(), false);
           assert.equal(
-            await p.evaluate(() => WelcomeV2.getStatus().animations),
+            await p.evaluate(() => WelcomeDashboard.getStatus().animations),
             0,
           );
         } else {
@@ -288,16 +288,16 @@ try {
       await p.keyboard.press("End");
       await p.keyboard.press("Enter");
       await p.setViewportSize({ width: 1366, height: 768 });
-      await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().backgroundLocks),
+        await p.evaluate(() => WelcomeDashboard.getStatus().backgroundLocks),
         0,
       );
       await p.locator("#gpReplayIntro").click();
       await p.keyboard.press("End");
       await p.keyboard.press("Enter");
       await p.emulateMedia({ reducedMotion: "reduce" });
-      await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
       assert.equal(await p.locator("#gpBrandMount svg").count(), 1);
     } finally {
       await c.close();
@@ -459,7 +459,7 @@ try {
         "true",
       );
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         true,
       );
       await p.locator('[data-quiz-answer="0"]').click();
@@ -480,7 +480,7 @@ try {
         true,
       );
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         true,
       );
       await p.waitForFunction(
@@ -490,18 +490,18 @@ try {
       );
       await p.locator("#uiGroupTrack").hover();
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         false,
       );
       await p.mouse.move(0, 0);
       await p.locator(".ui-group-card").first().focus();
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         false,
       );
       await p.evaluate(() => switchView("settings"));
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         false,
       );
       assert.equal(await p.locator("#uiPref-groupCruise").isChecked(), true);
@@ -520,7 +520,7 @@ try {
       );
       await p.emulateMedia({ reducedMotion: "reduce" });
       assert.equal(
-        await p.evaluate(() => WelcomeV2.getStatus().cruiseTimerActive),
+        await p.evaluate(() => WelcomeDashboard.getStatus().cruiseTimerActive),
         false,
       );
     } finally {

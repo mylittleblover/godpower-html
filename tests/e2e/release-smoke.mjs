@@ -81,7 +81,7 @@ try {
       ["openHandRaise"],
       ["openAbout"],
       ["openBatchImportModal"],
-      ["openQuickPersonScoreV218"],
+      ["openQuickPersonScore"],
       ["triggerFinalSettlement"],
     ]) {
       await p.evaluate(({ fn, arg }) => window[fn](arg), { fn, arg });

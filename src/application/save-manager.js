@@ -20,6 +20,28 @@
       refreshClassroomSaveWarning();
     root.dispatchEvent(new CustomEvent("godpower:save-status", { detail }));
   }
+  function applyVisualAndAudioPreferences() {
+    try {
+      const z = Number(state.zoomLevel);
+      if (Number.isFinite(z) && z >= 0.4 && z <= 2 && document.body) {
+        document.body.style.zoom = z === 1 ? "" : String(z);
+      }
+      root.DesktopUI?.syncViewport?.();
+      if (
+        typeof masterGainNode !== "undefined" &&
+        masterGainNode &&
+        typeof audioCtx !== "undefined" &&
+        audioCtx
+      ) {
+        masterGainNode.gain.setValueAtTime(
+          Number(state.masterVolume ?? 0.85),
+          audioCtx.currentTime,
+        );
+      }
+      if (typeof syncSfxGain === "function") syncSfxGain();
+      if (typeof syncSettingsControls === "function") syncSettingsControls();
+    } catch (_) {}
+  }
   function applyDocument(doc) {
     Reliability.invalidateDefenseDecisions();
     root.GodpowerPicker?.invalidate();
@@ -28,9 +50,12 @@
     root.ClassroomFeedback?.cancel();
     root.ItemScoreCinematics?.cancel?.();
     applyClassroomBackup(SaveProjection.toRuntime(doc, { values: prefs() }));
+    applyVisualAndAudioPreferences();
     root.classroomRecoveryRequired = false;
     renderAll();
     updatePickerPoolUI();
+    root.RandomEventUI?.renderBattleStrip?.();
+    root.RandomEventUI?.syncSettingsControls?.();
     root.dispatchEvent(
       new CustomEvent("godpower:active-save-changed", {
         detail: { saveId: doc.saveId, rosterRevision: doc.roster.revision },
@@ -186,7 +211,31 @@
       });
     return deferredLegacySave;
   }
+  let prefDebounceTimer = null;
+  function savePreferences(partial = null, { debounceMs = 0 } = {}) {
+    if (root.ClassroomSandbox?.isActive?.())
+      return Promise.resolve({ ok: true, sandbox: true });
+    if (!repo || !session) return Promise.resolve({ ok: true, deferred: true });
+    const commitNow = () => {
+      const next = { ...preferences.values, ...prefs(), ...(partial || {}) };
+      return persistPreferences(next);
+    };
+    if (debounceMs > 0) {
+      clearTimeout(prefDebounceTimer);
+      prefDebounceTimer = setTimeout(() => {
+        prefDebounceTimer = null;
+        void commitNow();
+      }, debounceMs);
+      return Promise.resolve({ ok: true, debounced: true });
+    }
+    if (prefDebounceTimer) {
+      clearTimeout(prefDebounceTimer);
+      prefDebounceTimer = null;
+    }
+    return commitNow();
+  }
   async function persist(payload, { owned = false } = {}) {
+    if (root.ClassroomSandbox?.isActive?.()) return { ok: true, sandbox: true };
     const token = session.token(),
       snapshot = owned ? payload : SaveSchema.clone(payload);
     const assets = pendingAssets.size
@@ -267,6 +316,11 @@
     return result;
   }
   async function edit(description, operation, { assets = [] } = {}) {
+    if (root.ClassroomSandbox?.isActive?.())
+      return {
+        ok: false,
+        error: "沙盒模式中已暂停修改正式存档库，请先退出沙盒模式。",
+      };
     await ready();
     if (!session) return { ok: false, error: "存档库尚未就绪" };
     if (!ClassroomWriteBarrier.allow())
@@ -349,52 +403,87 @@
     onProgress?.({ percent: 58, stage: "校验完成" });
     return preview;
   }
-  async function importSource(preview, { onProgress } = {}) {
+  async function importSource(
+    preview,
+    { onProgress, allowActiveTransfer = false } = {},
+  ) {
+    if (root.ClassroomSandbox?.isActive?.())
+      return {
+        ok: false,
+        error: "沙盒模式中无法导入存档，请先退出沙盒模式。",
+      };
     await ready();
     if (!repo) return { ok: false, error: "存档库尚未就绪，请重试读取" };
     if (state.isLocked) {
       openPwdModal();
       return { ok: false, error: "请先解锁" };
     }
-    if (session && !ClassroomWriteBarrier.allow())
+    if (session && !ClassroomWriteBarrier.allow({ allowActiveTransfer }))
       return { ok: false, error: "课堂正在保存或切换" };
     onProgress?.({ percent: 64, stage: "正在检查存档索引…" });
     const listed = await repo.list();
     if (!listed.ok) return listed;
     onProgress?.({ percent: 72, stage: "正在写入存档数据与头像资源…" });
-    let imported = await repo.importPreview(preview, { activate: false });
-    if (imported.code === "SAVE_ALREADY_EXISTS") {
-      // A newer snapshot of the same save must never overwrite the classroom
-      // being used. Store a separate recovery copy; the original source bytes
-      // and its receipt still determine idempotency on retry.
+    const cloneAsRecoveryCopy = (suffix) => {
       const copy = SaveSchema.clone(preview);
       for (const doc of copy.documents) {
         const originalSaveId = doc.saveId;
         doc.saveId = "save-" + crypto.randomUUID();
         doc.revision = 1;
-        doc.name += "（导入副本）";
+        if (!doc.name.endsWith(suffix)) doc.name += suffix;
         doc.migration = {
           ...(doc.migration || {}),
           copiedFromSaveId: originalSaveId,
         };
       }
-      imported = await repo.importPreview(copy, { activate: false });
+      return copy;
+    };
+    let imported = await repo.importPreview(preview, { activate: false });
+    if (imported.code === "SAVE_ALREADY_EXISTS") {
+      // A newer snapshot of the same save must never overwrite the classroom
+      // being used. Store a separate recovery copy; the original source bytes
+      // and its receipt still determine idempotency on retry.
+      imported = await repo.importPreview(cloneAsRecoveryCopy("（导入副本）"), {
+        activate: false,
+      });
     }
     if (!imported.ok) return imported;
     onProgress?.({ percent: 86, stage: "正在切换到新导入的课堂存档…" });
-    const currentIndex = await repo.list();
+    let currentIndex = await repo.list();
     if (!currentIndex.ok) return currentIndex;
-    if (
-      !currentIndex.index.entries.some((e) => e.saveId === imported.saveIds[0])
-    )
+    let targetSaveId = imported.saveIds[0];
+    const existingEntry = currentIndex.index.entries.find(
+      (e) => e.saveId === targetSaveId,
+    );
+    const expectedRev = preview.documents?.[0]?.revision || 1;
+    const needsFreshCopy =
+      imported.idempotent === true &&
+      (!existingEntry ||
+        existingEntry.revision !== expectedRev ||
+        existingEntry.saveId === session?.token()?.saveId);
+    if (needsFreshCopy) {
+      // Re-importing a backup whose previous copy was trashed or modified must
+      // restore the backup snapshot as a fresh recovery copy rather than
+      // silently keeping modified/trashed state.
+      const fresh = await repo.importPreview(
+        cloneAsRecoveryCopy("（恢复副本）"),
+        { activate: false, forceCopy: true },
+      );
+      if (!fresh.ok) return fresh;
+      imported = fresh;
+      targetSaveId = fresh.saveIds[0];
+      currentIndex = await repo.list();
+      if (!currentIndex.ok) return currentIndex;
+    }
+    if (!currentIndex.index.entries.some((e) => e.saveId === targetSaveId))
       return {
         ok: false,
         code: "SAVE_IN_TRASH",
         error: "此来源已导入并移到回收站，请先从回收站恢复。",
       };
-    if (session) return session.switchTo(imported.saveIds[0]);
-    const active = await repo.switchActive(imported.saveIds[0], {
-      expectedGeneration: listed.index.generation,
+    if (session) return session.switchTo(targetSaveId);
+    const active = await repo.switchActive(targetSaveId, {
+      expectedGeneration: currentIndex.index.generation,
     });
     if (!active.ok) return active;
     readyPromise = null;
@@ -449,29 +538,40 @@
         : null),
     snapshot: () => session?.snapshot() || null,
     archivesSummary: () =>
-      session?.archivesSummary() || {
-        saveId: null,
-        revision: 0,
-        count: 0,
-        latestId: null,
-        latestTitle: "",
-        latestChampion: "",
-        latestTime: "",
-        ids: [],
-      },
-    archivesView: () => session?.archivesView() || [],
+      root.ClassroomSandbox?.isActive?.()
+        ? root.ClassroomSandbox.archivesSummary()
+        : session?.archivesSummary() || {
+            saveId: null,
+            revision: 0,
+            count: 0,
+            latestId: null,
+            latestTitle: "",
+            latestChampion: "",
+            latestTime: "",
+            ids: [],
+          },
+    archivesView: () =>
+      root.ClassroomSandbox?.isActive?.()
+        ? root.ClassroomSandbox.archivesView()
+        : session?.archivesView() || [],
     rosterRevision: () => (session ? session.rosterRevision() : null),
     rosterContext: () => session?.rosterContext() || null,
     rosterView: () => session?.rosterView() || null,
     status: () => ({ ...currentStatus, legacyRosterMessage }),
     repository: () => repo,
     persist,
+    savePreferences,
     scheduleLegacySave,
     edit,
     previewSource,
     importSource,
     exportCurrent,
     rename: async (name) => {
+      if (root.ClassroomSandbox?.isActive?.())
+        return {
+          ok: false,
+          error: "沙盒模式中已暂停修改正式存档名称，请先退出沙盒模式。",
+        };
       const trimmed = String(name || "").trim();
       if (!trimmed || trimmed.length > 100)
         return { ok: false, error: "存档名称需为1至100字" };
@@ -488,6 +588,11 @@
       });
     },
     create: async ({ name = "新课堂", copy = false } = {}) => {
+      if (root.ClassroomSandbox?.isActive?.())
+        return {
+          ok: false,
+          error: "沙盒模式中无法新建存档，请先退出沙盒模式。",
+        };
       await ready();
       if (state.isLocked) {
         openPwdModal();
@@ -547,8 +652,10 @@
         await previewSource(JSON.stringify(bundle), doc.name),
       );
     },
-    archive: (record) =>
-      session.update((doc) => {
+    archive: (record) => {
+      if (root.ClassroomSandbox?.isActive?.())
+        return Promise.resolve(root.ClassroomSandbox.appendArchive(record));
+      return session.update((doc) => {
         if (record.seasonId !== doc.match.season.seasonId)
           throw Error("归档赛季已变化");
         const existing = doc.archives.find(
@@ -568,13 +675,25 @@
           recordId: (existing || record).id,
         };
         return { document: doc };
-      }),
-    removeArchive: (id) =>
-      session.update((doc) => {
+      });
+    },
+    removeArchive: (id) => {
+      if (root.ClassroomSandbox?.isActive?.()) {
+        const list = root.ClassroomSandbox.archivesView();
+        const idx = list.findIndex((a) => a.id === id);
+        return Promise.resolve(root.ClassroomSandbox.deleteArchive(idx));
+      }
+      return session.update((doc) => {
         doc.archives = doc.archives.filter((a) => a.id !== id);
         return { document: doc };
-      }),
+      });
+    },
     setTrashed: async (id, value, { context: requested, revision } = {}) => {
+      if (root.ClassroomSandbox?.isActive?.())
+        return {
+          ok: false,
+          error: "沙盒模式中已暂停回收站操作，请先退出沙盒模式。",
+        };
       const now = session?.token();
       if (
         !now ||
@@ -594,12 +713,24 @@
       return result;
     },
     whenIdle: async () => {
+      if (prefDebounceTimer) {
+        clearTimeout(prefDebounceTimer);
+        prefDebounceTimer = null;
+        if (!root.ClassroomSandbox?.isActive?.() && repo && session) {
+          await persistPreferences({ ...preferences.values, ...prefs() });
+        }
+      }
       await deferredLegacySave;
       const result = await session?.whenIdle();
       await preferenceQueue;
       return result || { ok: false };
     },
     switchTo: async (id) => {
+      if (root.ClassroomSandbox?.isActive?.())
+        return {
+          ok: false,
+          error: "沙盒模式中无法切换存档，请先退出沙盒模式。",
+        };
       await ready();
       if (state.isLocked) {
         openPwdModal();

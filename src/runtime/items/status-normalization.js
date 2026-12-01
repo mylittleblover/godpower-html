@@ -1,5 +1,5 @@
-/* ===== V2.17.31：小组信息状态 undefined 修复 ===== */
-function normalizeItemEffectForStatusV21731(g) {
+/* ===== ：小组信息状态 undefined 修复 ===== */
+function normalizeItemEffectForStatus(g) {
   if (!g || !g.itemEffect || typeof g.itemEffect !== "object") return false;
 
   const ef = g.itemEffect;
@@ -51,11 +51,11 @@ function normalizeItemEffectForStatusV21731(g) {
   return mutated;
 }
 
-function repairAllItemEffectsV21731() {
+function repairAllItemEffects() {
   let changed = false;
   const groups = state.groups;
   for (let i = 0; i < groups.length; i++) {
-    if (normalizeItemEffectForStatusV21731(groups[i])) changed = true;
+    if (normalizeItemEffectForStatus(groups[i])) changed = true;
   }
   if (changed) {
     try {
@@ -65,19 +65,10 @@ function repairAllItemEffectsV21731() {
   return changed;
 }
 
-const _v21731EnsureItemState = ensureItemState;
-ensureItemState = function (...args) {
-  const result = _v21731EnsureItemState.apply(this, args);
-  try {
-    repairAllItemEffectsV21731();
-  } catch (e) {}
-  return result;
-};
-
 window.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
     try {
-      const repaired = repairAllItemEffectsV21731();
+      const repaired = repairAllItemEffects();
       const grid = document.getElementById("groupList");
       if (repaired || (grid && grid.children.length !== state.groups.length)) {
         renderAll();

@@ -20,14 +20,14 @@ function tryDefend(g, attackType) {
     ignorePrimary: !!globalThis.RedirectedItemInstances?.has(g?.inventory?.[0]),
     shellAttack:
       g?.inventory?.[0]?.key === "bomb" &&
-      SHELL_ATTACK_KEYS_V2170.has(attackType),
+      ITEM_SHELL_ATTACK_KEYS.has(attackType),
   });
   const main = g?.inventory?.[0];
   const collector = currentDefenseCollector();
   switch (kind) {
     case "timed-ghost": {
       tinyDefenseToast(
-        `对方持有防御：害羞幽灵保护（剩余 ${g.booRoundsLeftV218} 次答题）`,
+        `对方持有防御：害羞幽灵保护（剩余 ${g.booRoundsLeft} 次答题）`,
       );
       recordDefenseOutcome(collector, {
         defenderGroupUid: g.groupUid,
@@ -43,7 +43,14 @@ function tryDefend(g, attackType) {
       );
       if (g.itemEffect.featherDodge <= 0) delete g.itemEffect.featherDodge;
       if (Object.keys(g.itemEffect).length === 0) g.itemEffect = null;
-      tinyDefenseToast(`${g.name} 使用羽毛跃起，闪避了本次攻击`);
+      const bonus = globalThis.ItemModules
+        ? ItemModules.scoreDelta("feather", 2)
+        : 2;
+      g.score = (Number(g.score) || 0) + bonus;
+      g.displayScore = g.score;
+      tinyDefenseToast(
+        `${g.name} 使用羽毛跃起，闪避了本次攻击并反击 +${bonus} 分`,
+      );
       recordDefenseOutcome(collector, {
         defenderGroupUid: g.groupUid,
         defenderKey: "feather",
@@ -93,7 +100,7 @@ function tryDefend(g, attackType) {
         defenderKey: "bomb",
         attackerItemKey: attackType,
       });
-      explodeDestroyedBombV2170(g, null, "防御龟壳时");
+      explodeDestroyedBomb(g, null, "防御龟壳时");
       return true;
     }
     case "inventory": {
@@ -121,12 +128,8 @@ function tryDefend(g, attackType) {
 const spinyDefenseRequests = new WeakMap();
 function requestSpinyDefense(target, key, continueAttack) {
   const horn = key === "horn",
-    flag = horn
-      ? "__spinyHornDecisionPendingV218"
-      : "__spinyDecisionPendingV21727";
-  const declined = horn
-    ? "__spinyHornDeclinedV218"
-    : "__spinyMushroomDeclinedV21727";
+    flag = horn ? "__spinyHornDecisionPending" : "__spinyDecisionPending";
+  const declined = horn ? "__spinyHornDeclined" : "__spinyMushroomDeclined";
   let requests = spinyDefenseRequests.get(target);
   if (!requests) {
     requests = new Map();

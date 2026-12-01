@@ -315,9 +315,30 @@
           if (!asset) throw Error("缺少头像资源 asset " + v.$asset);
           return `data:${asset.mimeType};base64,${asset.dataBase64}`;
         }
-        return Object.fromEntries(
-          Object.entries(v).map(([k, x]) => [k, expand(x)]),
-        );
+        const migrated = {};
+        for (const [k, x] of Object.entries(v)) {
+          let targetKey = k;
+          for (const prefix of [
+            "booRoundsLeft",
+            "iceRoundsLeft",
+            "roundItemContinuationKey",
+            "drawThrottle",
+            "drawSessionThrottle",
+          ]) {
+            if (
+              k.length > prefix.length &&
+              k.startsWith(prefix) &&
+              /^V\d+$/.test(k.slice(prefix.length))
+            ) {
+              targetKey = prefix;
+              break;
+            }
+          }
+          if (targetKey === k || !Object.hasOwn(v, targetKey)) {
+            migrated[targetKey] = expand(x);
+          }
+        }
+        return migrated;
       }
       return v;
     }
@@ -339,6 +360,16 @@
     const order = doc.migration?.rootOrder || Object.keys(values);
     const result = {};
     for (const k of order) if (Object.hasOwn(values, k)) result[k] = values[k];
+    if (
+      doc.migration?.rootOrder &&
+      match.extensions &&
+      typeof match.extensions === "object"
+    ) {
+      for (const k of Object.keys(match.extensions)) {
+        if (!Object.hasOwn(result, k) && Object.hasOwn(values, k))
+          result[k] = values[k];
+      }
+    }
     return result;
   }
   root.SaveMigration = Object.freeze({

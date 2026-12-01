@@ -63,13 +63,13 @@ try {
   await page.waitForTimeout(80);
   await page.keyboard.press("Escape");
   assert.equal(
-    await page.locator("#themeDialogV21727").getAttribute("aria-hidden"),
+    await page.locator("#themeDialog").getAttribute("aria-hidden"),
     "true",
   );
   await page.waitForFunction(
     () =>
       !document
-        .querySelector("#themeDialogV21727")
+        .querySelector("#themeDialog")
         ?.classList.contains("active"),
   );
   assert.equal(await page.locator("#pickerModal").isVisible(), true);

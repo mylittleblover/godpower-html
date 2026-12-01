@@ -13,7 +13,7 @@ const api = context.api;
 const cases = [
   [
     "timed ghost precedes all effects",
-    { booRoundsLeftV218: 1, booShield: 1, itemEffect: { featherDodge: 1 } },
+    { booRoundsLeft: 1, booShield: 1, itemEffect: { featherDodge: 1 } },
     "spiny",
     true,
     false,
@@ -23,7 +23,7 @@ const cases = [
     "horn refusal precedes feather",
     {
       inventory: [{ key: "horn" }],
-      __spinyHornDeclinedV218: true,
+      __spinyHornDeclined: true,
       itemEffect: { featherDodge: 1 },
     },
     "spiny",
@@ -34,10 +34,10 @@ const cases = [
   [
     "timed ghost precedes horn refusal",
     {
-      booRoundsLeftV218: 1,
+      booRoundsLeft: 1,
       booShield: 1,
       inventory: [{ key: "horn" }],
-      __spinyHornDeclinedV218: true,
+      __spinyHornDeclined: true,
     },
     "spiny",
     true,
@@ -142,7 +142,7 @@ const cases = [
   ],
   [
     "mushroom refused",
-    { inventory: [{ key: "mushroom" }], __spinyMushroomDeclinedV21727: true },
+    { inventory: [{ key: "mushroom" }], __spinyMushroomDeclined: true },
     "spiny",
     true,
     false,
@@ -154,6 +154,38 @@ const cases = [
     "green",
     true,
     true,
+    "none",
+  ],
+  [
+    "mega blocks lightning persistently",
+    { itemEffect: { type: "mega", roundsLeft: 2 } },
+    "lightning",
+    true,
+    false,
+    "persistent",
+  ],
+  [
+    "star blocks lightning persistently",
+    { itemEffect: { type: "star", roundsLeft: 2 } },
+    "lightning",
+    true,
+    false,
+    "persistent",
+  ],
+  [
+    "feather blocks lightning",
+    { itemEffect: { featherDodge: 1 } },
+    "lightning",
+    true,
+    false,
+    "feather",
+  ],
+  [
+    "basic inventory and horn do not block lightning",
+    { inventory: [{ key: "horn" }] },
+    "lightning",
+    true,
+    false,
     "none",
   ],
 ];

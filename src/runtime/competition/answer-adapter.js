@@ -16,7 +16,7 @@ function settleBaseRoundLegacy() {
     return;
   }
 
-  const flipSnapshotV21725 = captureCardRectsV21725();
+  const roundFlipSnapshot = captureCardRects();
 
   let allInWins = 0;
   let allInLosses = 0;
@@ -60,7 +60,7 @@ function settleBaseRoundLegacy() {
   state.lastRoundAllIn = { wins: allInWins, losses: allInLosses };
   state.evaluated = true;
   return {
-    flipSnapshotV21725,
+    roundFlipSnapshot,
     scoreUpdates,
     allInWins,
     allInLosses,

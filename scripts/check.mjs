@@ -97,6 +97,16 @@ if (lock.version !== version || lock.packages?.[""]?.version !== version)
 console.log(`Package lock version matches: ${version}`);
 
 await import("./check-boundaries.mjs");
+const { auditVersionHygiene } = await import("./check-version-hygiene.mjs");
+const hygieneViolations = await auditVersionHygiene();
+if (hygieneViolations.length)
+  throw Error(
+    `Version hygiene & anti-override gate failed (${hygieneViolations.length}):\n` +
+      hygieneViolations.join("\n"),
+  );
+console.log(
+  "Version hygiene & anti-override gate passed (0 version markers, 0 function overrides)",
+);
 
 const { verifyComponentInventory } = await import("./component-inventory.mjs");
 await verifyComponentInventory();

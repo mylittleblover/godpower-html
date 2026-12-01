@@ -759,6 +759,10 @@
         const file = event.target.files[0];
         event.target.value = "";
         if (!file) return;
+        if (state.isLocked) {
+          openPwdModal();
+          return;
+        }
         if (file.size > 128 * 1024 * 1024) throw Error("存档文件超过128MB");
         await SaveTransferProgress.run(
           {
@@ -774,7 +778,7 @@
             await progress.tick();
             const preview = await SaveManager.previewSource(
               rawText,
-              file.name.replace(/\.json$/, ""),
+              file.name.replace(/\.json$/i, ""),
               { onProgress: (p) => progress.update(p) },
             );
             const info = preview.report;
@@ -792,6 +796,7 @@
             });
             const result = await SaveManager.importSource(preview, {
               onProgress: (p) => progress.update(p),
+              allowActiveTransfer: true,
             });
             if (!result.ok)
               throw Error(result.error || result.message || result.code);

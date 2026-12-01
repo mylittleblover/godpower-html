@@ -1,7 +1,11 @@
-/* 小组信息不能继续展示旧时代考古资料。统一从 V2.18 规则生成说明。 */
-const GROUP_ITEM_ORDER_V2182 = [
+/* 小组信息不能继续展示旧时代考古资料。统一从 规则生成说明。 */
+const GROUP_ITEM_ORDER = [
+  "coin",
   "mushroom",
   "triple_mushroom",
+  "coin_shell",
+  "question",
+  "item_box",
   "green",
   "triple_green",
   "red",
@@ -9,80 +13,81 @@ const GROUP_ITEM_ORDER_V2182 = [
   "banana",
   "triple_banana",
   "horn",
-  "feather",
+  "bomb",
+  "hammer",
+  "spiny",
   "fire_flower",
   "ice_flower",
   "boomerang_flower",
   "kamek",
-  "item_box",
-  "bomb",
-  "hammer",
-  "spiny",
-  "coin",
-  "coin_shell",
-  "question",
-  "boo",
-  "blooper",
   "lightning",
+  "blooper",
+  "boo",
+  "feather",
   "star",
   "mega",
   "bullet",
   "power",
 ];
 
-const GROUP_ITEM_DESC_V2182 = {
-  green: "随机攻击一个其他小组，扣除当前积分的 1/3；主要栏可用于基础防御。",
+const GROUP_ITEM_DESCRIPTIONS = {
+  coin: "立即按全班正分均值获得积分：取班级正分均值 8% 四舍五入（保底 +2 分，中后期随均分提升约 +4～+6 分）。",
+  mushroom:
+    "自己 +1/3（保底 +2 分）；主要栏持有时，遭遇刺刺龟壳可选择主动消耗进行闪避。",
+  triple_mushroom:
+    "3 次使用，每次自己 +1/6（保底 +2 分）；主要栏持有时遭遇刺刺龟壳可逐次主动消耗闪避；答题期间首次使用后禁止 All In，但同一枚剩余次数仍可继续使用。",
+  coin_shell:
+    "自己 +1/3（保底 +4 分），同时所有排名高于自己的小组各小额 +2 分，稳拿大头缩小分差。",
+  question: "自己 +1/4，同时所有排名低于自己的小组也 +1/4。",
+  item_box:
+    "为所有符合条件的小组按其排名抽取一个道具；负分或库存已满者跳过。使用者先释放道具箱槽位，再参与分发。",
+  green:
+    "随机攻击一个其他合法小组，扣除当前积分的 1/3（合法他组 ≥ 6 组时排除末两名，不足 6 组时面向全体合法他组）；主要栏可用于基础防御。",
   triple_green:
-    "3 次绿龟壳；每次随机攻击一个其他小组 -1/3，也可逐次用于基础防御。",
+    "3 次绿龟壳；每次随机攻击一个其他合法小组 -1/3（合法他组 ≥ 6 组时排除末两名，不足 6 组时面向全体合法他组），也可逐次用于基础防御。",
   red: "攻击当前排名紧邻的上一组 -1/3；若没有上方排名，道具仍会消耗但不产生效果。",
   triple_red:
     "3 次红龟壳；每一发都按发动时的最新排名重新寻找紧邻上一组；无上方排名时该发直接消耗。",
-  banana: "攻击当前排名紧邻的下一组 -1/4；主要栏可用于基础防御。",
+  banana:
+    "攻击当前排名紧邻的下一组 -1/4；若无合法下方目标允许主动弃置腾出主道具栏；主要栏可用于基础防御。",
   triple_banana:
-    "3 次香蕉皮；每一发都按发动时的最新排名重新寻找紧邻下一组，也可逐次用于基础防御。",
-  horn: "攻击紧邻自己的上一组与下一组，各 -1/4；也可防御一次攻击。遭遇刺龟壳时会询问是否主动消耗超级喇叭。",
-  bomb: "随机攻击目标并波及其实际排名相邻组，各 -1/4；主要栏还能防御龟壳，被摧毁或触发防御时会爆炸。",
-  hammer: "只从排名高于自己的小组中随机选择最多 3 组，各扣除当前积分的 1/4。",
-  coin: "立即 +2 分。",
-  coin_shell: "自己 +1/4，同时所有排名高于自己的小组也 +1/4。",
-  question: "自己 +1/4，同时所有排名低于自己的小组也 +1/4。",
-  mushroom: "自己 +1/3；主要栏持有时，遭遇刺龟壳可选择主动消耗进行闪避。",
-  triple_mushroom:
-    "3 次 +1/3；答题期间首次使用后禁止 All In，但同一枚三重蘑菇剩余次数仍可继续使用。",
-  boo: "偷取紧邻上方小组最新获得的道具；若无上方排名或上方没有道具，则自动获得一个蘑菇。使用后获得持续 3 次答题的攻击防护，受攻击不会消耗持续次数。",
+    "3 次香蕉皮；每一发都按发动时的最新排名重新寻找紧邻下一组，无合法下方目标时允许弃置腾出主道具栏，也可逐次用于基础防御。",
+  horn: "攻击紧邻自己的上一组与下一组，各 -1/4；也可防御一次攻击。遭遇刺刺龟壳时会询问是否主动消耗超级喇叭。",
+  bomb: "随机攻击目标并波及其实际排名相邻组，各 -1/4（合法他组 ≥ 6 组时中心目标排除末两名，不足 6 组时面向全体合法他组）；主要栏还能防御龟壳，被摧毁或触发防御时会爆炸。",
+  hammer:
+    "只从排名高于自己的合法小组中随机选择最多 3 组（合法他组 ≥ 6 组时排除末两名，不足 6 组时面向全体合法他组），各扣除当前积分的 1/4；无合法目标时允许弃置腾出主道具栏。",
+  spiny:
+    "攻击当前第一名并扣除其当前积分的 1/2；会先处理第一名主要栏的基础防御，特殊防御仍可能抵挡；若自己已是第一名等无合法目标时，允许主动弃置腾出主道具栏。",
+  fire_flower:
+    "3 发火球；每次从合法其他小组中随机攻击一组（合法他组 ≥ 6 组时排除末两名，不足 6 组时面向全体合法他组），扣当前积分 1/4；未被防御的命中追加灼烧，接下来 2 轮答题后各扣 1～3 分（非负小组 0 分保底）。",
+  ice_flower:
+    "3 发冰球；每次从尚未冰冻的合法其他小组中随机攻击一组（合法他组 ≥ 6 组时排除末两名，不足 6 组时面向全体合法他组），扣当前积分 1/5 并施加冰冻：禁止 All In，仅压低基础答题正收益至 +1（不吞随机事件奖励）；2 轮答题或尝试用道具后解除（原道具不消耗，但计为本轮已用道具）；没有合法未冻结目标时不消耗次数。",
+  boomerang_flower:
+    "3 次回旋镖；每次攻击上下相邻小组，各扣当前积分 1/8 并附加眩晕（接下来 2 次定向攻击有 33% 概率反打自身，持续 2 次定向攻击或 3 轮答题后自然解除）；不再摧毁整组基础防御，可被主栏基础防御正常抵挡。",
+  kamek:
+    "从合法其他小组中随机选择 1～3 个不同小组（合法他组 ≥ 6 组时排除末两名，不足 6 组时面向全体合法他组），分别施加灼烧、冰冻、麻痹、中毒、眩晕中的一种随机状态；现有防御可抵挡。",
+  lightning:
+    "攻击所有排名高于自己的小组；成功命中后积分减半，并清除其道具及强力冲刺蘑菇状态；无敌星、巨大蘑菇、害羞幽灵及羽毛等特殊防御可抵挡。",
   blooper:
     "全场比分遮蔽 2 分钟；积分、领奖台、图表与比赛页顶部排名预览均显示为 ???。",
-  lightning:
-    "攻击所有排名高于自己的小组；成功命中后积分减半，并清除其道具及强力蘑菇状态；部分特殊防御可抵挡。",
-  star: "立即释放主要道具槽，并获得 3 轮答题的无敌；还能处理超越惩罚与基础防御。",
-  mega: "获得 3 轮答题的巨大化，状态期间持续占据主要道具位置。",
+  boo: "偷取紧邻上方小组最新获得的道具；若无上方排名或上方没有道具，则自动获得一个冲刺蘑菇。使用后获得持续 3 次答题的攻击防护，受攻击不会消耗持续次数。",
+  feather:
+    "自动闪避下一次来自外部的攻击（含闪电），触发后消失并额外获得 +2 分起跳抄近道奖励。",
+  star: "释放主道具栏并进入无敌状态，持续 2 轮答题；清除负面状态，免疫一切攻击（含刺刺龟壳与闪电），超车时破除被超组基础防御并压制 -1/4；常规答对获得基础 +4 再加当前总分 15%（封顶 +12，保底 +4），All In 答对免风险且总分 ×2（保底 +4），答错保分。",
+  mega: "占据主道具栏并进入巨大化状态，持续 2 轮答题，到期后释放主栏；清除负面状态，可防常规攻击、刺刺龟壳与闪电，超车时破除被超组基础防御并压制 -1/4；常规答对固定 +4 分，不提供 All In 零风险保分或总分翻倍。",
   bullet:
-    "若前方至少有 3 组，积分提升到当前领先自己 3 名的小组积分 +1；前方不足 3 组则追到第一名积分 +1；第一名使用则 +1。",
+    "向前冲刺并跃升至前方第 max(1, floor(总组数 / 4)) 组积分 +1（前方组数不足时追至第一名 +1；已第一名则 +1），冲刺后保留已有羽毛闪避。",
   power:
-    "持续 5 次有效答题；答对以答题前紧邻的更高分组为目标，补至其常规与状态结算后积分 +1；自然超过不降分，多组发动不顺序连锁。",
-  feather: "闪避下一次来自外部的攻击，触发后消失。",
-  fire_flower: "3 次火球；每次随机攻击一个其他小组，扣除其当前积分的 1/5。",
-  ice_flower:
-    "3 次冰球；每次随机攻击一个其他小组 -1/5，并冻结其主动道具。目标尝试使用道具时强制解除并取消该次使用；若一直不用，3 次答题后自动解除。",
-  boomerang_flower:
-    "3 次回旋镖；每次攻击当前排名紧邻自己的上一组和下一组，各扣除当前积分的 1/5，并按每次发动时的最新排名重新计算目标。",
-  spiny:
-    "攻击当前第一名并扣除其当前积分的 1/2；会先处理第一名主要栏的基础防御，特殊防御仍可能抵挡。",
+    "占据主道具栏，持续 3 轮有效答题；常规答对时以答题前紧邻更高分组为目标，追至其常规结算后积分 +1（不蹭对方 All In 或无敌星翻倍，自然超过不降分，被冰冻或麻痹时不触发，多组发动不顺序连锁）。",
 };
 
-function groupItemDescV2182(key) {
-  return GROUP_ITEM_DESC_V2182[key] || ITEM_DEFS[key]?.desc || "";
+function groupItemDesc(key) {
+  return GROUP_ITEM_DESCRIPTIONS[key] || ITEM_DEFS[key]?.desc || "";
 }
-
-/* 更新 ITEM_DEFS 本身，避免任何仍读取旧 desc 的界面继续显示旧规则。 */
-Object.keys(GROUP_ITEM_DESC_V2182).forEach((k) => {
-  if (ITEM_DEFS[k]) ITEM_DEFS[k].desc = GROUP_ITEM_DESC_V2182[k];
-});
-if (ITEM_DEFS.blooper) ITEM_DEFS.blooper.name = "鱿鱿";
 
 /* 找到小组信息里“上帝模式 · 强制追加到队尾”的按钮网格并重新排序，
    同时把按钮 title 同步成新版效果，避免另一处说明又活成化石。 */
-function syncGodItemPickerV2182() {
+function syncGodItemPicker() {
   const root = document.querySelector("#itemWindowBody .god-item-grid");
   if (!root) return;
 
@@ -97,10 +102,10 @@ function syncGodItemPickerV2182() {
 
   const parent = [...byKey.values()][0].parentElement;
   if (!parent) return;
-  GROUP_ITEM_ORDER_V2182.forEach((k) => {
+  GROUP_ITEM_ORDER.forEach((k) => {
     const btn = byKey.get(k);
     if (btn) {
-      btn.title = groupItemDescV2182(k);
+      btn.title = groupItemDesc(k);
       parent.appendChild(btn);
     }
   });
@@ -108,7 +113,7 @@ function syncGodItemPickerV2182() {
 
 /* 小组信息里的主要/次要道具卡说明，按当前持有 key 强制同步。
    通过按钮 onclick 取 key，不依赖旧版具体 DOM 类名。 */
-function syncOwnedItemCardsV2182() {
+function syncOwnedItemCards() {
   const group = state.groups.find((g) => g.id === activeItemGroupId);
   if (!group || activeItemTab !== "items") return;
   document
@@ -116,32 +121,14 @@ function syncOwnedItemCardsV2182() {
     .forEach((card, index) => {
       const key = group.inventory[index]?.key;
       const target = card.querySelector(".item-big-desc");
-      if (key && target) target.textContent = groupItemDescV2182(key);
+      if (key && target) target.textContent = groupItemDesc(key);
     });
 }
 
-function syncGroupItemInfoV2182() {
-  syncGodItemPickerV2182();
-  syncOwnedItemCardsV2182();
-}
-
-/* renderItemWindow 是小组详情/道具页的最终渲染入口，旧内容渲染完后再同步。 */
-const _v2182RenderItemWindow = renderItemWindow;
-renderItemWindow = function () {
-  const r = _v2182RenderItemWindow.apply(this, arguments);
-  requestAnimationFrame(syncGroupItemInfoV2182);
-  return r;
-};
-
-/* 管理员追加道具后界面重绘也再同步一次。 */
-if (typeof adminAddItem === "function") {
-  const _v2182AdminAddItem = adminAddItem;
-  adminAddItem = function () {
-    const r = _v2182AdminAddItem.apply(this, arguments);
-    setTimeout(syncGroupItemInfoV2182, 0);
-    return r;
-  };
+function syncGroupItemInfo() {
+  syncGodItemPicker();
+  syncOwnedItemCards();
 }
 
 /* 初始打开已有详情时也修正。 */
-setTimeout(syncGroupItemInfoV2182, 0);
+setTimeout(syncGroupItemInfo, 0);

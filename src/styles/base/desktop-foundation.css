@@ -817,7 +817,7 @@ body[data-modal-open="true"] {
   box-shadow: none;
 }
 
-#v2ItemEncyclopedia .ency-card {
+#itemEncyclopediaList .ency-card {
   background: var(--animal-bg-color-input);
   border: 2px solid var(--animal-border-color-light);
   border-radius: 18px;

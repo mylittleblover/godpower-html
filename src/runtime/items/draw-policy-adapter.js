@@ -39,9 +39,9 @@ function itemDropWeights(pos, total, opts = {}) {
   const cfg = opts.config || getMkwDrawConfig();
   const mkw = ensureMkwDrawState();
   const sessionNo =
-    (typeof activeDrawSessionV21710 !== "undefined" &&
-      activeDrawSessionV21710?.no) ||
-    state.itemGlobal?.drawSessionThrottleV21710?.sessionNo ||
+    (typeof activeGlobalDrawSession !== "undefined" &&
+      activeGlobalDrawSession?.no) ||
+    state.itemGlobal?.drawSessionThrottle?.sessionNo ||
     1;
   return ItemDrawPolicy.weights({
     config: cfg,

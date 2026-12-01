@@ -3,7 +3,7 @@ function escapeHtml(str) {
 }
 
 /* ================================================================
- * v3：六个core view（含玩法参考）+ 欢迎界面 + 菜单同拍音频池（9 套）+ 工程台
+ * 六个核心视图（含玩法参考）+ 欢迎界面 + 菜单同拍音频池（9 套）
  * ================================================================ */
 
 /* ---------- 视图导航 ---------- */
@@ -63,8 +63,6 @@ function switchView(name) {
   if (name === "plugins") window.GodPowerPluginCenter?.render();
   if (name === "settings") {
     syncSettingsControls();
-    renderBgmSlotList();
-    renderFxSlotList();
     renderBgmEngineConsole();
   }
   if (name === "battle") {
@@ -77,6 +75,22 @@ function switchView(name) {
       const menuKey = getMenuTrackKeyForView(name);
       if (menuKey) menuStartOrSwitch(menuKey);
     });
+  }
+  if (name === "settings" && typeof installSettingsTabs === "function") {
+    setTimeout(installSettingsTabs, 0);
+  }
+  if (name === "welcome" && typeof renderWelcomeAll === "function") {
+    requestAnimationFrame(renderWelcomeAll);
+  }
+  if (name === "battle") {
+    if (typeof forceRankSort !== "undefined") forceRankSort = false;
+    setTimeout(() => {
+      try {
+        if (typeof renderBattleRankPreview === "function") {
+          renderBattleRankPreview();
+        }
+      } catch (e) {}
+    }, 0);
   }
 }
 
@@ -155,8 +169,8 @@ function welcomeStateFingerprint(now) {
     now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
   const theme =
     typeof GodpowerTheme !== "undefined" &&
-    typeof GodpowerTheme.current === "function"
-      ? GodpowerTheme.current() || ""
+    typeof GodpowerTheme.get === "function"
+      ? GodpowerTheme.get() || ""
       : "";
   const histLen =
     typeof historyStack !== "undefined" && Array.isArray(historyStack)
@@ -168,7 +182,7 @@ function welcomeStateFingerprint(now) {
     const g = groups[i];
     const main = g.inventory?.[0];
     const ef = g.itemEffect;
-    sig += `|${g.id}:${g.groupNo || 0}:${g.name}:${g.score}:${g.color}:${g.booShield || 0}:${g.booRoundsLeftV218 || 0}:${g.inventory?.length || 0}:${main ? main.key : ""}:${ef?.type || ""}:${ef?.iceLock || 0}:${ef?.featherDodge || 0}`;
+    sig += `|${g.id}:${g.groupNo || 0}:${g.name}:${g.score}:${g.color}:${g.booShield || 0}:${g.booRoundsLeft || 0}:${g.inventory?.length || 0}:${main ? main.key : ""}:${ef?.type || ""}:${ef?.iceLock || 0}:${ef?.featherDodge || 0}`;
   }
   return sig;
 }
@@ -320,7 +334,7 @@ function renderWelcomePage() {
       <span class="podium-name" style="color:var(--animal-text-color, #794f27);">${top3 ? escapeHtml(top3.name) : "-"}</span>
       <span class="podium-score" style="color:${top3 ? top3.color : "var(--animal-text-color-muted-aa, #725d42)"};">${getScore(top3)}分</span>
     </div>`;
-  // Visible welcome statistics are owned by WelcomeV2.render().
+  // Visible welcome statistics are owned by WelcomeDashboard.render().
 }
 
 /* ---------- 菜单同拍音频池配置 ---------- */

@@ -23,7 +23,7 @@ const modals = [
   ["handRaiseBackdrop", "openHandRaise"],
   ["aboutBackdrop", "openAbout"],
   ["batchImportModal", "openBatchImportModal"],
-  ["quickPersonBackdropV218", "openQuickPersonScoreV218"],
+  ["quickPersonBackdrop", "openQuickPersonScore"],
   ["grandModalOverlay", "confirmFinalSettlement"],
 ];
 try {

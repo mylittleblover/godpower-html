@@ -187,7 +187,7 @@ try {
   await page.locator("#aiLibrarySearch").fill("测试教材");
   await page.locator("#aiKnowledgeList button").click();
   await page.locator("#aiKnowledgeDetail .btn-danger").click();
-  await page.locator("#pcOkV28").click();
+  await page.locator("#programConfirmOk").click();
   await page.waitForFunction(() =>
     document
       .querySelector("#aiKnowledgeCount")

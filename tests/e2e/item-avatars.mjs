@@ -105,7 +105,7 @@ try {
   await page.waitForFunction(() =>
     document.querySelector("#groupAvatarPreview img")?.src.startsWith("blob:"),
   );
-  await page.locator('[onclick^="clearGroupAvatarV2200"]').click();
+  await page.locator('[onclick^="clearGroupAvatar"]').click();
   await page.waitForFunction(
     () => SaveManager.snapshot().roster.groups[0].avatarResourceId === null,
   );

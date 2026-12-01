@@ -8,19 +8,19 @@ function scheduleScoreEffect(fn, delay) {
 function cancelItemScoreAnimations() {
   globalThis.ScoreCardMotion?.cancel();
   scoreAnimationEpoch++;
-  activeScoreRollsV21732.clear();
+  activeScoreRolls.clear();
   document.querySelectorAll(".score-roll-host").forEach((el) => {
     el.classList.remove("score-roll-host");
     const g = state.groups.find((g) => String(g.id) === el.id.slice(10));
     if (g) el.textContent = `${g.score}分`;
   });
-  clearTimeout(attackRenderTimerV21713);
-  attackRenderTimerV21713 = null;
-  attackRenderGateV21713 = false;
-  pendingRenderArgsV21713 = null;
-  clearTimeout(queueItemScoreChangesV21732._timer);
-  pendingItemScoreAnimationsV21732.length = 0;
-  itemScoreDisplayHoldV21732.clear();
+  clearTimeout(attackRenderTimer);
+  attackRenderTimer = null;
+  attackRenderGate = false;
+  pendingRenderArgs = null;
+  clearTimeout(queueItemScoreChanges._timer);
+  pendingItemScoreAnimations.length = 0;
+  itemScoreDisplayHold.clear();
   state.groups.forEach((g) => {
     g.displayScore = g.score;
     const el = document.getElementById(`score-val-${g.id}`);
@@ -31,39 +31,39 @@ function cancelItemScoreAnimations() {
   });
 }
 
-/* ===== V2.17.32：先播放分数变化提示，再更新实际显示分数 =====
+/* ===== ：先播放分数变化提示，再更新实际显示分数 =====
    时序：
    道具动画 -> +N/-N 提示 -> 旧分数向上滚走 / 新分数滚入 -> 正式显示新分数。
    真实 score 仍立即结算，只延迟卡片上的 displayScore，避免规则判断被动画影响。
 */
 
-let itemScoreBatchDepthV21732 = 0;
-let pendingItemScoreAnimationsV21732 = [];
-const ITEM_SCORE_AFTER_FX_DELAY_V21732 = 980;
-const ITEM_DELTA_DURATION_V21732 = 1050;
-const ITEM_SCORE_ROLL_DURATION_V21732 = 920;
-const activeScoreRollsV21732 = new Map();
+let itemScoreBatchDepth = 0;
+let pendingItemScoreAnimations = [];
+const ITEM_SCORE_AFTER_FX_DELAY_MS = 980;
+const ITEM_DELTA_DURATION_MS = 1050;
+const ITEM_SCORE_ROLL_DURATION_MS = 920;
+const activeScoreRolls = new Map();
 
 /* 正在“视觉冻结”的小组：renderGrid 无论被谁调用，都先显示旧分数。 */
-const itemScoreDisplayHoldV21732 = new Map();
+const itemScoreDisplayHold = new Map();
 
-function snapshotScoresV21732() {
+function snapshotScores() {
   return new Map(state.groups.map((g) => [String(g.id), Number(g.score) || 0]));
 }
 
-function getScoreElementV21732(groupId) {
+function getScoreElement(groupId) {
   return document.getElementById(`score-val-${groupId}`);
 }
 
-function applyHeldDisplayScoresV21732() {
-  itemScoreDisplayHoldV21732.forEach((old, key) => {
+function applyHeldDisplayScores() {
+  itemScoreDisplayHold.forEach((old, key) => {
     const g = state.groups.find((x) => String(x.id) === String(key));
     if (g) g.displayScore = old;
   });
 }
 
-function showDeltaOnlyV21732(groupId, delta) {
-  const scoreEl = getScoreElementV21732(groupId);
+function showScoreDeltaOnly(groupId, delta) {
+  const scoreEl = getScoreElement(groupId);
   if (!scoreEl || !delta) return;
 
   scoreEl
@@ -78,10 +78,10 @@ function showDeltaOnlyV21732(groupId, delta) {
 
   scheduleScoreEffect(() => {
     if (deltaEl.isConnected) deltaEl.remove();
-  }, ITEM_DELTA_DURATION_V21732 + 80);
+  }, ITEM_DELTA_DURATION_MS + 80);
 }
 
-function mountScoreRollV21732(scoreEl, g, session) {
+function mountScoreRoll(scoreEl, g, session) {
   scoreEl.textContent = `${session.from}分`;
   scoreEl.style.setProperty("--score-text-color", "#794f27");
   scoreEl.classList.add("score-roll-host");
@@ -96,23 +96,23 @@ function mountScoreRollV21732(scoreEl, g, session) {
     scoreEl.append(ghost);
   }
 }
-function rollThenCommitScoreV21732(groupId, from, to) {
+function rollThenCommitScore(groupId, from, to) {
   const key = String(groupId),
     g = state.groups.find((x) => String(x.id) === key);
   if (!g) {
-    itemScoreDisplayHoldV21732.delete(key);
+    itemScoreDisplayHold.delete(key);
     return;
   }
   const session = { from, to, started: performance.now() };
-  activeScoreRollsV21732.set(key, session);
-  const el = getScoreElementV21732(groupId);
-  if (el) mountScoreRollV21732(el, g, session);
+  activeScoreRolls.set(key, session);
+  const el = getScoreElement(groupId);
+  if (el) mountScoreRoll(el, g, session);
   scheduleScoreEffect(() => {
-    if (activeScoreRollsV21732.get(key) !== session) return;
-    activeScoreRollsV21732.delete(key);
-    itemScoreDisplayHoldV21732.delete(key);
+    if (activeScoreRolls.get(key) !== session) return;
+    activeScoreRolls.delete(key);
+    itemScoreDisplayHold.delete(key);
     g.displayScore = g.score;
-    const el = getScoreElementV21732(groupId);
+    const el = getScoreElement(groupId);
     if (el) {
       el.classList.remove("score-roll-host");
       el.textContent = `${g.score}分`;
@@ -120,12 +120,12 @@ function rollThenCommitScoreV21732(groupId, from, to) {
     renderChart();
     renderDashboard();
     updateHeaderStats();
-    if (typeof renderBattleRankPreviewV21721 === "function")
-      renderBattleRankPreviewV21721();
-  }, ITEM_SCORE_ROLL_DURATION_V21732 + 40);
+    if (typeof renderBattleRankPreview === "function")
+      renderBattleRankPreview();
+  }, ITEM_SCORE_ROLL_DURATION_MS + 40);
 }
 
-function queueItemScoreChangesV21732(beforeMap) {
+function queueItemScoreChanges(beforeMap) {
   if (!(beforeMap instanceof Map)) return;
   const p = DesktopUI.getPreferences();
   if (
@@ -144,41 +144,41 @@ function queueItemScoreChangesV21732(beforeMap) {
     if (now !== old) {
       changes.push({
         groupId: g.id,
-        old: itemScoreDisplayHoldV21732.get(String(g.id)) ?? old,
+        old: itemScoreDisplayHold.get(String(g.id)) ?? old,
         now,
       });
-      activeScoreRollsV21732.delete(String(g.id));
+      activeScoreRolls.delete(String(g.id));
       /* 立即冻结“显示分数”，真实 score 已经是最终值。 */
-      itemScoreDisplayHoldV21732.set(String(g.id), old);
+      itemScoreDisplayHold.set(String(g.id), old);
       g.displayScore = old;
 
-      const el = getScoreElementV21732(g.id);
+      const el = getScoreElement(g.id);
       if (el) el.textContent = `${old}分`;
     }
   });
   if (!changes.length) return;
 
-  pendingItemScoreAnimationsV21732.push(...changes);
+  pendingItemScoreAnimations.push(...changes);
 
   /* 同一轮多次命中同一组：保留最早旧值 + 最终新值。 */
   const merged = new Map();
-  pendingItemScoreAnimationsV21732.forEach((c) => {
+  pendingItemScoreAnimations.forEach((c) => {
     const key = String(c.groupId);
     if (!merged.has(key)) merged.set(key, { ...c });
     else merged.get(key).now = c.now;
   });
-  pendingItemScoreAnimationsV21732 = [...merged.values()];
+  pendingItemScoreAnimations = [...merged.values()];
 
-  clearTimeout(queueItemScoreChangesV21732._timer);
-  queueItemScoreChangesV21732._timer = scheduleScoreEffect(() => {
-    const batch = pendingItemScoreAnimationsV21732.splice(0);
+  clearTimeout(queueItemScoreChanges._timer);
+  queueItemScoreChanges._timer = scheduleScoreEffect(() => {
+    const batch = pendingItemScoreAnimations.splice(0);
 
     batch.forEach((c) => {
       const g = state.groups.find((x) => String(x.id) === String(c.groupId));
       const finalScore = g ? Number(g.score) || 0 : c.now;
       const delta = finalScore - c.old;
       if (!delta) {
-        itemScoreDisplayHoldV21732.delete(String(c.groupId));
+        itemScoreDisplayHold.delete(String(c.groupId));
         if (g) g.displayScore = finalScore;
         return;
       }
@@ -190,14 +190,14 @@ function queueItemScoreChangesV21732(beforeMap) {
         return;
       }
       /* 先只显示 +N / -N，卡片分数仍停留在旧值。 */
-      showDeltaOnlyV21732(c.groupId, delta);
+      showScoreDeltaOnly(c.groupId, delta);
 
       /* 提示动画播放结束后，才让数字滚到新值。 */
       scheduleScoreEffect(() => {
-        rollThenCommitScoreV21732(c.groupId, c.old, finalScore);
-      }, ITEM_DELTA_DURATION_V21732);
+        rollThenCommitScore(c.groupId, c.old, finalScore);
+      }, ITEM_DELTA_DURATION_MS);
     });
-  }, ITEM_SCORE_AFTER_FX_DELAY_V21732);
+  }, ITEM_SCORE_AFTER_FX_DELAY_MS);
 }
 
 /* 道具主入口 */
@@ -208,13 +208,13 @@ function queueItemScoreChangesV21732(beforeMap) {
    每次刷新前重新套用视觉冻结值，确保新分数不会提前露出来。 */
 
 /* Restore visual score holds after a grid refresh, including an active roll. */
-function restoreHeldScoreElementsV21732() {
-  itemScoreDisplayHoldV21732.forEach((old, key) => {
-    const el = getScoreElementV21732(key);
+function restoreHeldScoreElements() {
+  itemScoreDisplayHold.forEach((old, key) => {
+    const el = getScoreElement(key);
     if (el && !el.classList.contains("score-roll-host")) {
-      const session = activeScoreRollsV21732.get(String(key));
+      const session = activeScoreRolls.get(String(key));
       const g = state.groups.find((x) => String(x.id) === String(key));
-      if (session && g) mountScoreRollV21732(el, g, session);
+      if (session && g) mountScoreRoll(el, g, session);
       else el.textContent = `${old}分`;
     }
   });

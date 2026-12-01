@@ -95,7 +95,7 @@ try {
   await page.locator("#saveWorkspace details summary").click();
   await page.locator("[data-save-inactive]").selectOption(migrated.old[1]);
   await page.locator("[data-save-trash]").click();
-  await page.locator("#themeDialogActionsV21727 .danger").click();
+  await page.locator("#themeDialogActions .danger").click();
   await page.waitForFunction(
     async () =>
       (await SaveManager.repository().list()).index.trashedEntries?.length ===

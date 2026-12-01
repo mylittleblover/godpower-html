@@ -21,6 +21,19 @@ const CARD_ITEM_FX_CLASS = {
   giant_mushroom: "cfx-giant",
   bullet_bill: "cfx-bullet",
   power_mushroom: "cfx-power",
+  feather: "cfx-feather",
+  fire_flower: "cfx-fireflower",
+  ice_flower: "cfx-iceflower",
+  boomerang_flower: "cfx-boomerang",
+  green: "cfx-green",
+  red: "cfx-red",
+  spiny: "cfx-spiny",
+  horn: "cfx-horn",
+  bomb: "cfx-bomb",
+  question: "cfx-rise",
+  mega: "cfx-giant",
+  bullet: "cfx-bullet",
+  power: "cfx-power",
 };
 const CARD_HIT_COLOR = {
   green_shell: "#22c55e",
@@ -36,6 +49,14 @@ const CARD_HIT_COLOR = {
   boo: "#8b5cf6",
   blooper: "#111827",
   lightning: "#facc15",
+  fire_flower: "#f97316",
+  ice_flower: "#38bdf8",
+  boomerang_flower: "#3b82f6",
+  green: "#22c55e",
+  red: "#ef4444",
+  spiny: "#2563eb",
+  horn: "#f97316",
+  bomb: "#ea580c",
 };
 function battleCard(id) {
   return (
@@ -60,65 +81,6 @@ function clearCardFx(card) {
     .forEach((x) => card.classList.remove(x));
   card.querySelectorAll(".card-fx-badge").forEach((x) => x.remove());
   card.style.removeProperty("--hitc");
-}
-function playCasterCardFx(key, gid) {
-  if (
-    typeof DesktopUI !== "undefined" &&
-    (!DesktopUI.getPreferences().itemFx ||
-      DesktopUI.getPreferences().motion === "off")
-  )
-    return;
-  const card = battleCard(gid),
-    d = ITEM_DEFS[key];
-  if (!card || !d) return;
-  clearCardFx(card);
-  void card.offsetWidth;
-  card.classList.add("card-use-fx", CARD_ITEM_FX_CLASS[key] || "cfx-rise");
-  const b = document.createElement("div");
-  b.className = "card-fx-badge";
-  b.innerHTML = `<span class="cfi">${itemVisual(key)}</span><span>${escapeHtml(d.name)}</span>`;
-  card.appendChild(b);
-  setTimeout(() => {
-    card.classList.remove("card-use-fx", CARD_ITEM_FX_CLASS[key] || "cfx-rise");
-    b.remove();
-  }, 1850);
-}
-function playTargetCardFx(id, key, type = "hit") {
-  if (typeof DesktopUI !== "undefined") {
-    DesktopUI.visualEvent(type === "defend" ? "ITEM_DEFENDED" : "ITEM_HIT", {
-      groupId: id,
-      key,
-    });
-    if (
-      !DesktopUI.getPreferences().itemFx ||
-      DesktopUI.getPreferences().motion === "off"
-    )
-      return;
-  }
-  const card = battleCard(id);
-  if (!card) return;
-  /* 不抹掉持续状态 class，只清一次性命中特效 */
-  card.classList.remove("card-hit-fx", "card-defend-fx", "card-heal-fx");
-  void card.offsetWidth;
-  card.style.setProperty(
-    "--hitc",
-    type === "defend"
-      ? "#38bdf8"
-      : type === "heal"
-        ? "#22c55e"
-        : CARD_HIT_COLOR[key] || "#ef4444",
-  );
-  card.classList.add(
-    type === "defend"
-      ? "card-defend-fx"
-      : type === "heal"
-        ? "card-heal-fx"
-        : "card-hit-fx",
-  );
-  setTimeout(() => {
-    card.classList.remove("card-hit-fx", "card-defend-fx", "card-heal-fx");
-    card.style.removeProperty("--hitc");
-  }, 1600);
 }
 const addPrevTarget = (r, i, add) => add(r[i - 1]);
 const addNextTarget = (r, i, add) => add(r[i + 1]);
@@ -152,28 +114,7 @@ function cardFxTargets(key, gid) {
   CARD_FX_TARGET_BY_KEY[key]?.(r, i, add);
   return ids;
 }
-/* 接到 V2.3/V2.2 已确认“实际成功发动”的 showItemUseFx 上。
-   此时小组窗口已经关闭、renderAll 已刷新，因此动画直接落在最新分数的比赛卡片上。 */
-const _v25ShowItemUseFx = showItemUseFx;
-showItemUseFx = function (key, casterId = null, targetText = "") {
-  try {
-    if (casterId != null) {
-      playCasterCardFx(key, casterId);
-      const targets = cardFxTargets(key, casterId);
-      const beneficial = ["coin_shell", "question_block"].includes(key);
-      targets.forEach((id, n) =>
-        setTimeout(
-          () => playTargetCardFx(id, key, beneficial ? "heal" : "hit"),
-          120 + n * 70,
-        ),
-      );
-    }
-  } catch (e) {
-    console.warn("card item fx", e);
-  }
-  return _v25ShowItemUseFx(key, casterId, targetText);
-};
 
-/* ===== V2.6：持久化、设置页、窗口、菜单音乐、UI 图标、道具音效 ===== */
+/* ===== ：持久化、设置页、窗口、菜单音乐、UI 图标、道具音效 ===== */
 
 /* 1. 道具与历史跨关闭保存 */

@@ -144,7 +144,7 @@ try {
     await SaveManager.whenIdle();
   });
   const failure = await page.evaluate(async () => {
-    ensureV2State();
+    ensureClassroomExtendedState();
     const fingerprint = () =>
       JSON.stringify({
         groups: getPersistableGroups(),

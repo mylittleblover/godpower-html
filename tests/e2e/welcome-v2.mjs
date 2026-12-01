@@ -19,7 +19,7 @@ try {
   assert.equal(await page.locator("#gpIntroLogo svg").count(),1,"The supplied vector artwork is inline");
   assert.equal(await page.locator(".nav-tab[data-view]").count(),5,"Keep all five real application views");
   await page.locator("#gpIntroSkip").click();
-  await page.waitForFunction(() => window.WelcomeV2?.getStatus().introFinished);
+  await page.waitForFunction(() => window.WelcomeDashboard?.getStatus().introFinished);
   assert.equal(await page.locator("#gpBrandMount svg").count(),1,"Move the SAME SVG node into navbar");
   await setup(page,14);
   await page.evaluate(() => {switchView("welcome");renderAll();});

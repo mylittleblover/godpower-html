@@ -49,7 +49,7 @@ try {
   await test("Startup: five actual tab animations descend with increasing delays; skip cancels and restores controls", async () => {
     const { c, p } = await open();
     try {
-      await p.waitForFunction(() => WelcomeV2.getStatus().introBusy === false);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introBusy === false);
       // Pause only newly created nav WAAPI animations so CPU scheduling cannot
       // finish their short timelines before inspection. Escape must cancel them.
       await p.evaluate(() => {
@@ -91,7 +91,7 @@ try {
       });
       const screenshot = await shot(p, "startup-tabs");
       await p.keyboard.press("Escape");
-      await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
       assert.equal(
         await p
           .locator(".nav-tab")
@@ -110,7 +110,7 @@ try {
   await test("Startup motion-off creates no tab animation and leaves all tabs usable", async () => {
     const { c, p } = await open(1366, 768, { motion: "off" });
     try {
-      await p.waitForFunction(() => WelcomeV2.getStatus().introFinished);
+      await p.waitForFunction(() => WelcomeDashboard.getStatus().introFinished);
       assert.equal(
         await p
           .locator(".nav-tab")
@@ -299,7 +299,7 @@ try {
       );
       const screenshot = await shot(p, "confirmation");
       await p.keyboard.press("Escape");
-      await p.locator("#themeDialogV21727").waitFor({ state: "hidden" });
+      await p.locator("#themeDialog").waitFor({ state: "hidden" });
       assert.equal(await p.locator("#itemModalBackdrop").isVisible(), true);
       await p.keyboard.press("Escape");
       await p.waitForFunction(() => DesktopUI.getAnimationCount() === 0);

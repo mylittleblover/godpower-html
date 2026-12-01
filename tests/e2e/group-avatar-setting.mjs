@@ -61,7 +61,7 @@ try {
     buffer: png,
   });
   await page.waitForFunction(
-    () => /已保存/.test(document.getElementById("groupAvatarStatusV2200")?.textContent || ""),
+    () => /已保存/.test(document.getElementById("groupAvatarStatus")?.textContent || ""),
     null,
     { timeout: 8000 },
   );
@@ -88,7 +88,7 @@ try {
   await page.waitForFunction(() => window.classroomReady);
   const afterReload = await page.evaluate((id) => {
     const g = state.groups.find((x) => x.id === id);
-    return { kept: !!g?.groupAvatar, valid: normalizeGroupAvatarV2200(g?.groupAvatar) !== "" };
+    return { kept: !!g?.groupAvatar, valid: normalizeGroupAvatar(g?.groupAvatar) !== "" };
   }, opened.id);
   assert.equal(afterReload.kept, true, "the avatar survives a reload");
   assert.equal(afterReload.valid, true);
@@ -104,14 +104,14 @@ try {
     input.files = dt.files;
     input.dispatchEvent(new Event("change"));
     await new Promise((r) => setTimeout(r, 150));
-    const bigStatus = document.getElementById("groupAvatarStatusV2200").dataset.status;
+    const bigStatus = document.getElementById("groupAvatarStatus").dataset.status;
     const svg = new File(["<svg/>"], "x.svg", { type: "image/svg+xml" });
     const dt2 = new DataTransfer();
     dt2.items.add(svg);
     input.files = dt2.files;
     input.dispatchEvent(new Event("change"));
     await new Promise((r) => setTimeout(r, 150));
-    return { bigStatus, svgStatus: document.getElementById("groupAvatarStatusV2200").dataset.status, unchanged: !!g.groupAvatar };
+    return { bigStatus, svgStatus: document.getElementById("groupAvatarStatus").dataset.status, unchanged: !!g.groupAvatar };
   }, opened.id);
   assert.equal(rejected.bigStatus, "ERROR", "oversized images are refused");
   assert.equal(rejected.svgStatus, "ERROR", "SVG is refused");
@@ -124,7 +124,7 @@ try {
     openItemWindow(id, "detail");
     // Re-render under the lock so the input is disabled.
     renderItemWindow();
-    clearGroupAvatarV2200(id);
+    clearGroupAvatar(id);
     await new Promise((r) => setTimeout(r, 120));
     const after = state.groups.find((x) => x.id === id)?.groupAvatar || "";
     state.isLocked = false;
@@ -137,7 +137,7 @@ try {
     openItemWindow(id, "detail");
     const pre = state.groups.find((x) => x.id === id);
     const preAvatar = !!pre?.groupAvatar && !state.isLocked;
-    clearGroupAvatarV2200(id);
+    clearGroupAvatar(id);
     await classroomCommands.whenIdle();
     await new Promise((r) => setTimeout(r, 400));
     const g = state.groups.find((x) => x.id === id);

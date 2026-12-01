@@ -2,7 +2,11 @@ function applyZoom(level) {
   state.zoomLevel = Math.max(0.4, Math.min(2.0, level));
   document.body.style.zoom = state.zoomLevel;
   if (typeof DesktopUI !== "undefined") DesktopUI.syncViewport();
+  const zoomLabel = document.getElementById("uiSettingsZoomValue");
+  if (zoomLabel)
+    zoomLabel.textContent = `${Math.round(state.zoomLevel * 100)}%`;
   STORAGE.set("politics_zoom_level", state.zoomLevel);
+  if (typeof saveState === "function" && window.classroomReady) saveState();
   showToast(`视图缩放比例: ${Math.round(state.zoomLevel * 100)}%`);
 }
 

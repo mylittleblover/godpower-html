@@ -39,12 +39,14 @@ const RoundSettlement = (() => {
     for (const answer of context.answersBefore) {
       const fx = presentation.eventEffectsById?.[answer.id];
       if (fx) {
+        answer.eventBaseMultiplier = fx.baseMultiplier || 1;
+        answer.baseGain = Math.round(2 * (fx.baseMultiplier || 1));
         answer.eventFlatBonus = fx.flatBonus || 0;
         answer.consumedStar = !!fx.consumedStar;
       }
     }
     RoundItemEffects.settle(context);
-    ensureV2State();
+    ensureClassroomExtendedState();
     state.itemGlobal.pkTotal = (state.itemGlobal.pkTotal || 0) + 1;
     RoundItemEffects.expire(context);
     let randomEventOutcome = null;
@@ -147,7 +149,7 @@ const RoundSettlement = (() => {
   function present(presentation) {
     if (!presentation) return;
     const {
-      flipSnapshotV21725,
+      roundFlipSnapshot,
       scoreUpdates,
       allInWins,
       allInLosses,
@@ -160,7 +162,7 @@ const RoundSettlement = (() => {
       powerBefore,
       RoundSettlement.captureRoundToken(),
     );
-    animateCardsFromSnapshotV21725(flipSnapshotV21725);
+    animateCardsFromSnapshot(roundFlipSnapshot);
     state.groups.forEach((group) => {
       if (!group.selectedOpt || !group.allIn) return;
       const card = document.querySelector(
@@ -192,11 +194,11 @@ const RoundSettlement = (() => {
   }
   let forceEndGeneration = 0;
   async function start() {
-    const flipSnapshot = captureCardRectsV21725();
+    const flipSnapshot = captureCardRects();
     const committed = runClassroomCommand(
       "开始新回合",
       () => {
-        resetRoundItemUseLocksV2177();
+        resetRoundItemUseLocks();
         state.hasStartedOnce = true;
         state.roundActive = true;
         state.evaluated = false;
@@ -214,13 +216,13 @@ const RoundSettlement = (() => {
     if (!committed) return false;
     const result = await classroomCommands.whenIdle();
     if (!result.ok) return false;
-    v213SuppressReorderAnimation = true;
+    suppressReorderAnimation = true;
     try {
       renderAll();
     } finally {
-      v213SuppressReorderAnimation = false;
+      suppressReorderAnimation = false;
     }
-    animateCardsFromSnapshotV21725(flipSnapshot);
+    animateCardsFromSnapshot(flipSnapshot);
     return true;
   }
   function captureRoundToken() {
@@ -292,7 +294,7 @@ const RoundSettlement = (() => {
       showToast("课堂状态已变化，未强制结束题目。");
       return false;
     }
-    const flipSnapshot = captureCardRectsV21725();
+    const flipSnapshot = captureCardRects();
     const committed = runClassroomCommand("教师强制结束本题", () => {
       state.roundActive = true;
       state.evaluated = true;
@@ -302,10 +304,10 @@ const RoundSettlement = (() => {
     const result = await classroomCommands.whenIdle();
     if (!result.ok) return false;
     bgmStopAll();
-    v213SuppressReorderAnimation = true;
+    suppressReorderAnimation = true;
     renderAll();
-    v213SuppressReorderAnimation = false;
-    animateCardsFromSnapshotV21725(flipSnapshot);
+    suppressReorderAnimation = false;
+    animateCardsFromSnapshot(flipSnapshot);
     showToast("当前题目已强制结束");
     return true;
   }

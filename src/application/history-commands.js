@@ -53,7 +53,6 @@ const HistoryCommands = (() => {
   // command or issuing a nested save. The command owns history and persistence.
   function apply(snapshot) {
     cancelScoreAnimationAndSync();
-    if (snapshot.itemGlobal) state.itemGlobal = clone(snapshot.itemGlobal);
     if (snapshot.randomEvents && typeof RandomEvents !== "undefined")
       state.randomEvents = RandomEvents.normalizeState(
         snapshot.randomEvents,
@@ -78,11 +77,12 @@ const HistoryCommands = (() => {
     state.evaluated = snapshot.evaluated;
     state.roundActive = snapshot.roundActive;
     state.hasStartedOnce = snapshot.hasStartedOnce;
-    state.lastRoundAllIn = clone(snapshot.lastRoundAllIn);
+    state.lastRoundAllIn = snapshot.lastRoundAllIn
+      ? clone(snapshot.lastRoundAllIn)
+      : {};
     if (snapshot.picker) state.picker = clone(snapshot.picker);
     if (Number.isFinite(snapshot.resizerHeight))
       state.resizerHeight = snapshot.resizerHeight;
-    renderAll();
     ensureItemState();
     if (snapshot.itemGlobal) state.itemGlobal = clone(snapshot.itemGlobal);
     startBulletTimer();

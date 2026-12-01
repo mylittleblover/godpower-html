@@ -140,7 +140,7 @@ try {
     DesktopUI.selectSettings("sound");
     await getAudioContext();
     menuEnsureGraph();
-    getFxOutputV2176();
+    getFxOutput();
   });
   assert.equal(await page.locator("#cfgBgmVolume").isVisible(), true);
   const audio = await page.evaluate(async () => {
@@ -164,7 +164,7 @@ try {
         edges.some(([from, to]) => from === node && to === musicGainNode),
       ),
       fx: edges.some(
-        ([from, to]) => from === fxGainNodeV2176 && to === masterGainNode,
+        ([from, to]) => from === fxGainNode && to === masterGainNode,
       ),
     };
   });

@@ -1,7 +1,7 @@
-function repairPersistentItemsV28() {
+function repairPersistentItems() {
   ensureItemState();
   state.groups.forEach((g) => {
-    g.inventory = normalizeInventoryV21718(g.inventory);
+    g.inventory = normalizeGroupInventory(g.inventory);
   });
   try {
     saveState();

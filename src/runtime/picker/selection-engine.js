@@ -1,23 +1,50 @@
+function syncPickerModeButtons() {
+  if (typeof state === "undefined" || !state?.picker) return;
+  const mode = state.picker.mode || "individual";
+  ["btnModeInd", "btnModeGrp", "btnModeTwo"].forEach((id) =>
+    document.getElementById(id)?.classList.remove("active"),
+  );
+  if (mode === "individual")
+    document.getElementById("btnModeInd")?.classList.add("active");
+  if (mode === "group")
+    document.getElementById("btnModeGrp")?.classList.add("active");
+  if (mode === "two_tier")
+    document.getElementById("btnModeTwo")?.classList.add("active");
+  const anti = document.getElementById("chkAntiRepeat");
+  if (anti) anti.checked = Boolean(state.picker.antiRepeat);
+}
+
 function openPickerModal({ internal = false } = {}) {
+  if (typeof ensureClassroomExtendedState === "function") ensureClassroomExtendedState();
+  if (typeof pickerInfoTab !== "undefined") pickerInfoTab = "history";
   // Default entry is the program's own picker. Only explicit external-engine
   // calls hide its presentation behind the independent floating window.
   const external = internal && window.godpowerDesktop?.role === "main";
-  document.getElementById("pickerModal").toggleAttribute("data-external-picker", !!external);
+  const modal = document.getElementById("pickerModal");
+  modal.toggleAttribute("data-external-picker", !!external);
   window.GodpowerPicker?.setExternalPresentation(!!external);
-  if (
-    document.getElementById("pickerModal").classList.contains("active") &&
-    !document.getElementById("pickerModal").dataset.uiClosing
-  )
-    return;
-  if (typeof DesktopUI !== "undefined") DesktopUI.cancelPickerPreparation();
-  showClassroomWindow(document.getElementById("pickerModal"));
-  updatePickerView();
-  updatePickerPoolUI();
-  resetSlotDisplay();
+  if (!modal.classList.contains("active") || modal.dataset.uiClosing) {
+    if (typeof DesktopUI !== "undefined") DesktopUI.cancelPickerPreparation();
+    showClassroomWindow(modal);
+    syncPickerModeButtons();
+    updatePickerView();
+    updatePickerPoolUI();
+    resetSlotDisplay();
+  }
+  if (typeof setPickerInfoTab === "function") setPickerInfoTab("history");
+  if (typeof syncPickerScoreTarget === "function") syncPickerScoreTarget();
 }
 
 function closePickerModal() {
-  if (slotEngine.isSpinning) stopSlotSpin();
+  if (slotEngine.isSpinning) {
+    slotEngine.isSpinning = false;
+    clearInterval(slotEngine.timerGroup);
+    clearInterval(slotEngine.timerStudent);
+    slotEngine.timerGroup = null;
+    slotEngine.timerStudent = null;
+    slotEngine.chosenResult = null;
+    if (typeof stopRollLoop === "function") stopRollLoop();
+  }
   if (typeof DesktopUI !== "undefined") DesktopUI.cancelPickerPreparation();
   window.GodpowerPicker?.notify("idle");
   window.GodpowerPicker?.setExternalPresentation(false);
@@ -28,19 +55,15 @@ function closePickerModal() {
 }
 
 function setPickerMode(mode) {
-  if (globalThis.SaveManager?.pendingSettlement?.()) { showToast("请先完成新一届初始化"); return false; }
+  if (globalThis.SaveManager?.pendingSettlement?.()) {
+    showToast("请先完成新一届初始化");
+    return false;
+  }
   if (slotEngine.isSpinning || window.GodpowerPicker?.isSettling()) return;
   if (typeof DesktopUI !== "undefined") DesktopUI.cancelPickerPreparation();
   state.picker.mode = mode;
-  ["btnModeInd", "btnModeGrp", "btnModeTwo"].forEach((id) =>
-    document.getElementById(id).classList.remove("active"),
-  );
-  if (mode === "individual")
-    document.getElementById("btnModeInd").classList.add("active");
-  if (mode === "group")
-    document.getElementById("btnModeGrp").classList.add("active");
-  if (mode === "two_tier")
-    document.getElementById("btnModeTwo").classList.add("active");
+  syncPickerModeButtons();
+  saveState();
   updatePickerView();
   updatePickerPoolUI();
   resetSlotDisplay();
@@ -310,15 +333,11 @@ async function startSlotSpin() {
 
   const reelGrpFrame = document.getElementById("reelFrameGroup");
   const reelGrpText = document.getElementById("reelTextGroup");
-  if (reelGrpText) {
+  if (reelGrpText && state.picker.mode !== "individual") {
     slotEngine.timerGroup = setInterval(() => {
       const idx = Math.floor(Math.random() * reelGrps.length);
       slotEngine.previewGroupIndex = idx;
-      if (
-        state.picker.mode === "individual" ||
-        reelGrpFrame?.querySelector(".cf-live-reel")
-      )
-        return;
+      if (reelGrpFrame?.querySelector(".cf-live-reel")) return;
       const randomGrp = reelGrps[idx];
       window.ClassroomAvatarDisplay?.renderRaffleReel(reelGrpText, randomGrp);
       if (typeof window.ClassroomAvatarDisplay === "undefined")
@@ -328,15 +347,11 @@ async function startSlotSpin() {
 
   const reelStuFrame = document.getElementById("reelFrameStudent");
   const reelStuText = document.getElementById("reelTextStudent");
-  if (reelStuText) {
+  if (reelStuText && state.picker.mode !== "group") {
     slotEngine.timerStudent = setInterval(() => {
       const idx = Math.floor(Math.random() * reelStus.length);
       slotEngine.previewStudentIndex = idx;
-      if (
-        state.picker.mode === "group" ||
-        reelStuFrame?.querySelector(".cf-live-reel")
-      )
-        return;
+      if (reelStuFrame?.querySelector(".cf-live-reel")) return;
       const randomStu = reelStus[idx];
       window.ClassroomAvatarDisplay?.renderRaffleReel(
         reelStuText,
@@ -387,10 +402,10 @@ function stopSlotSpin() {
     );
     if (typeof window.ClassroomAvatarDisplay === "undefined") {
       reelGrpText.textContent = win.group.name;
-      reelStuText.innerHTML = studentLabelHTMLV218(win.memberName, win.group);
+      reelStuText.innerHTML = studentLabelHTML(win.memberName, win.group);
     }
     badge.innerText = `双层联动：${win.group.name}`;
-    resultHeadline.innerHTML = `抽中：${studentLabelHTMLV218(win.memberName, win.group)} <span style="color:var(--animal-text-color-muted-aa, #725d42)">(${escapeHtml(win.group.name)})</span>`;
+    resultHeadline.innerHTML = `抽中：${studentLabelHTML(win.memberName, win.group)} <span style="color:var(--animal-text-color-muted-aa, #725d42)">(${escapeHtml(win.group.name)})</span>`;
     if (state.picker.antiRepeat) {
       state.picker.pickedStudentKeys.push(win.key);
     }
@@ -402,12 +417,12 @@ function stopSlotSpin() {
       win.memberIndex,
     );
     if (typeof window.ClassroomAvatarDisplay === "undefined")
-      reelStuText.innerHTML = studentLabelHTMLV218(win.memberName, win.group);
+      reelStuText.innerHTML = studentLabelHTML(win.memberName, win.group);
     badge.innerText = `所属：${win.group.name}`;
-    resultHeadline.innerHTML = `抽中：${studentLabelHTMLV218(win.memberName, win.group)} <span style="color:var(--animal-text-color-muted-aa, #725d42)">(${escapeHtml(win.group.name)})</span>`;
+    resultHeadline.innerHTML = `抽中：${studentLabelHTML(win.memberName, win.group)} <span style="color:var(--animal-text-color-muted-aa, #725d42)">(${escapeHtml(win.group.name)})</span>`;
     if (state.picker.antiRepeat) state.picker.pickedStudentKeys.push(win.key);
   }
-  ensureV2State();
+  ensureClassroomExtendedState();
   const target = state.picker.mode === "group" ? win : win.group;
   const text =
     state.picker.mode === "group"

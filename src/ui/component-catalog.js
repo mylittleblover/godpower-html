@@ -210,6 +210,10 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/items/inventory-and-roulette.css"],
     },
     {
+      name: "demoDeltaPop",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
       name: "goldShimmer",
       sources: ["src/styles/battle/group-cards.css"],
     },
@@ -332,6 +336,14 @@ const GodPowerComponentCatalog = {
     {
       name: "hitSpinyFlash",
       sources: ["src/styles/items/attack-feedback.css"],
+    },
+    {
+      name: "idc-reel-pop",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
+      name: "idc-reel-spin",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
     },
     {
       name: "itemBombHit",
@@ -619,6 +631,7 @@ const GodPowerComponentCatalog = {
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/settings/component-library.css",
+        "src/styles/components/sandbox-mode.css",
       ],
     },
     {
@@ -778,6 +791,7 @@ const GodPowerComponentCatalog = {
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/home/welcome.css",
         "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/components/sandbox-mode.css",
       ],
     },
     {
@@ -822,80 +836,47 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "aura-burn",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-dizziness",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-freeze",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-ice",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-invincible",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-mega",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-paralysis",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-poison",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-power",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-stacked",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "aura-star",
-      sources: [
-        "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
-      ],
+      sources: ["src/styles/battle/motion.css"],
     },
     {
       name: "avatar-preset-controls",
@@ -1093,7 +1074,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "bm-badge",
-      sources: ["src/styles/battle/motion.css"],
+      sources: [
+        "src/styles/battle/motion.css",
+        "src/styles/classroom/gameplay-page.css",
+      ],
     },
     {
       name: "bm-draw-fading",
@@ -1132,6 +1116,7 @@ const GodPowerComponentCatalog = {
         "src/styles/feedback/classroom-effects.css",
         "src/styles/classroom/gameplay-page.css",
         "src/styles/classroom/ai-chat.css",
+        "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/audio/item-sounds.css",
         "src/styles/settings/item-modules.css",
@@ -1847,7 +1832,47 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "gameplay-demo-arena",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-btn-icon",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
       name: "gameplay-demo-card",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-card-bottom",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-card-top",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-charges",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-delta",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-followup-btn",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-followup-btns",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-followup-label",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-followups",
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
@@ -1855,7 +1880,159 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
+      name: "gameplay-demo-heading-copy",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-heading-title",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-identity",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-ink-banner",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-inline-icon",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-log",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-log-head",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-log-list",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-log-step",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-mkw-badge",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-motion-hint",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-name",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-name-row",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-no",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-play",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-rank",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-rank-box",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-rank-shift",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-role",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-scenario-btn",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-scenario-note",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-scenario-pills",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-scenarios",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-score",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-score-wrap",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-secondary",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-section",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-slot",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-slots",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-stage",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-status-pill",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-statuses",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-demo-toolbar",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-item-category-chip",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
       name: "gameplay-item-dialog",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-item-funny",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-item-kicker-row",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-item-rule-card",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-item-rules-grid",
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
@@ -1864,6 +2041,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "gameplay-item-surface",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "gameplay-item-title-block",
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
@@ -2024,6 +2205,10 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css",
       ],
+    },
+    {
+      name: "gp-button-sandbox",
+      sources: ["src/styles/components/sandbox-mode.css"],
     },
     {
       name: "gp-chip",
@@ -2804,6 +2989,7 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/base/reset-and-header.css",
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/components/sandbox-mode.css",
       ],
     },
     {
@@ -2812,6 +2998,7 @@ const GodPowerComponentCatalog = {
         "src/styles/base/reset-and-header.css",
         "src/styles/components/application-surfaces.css",
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/components/sandbox-mode.css",
       ],
     },
     {
@@ -2975,6 +3162,30 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/settings/tabs-and-confirmation.css",
       ],
+    },
+    {
+      name: "idc-eyebrow",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
+      name: "idc-group",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
+      name: "idc-name",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
+      name: "idc-reel",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
+      name: "idc-sub",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
+      name: "idc-surface",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
     },
     {
       name: "idraw-controls-grid",
@@ -3205,11 +3416,46 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/dialogs/score-and-member-search.css"],
     },
     {
+      name: "is-active",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-affected",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-blooper-masked",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-caster",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-dimmed",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
       name: "is-empty",
-      sources: ["src/styles/settings/save-workspace.css"],
+      sources: [
+        "src/styles/classroom/gameplay-page.css",
+        "src/styles/settings/save-workspace.css",
+      ],
     },
     {
       name: "is-locked",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-masked",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-primary",
+      sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-secondary",
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
@@ -3313,6 +3559,10 @@ const GodPowerComponentCatalog = {
     {
       name: "item-detail-body",
       sources: ["src/styles/components/application-surfaces.css"],
+    },
+    {
+      name: "item-draw-cinematic",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
     },
     {
       name: "item-draw-spinning",
@@ -3865,7 +4115,6 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/components/readability-and-layers.css",
         "src/styles/battle/motion.css",
-        "src/styles/items/catalog-and-card-compat.css",
       ],
     },
     {
@@ -3915,6 +4164,22 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/items/inventory-and-roulette.css",
       ],
+    },
+    {
+      name: "picker-item-actions",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
+    },
+    {
+      name: "picker-item-actions-title",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
+    },
+    {
+      name: "picker-item-buttons",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
+    },
+    {
+      name: "picker-item-meta",
+      sources: ["src/styles/items/inventory-and-roulette.css"],
     },
     {
       name: "picker-layout",
@@ -4411,6 +4676,10 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "revealed",
+      sources: ["src/styles/feedback/item-score-cinematics.css"],
+    },
+    {
       name: "roster-apply-actions",
       sources: ["src/styles/classroom/roster-workspace.css"],
     },
@@ -4518,6 +4787,38 @@ const GodPowerComponentCatalog = {
         "src/styles/battle/score-feedback.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
+    },
+    {
+      name: "sandbox-header-cluster",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-ribbon",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-ribbon-actions",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-ribbon-badge",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-ribbon-copy",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-ribbon-inner",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-ribbon-note",
+      sources: ["src/styles/components/sandbox-mode.css"],
+    },
+    {
+      name: "sandbox-top-btn",
+      sources: ["src/styles/components/sandbox-mode.css"],
     },
     {
       name: "save-avatar-button",
@@ -4789,7 +5090,6 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/application-surfaces.css",
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/items/catalog-and-management.css",
       ],
@@ -5040,6 +5340,8 @@ const GodPowerComponentCatalog = {
         "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/feedback/item-score-cinematics.css",
+        "src/styles/components/sandbox-mode.css",
       ],
     },
     {
@@ -5401,10 +5703,7 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-header",
-      sources: [
-        "src/styles/components/desktop-shell.css",
-        "src/styles/components/application-surfaces.css",
-      ],
+      sources: ["src/styles/components/desktop-shell.css"],
     },
     {
       name: "ui-settings-host",
@@ -5421,6 +5720,22 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "ui-settings-nav-count",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-nav-group",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-nav-label",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-nav-section",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
       name: "ui-settings-row",
       sources: [
         "src/styles/base/desktop-foundation.css",
@@ -5428,7 +5743,39 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "ui-settings-sandbox-btn",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-search",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-search-clear",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-search-empty",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-search-icon",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
       name: "ui-settings-shell",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-sidebar",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-sidebar-footer",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-sidebar-top",
       sources: ["src/styles/components/desktop-shell.css"],
     },
     {
@@ -5436,7 +5783,19 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/components/desktop-shell.css"],
     },
     {
+      name: "ui-settings-subdisclosure",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-subdisclosure-body",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
       name: "ui-settings-title",
+      sources: ["src/styles/components/desktop-shell.css"],
+    },
+    {
+      name: "ui-settings-zoom-badge",
       sources: ["src/styles/components/desktop-shell.css"],
     },
     {

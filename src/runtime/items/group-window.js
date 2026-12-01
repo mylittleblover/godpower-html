@@ -1,4 +1,8 @@
 function openItemWindow(groupId, tab = "detail") {
+  if (typeof isCommunismMode === "function" && !isCommunismMode()) {
+    showToast("共产主义模式已关闭");
+    return;
+  }
   globalThis.HandItemCinematic?.take(null);
   ensureItemState();
   activeItemGroupId = groupId;
@@ -20,8 +24,9 @@ function renderItemWindow() {
   if (!modal?.classList.contains("active") || modal.dataset.uiClosing) return;
   const g = state.groups.find((x) => x.id === activeItemGroupId);
   if (!g) return closeItemWindow();
-  ensureGroupNumbersV213(false);
-  document.getElementById("itemWindowTitle").textContent = g.name;
+  ensureGroupNumbers(false);
+  const titleEl = document.getElementById("itemWindowTitle");
+  if (titleEl) titleEl.textContent = g.name;
   document
     .querySelectorAll("[data-item-tab]")
     .forEach((b) =>
@@ -29,8 +34,9 @@ function renderItemWindow() {
     );
   const uiIcon = (name) =>
     window.GodpowerTheme?.icon ? window.GodpowerTheme.icon(name) : "";
-  const body = document.getElementById("itemWindowBody"),
-    locked = !!state.isLocked,
+  const body = document.getElementById("itemWindowBody");
+  if (!body) return;
+  const locked = !!state.isLocked,
     disabled = locked ? "disabled" : "";
   if (activeItemTab === "detail") {
     const st = g.itemStats || {},
@@ -81,11 +87,11 @@ function renderItemWindow() {
             <div class="group-avatar-actions">
               <label class="btn btn-sm group-avatar-upload" ${locked ? 'aria-disabled="true"' : ""}>
                 ${hasAvatar ? "更换图片" : "选择图片"}
-                <input type="file" accept="image/png,image/jpeg,image/webp" hidden ${disabled} onchange="pickGroupAvatarV2200(${g.id},this)">
+                <input type="file" accept="image/png,image/jpeg,image/webp" hidden ${disabled} onchange="pickGroupAvatar(${g.id},this)">
               </label>
-              ${hasAvatar ? `<button type="button" class="btn btn-sm" ${disabled} onclick="clearGroupAvatarV2200(${g.id})">清除头像</button>` : ""}
+              ${hasAvatar ? `<button type="button" class="btn btn-sm" ${disabled} onclick="clearGroupAvatar(${g.id})">清除头像</button>` : ""}
             </div>
-            <p id="groupAvatarStatusV2200" class="ui-muted" role="status" aria-live="polite"></p>
+            <p id="groupAvatarStatus" class="ui-muted" role="status" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -105,14 +111,14 @@ function renderItemWindow() {
           <div class="group-detail-field group-color-field" style="margin-top:10px">
             <label>小组配色</label>
             <div class="group-color-preset-grid" role="group" aria-label="16种预设配色">
-              ${DEFAULT_COLORS.map((color, idx) => `<button type="button" class="group-color-swatch ${String(g.color).toUpperCase() === color.toUpperCase() ? "selected" : ""}" style="--swatch:${color}" title="预设 ${idx + 1} · ${color}" ${disabled} onclick="selectGroupPresetColorV21716(${g.id},'${color}')"><span>${String(g.color).toUpperCase() === color.toUpperCase() ? "✓" : ""}</span></button>`).join("")}
+              ${DEFAULT_COLORS.map((color, idx) => `<button type="button" class="group-color-swatch ${String(g.color).toUpperCase() === color.toUpperCase() ? "selected" : ""}" style="--swatch:${color}" title="预设 ${idx + 1} · ${color}" ${disabled} onclick="selectGroupPresetColor(${g.id},'${color}')"><span>${String(g.color).toUpperCase() === color.toUpperCase() ? "✓" : ""}</span></button>`).join("")}
             </div>
             <div class="group-color-free">
               <div class="group-color-free-copy"><b>自由颜色</b><span>16 种预设之外，可自行选择任意颜色</span></div>
               <div class="group-color-control group-color-editor">
-                <input id="groupDetailColor" type="color" value="${g.color}" ${disabled} oninput="previewItemDetailColorV21716(this.value)" onchange="saveItemDetailColor(${g.id},this.value)">
+                <input id="groupDetailColor" type="color" value="${g.color}" ${disabled} oninput="previewGroupDetailColor(this.value)" onchange="saveItemDetailColor(${g.id},this.value)">
                 <span id="groupDetailColorPreview" class="group-color-preview" style="background:${g.color}"></span>
-                <span id="groupDetailColorHexV21716">${escapeHtml(g.color.toUpperCase())}</span>
+                <span id="groupDetailColorHex">${escapeHtml(g.color.toUpperCase())}</span>
               </div>
             </div>
           </div>
@@ -128,22 +134,63 @@ function renderItemWindow() {
       </div>`;
     if(hasAvatar)void ClassroomAvatarDisplay.populateGroupPreview(g,document.getElementById('groupAvatarPreview'));
   } else if (activeItemTab === "items") {
-    const canUse = !locked && eligibleForItems(g);
-    body.innerHTML = `${locked ? `<div class="group-detail-lock">${uiIcon("lock")}<span>解锁后才能使用道具。</span></div>` : ""}<div class="item-inventory-grid">${[
-      0, 1, 2,
-    ]
+    const cards = [0, 1, 2]
       .map((i) => {
         const it = g.inventory[i];
-        if (!it)
-          return '<div class="item-big empty"><div class="item-big-icon">＋</div><div class="item-big-name">空道具槽</div></div>';
+        const role = queueRoleText(i);
+        if (!it) {
+          return `<div class="item-big queue-item-card ${i === 0 ? "queue-main-card" : "queue-secondary-card"} empty">
+        <div class="queue-role-badge">${role}</div>
+        <div class="item-big-icon">＋</div>
+        <div class="item-big-name">空道具栏</div>
+        <div class="item-big-desc">${i === 0 ? "新获得的第一个道具会进入这里" : "主要道具释放后，次要道具会按顺序自动晋升"}</div>
+      </div>`;
+        }
         const d = ITEM_DEFS[it.key];
-        return `<div class="item-big"><div class="item-big-icon">${itemVisual(it.key)}</div><div class="item-big-name">${escapeHtml(d.name)}${it.charges > 1 ? " ×" + it.charges : ""}</div><div class="item-big-desc">${escapeHtml(d.desc)}</div><button class="btn btn-primary item-use" onclick="useItem(${g.id},${i})" ${canUse ? "" : "disabled"}>立即使用</button></div>`;
+        const st = queueUseState(g, i);
+        const active = isQueuePersistentActive(g, it);
+        const btnContent = `${st.icon ? uiIcon(st.icon) : ""}<span>${escapeHtml(st.label)}</span>`;
+        return `<div class="item-big queue-item-card ${i === 0 ? "queue-main-card" : "queue-secondary-card"} ${active ? "queue-persistent-active" : ""}">
+      <div class="queue-role-badge">${role}${active ? " · 卡手中" : ""}</div>
+      <div class="item-big-icon">${itemVisual(it.key)}</div>
+      <div class="item-big-name">${escapeHtml(d.name)}${it.charges > 1 ? " ×" + it.charges : ""}</div>
+      <div class="item-big-desc">${escapeHtml(d.desc)}</div>
+      ${
+        i === 0
+          ? `<button class="btn btn-primary item-use queue-main-use" onclick="useItem(${g.id},0)" ${st.usable ? "" : "disabled"}>${btnContent}</button>`
+          : `<button class="btn item-use queue-secondary-lock" disabled>${btnContent}</button>`
+      }
+    </div>`;
       })
-      .join(
-        "",
-      )}</div>${g.score < 0 ? '<div style="margin-top:12px;color:var(--animal-error-color, #e05a5a);font-weight:800;">负分保护生效：禁止使用或受到任何道具影响。</div>' : ""}`;
+      .join("");
+
+    body.innerHTML = `<div class="queue-help">
+      <b>道具队列</b>
+      <span>最先获得的道具为主要道具。必须彻底用完主要道具后，次要道具才会按获得顺序自动晋升。</span>
+    </div>
+    <div class="item-inventory-grid queue-inventory-grid">${cards}</div>
+    ${g.score < 0 ? '<div class="queue-negative-note">负分保护生效：禁止使用或受到任何道具影响。</div>' : ""}`;
+
+    if (!state.isLocked) {
+      const admin = document.createElement("div");
+      admin.className = "god-item-tools queue-admin-tools";
+      admin.innerHTML = `<b>${uiIcon("lock_open")}<span>上帝模式 · 现实编辑器</span></b>
+      <div class="god-item-grid" style="margin-top:8px">
+        ${Object.keys(ITEM_DEFS)
+          .map(
+            (k) =>
+              `<button class="btn btn-sm" onclick="godAddQueueItem(${g.id},'${k}')">${itemVisual(k)} ${escapeHtml(ITEM_DEFS[k].name)}</button>`,
+          )
+          .join("")}
+      </div>
+      <button class="btn btn-sm btn-danger" style="margin-top:8px" onclick="godClearQueueItems(${g.id})">${uiIcon("delete")}<span>把道具桌面掀干净</span></button>`;
+      body.appendChild(admin);
+    }
   } else {
     body.innerHTML = `${locked ? `<div class="group-detail-lock">${uiIcon("lock")}<span>解锁后才能调整积分。</span></div>` : ""}<div class="item-score-panel">${ClassroomFeedback.slotMarkup("group", g.id, locked)}<input id="itemCustomScore" type="number" placeholder="自由增减" ${disabled}><button class="btn btn-primary" onclick="itemCustomScore(${g.id})" ${disabled}>应用</button></div>`;
+  }
+  if (typeof syncGroupItemInfo === "function") {
+    requestAnimationFrame(syncGroupItemInfo);
   }
 }
 function previewItemDetailColor(value) {
@@ -206,7 +253,7 @@ async function deleteItemDetailGroup(id) {
   if (!state.groups.some((g) => g.id === id)) {
     closeItemWindow();
   } else if (
-    document.getElementById("itemWindow")?.classList.contains("active")
+    document.getElementById("itemModalBackdrop")?.classList.contains("active")
   ) {
     renderItemWindow();
   }
@@ -225,82 +272,29 @@ function itemCustomScore(id) {
   itemQuickScore(id, Math.round(n));
 }
 
-function enhanceItemCards(groups = state.groups) {
-  ensureItemState();
-  groups.forEach((g) => {
-    const c = document.querySelector(
-      `.group-row-card[data-group-id="${g.id}"]`,
-    );
-    if (!c) return;
-    c.classList.remove(
-      "item-def-green",
-      "item-def-red",
-      "item-def-yellow",
-      "item-def-orange",
-      "effect-star",
-      "effect-mega",
-      "effect-power",
-      "effect-bullet",
-      "effect-boo",
-      "effect-ice",
-    );
-    const firstDef = g.inventory.find((it) => ITEM_DEFS[it.key]?.def);
-    if (firstDef) c.classList.add("item-def-" + ITEM_DEFS[firstDef.key].def);
-    if (g.itemEffect?.type) c.classList.add("effect-" + g.itemEffect.type);
-    if (g.itemEffect?.iceLock || CompetitionEffects.has(g, "freeze"))
-      c.classList.add("effect-ice");
-    if (g.booShield > 0) c.classList.add("effect-boo");
-    const head = c.querySelector(".card-header-row");
-    if (head && !c.querySelector(".item-slots")) {
-      const slots = document.createElement("div");
-      slots.className = "item-slots";
-      slots.innerHTML = [0, 1, 2]
-        .map((i) => {
-          const it = g.inventory[i];
-          return it
-            ? `<div class="item-slot" title="${ITEM_DEFS[it.key].name}">${itemVisual(it.key)}${it.charges > 1 ? `<span class="charges">${it.charges}</span>` : ""}</div>`
-            : '<div class="item-slot empty">＋</div>';
-        })
-        .join("");
-      head.parentNode.insertBefore(slots, head.nextSibling);
-    }
-    const mb = c.querySelector(".more-btn");
-    if (mb) {
-      mb.classList.remove("locked-disabled");
-      mb.title = "小组详情 / 道具 / 基础赋分";
-      mb.onclick = (ev) => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        openItemWindow(g.id);
-      };
-    }
-  });
-  applyBlooperMask();
-}
-
-/* ===== 小组头像（V2.20.0） =====
+/* ===== 小组头像（） =====
    详情页最顶端的一项：读取本地图片为 data URL，校验后写入 state.groups，
    与其它课堂字段一起保存。未设置时卡片沿用成员头像堆叠。 */
-const GROUP_AVATAR_LIMIT_V2200 = 512 * 1024;
-function groupAvatarStatusV2200(text, kind = "") {
-  const node = document.getElementById("groupAvatarStatusV2200");
+const GROUP_AVATAR_LIMIT = 512 * 1024;
+function groupAvatarStatus(text, kind = "") {
+  const node = document.getElementById("groupAvatarStatus");
   if (!node) return;
   node.textContent = text;
   node.dataset.status = kind;
 }
-async function pickGroupAvatarV2200(groupId,input){
+async function pickGroupAvatar(groupId,input){
   const file=input?.files?.[0],group=state.groups.find(g=>g.id===groupId);if(!file||!group)return;
-  if(state.isLocked){groupAvatarStatusV2200('请先解锁课堂。','ERROR');input.value='';return;}
-  if(file.size>GROUP_AVATAR_LIMIT_V2200){groupAvatarStatusV2200('单张图片不能超过512 KiB。','ERROR');input.value='';return;}
-  const context=SaveManager.context();groupAvatarStatusV2200('正在处理并保存…','PENDING');
+  if(state.isLocked){groupAvatarStatus('请先解锁课堂。','ERROR');input.value='';return;}
+  if(file.size>GROUP_AVATAR_LIMIT){groupAvatarStatus('单张图片不能超过512 KiB。','ERROR');input.value='';return;}
+  const context=SaveManager.context();groupAvatarStatus('正在处理并保存…','PENDING');
   try{await SaveWorkspace.setAvatarFiles([file],{type:'group',id:group.groupUid,context});
-    if(SaveManager.context().saveId===context.saveId&&activeItemGroupId===groupId){await ClassroomAvatarDisplay.prepare(state.groups);renderItemWindow();groupAvatarStatusV2200('头像已保存，与设置同步。','OK');}
-  }catch(error){groupAvatarStatusV2200(error.message,'ERROR');}finally{input.value='';}
+    if(SaveManager.context().saveId===context.saveId&&activeItemGroupId===groupId){await ClassroomAvatarDisplay.prepare(state.groups);renderItemWindow();groupAvatarStatus('头像已保存，与设置同步。','OK');}
+  }catch(error){groupAvatarStatus(error.message,'ERROR');}finally{input.value='';}
 }
-async function clearGroupAvatarV2200(groupId){
+async function clearGroupAvatar(groupId){
   const group=state.groups.find(g=>g.id===groupId);if(!group)return;
-  try{await SaveWorkspace.clearAvatar('group',group.groupUid);await ClassroomAvatarDisplay.prepare(state.groups);if(activeItemGroupId===groupId)renderItemWindow();groupAvatarStatusV2200('头像已清除。','OK');}
-  catch(error){groupAvatarStatusV2200(error.message,'ERROR');}
+  try{await SaveWorkspace.clearAvatar('group',group.groupUid);await ClassroomAvatarDisplay.prepare(state.groups);if(activeItemGroupId===groupId)renderItemWindow();groupAvatarStatus('头像已清除。','OK');}
+  catch(error){groupAvatarStatus(error.message,'ERROR');}
 }
 
 const savedItemGlobal = STORAGE.getJSON("politics_item_global", null);
@@ -314,4 +308,4 @@ window.addEventListener("DOMContentLoaded", () => {
   startBlooperClock();
 });
 
-/* ===== 完整课堂版 V2 ===== */
+/* ===== 完整课堂版 ===== */

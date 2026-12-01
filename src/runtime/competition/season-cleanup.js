@@ -1,7 +1,7 @@
 /* ===== 封神榜结算后的完整课堂清场 =====
    保留：小组名称、组员、颜色、程序设置、音频/图标自定义、封神榜档案。
    清空：本轮比赛产生的一切状态与统计。 */
-function resetCompetitionDataAfterSettlementV21812() {
+function resetCompetitionDataAfterSettlement() {
   cancelScoreAnimationAndSync();
   state.seasonId = StableIdentity.createSeasonId();
 
@@ -21,12 +21,12 @@ function resetCompetitionDataAfterSettlementV21812() {
     g.booShield = 0;
     ItemRoundUse.reset(g);
 
-    delete g.booRoundsLeftV218;
-    delete g.roundItemContinuationKeyV218;
-    delete g.__spinyHornDecisionPendingV218;
-    delete g.__spinyHornDeclinedV218;
-    delete g._pendingItemScoreV21727;
-    delete g._displayScoreHoldV21732;
+    delete g.booRoundsLeft;
+    delete g.roundItemContinuationKey;
+    delete g.__spinyHornDecisionPending;
+    delete g.__spinyHornDeclined;
+    delete g._pendingItemScore;
+    delete g._displayScoreHold;
   });
 
   /* 2. 回合状态 */
@@ -65,12 +65,12 @@ function resetCompetitionDataAfterSettlementV21812() {
       lastUsedAt: {},
       lastUsedSession: {},
     },
-    drawThrottleV2179: {
+    drawThrottle: {
       sequence: 0,
       nextEligible: { lightning: 0, blooper: 0 },
       groupStrongSkip: {},
     },
-    drawSessionThrottleV21710: {
+    drawSessionThrottle: {
       sessionNo: 0,
       nextEligibleSession: { lightning: 0, blooper: 0, spiny: 0 },
       groupStrongSkip: {},
@@ -88,11 +88,11 @@ function resetCompetitionDataAfterSettlementV21812() {
   if (typeof handItemDrawGroupId !== "undefined") handItemDrawGroupId = null;
   if (typeof handItemPendingKey !== "undefined") handItemPendingKey = null;
   if (typeof handItemDrawStartedAt !== "undefined") handItemDrawStartedAt = 0;
-  if (typeof activeDrawSessionV21710 !== "undefined")
-    activeDrawSessionV21710 = null;
+  if (typeof activeGlobalDrawSession !== "undefined")
+    activeGlobalDrawSession = null;
   if (typeof itemDrawBusy !== "undefined") itemDrawBusy = false;
-  if (typeof firstHandDrawPendingV218 !== "undefined")
-    firstHandDrawPendingV218 = true;
+  if (typeof firstHandDrawPendingFlag !== "undefined")
+    firstHandDrawPendingFlag = true;
 
   /* 6. 随机点名当前结果与槽位 */
   try {
@@ -114,17 +114,21 @@ function resetCompetitionDataAfterSettlementV21812() {
   /* 8. 本轮操作历史也清空，避免结算后还能“撤销回上一届”。 */
   try {
     historyStack = [];
-    STORAGE.setJSON(
-      typeof V26_HISTORY_KEY !== "undefined"
-        ? V26_HISTORY_KEY
-        : "politics_history_v26",
-      [],
-    );
+    if (!globalThis.ClassroomSandbox?.isActive?.()) {
+      STORAGE.setJSON(
+        typeof LEGACY_HISTORY_STACK_KEY !== "undefined"
+          ? LEGACY_HISTORY_STACK_KEY
+          : "politics_history_v26",
+        [],
+      );
+    }
   } catch (e) {}
 
   /* 9. 确保持久化后的课堂统计也从 0 开始 */
   try {
-    STORAGE.setJSON("politics_item_global", state.itemGlobal);
+    if (!globalThis.ClassroomSandbox?.isActive?.()) {
+      STORAGE.setJSON("politics_item_global", state.itemGlobal);
+    }
   } catch (e) {}
 
   /* 10. 界面上的临时窗口状态 */
@@ -132,12 +136,14 @@ function resetCompetitionDataAfterSettlementV21812() {
   if (typeof pickerInfoTab !== "undefined") pickerInfoTab = "history";
 
   try {
-    document.getElementById("itemWindow")?.classList.remove("active");
-    document.getElementById("handRaiseBackdrop")?.classList.remove("active");
-    document.getElementById("itemDrawOverlay")?.classList.remove("active");
+    if (typeof closeItemWindow === "function") closeItemWindow();
+    else document.getElementById("itemModalBackdrop")?.classList.remove("active");
+    if (typeof closeHandRaise === "function") closeHandRaise();
+    else document.getElementById("handRaiseBackdrop")?.classList.remove("active");
+    document.getElementById("itemRouletteBackdrop")?.classList.remove("active");
   } catch (e) {}
 
   /* 再走一次规范化，保证所有必要字段都存在。 */
   if (typeof resetRandomEventSeason === "function") resetRandomEventSeason();
-  ensureV2State();
+  ensureClassroomExtendedState();
 }

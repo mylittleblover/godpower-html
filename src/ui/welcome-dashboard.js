@@ -736,7 +736,7 @@
     showIntro(false);
     render();
   }
-  window.WelcomeV2 = {
+  window.WelcomeDashboard = {
     render,
     replay: () => showIntro(true),
     viewChanged,

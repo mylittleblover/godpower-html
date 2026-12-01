@@ -22,13 +22,24 @@ globalThis.ItemBlueprints = Object.freeze({
     allowEmpty: true,
     continuation: true,
   },
-  spiny: { target: "leader", effect: "fraction", denominator: 2 },
-  banana: { target: "below", effect: "fraction", denominator: 4 },
+  spiny: {
+    target: "leader",
+    effect: "fraction",
+    denominator: 2,
+    discardOnEmpty: true,
+  },
+  banana: {
+    target: "below",
+    effect: "fraction",
+    denominator: 4,
+    discardOnEmpty: true,
+  },
   triple_banana: {
     target: "below",
     effect: "fraction",
     denominator: 4,
     continuation: true,
+    discardOnEmpty: true,
   },
   horn: {
     target: "adjacent",
@@ -42,6 +53,7 @@ globalThis.ItemBlueprints = Object.freeze({
     target: "randomAhead",
     effect: "fraction",
     denominator: 4,
+    discardOnEmpty: true,
   },
   coin: { target: "self", effect: "flat", amount: 2 },
   coin_shell: { target: "aheadInclusive", effect: "boost", denominator: 4 },
@@ -50,7 +62,7 @@ globalThis.ItemBlueprints = Object.freeze({
   triple_mushroom: {
     target: "self",
     effect: "boost",
-    denominator: 3,
+    denominator: 6,
     continuation: true,
   },
   boo: {
@@ -61,12 +73,12 @@ globalThis.ItemBlueprints = Object.freeze({
   },
   blooper: { target: "self", effect: "mask", milliseconds: 120000 },
   lightning: { target: "allAhead", effect: "lightning", allowEmpty: true },
-  star: { target: "self", effect: "status", type: "star", hits: 3 },
+  star: { target: "self", effect: "status", type: "star", hits: 2 },
   mega: {
     target: "self",
     effect: "status",
     type: "mega",
-    hits: 3,
+    hits: 2,
     retain: true,
   },
   bullet: { target: "threeAhead", effect: "overtake" },
@@ -74,7 +86,7 @@ globalThis.ItemBlueprints = Object.freeze({
     target: "self",
     effect: "status",
     type: "power",
-    rounds: 5,
+    rounds: 3,
     retain: true,
   },
   feather: {
@@ -100,6 +112,6 @@ globalThis.ItemBlueprints = Object.freeze({
     punishOvertake: false,
     target: "adjacent",
     effect: "fraction",
-    denominator: 5,
+    denominator: 8,
   },
 });

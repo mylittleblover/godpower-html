@@ -7,7 +7,7 @@ window.addEventListener("DOMContentLoaded", () => {
   startWelcomeClock();
 
   // ===== 滑动解锁入场与音频启动 =====
-  // 欢迎弹窗已被独立的 SVG 入场动画替代；首次解锁手势由 WelcomeV2 处理。
+  // 欢迎弹窗已被独立的 SVG 入场动画替代；首次解锁手势由 WelcomeDashboard 处理。
 
   window.hideAudioHint = () => {
     const bar = document.getElementById("audioHintBar");
@@ -182,4 +182,4 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* ================= 道具系统 V1 ================= */
+/* ================= 道具系统================= */
