@@ -1,6 +1,17 @@
 /* Answer controls share transaction safety without changing the legacy undo list. */
 const AnswerCommands = (() => {
+  function ensureClassStarted() {
+    if (
+      typeof LessonSession !== "undefined" &&
+      !LessonSession.isActive(state)
+    ) {
+      showToast("当前为课前准备状态，请先点击底栏 ▶ 开始上课");
+      return false;
+    }
+    return true;
+  }
   function select(groupId, opt) {
+    if (!ensureClassStarted()) return false;
     if (!state.roundActive || state.evaluated) return;
     const group = state.groups.find((g) => g.id === groupId);
     if (!group) return;
@@ -15,6 +26,7 @@ const AnswerCommands = (() => {
     );
   }
   function toggleAllIn(groupId) {
+    if (!ensureClassStarted()) return false;
     const group = state.groups.find((g) => g.id === groupId);
     if (
       group &&
@@ -57,6 +69,7 @@ const AnswerCommands = (() => {
   }
 
   function batchSelect(opt) {
+    if (!ensureClassStarted()) return false;
     if (!state.roundActive || state.evaluated) {
       showToast("请先开始答题");
       return false;
@@ -77,6 +90,7 @@ const AnswerCommands = (() => {
     return true;
   }
   function batchToggleAllIn() {
+    if (!ensureClassStarted()) return false;
     if (!state.roundActive || state.evaluated) {
       showToast("请先开始答题");
       return false;
@@ -144,7 +158,9 @@ const AnswerCommands = (() => {
     generation++;
   });
   async function correct(opt) {
-    if (!ClassroomWriteBarrier.allow() || state.evaluated) return false;
+    if (!ClassroomWriteBarrier.allow()) return false;
+    if (!ensureClassStarted()) return false;
+    if (state.evaluated) return false;
     const classroom = state,
       groups = state.groups,
       season = state.seasonId;

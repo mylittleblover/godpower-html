@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>上帝的力量 V@@VERSION@@</title>
 <script>@@SOURCE:domain/competition/effects.js@@</script>
+<script>@@SOURCE:domain/competition/lesson-session.js@@</script>
 <script>@@SOURCE:ui/contribution-registry.js@@</script>
 <script>@@SOURCE:ui/disposable-scope.js@@</script>
 <script>@@SOURCE:ui/themes.js@@</script>
@@ -37,6 +38,7 @@
 <style>@@SOURCE:styles/feedback/defense-notices.css@@</style>
 <style id="classroom-feedback-style">@@SOURCE:styles/feedback/classroom-effects.css@@</style>
 <style>@@SOURCE:styles/feedback/item-score-cinematics.css@@</style>
+<style id="lesson-honor-style">@@SOURCE:styles/feedback/lesson-honor.css@@</style>
 <style>@@SOURCE:styles/classroom/group-palette.css@@</style>
 <style>@@SOURCE:styles/classroom/student-picker-hand.css@@</style>
 <style>@@SOURCE:styles/classroom/roster-workspace.css@@</style>
@@ -92,7 +94,7 @@
   <div class="gp-intro-stage">
     <div class="gp-intro-logo" id="gpIntroLogo">@@SOURCE:ui/brand.svg@@</div>
     <h2 class="gp-intro-title" id="gpIntroTitle">上帝的力量</h2>
-    <p class="gp-intro-caption">KNOWLEDGE IS POWER</p>
+    <p class="gp-intro-caption">智慧与协作的课堂竞技场</p>
     <div class="gp-slider" id="gpSlideTrack" role="slider" tabindex="0" aria-label="向右滑动解锁" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <div class="gp-slider-fill" id="gpSlideFill"></div>
       <span class="gp-slider-hint">向右滑动，开启课堂 →</span>
@@ -126,7 +128,7 @@
   <main class="ui-page gp-home" aria-label="上帝的力量首页">
     <section class="gp-hero gp-reveal" aria-label="欢迎与快捷操作">
       <div class="gp-hero-copy">
-        <div class="gp-eyebrow">WELCOME TO YOUR ARENA · 课堂竞技系统</div>
+        <div class="gp-eyebrow">海岛课堂竞技站</div>
         <h1>课堂竞技，<em>一目了然。</em></h1>
         <p id="welcomeGreeting" class="gp-greeting">欢迎回到课堂</p>
         <p class="gp-hero-description">实时掌握小组积分与赛场动态，让每一次参与都变成看得见的成长。</p>
@@ -151,7 +153,7 @@
       <article class="gp-kpi"><div><span>当前领跑</span><strong id="wLeaderName" class="w-stat-num">暂无</strong><small>积分排名实时计算</small></div><span class="gp-kpi-icon gp-purple"><span data-md3-icon="trophy"></span></span></article>
     </section>
 
-    <div class="gp-section-heading gp-reveal"><div><span class="gp-heading-bar"></span><h2><span data-md3-icon="leaderboard"></span><span>赛场实时总览</span></h2><small>LIVE DASHBOARD</small></div><span>当前比分与最近操作，打开首页即刻可见</span></div>
+    <div class="gp-section-heading gp-reveal"><div><span class="gp-heading-bar"></span><h2><span data-md3-icon="leaderboard"></span><span>赛场实时总览</span></h2><small>实时总览</small></div><span>当前比分与最近操作，打开首页即刻可见</span></div>
     <section class="gp-main-grid gp-reveal" aria-label="实时竞技数据">
       <article class="gp-panel gp-rank-panel">
         <div class="gp-panel-title"><div><strong><span data-md3-icon="leaderboard"></span><span>小组实时排名</span></strong><small>按积分从高到低 · 实时更新</small></div><span class="gp-panel-tag">LIVE</span></div>
@@ -251,22 +253,25 @@
 
 <div class="bottom-dock">
   <div class="dock-left">
-    <div id="roundStatusBadge" class="status-badge">答题未开始</div>
-    <div class="ui-dock-answers" role="group" aria-label="本题正确答案">
-      <span class="dock-answer-label">正解:</span>
-      <button class="ans-btn" onclick="setCorrectAns('A')">A</button>
-      <button class="ans-btn" onclick="setCorrectAns('B')">B</button>
-      <button class="ans-btn" onclick="setCorrectAns('C')">C</button>
-      <button class="ans-btn" onclick="setCorrectAns('D')">D</button>
+    <div id="roundStatusBadge" class="status-badge is-preclass">课前准备</div>
+    <div class="dock-transport" role="group" aria-label="上课与切题控制">
+      <button id="btnTransportPlayStop" class="btn dock-transport-btn is-play" type="button" onclick="handleTransportPlayStop()" aria-label="开始上课并进入答题" title="开始上课并进入答题"><svg class="dock-transport-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 5.4 C7.5 4.5 8.5 4 9.3 4.5 L19.2 10.9 C19.9 11.4 19.9 12.6 19.2 13.1 L9.3 19.5 C8.5 20 7.5 19.5 7.5 18.6 Z"/></svg><span class="dock-transport-label">上课</span></button>
+      <button id="btnNextRound" class="btn dock-transport-btn is-next locked-disabled" type="button" onclick="handleTransportNextRound()" aria-label="进入下一题" title="切入下一题"><svg class="dock-transport-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="5.5,5.5 14.7,12 5.5,18.5"/><rect x="16" y="5.5" width="2.5" height="13" rx="1" fill="currentColor"/></svg></button>
     </div>
-    <button id="btnMainAction" class="btn btn-primary" onclick="handleMainAction()">开始答题</button>
-    <button id="btnNextRound" class="btn btn-success locked-disabled" onclick="nextRound()">下一题</button>
-    <button id="btnForceEnd" class="btn btn-warning locked-disabled" onclick="forceEndRound()">强制结束</button>
-    <button id="btnFinalSettlement" class="btn" onclick="triggerFinalSettlement()"><span data-md3-icon="trophy"></span><span>封神榜</span></button>
+    <div class="ui-dock-answers is-preclass" role="group" aria-label="本题正确答案与判定">
+      <span class="dock-answer-label">正解:</span>
+      <button class="ans-btn" type="button" onclick="setCorrectAns('A')">A</button>
+      <button class="ans-btn" type="button" onclick="setCorrectAns('B')">B</button>
+      <button class="ans-btn" type="button" onclick="setCorrectAns('C')">C</button>
+      <button class="ans-btn" type="button" onclick="setCorrectAns('D')">D</button>
+      <button id="btnMainAction" class="btn btn-primary dock-judge-btn locked-disabled" type="button" onclick="handleMainAction()">判定结算</button>
+    </div>
+    <button id="btnEndClass" class="btn dock-end-class-btn locked-disabled" type="button" onclick="endClassSession()" aria-label="下课并展示本节课荣誉统计"><span data-md3-icon="bell"></span><span>下课</span></button>
+    <button id="btnFinalSettlement" class="btn" type="button" onclick="triggerFinalSettlement()"><span data-md3-icon="trophy"></span><span>封神榜</span></button>
   </div>
 
   <div class="dock-right">
-    <button class="icon-btn item-global-btn" onclick="globalItemDraw()" title="全局道具抽取"><span data-md3-icon="gift"></span></button>
+    <button id="btnDockItemDraw" class="icon-btn item-global-btn" type="button" onclick="ItemDrawMenu.toggle(this)" aria-haspopup="menu" aria-expanded="false" title="道具抽取（全局 / 单组）"><span data-md3-icon="gift"></span></button>
     <button class="icon-btn" onclick="openHandRaise()" title="举手办案处"><span data-md3-icon="hand"></span></button>
     <button class="icon-btn" onclick="openPickerModal()" title="天选之人"><span data-md3-icon="casino"></span></button>
     <button class="icon-btn" onclick="openAbout()" title="规则与冷知识"><span data-md3-icon="info"></span></button>
@@ -516,6 +521,14 @@
       </label>
     </div>
 
+    <div class="setting-item ui-rule-card" data-settings-category="rules" data-settings-group="rules">
+      <div class="ui-rule-copy"><label class="ui-rule-title" for="cfgShowUnlockedGroupItemPicker">小组信息页显示解锁后的道具选择</label><p class="setting-note" id="showUnlockedGroupItemPickerDescription">控制解锁上帝模式后，是否在小组信息弹窗的「道具仓库」页显示手动发放与清空道具区。关闭后将持续隐藏。</p></div>
+      <label class="ui-toggle" title="小组信息页显示解锁后的道具选择">
+        <input type="checkbox" id="cfgShowUnlockedGroupItemPicker" aria-describedby="showUnlockedGroupItemPickerDescription" onchange="toggleShowUnlockedGroupItemPicker(this.checked)">
+        <span class="ui-toggle-track"><span class="ui-toggle-knob"></span></span>
+      </label>
+    </div>
+
     <div class="setting-item" data-settings-category="appearance" data-settings-group="layout">
       <span class="setting-label">启用大屏操作高度垫片（可上下拖拽间隔）</span>
       <label class="setting-inline-toggle">
@@ -530,6 +543,14 @@
         <option value="single">单列显示</option>
         <option value="double">多列自适应 (双列)</option>
       </select>
+    </div>
+
+    <div class="setting-item ui-rule-card" data-settings-category="appearance" data-settings-group="layout">
+      <div class="ui-rule-copy"><label class="ui-rule-title" for="cfgTooltipsEnabled">开启全局悬浮提示（Tooltip）</label><p class="setting-note" id="tooltipsEnabledDescription">控制鼠标悬停或键盘聚焦控件时是否弹出提示气泡（覆盖主界面、底栏工具与桌面浮窗），关闭后立即生效并持久保存。</p></div>
+      <label class="ui-toggle" title="开启全局悬浮提示">
+        <input type="checkbox" id="cfgTooltipsEnabled" aria-describedby="tooltipsEnabledDescription" onchange="toggleTooltipsEnabled(this.checked)">
+        <span class="ui-toggle-track"><span class="ui-toggle-knob"></span></span>
+      </label>
     </div>
 
     <div class="setting-item" data-settings-category="sound" data-settings-group="volume">
@@ -926,6 +947,8 @@
 <script>@@SOURCE:ui/ai-chat.js@@</script>
 <script>@@SOURCE:ui/desktop.js@@</script>
 <script>@@SOURCE:ui/sandbox-ui.js@@</script>
+<script>@@SOURCE:ui/lesson-honor-modal.js@@</script>
+<script>@@SOURCE:ui/item-draw-menu.js@@</script>
 <script>@@SOURCE:ui/migration.js@@</script>
 <script>@@SOURCE:ui/welcome-dashboard.js@@</script>
 <script>@@SOURCE:ui/home-dashboard.js@@</script>

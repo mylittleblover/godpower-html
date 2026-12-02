@@ -6,7 +6,12 @@ const UI_ICON_TARGETS = [
   ["nav_plugins", "玩法", '[data-view="gameplay"]', "gift"],
   ["nav_ai", "顶部导航：AI 助手", '.nav-tab[data-view="ai"]', "spark"],
   ["nav_settings", "设置", '[data-view="settings"]', "settings"],
-  ["dock_item", "全局道具抽取", 'button[onclick="globalItemDraw()"]', "gift"],
+  [
+    "dock_item",
+    "全局道具抽取",
+    '#btnDockItemDraw, button[onclick="globalItemDraw()"]',
+    "gift",
+  ],
   ["dock_hand", "举手办案处", 'button[onclick="openHandRaise()"]', "hand"],
   ["dock_picker", "点名抽签", 'button[onclick="openPickerModal()"]', "casino"],
   ["dock_about", "关于", 'button[onclick="openAbout()"]', "info"],

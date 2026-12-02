@@ -100,6 +100,19 @@ function projectClassroomBackup(
     resizerHeight: source.resizerHeight,
     columnMode: source.columnMode,
     saveAllIn: source.saveAllIn,
+    ...(source.lessonSession?.active
+      ? {
+          lessonSession: owned
+            ? source.lessonSession
+            : clone(source.lessonSession),
+        }
+      : {}),
+    ...(typeof source.showUnlockedGroupItemPicker === "boolean"
+      ? { showUnlockedGroupItemPicker: source.showUnlockedGroupItemPicker }
+      : {}),
+    ...(typeof source.tooltipsEnabled === "boolean"
+      ? { tooltipsEnabled: source.tooltipsEnabled }
+      : {}),
   };
 }
 function captureClassroomCommandSnapshot() {
@@ -251,6 +264,29 @@ function applyClassroomBackup(raw) {
     state.columnMode = data.columnMode;
   if (typeof data.firstHandDrawPending === "boolean")
     firstHandDrawPendingFlag = data.firstHandDrawPending;
+  if (typeof data.showUnlockedGroupItemPicker === "boolean")
+    state.showUnlockedGroupItemPicker = data.showUnlockedGroupItemPicker;
+  state.tooltipsEnabled = data.tooltipsEnabled !== false;
+  window.GodpowerTooltips?.setEnabled?.(state.tooltipsEnabled !== false);
+  state.lessonSession =
+    data.lessonSession && typeof LessonSession !== "undefined"
+      ? LessonSession.normalize(data.lessonSession, state.groups)
+      : null;
+  const isStartupLoad =
+    !window.classroomReady || !!globalThis.SaveManager?.isStarting?.();
+  if (isStartupLoad) {
+    if (state.lessonSession?.active === true) {
+      window.__lessonRestoredFromSave = true;
+      if (state.roundActive && !state.evaluated) state.roundActive = false;
+    } else {
+      window.__lessonRestoredFromSave = false;
+      state.roundActive = false;
+      state.evaluated = false;
+      state.correctAns = "";
+    }
+  } else {
+    window.__lessonRestoredFromSave = false;
+  }
   if (Array.isArray(data.history)) {
     const slice = data.history
       .filter((h) => h && Array.isArray(h.groups))
@@ -428,6 +464,9 @@ function runClassroomCommand(description, operation, options) {
     description,
     (context) => {
       const liveCustomIcons = state.itemGlobal?.customIcons;
+      const beforeScores = new Map(
+        (state.groups || []).map((g) => [g.id, Number(g.score) || 0]),
+      );
       const result = operation(context);
       if (
         result !== false &&
@@ -438,18 +477,43 @@ function runClassroomCommand(description, operation, options) {
       ) {
         state.itemGlobal.customIcons = liveCustomIcons;
       }
+      if (
+        result !== false &&
+        description !== "历史恢复" &&
+        description !== "清空历史记录"
+      ) {
+        globalThis.LessonSession?.recordScoreChanges(state, beforeScores);
+      }
       return result;
     },
     options,
   );
 }
 function deferClassroomDefense(promise, apply, isCurrent) {
-  if (classroomCommands.defer(promise, apply, isCurrent)) return;
+  const trackedApply = (answer) => {
+    const beforeScores = new Map(
+      (state.groups || []).map((g) => [g.id, Number(g.score) || 0]),
+    );
+    const result = apply(answer);
+    if (globalThis.LessonSession?.isActive(state)) {
+      LessonSession.recordScoreChanges(state, beforeScores);
+      for (const group of state.groups || []) {
+        const prev = beforeScores.get(group.id);
+        if (prev !== undefined) {
+          const delta = (Number(group.score) || 0) - prev;
+          if (delta !== 0)
+            LessonSession.recordItemScoreDelta(state, group, delta);
+        }
+      }
+    }
+    return result;
+  };
+  if (classroomCommands.defer(promise, trackedApply, isCurrent)) return;
   // Compatibility for direct effect callers outside the public item command.
   Promise.resolve(promise)
     .then((answer) => {
       if (!isCurrent()) return;
-      apply(answer);
+      trackedApply(answer);
       saveState();
       renderAll();
     })
@@ -536,6 +600,20 @@ function useItem(groupId, index) {
         showToast(`${g.name} 冰冻已解除，本次道具使用取消`);
         return true;
       }
+      const beforeItemImpact = new Map();
+      if (globalThis.LessonSession?.isActive(state)) {
+        for (const grp of state.groups) {
+          const entry = LessonSession.ensureGroup(
+            state.lessonSession,
+            grp,
+            state.groups,
+          );
+          beforeItemImpact.set(grp.id, {
+            gain: Number(entry?.itemScoreGain) || 0,
+            loss: Number(entry?.itemScoreLoss) || 0,
+          });
+        }
+      }
       const defenseEvents = [];
       let result;
       if (typeof pushDefenseCollector === "function")
@@ -549,6 +627,35 @@ function useItem(groupId, index) {
       }
       if (result === false || itemCommandSnapshot() === beforeValue)
         return false;
+      if (
+        !presentation.discarded &&
+        globalThis.LessonSession?.isActive(state)
+      ) {
+        LessonSession.recordItemUse(state, g, key);
+        for (const before of beforeGroups) {
+          const after = state.groups.find((group) => group.id === before.id);
+          if (!after) continue;
+          const rawDelta =
+            (Number(after.score) || 0) - (Number(before.score) || 0);
+          const prevImpact = beforeItemImpact.get(after.id) || {
+            gain: 0,
+            loss: 0,
+          };
+          const afterEntry = LessonSession.ensureGroup(
+            state.lessonSession,
+            after,
+            state.groups,
+          );
+          const recordedGain =
+            (Number(afterEntry?.itemScoreGain) || 0) - prevImpact.gain;
+          const recordedLoss =
+            (Number(afterEntry?.itemScoreLoss) || 0) - prevImpact.loss;
+          const remainingDelta = rawDelta - (recordedGain - recordedLoss);
+          if (remainingDelta !== 0) {
+            LessonSession.recordItemScoreDelta(state, after, remainingDelta);
+          }
+        }
+      }
       markItemUsedThisRound(groupId, usedItem);
       const chargesAfter = Number(g.inventory[index]?.charges) || 0;
       context.onCommit((commit) => {

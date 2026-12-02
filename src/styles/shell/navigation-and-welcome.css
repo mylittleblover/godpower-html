@@ -11,11 +11,26 @@
   box-sizing: border-box;
   gap: 14px;
   padding: 6px 20px;
-  background: var(--animal-bg-color-input);
+  background-color: var(--animal-bg-color-input);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 253, 247, 0.98) 0%,
+    rgba(248, 244, 230, 0.96) 100%
+  );
   border: 0;
-  border-bottom: 2px solid var(--animal-border-color-light);
+  border-bottom: 2px solid #e6dcc6;
   border-radius: 0;
-  box-shadow: var(--animal-shadow-sm);
+  box-shadow: 0 3px 10px rgba(61, 52, 40, 0.06);
+}
+
+html[data-theme="marx"] .header-banner.app-topnav,
+body.theme-marx .header-banner.app-topnav {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 252, 244, 0.98) 0%,
+    rgba(246, 237, 216, 0.96) 100%
+  );
+  border-bottom-color: #dfd0be;
 }
 
 .app-topnav .header-title {
@@ -48,12 +63,20 @@
   gap: 4px;
   padding: 3px;
   border-radius: var(--animal-border-radius-pill);
-  background: var(--animal-bg-color);
-  border: 2px solid var(--animal-border-color-light);
+  background: rgb(247, 243, 223);
+  border: 2px solid #ded2ba;
+  box-shadow: inset 0 1px 3px rgba(114, 93, 66, 0.08);
   flex-wrap: nowrap;
 }
 
+html[data-theme="marx"] .nav-tabs,
+body.theme-marx .nav-tabs {
+  background: var(--animal-bg-color-content);
+  border-color: var(--animal-border-color-strong);
+}
+
 .nav-tab {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -72,33 +95,69 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color var(--animal-motion-duration-fast)
-      var(--animal-motion-ease),
-    color var(--animal-motion-duration-fast) var(--animal-motion-ease),
-    border-color var(--animal-motion-duration-fast) var(--animal-motion-ease),
-    transform var(--animal-motion-duration-fast) var(--animal-motion-ease);
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms var(--ease-out),
+    transform 130ms var(--ease-out);
 }
 
-.nav-tab:hover:not(.active):not(:disabled) {
-  background: rgba(25, 200, 185, 0.12);
-  color: var(--animal-text-color);
+/* Signature Animal Island mini leaf sprout perched on active tab */
+.nav-tab::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 4px;
+  width: 11px;
+  height: 9px;
+  border-radius: 0 10px 0 10px;
+  background: var(--animal-tab-leaf, #86d67a);
+  border: 1.5px solid var(--animal-tab-leaf-border, #5a9e1e);
+  box-shadow: 0 1px 2px rgba(61, 52, 40, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.84) rotate(-18deg);
+  transform-origin: bottom left;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 200ms var(--ease-out);
 }
 
-body.theme-marx .nav-tab:hover:not(.active):not(:disabled) {
-  background: var(--animal-primary-color-bg);
+@media (hover: hover) and (pointer: fine) {
+  .nav-tab:hover:not(.active):not(:disabled) {
+    background: rgba(25, 200, 185, 0.12);
+    color: var(--animal-text-color);
+  }
+
+  html[data-theme="marx"] .nav-tab:hover:not(.active):not(:disabled),
+  body.theme-marx .nav-tab:hover:not(.active):not(:disabled) {
+    background: var(--animal-primary-color-bg);
+  }
+}
+
+.nav-tab:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .nav-tab.active {
-  background: #0cc0b5;
-  border-color: #0cc0b5;
+  background: var(--animal-tab-active-bg, #0cc0b5);
+  border-color: var(--animal-tab-active-bg, #0cc0b5);
   color: #fff9e3;
-  box-shadow: 0 3px 0 0 rgba(61, 52, 40, 0.12);
+  box-shadow: 0 3px 0 0
+    var(--animal-tab-active-shadow, rgba(14, 148, 138, 0.38));
 }
 
+.nav-tab.active::after {
+  opacity: 1;
+  transform: scale(1) rotate(-12deg);
+}
+
+html[data-theme="marx"] .nav-tab.active,
 body.theme-marx .nav-tab.active {
-  background: var(--animal-primary-color);
-  border-color: var(--animal-primary-color);
+  background: var(--animal-tab-active-bg, #c93b42);
+  border-color: var(--animal-tab-active-bg, #c93b42);
   color: #fff9e3;
+  box-shadow: 0 3px 0 0 var(--animal-tab-active-shadow, rgba(142, 30, 36, 0.38));
 }
 
 /* ---------- Welcome View Base ---------- */
@@ -492,14 +551,20 @@ body.theme-marx .nav-tab.active {
   font-weight: 700;
   line-height: 1;
   transition:
-    background-color var(--animal-motion-duration-fast)
-      var(--animal-motion-ease),
-    color var(--animal-motion-duration-fast) var(--animal-motion-ease);
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 130ms var(--ease-out);
 }
 
-.item-close:hover {
-  background: #fde2d9;
-  color: var(--animal-error-color-active);
+@media (hover: hover) and (pointer: fine) {
+  .item-close:hover {
+    background: #fde2d9;
+    color: var(--animal-error-color-active);
+  }
+}
+
+.item-close:active {
+  transform: scale(0.95);
 }
 
 .item-inventory-grid {
@@ -631,5 +696,17 @@ body.theme-marx .nav-tab.active {
     justify-self: end;
     overflow-x: auto;
     max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-tab,
+  .nav-tab::after,
+  .item-close {
+    transition: none;
+  }
+
+  .nav-tab.active::after {
+    transform: rotate(-12deg);
   }
 }

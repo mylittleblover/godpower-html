@@ -100,8 +100,12 @@ function detectOvertakePunish(actorId, beforeOrder) {
 
     /* 继续保留旧版超车 -1/4 压制。 */
     if (!tryDefend(t, "normal")) {
-      t.score -= roundQuarter(t.score);
+      const loss = roundQuarter(t.score);
+      t.score -= loss;
       t.displayScore = t.score;
+      if (loss > 0) {
+        globalThis.LessonSession?.recordItemScoreDelta(state, t, -loss);
+      }
     }
   });
 }

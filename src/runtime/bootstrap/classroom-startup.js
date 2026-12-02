@@ -9,13 +9,24 @@ window.addEventListener("DOMContentLoaded", () => {
   // ===== 滑动解锁入场与音频启动 =====
   // 欢迎弹窗已被独立的 SVG 入场动画替代；首次解锁手势由 WelcomeDashboard 处理。
 
+  function isIntroUnlockPending() {
+    const intro = document.getElementById("gpIntro");
+    return (
+      window.__gpIntroUnlocked === false ||
+      document.body.classList.contains("gp-intro-active") ||
+      Boolean(intro && !intro.hidden && !intro.classList.contains("departing"))
+    );
+  }
+
   window.hideAudioHint = () => {
     const bar = document.getElementById("audioHintBar");
     if (bar) bar.style.display = "none";
   };
   window.tryAutoResumeAndPlay = () => {
+    if (isIntroUnlockPending()) return;
     getAudioContext()
       .then(() => {
+        if (isIntroUnlockPending()) return;
         if (
           audioCtx &&
           audioCtx.state === "running" &&
@@ -27,10 +38,11 @@ window.addEventListener("DOMContentLoaded", () => {
           menuStartOrSwitch(getMenuTrackKeyForView(currentView));
           hideAudioHint();
         }
+        if (canPreloadMenuAudio()) scheduleNextMenuPreload(1500);
       })
       .catch(() => {});
   };
-  // 关闭弹窗后启动重试兜底：每秒尝试恢复，连续 3 次失败（约 3 秒）显示提示条；页面隐藏时暂停轮询
+  // 滑动解锁后启动重试兜底：每秒尝试恢复，连续 3 次失败（约 3 秒）显示提示条；页面隐藏或重播开屏时暂停轮询
   let autoPlayRetries = 0;
   let resumeRetryTimer = null;
   let resumeRetryWanted = false;
@@ -41,7 +53,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   }
   function runResumeRetryTick() {
-    if (document.hidden) {
+    if (document.hidden || isIntroUnlockPending()) {
       stopResumeRetryTimer();
       return;
     }
@@ -64,6 +76,7 @@ window.addEventListener("DOMContentLoaded", () => {
     tryAutoResumeAndPlay();
   }
   window.startResumeRetry = () => {
+    if (isIntroUnlockPending()) return;
     resumeRetryWanted = true;
     if (document.hidden || resumeRetryTimer) return;
     resumeRetryTimer = setInterval(runResumeRetryTick, 1000);
@@ -72,6 +85,9 @@ window.addEventListener("DOMContentLoaded", () => {
     return (
       menuCfg.enabled &&
       !document.hidden &&
+      !isIntroUnlockPending() &&
+      typeof db !== "undefined" &&
+      !!db &&
       typeof currentView !== "undefined" &&
       currentView !== "battle" &&
       typeof bgmEngine !== "undefined" &&
@@ -101,7 +117,8 @@ window.addEventListener("DOMContentLoaded", () => {
     return ordered;
   }
   function scheduleNextMenuPreload(timeout = 2000) {
-    if (menuPreloadScheduled || !menuCfg.enabled) return;
+    if (menuPreloadScheduled || !menuCfg.enabled || isIntroUnlockPending())
+      return;
     if (!menuPreloadQueue) menuPreloadQueue = buildMenuPreloadQueue();
     while (
       menuPreloadIndex < menuPreloadQueue.length &&
@@ -117,8 +134,8 @@ window.addEventListener("DOMContentLoaded", () => {
       const key = menuPreloadQueue[menuPreloadIndex];
       if (!key) return;
       try {
-        const buf = await menuLoadBuffer(key);
-        if (buf) menuPreloadIndex++;
+        await menuLoadBuffer(key);
+        if (canPreloadMenuAudio()) menuPreloadIndex++;
       } catch (_) {}
       if (canPreloadMenuAudio() && menuPreloadIndex < menuPreloadQueue.length) {
         scheduleNextMenuPreload(2500);
@@ -129,7 +146,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (document.hidden) {
       stopResumeRetryTimer();
     } else {
-      if (resumeRetryWanted && !resumeRetryTimer) {
+      if (resumeRetryWanted && !resumeRetryTimer && !isIntroUnlockPending()) {
         if (audioCtx && audioCtx.state === "running") {
           resumeRetryWanted = false;
           hideAudioHint();
@@ -144,38 +161,15 @@ window.addEventListener("DOMContentLoaded", () => {
     const m = document.getElementById("welcomeModal");
     if (m) hideClassroomWindow(m);
     hideAudioHint();
+    if (isIntroUnlockPending()) return;
     startResumeRetry();
     tryAutoResumeAndPlay();
   };
 
-  // 首次手势兜底：任意点击/按键/触摸即恢复音频并启动当前页面菜单配乐（欢迎弹窗未关闭时不启动）
-  const unlockByGesture = () => {
-    getAudioContext()
-      .then(() => {
-        hideAudioHint();
-        const wm = document.getElementById("welcomeModal");
-        if (wm && wm.classList.contains("active")) return;
-        startResumeRetry();
-        if (
-          menuCfg.enabled &&
-          bgmEngine.state === "IDLE" &&
-          currentView !== "battle"
-        ) {
-          if (!menuBgm.active)
-            menuStartOrSwitch(getMenuTrackKeyForView(currentView));
-          if (canPreloadMenuAudio()) scheduleNextMenuPreload(2500);
-        }
-      })
-      .catch(() => {});
-  };
-  ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
-    window.addEventListener(ev, unlockByGesture, { once: true, passive: true }),
-  );
-
   initDB().then(() => {
     scheduleIdleTask(() => {
       Promise.resolve(preloadInitialAudio()).finally(() => {
-        // 仅在非隐藏且非比赛页时，先预加载当前欢迎轨，再于空闲时逐轨串行预加载其余菜单轨
+        // 仅在开屏已解锁、非隐藏且非比赛页时，逐轨预解码用户已上传的菜单配乐
         if (canPreloadMenuAudio()) scheduleNextMenuPreload(1200);
       });
     }, 800);

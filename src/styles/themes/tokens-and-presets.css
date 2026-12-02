@@ -36,6 +36,7 @@
   --animal-bg-color-content: #f7f3df;
   --animal-bg-color-secondary: #f0e8d8;
   --animal-bg-color-input: #fffdf7;
+  --animal-input-fill: #fffbe7;
   --animal-bg-color-disabled: #ece8dc;
   --animal-mask-bg: rgba(61, 52, 40, 0.38);
 
@@ -87,6 +88,26 @@
   --animal-motion-duration-base: 0.25s;
   --animal-motion-duration-slow: 0.35s;
   --animal-motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Animal Island Signature Patterns, Dividers & Ribbons ---------- */
+  --animal-divider-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%2319c8b9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --animal-divider-wave-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7' fill='none' stroke='%23f5d04a' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --animal-dot-primary: rgba(196, 184, 158, 0.22);
+  --animal-dot-secondary: rgba(196, 184, 158, 0.14);
+  --animal-dots-bg:
+    radial-gradient(circle, var(--animal-dot-primary) 1.5px, transparent 1.5px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, var(--animal-dot-secondary) 1px, transparent 1px)
+      7px 7px / 14px 14px,
+    var(--animal-bg-color);
+  --animal-ribbon-front: #19c8b9;
+  --animal-ribbon-back: #11a89b;
+  --animal-ribbon-fold: #0b6f66;
+  --animal-ribbon-text: #fffdf7;
+  --animal-tab-active-bg: #0cc0b5;
+  --animal-tab-active-shadow: rgba(14, 148, 138, 0.38);
+  --animal-tab-leaf: #86d67a;
+  --animal-tab-leaf-border: #5a9e1e;
 
   /* ---------- Animal Island 13-Color App-Tile Palette ---------- */
   --animal-cream: #f7f3df;
@@ -214,10 +235,10 @@
   --motion-fast: var(--animal-motion-duration-fast);
   --motion-normal: var(--animal-motion-duration-base);
   --motion-ease: var(--animal-motion-ease);
-  --ease-out: var(--animal-motion-ease);
-  --ease-in-out: var(--animal-motion-ease);
-  --ease-drawer: var(--animal-motion-ease);
-  --dur-press: 150ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 130ms;
   --dur-fast: 150ms;
   --dur-normal: 250ms;
   --dur-modal: 300ms;
@@ -251,6 +272,7 @@ body.theme-marx {
   --animal-bg-color-content: #f6edd8;
   --animal-bg-color-secondary: #efe2c6;
   --animal-bg-color-input: #fffcf4;
+  --animal-input-fill: #fffaf0;
   --animal-bg-color-disabled: #ece2cc;
   --animal-mask-bg: rgba(74, 30, 26, 0.38);
 
@@ -269,6 +291,18 @@ body.theme-marx {
   --animal-border-color-light: #e8dac9;
   --animal-border-color-strong: #c9b09c;
   --animal-border-color-hover: #a98672;
+
+  --animal-divider-squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%23c93b42' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --animal-dot-primary: rgba(201, 155, 68, 0.22);
+  --animal-dot-secondary: rgba(198, 126, 78, 0.13);
+  --animal-ribbon-front: #c93b42;
+  --animal-ribbon-back: #9e252c;
+  --animal-ribbon-fold: #68141a;
+  --animal-ribbon-text: #ffe49a;
+  --animal-tab-active-bg: #c93b42;
+  --animal-tab-active-shadow: rgba(142, 30, 36, 0.38);
+  --animal-tab-leaf: #f5c31c;
+  --animal-tab-leaf-border: #c28e0a;
 
   --ui-bg: #faf4e4;
   --ui-panel: #fffdf7;
@@ -322,15 +356,16 @@ html[data-theme="marx"] {
   cursor: pointer;
   box-shadow: none;
   transition:
-    border-color var(--animal-motion-duration-base) var(--animal-motion-ease),
-    background-color var(--animal-motion-duration-base)
-      var(--animal-motion-ease),
-    transform var(--animal-motion-duration-base) var(--animal-motion-ease);
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.gp-theme-card:hover {
-  border-color: var(--animal-primary-color);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .gp-theme-card:hover {
+    border-color: var(--animal-primary-color);
+    transform: translateY(-2px);
+  }
 }
 
 .gp-theme-card[aria-pressed="true"] {
@@ -344,7 +379,7 @@ html[data-theme="marx"] {
 }
 
 .gp-theme-card:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .gp-theme-card strong,

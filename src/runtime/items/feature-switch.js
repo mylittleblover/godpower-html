@@ -18,8 +18,9 @@ function applyCommunismMode() {
       const t = (el.textContent || "").trim();
       const oc = el.getAttribute("onclick") || "";
       const itemOnly =
+        el.id === "btnDockItemDraw" ||
         /道具抽取|抽取道具|道具百科|道具与图标/.test(t) ||
-        /globalItemDraw|openItemEncyclopedia/.test(oc);
+        /globalItemDraw|openItemEncyclopedia|ItemDrawMenu/.test(oc);
       if (itemOnly) {
         el.dataset.itemFeature = "1";
         el.style.display = on ? "" : "none";
@@ -28,6 +29,10 @@ function applyCommunismMode() {
 
   // Group cards: inventory/slots are handled by CSS; close item window if feature gets disabled.
   if (!on) {
+    try {
+      globalThis.ItemDrawMenu?.close?.();
+      globalThis.ItemDrawMenu?.closeSinglePicker?.();
+    } catch (e) {}
     try {
       if (typeof closeItemWindow === "function") closeItemWindow();
       else

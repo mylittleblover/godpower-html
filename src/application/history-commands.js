@@ -85,6 +85,10 @@ const HistoryCommands = (() => {
       state.resizerHeight = snapshot.resizerHeight;
     ensureItemState();
     if (snapshot.itemGlobal) state.itemGlobal = clone(snapshot.itemGlobal);
+    state.lessonSession =
+      snapshot.lessonSession && typeof LessonSession !== "undefined"
+        ? LessonSession.normalize(snapshot.lessonSession, state.groups)
+        : null;
     startBulletTimer();
     startBlooperClock();
     renderAll();

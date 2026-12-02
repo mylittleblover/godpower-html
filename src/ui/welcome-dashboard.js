@@ -1,6 +1,7 @@
 /* Homepage-only composition and cancellable entrance. Business state is read-only. */
 (function () {
   "use strict";
+  window.__gpIntroUnlocked = false;
   const $ = (id) => document.getElementById(id);
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let started = false,
@@ -392,6 +393,8 @@
       showToast("请先关闭当前弹窗，再重播入场动画");
       return;
     }
+    window.__gpIntroUnlocked = false;
+    if (replay) window.menuFadeOut?.();
     const overlay = $("gpIntro"),
       logo = $("gpIntroLogo"),
       svg = $("gpBrandMount").querySelector("svg");
@@ -419,7 +422,14 @@
       overlay.classList.add("ready");
     });
     if (!canAnimate()) finish(true);
-    else focusIntro();
+    else {
+      focusIntro();
+      if (document.body.inert && globalThis.SaveManager?.ready) {
+        globalThis.SaveManager.ready().finally(() => {
+          if (activeIntro()) focusIntro();
+        });
+      }
+    }
   }
   function drawSlide(px) {
     const track = $("gpSlideTrack"),
@@ -453,6 +463,7 @@
       mount = $("gpBrandMount"),
       svg = logo.querySelector("svg");
     const label = document.querySelector(".gp-brand-label");
+    window.__gpIntroUnlocked = true;
     document.body.classList.remove("gp-intro-active");
     const animate = !skip && canAnimate() && logo.animate;
     if (animate && preferences().pageMotion)
@@ -460,9 +471,11 @@
     overlay.classList.add("departing");
     overlay.setAttribute("aria-busy", "true");
     $("gpSlideTrack").setAttribute("aria-disabled", "true");
-    // Resume inside the actual unlock gesture, before waiting for animation completion.
-    window.startResumeRetry?.();
-    window.tryAutoResumeAndPlay?.();
+    if (!skip) {
+      // Resume inside the actual slide-release unlock gesture, before waiting for animation completion.
+      window.startResumeRetry?.();
+      window.tryAutoResumeAndPlay?.();
+    }
     let settled = false;
     const settle = () => {
       if (settled) return;
@@ -609,7 +622,7 @@
     track.addEventListener("pointerup", (event) => {
       if (event.pointerId !== activePointer) return;
       resetPointer();
-      if (Number(track.getAttribute("aria-valuenow")) >= 83) finish(false);
+      if (Number(track.getAttribute("aria-valuenow")) >= 88) finish(false);
       else drawSlide(0);
     });
     const cancel = (event) => {
@@ -634,7 +647,7 @@
       else if (event.key === "Home") drawSlide(0);
       else if (
         (event.key === "Enter" || event.key === " ") &&
-        Number(track.getAttribute("aria-valuenow")) >= 83
+        Number(track.getAttribute("aria-valuenow")) >= 88
       )
         finish(false);
     });

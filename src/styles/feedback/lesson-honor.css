@@ -1,0 +1,1189 @@
+/* Animal Island single-lesson Pre-Class stationery banner and 4-quad honor showcase. */
+
+/* ---------- Battle Pre-Class & Restored-Session Stationery Banner ---------- */
+.lesson-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 12px;
+  padding: 11px 18px;
+  border-radius: 20px;
+  border: 2px solid #82d5bb;
+  background:
+    radial-gradient(circle, rgba(25, 200, 185, 0.16) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(130, 213, 187, 0.12) 1px, transparent 1px),
+    #eefaf6;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  color: var(--animal-text-color, #794f27);
+  font-family: var(--animal-font-family);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.lesson-status-banner[hidden] {
+  display: none;
+}
+
+.lesson-status-banner[data-mode="restored"] {
+  border-color: #f7cd67;
+  background:
+    radial-gradient(circle, rgba(247, 205, 103, 0.2) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 230, 160, 0.14) 1px, transparent 1px),
+    #fff8e0;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+}
+
+.lesson-banner-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lesson-banner-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: #19c8b9;
+  box-shadow: 0 0 0 4px rgba(25, 200, 185, 0.2);
+}
+
+.lesson-status-banner[data-mode="restored"] .lesson-banner-dot {
+  background: #dba90e;
+  box-shadow: 0 0 0 4px rgba(245, 195, 28, 0.24);
+}
+
+.lesson-banner-text {
+  line-height: 1.45;
+  color: var(--animal-text-color, #794f27);
+}
+
+.lesson-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.lesson-banner-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--animal-border-radius-pill, 50px);
+  border: 2px solid #11a89b;
+  background: #19c8b9;
+  color: #fffdf7;
+  font-family: var(--animal-font-family);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 0 0 #0f8f84;
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lesson-banner-start-btn:hover {
+    background: #3dd4c6;
+    border-color: #11a89b;
+    color: #fffdf7;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 0 #0f8f84;
+  }
+}
+
+.lesson-banner-start-btn:active {
+  background: #11a89b;
+  border-color: #0f8f84;
+  color: #fffdf7;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #0f8f84;
+}
+
+.lesson-banner-start-btn:focus-visible {
+  outline: 3px solid #19c8b9;
+  outline-offset: 3px;
+}
+
+.lesson-banner-play-svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.lesson-banner-dismiss-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--animal-border-color-strong, #c4b89e);
+  background: #fffdf7;
+  color: var(--animal-text-color, #794f27);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px 0 rgba(61, 52, 40, 0.06);
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lesson-banner-dismiss-btn:hover {
+    background: var(--animal-bg-color-content, #f7f3df);
+    border-color: var(--animal-border-color-hover, #a89878);
+  }
+}
+
+.lesson-banner-dismiss-btn:active {
+  transform: scale(0.97);
+}
+
+.lesson-banner-dismiss-btn:focus-visible {
+  outline: 3px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
+}
+
+/* ---------- Full-Screen 4-Quad Single-Lesson Honor Showcase ---------- */
+.lesson-honor-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(255, 228, 154, 0.26),
+      transparent 52%
+    ),
+    rgba(61, 52, 40, 0.68);
+  box-sizing: border-box;
+  overflow: auto;
+  font-family: var(--animal-font-family);
+}
+
+.lesson-honor-overlay.active {
+  display: flex;
+  animation: lessonHonorBackdropIn 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes lessonHonorBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lesson-honor-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lesson-honor-shell {
+  position: relative;
+  z-index: 2;
+  width: min(1040px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  padding: 26px 30px 24px;
+  border-radius: 26px;
+  border: 2px solid #d4c4a8;
+  background:
+    radial-gradient(circle, rgba(196, 184, 158, 0.14) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(196, 184, 158, 0.09) 1px, transparent 1px),
+    #fffdf7;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  color: var(--animal-text-color, #794f27);
+  box-shadow: 0 22px 54px -14px rgba(61, 52, 40, 0.34);
+  box-sizing: border-box;
+  transform-origin: center;
+  animation: lessonHonorShellIn 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes lessonHonorShellIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.lesson-honor-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 2px;
+  overflow: visible;
+}
+
+/* ---------- Canonical Animal Island Swallowtail Ribbon ---------- */
+.lesson-honor-ribbon {
+  --rf: #19c8b9;
+  --rb: #11a89b;
+  --rk: #0a6f66;
+  --rt: #fffdf7;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2em;
+  padding: 0 1.6em;
+  margin: 0 0 0.58em;
+  font-family: var(--animal-font-family);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--rt);
+  white-space: nowrap;
+  user-select: none;
+  filter: drop-shadow(0 0.08em 0.12em rgba(61, 52, 40, 0.09));
+}
+
+.lesson-honor-ribbon-text {
+  position: relative;
+  z-index: 4;
+  font-size: inherit;
+  display: inline-flex;
+  align-items: center;
+  height: 2em;
+  padding-top: 0.11em;
+  color: var(--rt);
+  text-shadow: 0 0.04em 0.08em rgba(61, 52, 40, 0.12);
+}
+
+.lesson-honor-ribbon-back-left,
+.lesson-honor-ribbon-back-right {
+  position: absolute;
+  font-size: inherit;
+  bottom: -0.4em;
+  width: 1.7em;
+  height: 1.7em;
+  background: var(--rb);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lesson-honor-ribbon-back-left {
+  left: -0.6em;
+  border-radius: 0.08em 0 0 0.08em;
+  clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 30% 50%, 0% 0%);
+}
+
+.lesson-honor-ribbon-back-right {
+  right: -0.6em;
+  border-radius: 0 0.08em 0.08em 0;
+  clip-path: polygon(0% 0%, 100% 0%, 70% 50%, 100% 100%, 0% 100%);
+}
+
+.lesson-honor-ribbon-fold-left,
+.lesson-honor-ribbon-fold-right {
+  position: absolute;
+  font-size: inherit;
+  top: calc(100% - 0.05em);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lesson-honor-ribbon-fold-left {
+  left: 0.15em;
+  border-width: 0 0.95em 0.45em 0;
+  border-color: transparent var(--rk) transparent transparent;
+  transform-origin: top left;
+}
+
+.lesson-honor-ribbon-fold-right {
+  right: 0.16em;
+  border-width: 0 0 0.45em 0.95em;
+  border-color: transparent transparent transparent var(--rk);
+}
+
+.lesson-honor-ribbon-front {
+  position: absolute;
+  font-size: inherit;
+  inset: 0 0.1em;
+  background: var(--rf);
+  border-radius: 0.2em;
+  z-index: 3;
+  transform: perspective(11.5em) rotateX(3deg);
+  box-shadow: inset 0 -0.06em 0 rgba(61, 52, 40, 0.09);
+  pointer-events: none;
+}
+
+.lesson-honor-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lesson-honor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  border: 2px solid #e2d6bd;
+  background: #f7f3df;
+  color: var(--animal-text-color-body, #725d42);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-honor-chip b {
+  color: var(--animal-text-color, #794f27);
+  font-weight: 900;
+}
+
+/* ---------- Canonical Animal Island Squiggle Wave Divider ---------- */
+.lesson-honor-divider.squiggle {
+  width: 100%;
+  height: 10px;
+  margin: 14px 0 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%2319c8b9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 120px 10px;
+  background-position: center;
+}
+
+/* ---------- 2x2 Animal Island Pastel Polka-Dot Honor Plaques ---------- */
+.lesson-honor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lesson-honor-card {
+  --card-accent: #b8840a;
+  --card-border: #f7cd67;
+  --card-badge-bg: #fceeb8;
+  --card-badge-ink: #7a6528;
+  --card-ink: #794f27;
+
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 18px;
+  border-radius: 22px;
+  border: 2px solid var(--card-border);
+  box-shadow: none;
+  color: var(--card-ink);
+  translate: 0 0;
+  transition:
+    translate 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: lessonHonorCardIn 260ms cubic-bezier(0.23, 1, 0.32, 1)
+    var(--honor-delay, 0ms) both;
+}
+
+.lesson-honor-card:nth-child(1) {
+  --honor-delay: 0ms;
+}
+
+.lesson-honor-card:nth-child(2) {
+  --honor-delay: 60ms;
+}
+
+.lesson-honor-card:nth-child(3) {
+  --honor-delay: 105ms;
+}
+
+.lesson-honor-card:nth-child(4) {
+  --honor-delay: 140ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lesson-honor-card:hover {
+    translate: 0 -2px;
+  }
+}
+
+@keyframes lessonHonorCardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Award 1: mostScoreGained — pattern-app-yellow */
+.lesson-honor-card.pattern-app-yellow,
+.lesson-honor-card[data-award="mostScoreGained"] {
+  --card-accent: #b88008;
+  --card-border: #f7cd67;
+  --card-badge-bg: #fdefb8;
+  --card-badge-ink: #7a5c14;
+  --card-ink: #7a6528;
+  background:
+    radial-gradient(circle, rgba(247, 205, 103, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 230, 160, 0.12) 1px, transparent 1px),
+    #fff8e0;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #f7cd67;
+}
+
+/* Award 2: mostItemsUsed — pattern-app-teal */
+.lesson-honor-card.pattern-app-teal,
+.lesson-honor-card[data-award="mostItemsUsed"] {
+  --card-accent: #108a7e;
+  --card-border: #82d5bb;
+  --card-badge-bg: #d2f4ea;
+  --card-badge-ink: #1e5c4d;
+  --card-ink: #2a6b5a;
+  background:
+    radial-gradient(circle, rgba(130, 213, 187, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(170, 235, 210, 0.12) 1px, transparent 1px),
+    #e8faf5;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #82d5bb;
+}
+
+/* Award 3: mostItemScoreImpact — pattern-app-orange */
+.lesson-honor-card.pattern-app-orange,
+.lesson-honor-card[data-award="mostItemScoreImpact"] {
+  --card-accent: #c55a2b;
+  --card-border: #e59266;
+  --card-badge-bg: #fde0cf;
+  --card-badge-ink: #8a4a2a;
+  --card-ink: #8a4a2a;
+  background:
+    radial-gradient(circle, rgba(229, 146, 102, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 190, 150, 0.12) 1px, transparent 1px),
+    #fff0e8;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #e59266;
+}
+
+/* Award 4: mostRankImproved — pattern-app-pink */
+.lesson-honor-card.pattern-app-pink,
+.lesson-honor-card[data-award="mostRankImproved"] {
+  --card-accent: #c74963;
+  --card-border: #f8a6b2;
+  --card-badge-bg: #fbd2da;
+  --card-badge-ink: #8f3547;
+  --card-ink: #a85565;
+  background:
+    radial-gradient(circle, rgba(248, 166, 178, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 200, 210, 0.12) 1px, transparent 1px),
+    #fde4e8;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #f8a6b2;
+}
+
+.lesson-honor-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lesson-honor-card-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lesson-honor-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf7;
+  color: var(--card-accent);
+  border: 2px solid var(--card-border);
+  flex: none;
+}
+
+.lesson-honor-icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lesson-honor-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+}
+
+.lesson-honor-badge {
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: var(--card-badge-bg);
+  color: var(--card-badge-ink);
+  border: 1.5px solid var(--card-border);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex: none;
+}
+
+.lesson-honor-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  min-height: 142px;
+}
+
+.lesson-honor-winners {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lesson-honor-winners.is-tied {
+  gap: 8px;
+}
+
+.lesson-honor-avatar-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  padding: 3px;
+  background: #fffdf7;
+  border: 2.5px solid var(--crest-color, #19c8b9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.lesson-honor-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  object-fit: cover;
+  display: block;
+}
+
+.lesson-honor-crest {
+  min-width: 54px;
+  height: 54px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: var(--crest-color, #19c8b9);
+  color: #fffdf7;
+  border: 2.5px solid #fffdf7;
+  font-size: 15px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.lesson-honor-overflow {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 14px;
+  background: #fffdf7;
+  border: 2px solid var(--card-border);
+  color: var(--animal-text-color, #794f27);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lesson-honor-winner-names {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+  line-height: 1.35;
+}
+
+.lesson-honor-tie-pill {
+  padding: 2px 9px;
+  border-radius: 50px;
+  background: var(--card-badge-bg);
+  color: var(--card-badge-ink);
+  border: 1.5px solid var(--card-border);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lesson-honor-value {
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--card-accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.lesson-honor-detail {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--animal-text-color-body, #725d42);
+  line-height: 1.45;
+}
+
+.lesson-honor-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 12px;
+  width: 100%;
+  border-radius: 16px;
+  border: 2px dashed rgba(154, 131, 90, 0.36);
+  background: rgba(255, 253, 247, 0.72);
+  box-sizing: border-box;
+}
+
+.lesson-honor-empty-mark {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--animal-text-color-secondary, #9f927d);
+}
+
+.lesson-honor-empty-text {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+}
+
+/* ---------- Footer CTAs (3D Primary Pill + Soft Cream Secondary Pill) ---------- */
+.lesson-honor-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.lesson-honor-resume-btn {
+  min-width: 184px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 50px;
+  border: 2px solid var(--animal-border-color-strong, #c4b89e);
+  background: #fffdf7;
+  color: var(--animal-text-color, #794f27);
+  font-family: var(--animal-font-family);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 4px 0 rgba(61, 52, 40, 0.06);
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lesson-honor-resume-btn:not(:disabled):hover {
+    background: var(--animal-bg-color-content, #f7f3df);
+    border-color: var(--animal-border-color-hover, #a89878);
+    color: var(--animal-text-color, #794f27);
+  }
+}
+
+.lesson-honor-resume-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.lesson-honor-resume-btn:focus-visible {
+  outline: 3px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
+}
+
+.lesson-honor-confirm-btn {
+  min-width: 196px;
+  height: 46px;
+  padding: 0 28px;
+  border-radius: 50px;
+  border: 2px solid #11a89b;
+  background: #19c8b9;
+  color: #fffdf7;
+  font-family: var(--animal-font-family);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 0 #0f8f84;
+  transition:
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lesson-honor-confirm-btn:not(:disabled):hover {
+    background: #3dd4c6;
+    border-color: #11a89b;
+    color: #fffdf7;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 0 #0f8f84;
+  }
+}
+
+.lesson-honor-confirm-btn:not(:disabled):active {
+  background: #11a89b;
+  border-color: #0f8f84;
+  color: #fffdf7;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #0f8f84;
+}
+
+.lesson-honor-confirm-btn:focus-visible {
+  outline: 3px solid #19c8b9;
+  outline-offset: 3px;
+}
+
+.lesson-honor-resume-btn:disabled,
+.lesson-honor-confirm-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Marx Theme Full Parity ---------- */
+html[data-theme="marx"] .lesson-status-banner,
+body.theme-marx .lesson-status-banner {
+  border-color: #df9b8e;
+  background:
+    radial-gradient(circle, rgba(209, 59, 64, 0.15) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(232, 148, 128, 0.11) 1px, transparent 1px),
+    #fdf3ec;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  color: #6b3428;
+}
+
+html[data-theme="marx"] .lesson-status-banner .lesson-banner-dot,
+body.theme-marx .lesson-status-banner .lesson-banner-dot {
+  background: #d13b40;
+  box-shadow: 0 0 0 4px rgba(209, 59, 64, 0.2);
+}
+
+html[data-theme="marx"] .lesson-status-banner[data-mode="restored"],
+body.theme-marx .lesson-status-banner[data-mode="restored"] {
+  border-color: #dfb148;
+  background:
+    radial-gradient(circle, rgba(217, 163, 38, 0.2) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(245, 206, 98, 0.14) 1px, transparent 1px),
+    #fdf3d7;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  color: #6b3428;
+}
+
+html[data-theme="marx"]
+  .lesson-status-banner[data-mode="restored"]
+  .lesson-banner-dot,
+body.theme-marx .lesson-status-banner[data-mode="restored"] .lesson-banner-dot {
+  background: #c98e14;
+  box-shadow: 0 0 0 4px rgba(201, 142, 20, 0.22);
+}
+
+html[data-theme="marx"] .lesson-banner-start-btn,
+body.theme-marx .lesson-banner-start-btn {
+  background: #d13b40;
+  border-color: #a6262b;
+  color: #fff6db;
+  box-shadow: 0 4px 0 0 #8a1d22;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="marx"] .lesson-banner-start-btn:hover,
+  body.theme-marx .lesson-banner-start-btn:hover {
+    background: #df4d52;
+    border-color: #a6262b;
+    color: #fff6db;
+    box-shadow: 0 5px 0 0 #8a1d22;
+  }
+}
+
+html[data-theme="marx"] .lesson-banner-start-btn:active,
+body.theme-marx .lesson-banner-start-btn:active {
+  background: #a6262b;
+  border-color: #8a1d22;
+  color: #fff6db;
+  box-shadow: 0 1px 0 0 #8a1d22;
+}
+
+html[data-theme="marx"] .lesson-banner-start-btn:focus-visible,
+body.theme-marx .lesson-banner-start-btn:focus-visible {
+  outline-color: #d13b40;
+}
+
+html[data-theme="marx"] .lesson-honor-shell,
+body.theme-marx .lesson-honor-shell {
+  border-color: #c9b09c;
+  background:
+    radial-gradient(circle, rgba(201, 176, 156, 0.16) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(223, 177, 72, 0.1) 1px, transparent 1px),
+    #fffcf4;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  color: #6b3428;
+  box-shadow: 0 22px 54px -14px rgba(74, 30, 26, 0.4);
+}
+
+html[data-theme="marx"] .lesson-honor-ribbon,
+body.theme-marx .lesson-honor-ribbon {
+  --rf: #d13b40;
+  --rb: #a6262b;
+  --rk: #6e1418;
+  --rt: #fff6db;
+}
+
+html[data-theme="marx"] .lesson-honor-chip,
+body.theme-marx .lesson-honor-chip {
+  border-color: #dfd0be;
+  background: #f6edd8;
+  color: #724336;
+}
+
+html[data-theme="marx"] .lesson-honor-chip b,
+body.theme-marx .lesson-honor-chip b {
+  color: #6b3428;
+}
+
+html[data-theme="marx"] .lesson-honor-divider.squiggle,
+body.theme-marx .lesson-honor-divider.squiggle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%23d9a326' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+html[data-theme="marx"] .lesson-honor-card.pattern-app-yellow,
+html[data-theme="marx"] .lesson-honor-card[data-award="mostScoreGained"],
+body.theme-marx .lesson-honor-card.pattern-app-yellow,
+body.theme-marx .lesson-honor-card[data-award="mostScoreGained"] {
+  --card-accent: #ad7206;
+  --card-border: #dfb148;
+  --card-badge-bg: #f9e4ad;
+  --card-badge-ink: #6b3e06;
+  --card-ink: #6b3428;
+  background:
+    radial-gradient(circle, rgba(217, 163, 38, 0.2) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(245, 206, 98, 0.14) 1px, transparent 1px),
+    #fdf3d7;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #dfb148;
+}
+
+html[data-theme="marx"] .lesson-honor-card.pattern-app-teal,
+html[data-theme="marx"] .lesson-honor-card[data-award="mostItemsUsed"],
+body.theme-marx .lesson-honor-card.pattern-app-teal,
+body.theme-marx .lesson-honor-card[data-award="mostItemsUsed"] {
+  --card-accent: #b82d33;
+  --card-border: #df8f93;
+  --card-badge-bg: #fad5d7;
+  --card-badge-ink: #7d1a1f;
+  --card-ink: #6b3428;
+  background:
+    radial-gradient(circle, rgba(209, 59, 64, 0.16) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(232, 120, 124, 0.12) 1px, transparent 1px),
+    #fdebea;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #df8f93;
+}
+
+html[data-theme="marx"] .lesson-honor-card.pattern-app-orange,
+html[data-theme="marx"] .lesson-honor-card[data-award="mostItemScoreImpact"],
+body.theme-marx .lesson-honor-card.pattern-app-orange,
+body.theme-marx .lesson-honor-card[data-award="mostItemScoreImpact"] {
+  --card-accent: #b5501e;
+  --card-border: #df9e6e;
+  --card-badge-bg: #f8dac3;
+  --card-badge-ink: #7a3312;
+  --card-ink: #6b3428;
+  background:
+    radial-gradient(circle, rgba(212, 120, 62, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(240, 168, 120, 0.12) 1px, transparent 1px),
+    #fceddf;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #df9e6e;
+}
+
+html[data-theme="marx"] .lesson-honor-card.pattern-app-pink,
+html[data-theme="marx"] .lesson-honor-card[data-award="mostRankImproved"],
+body.theme-marx .lesson-honor-card.pattern-app-pink,
+body.theme-marx .lesson-honor-card[data-award="mostRankImproved"] {
+  --card-accent: #a83450;
+  --card-border: #de94a4;
+  --card-badge-bg: #f7d4dc;
+  --card-badge-ink: #782035;
+  --card-ink: #6b3428;
+  background:
+    radial-gradient(circle, rgba(196, 86, 108, 0.18) 1.4px, transparent 1.4px),
+    radial-gradient(circle, rgba(230, 144, 160, 0.12) 1px, transparent 1px),
+    #fbe9ec;
+  background-size:
+    28px 28px,
+    14px 14px;
+  background-position:
+    0 0,
+    7px 7px;
+  border-color: #de94a4;
+}
+
+html[data-theme="marx"] .lesson-honor-card-title,
+html[data-theme="marx"] .lesson-honor-winner-names,
+body.theme-marx .lesson-honor-card-title,
+body.theme-marx .lesson-honor-winner-names {
+  color: #6b3428;
+}
+
+html[data-theme="marx"] .lesson-honor-detail,
+body.theme-marx .lesson-honor-detail {
+  color: #724336;
+}
+
+html[data-theme="marx"] .lesson-honor-resume-btn,
+body.theme-marx .lesson-honor-resume-btn {
+  border-color: #c9b09c;
+  background: #fffcf4;
+  color: #6b3428;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="marx"] .lesson-honor-resume-btn:not(:disabled):hover,
+  body.theme-marx .lesson-honor-resume-btn:not(:disabled):hover {
+    background: #f6edd8;
+    border-color: #a98672;
+    color: #6b3428;
+  }
+}
+
+html[data-theme="marx"] .lesson-honor-confirm-btn,
+body.theme-marx .lesson-honor-confirm-btn {
+  border-color: #a6262b;
+  background: #d13b40;
+  color: #fff6db;
+  box-shadow: 0 5px 0 0 #8a1d22;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="marx"] .lesson-honor-confirm-btn:not(:disabled):hover,
+  body.theme-marx .lesson-honor-confirm-btn:not(:disabled):hover {
+    background: #df4d52;
+    border-color: #a6262b;
+    color: #fff6db;
+    box-shadow: 0 6px 0 0 #8a1d22;
+  }
+}
+
+html[data-theme="marx"] .lesson-honor-confirm-btn:not(:disabled):active,
+body.theme-marx .lesson-honor-confirm-btn:not(:disabled):active {
+  background: #a6262b;
+  border-color: #8a1d22;
+  color: #fff6db;
+  box-shadow: 0 1px 0 0 #8a1d22;
+}
+
+html[data-theme="marx"] .lesson-honor-confirm-btn:focus-visible,
+body.theme-marx .lesson-honor-confirm-btn:focus-visible {
+  outline-color: #d13b40;
+}
+
+/* ---------- Responsive Layout ---------- */
+@media (max-width: 760px) {
+  .lesson-honor-overlay {
+    padding: 12px;
+  }
+
+  .lesson-honor-shell {
+    width: calc(100vw - 24px);
+    padding: 20px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .lesson-honor-ribbon {
+    font-size: 20px;
+    padding: 0 1.25em;
+  }
+
+  .lesson-honor-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lesson-honor-card-body {
+    min-height: 118px;
+  }
+
+  .lesson-status-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lesson-banner-actions {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- Reduced Motion Choreography Collapse ---------- */
+@keyframes lessonHonorFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-honor-overlay.active,
+  .lesson-honor-shell,
+  .lesson-honor-card {
+    animation: lessonHonorFadeOnly 180ms ease both;
+    animation-delay: 0ms;
+    transform: none;
+    translate: none;
+  }
+
+  .lesson-honor-card:hover {
+    translate: 0 0;
+  }
+
+  .lesson-banner-start-btn,
+  .lesson-banner-dismiss-btn,
+  .lesson-honor-resume-btn,
+  .lesson-honor-confirm-btn,
+  .lesson-honor-card {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      opacity 150ms ease;
+  }
+}
+
+html.reduce-motion .lesson-honor-overlay.active,
+html.reduce-motion .lesson-honor-shell,
+html.reduce-motion .lesson-honor-card,
+body[data-motion="reduced"] .lesson-honor-overlay.active,
+body[data-motion="reduced"] .lesson-honor-shell,
+body[data-motion="reduced"] .lesson-honor-card {
+  animation: lessonHonorFadeOnly 180ms ease both;
+  animation-delay: 0ms;
+  transform: none;
+  translate: none;
+}
+
+html.reduce-motion .lesson-honor-card:hover,
+body[data-motion="reduced"] .lesson-honor-card:hover {
+  translate: 0 0;
+}

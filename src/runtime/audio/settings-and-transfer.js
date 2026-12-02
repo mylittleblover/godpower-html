@@ -18,6 +18,18 @@ function closeSoundModal() {
 function syncSettingsControls() {
   document.getElementById("cfgResizerEnabled").checked = state.resizerEnabled;
   document.getElementById("cfgSaveAllIn").checked = state.saveAllIn;
+  const pickerToggle = document.getElementById(
+    "cfgShowUnlockedGroupItemPicker",
+  );
+  if (pickerToggle)
+    pickerToggle.checked = state.showUnlockedGroupItemPicker !== false;
+  const tooltipsEnabled = state.tooltipsEnabled !== false;
+  if (typeof state.tooltipsEnabled !== "boolean") {
+    state.tooltipsEnabled = tooltipsEnabled;
+  }
+  const tooltipsToggle = document.getElementById("cfgTooltipsEnabled");
+  if (tooltipsToggle) tooltipsToggle.checked = tooltipsEnabled;
+  window.GodpowerTooltips?.setEnabled?.(tooltipsEnabled);
   document.getElementById("cfgColumnMode").value = state.columnMode;
   document.getElementById("cfgBgmVolume").value = bgmVolume;
   document.getElementById("bgmVolLabel").textContent =

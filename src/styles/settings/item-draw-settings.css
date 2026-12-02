@@ -50,10 +50,10 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px 14px;
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  padding: 13px 15px;
+  border: 1.8px solid #e2d6bd;
   border-radius: 20px;
-  background: var(--ui-panel, #fffdf7);
+  background: #fffdf7;
   box-shadow: none;
 }
 .idraw-field-label {
@@ -67,29 +67,36 @@
   width: 100%;
   min-height: 38px;
   padding: 6px 14px;
-  border: 2.5px solid var(--animal-border-color, #c4b89e);
+  border: 2.5px solid #c4b89e;
   border-radius: 50px;
-  background: var(--animal-bg-color-input, #fffbe7);
+  background: #fffbe7;
   color: var(--animal-text-color, #794f27);
   font-size: 13px;
   font-weight: 600;
   transition:
-    border-color var(--animal-motion-duration-base, 0.25s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    background-color var(--animal-motion-duration-base, 0.25s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    color var(--animal-motion-duration-base, 0.25s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.idraw-field select:hover,
-.idraw-field input[type="number"]:hover {
-  border-color: var(--animal-border-color-hover, #a89878);
+@media (hover: hover) and (pointer: fine) {
+  .idraw-field select:hover,
+  .idraw-field input[type="number"]:hover {
+    border-color: var(--animal-border-color-hover, #a89878);
+  }
+}
+.idraw-field select:focus,
+.idraw-field input[type="number"]:focus {
+  outline: none;
+  border-color: #ffcc00;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.3);
 }
 .idraw-field select:focus-visible,
 .idraw-field input[type="number"]:focus-visible {
-  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline: 2px solid #ffcc00;
   outline-offset: 2px;
-  border-color: var(--animal-focus-yellow, #ffcc00);
+  border-color: #ffcc00;
 }
 .idraw-field small {
   color: var(--animal-text-color-muted-aa, #6e5a42);
@@ -101,7 +108,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 24px;
-  border-top: 1.5px dashed var(--animal-border-color-light, #e8e2d6);
+  border-top: 2px dashed #d4c4a8;
   padding-top: 8px;
 }
 .idraw-toggle-card {
@@ -110,7 +117,7 @@
   gap: 12px;
   padding: 12px 4px;
   border: 0;
-  border-bottom: 1px dashed var(--animal-border-color-light, #e8e2d6);
+  border-bottom: 1.5px dashed #e2d6bd;
   border-radius: 0;
   background: transparent;
   cursor: pointer;
@@ -140,16 +147,16 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   padding-top: 10px;
-  border-top: 1.5px dashed var(--animal-border-color-light, #e8e2d6);
+  border-top: 2px dashed #d4c4a8;
 }
 .idraw-stat-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border: 1.5px solid #dfd3b8;
   border-radius: 50px;
-  background: var(--animal-bg-color-content, #f7f3df);
+  background: #fffdf7;
   color: var(--animal-text-color-body, #725d42);
   font-size: 12px;
   font-weight: 700;
@@ -173,26 +180,26 @@
 .idraw-preview-toolbar input[type="number"] {
   min-height: 36px;
   padding: 4px 14px;
-  border: 2.5px solid var(--animal-border-color, #c4b89e);
+  border: 2.5px solid #c4b89e;
   border-radius: 50px;
-  background: var(--animal-bg-color-input, #fffbe7);
+  background: #fffbe7;
   color: var(--animal-text-color, #794f27);
   font-size: 13px;
   font-weight: 600;
 }
 .idraw-preview-toolbar select:focus-visible,
 .idraw-preview-toolbar input[type="number"]:focus-visible {
-  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline: 2px solid #ffcc00;
   outline-offset: 2px;
-  border-color: var(--animal-focus-yellow, #ffcc00);
+  border-color: #ffcc00;
 }
 .idraw-table-wrap {
   width: 100%;
   overflow-x: auto;
   padding: 6px;
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border: 1.8px solid #e2d6bd;
   border-radius: 20px;
-  background: var(--animal-bg-color-content, #f7f3df);
+  background: #fffdf7;
   box-sizing: border-box;
 }
 .idraw-table {
@@ -206,7 +213,7 @@
 .idraw-table th,
 .idraw-table td {
   padding: 9px 12px;
-  border-bottom: 1px dashed var(--animal-border-color, #d4c9b4);
+  border-bottom: 1.5px dashed #e8dec7;
   white-space: nowrap;
 }
 .idraw-table th {
@@ -215,19 +222,24 @@
   font-weight: 700;
 }
 .idraw-table tbody tr {
-  transition: background-color var(--animal-motion-duration-fast, 0.15s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.idraw-table tbody tr:hover {
-  background-color: #d6f0ea;
-}
-.idraw-table tbody tr:hover td:first-child {
-  border-top-left-radius: 14px;
-  border-bottom-left-radius: 14px;
-}
-.idraw-table tbody tr:hover td:last-child {
-  border-top-right-radius: 14px;
-  border-bottom-right-radius: 14px;
+@media (hover: hover) and (pointer: fine) {
+  .idraw-table tbody tr:hover {
+    background-color: #d6f0ea;
+  }
+  html[data-theme="marx"] .idraw-table tbody tr:hover,
+  body.theme-marx .idraw-table tbody tr:hover {
+    background-color: #fdecec;
+  }
+  .idraw-table tbody tr:hover td:first-child {
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+  }
+  .idraw-table tbody tr:hover td:last-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+  }
 }
 .idraw-table tr:last-child td {
   border-bottom: 0;
@@ -260,12 +272,20 @@
   color: var(--animal-text-color-muted-aa, #6e5a42);
 }
 .idraw-gate-open {
-  background: var(--animal-primary-color-bg, #e6f9f6);
-  color: var(--animal-primary-color-active, #11a89b);
+  background: #e8faf5;
+  border: 1px solid #82d5bb;
+  color: #146a5c;
   font-weight: 800;
 }
+html[data-theme="marx"] .idraw-gate-open,
+body.theme-marx .idraw-gate-open {
+  background: #fdecec;
+  border-color: #e39a8e;
+  color: #9e252c;
+}
 .idraw-gate-blocked {
-  background: #fff0ee;
+  background: #ffe8e8;
+  border: 1px solid #f5b5b2;
   color: var(--animal-error-color-active, #c94444);
   font-weight: 700;
 }
@@ -281,9 +301,9 @@
   align-items: center;
   gap: 6px;
   padding: 5px 12px;
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border: 1.5px solid #dfd3b8;
   border-radius: 50px;
-  background: var(--animal-bg-color-content, #f7f3df);
+  background: #fffdf7;
   font-size: 12px;
 }
 .idraw-gate-card strong {
@@ -293,4 +313,11 @@
 .idraw-gate-card span {
   color: var(--animal-text-color-muted-aa, #6e5a42);
   font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .idraw-field select,
+  .idraw-field input[type="number"],
+  .idraw-table tbody tr {
+    transition: none;
+  }
 }

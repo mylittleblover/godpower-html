@@ -1,13 +1,54 @@
-/* Gameplay encyclopedia owner: Animal Island shadowless cards and WCAG AAA header contrast. */
+/* Gameplay encyclopedia owner: Animal Island polka-dot stationery, squiggle dividers, and shadowless 20px cards. */
 
 .item-reference-head,
 .ui-function-surface .item-reference-head {
-  padding: 20px 56px 20px 22px;
+  position: relative;
+  overflow: hidden;
+  padding: 20px 56px 26px 22px;
   margin-bottom: var(--space-4, 16px);
-  border: 2px solid var(--animal-border-color-light, #e8e2d6);
-  border-radius: 20px;
-  background: linear-gradient(135deg, #f7f3df 0%, #e8faf5 100%);
+  border: 2px solid #82d5bb;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle, rgba(130, 213, 187, 0.24) 1.5px, transparent 1.5px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, rgba(170, 235, 210, 0.16) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    #e8faf5;
+  box-shadow: none;
   color: var(--animal-text-color, #794f27);
+}
+html[data-theme="marx"] .item-reference-head,
+html[data-theme="marx"] .ui-function-surface .item-reference-head,
+body.theme-marx .item-reference-head,
+body.theme-marx .ui-function-surface .item-reference-head {
+  border-color: #e39a8e;
+  background:
+    radial-gradient(circle, rgba(201, 59, 66, 0.16) 1.5px, transparent 1.5px) 0
+      0 / 28px 28px,
+    radial-gradient(circle, rgba(245, 195, 28, 0.2) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    #fdf1e6;
+}
+.item-reference-head::after,
+.ui-function-surface .item-reference-head::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 8px;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0.72;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%2319c8b9' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 96px 8px;
+  background-position: center;
+}
+html[data-theme="marx"] .item-reference-head::after,
+html[data-theme="marx"] .ui-function-surface .item-reference-head::after,
+body.theme-marx .item-reference-head::after,
+body.theme-marx .ui-function-surface .item-reference-head::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%23c93b42' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .item-reference-head h2,
 .ui-function-surface .item-reference-head h2 {
@@ -18,7 +59,26 @@
 }
 
 .gameplay-section-heading {
+  position: relative;
+  padding-bottom: 14px;
   margin-bottom: var(--space-4, 16px);
+}
+.gameplay-section-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%2319c8b9' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 96px 8px;
+  background-position: left center;
+  opacity: 0.72;
+}
+html[data-theme="marx"] .gameplay-section-heading::after,
+body.theme-marx .gameplay-section-heading::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%23c93b42' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .gameplay-section-heading h2 {
   margin: 0 0 var(--space-2, 8px);
@@ -44,30 +104,34 @@
   gap: var(--space-4, 16px);
   min-width: 0;
   padding: var(--space-5, 20px);
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  border: 1.8px solid #e2d6bd;
   border-radius: 20px;
-  background: var(--ui-panel, #fffdf7);
+  background: #fffdf7;
   box-shadow: none;
   content-visibility: auto;
   contain-intrinsic-size: auto 108px;
   contain: layout style paint;
   transition:
-    transform var(--animal-motion-duration-base, 0.25s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    border-color var(--animal-motion-duration-base, 0.25s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.item-reference-row:not([hidden]):hover {
-  transform: translateY(-2px);
-  border-color: var(--animal-border-color, #c4b89e);
+@media (hover: hover) and (pointer: fine) {
+  .item-reference-row:not([hidden]):hover {
+    transform: translateY(-2px);
+    border-color: #82d5bb;
+  }
+  html[data-theme="marx"] .item-reference-row:not([hidden]):hover,
+  body.theme-marx .item-reference-row:not([hidden]):hover {
+    border-color: #e39a8e;
+  }
 }
 .item-reference-icon {
   width: 64px;
   height: 64px;
   flex: none;
   border-radius: 16px;
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  background: rgb(247, 243, 223);
+  border: 1.8px solid #e2d6bd;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -95,13 +159,17 @@
   line-height: 1.5;
 }
 .item-reference-tag {
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 50px;
   color: var(--animal-primary-color-active, #11a89b);
   background: var(--animal-primary-color-bg, #e6f9f6);
-  border: 1px solid #c4e8e1;
+  border: 1.5px solid #82d5bb;
   font-size: var(--font-xs, 12px);
   font-weight: 700;
+}
+html[data-theme="marx"] .item-reference-tag,
+body.theme-marx .item-reference-tag {
+  border-color: #e39a8e;
 }
 .item-reference-tip {
   margin-top: var(--space-3, 12px);
@@ -121,6 +189,7 @@
 }
 .item-reference-open {
   margin-top: var(--space-4, 16px);
+  border-radius: 50px;
 }
 .item-reference-desc {
   color: var(--animal-text-color-muted-aa, #6e5a42);
@@ -129,8 +198,13 @@
   margin-bottom: var(--space-4, 16px);
   padding: var(--space-4, 16px) var(--space-5, 20px);
   color: var(--animal-text-color-muted-aa, #6e5a42);
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+  background:
+    radial-gradient(circle, rgba(196, 184, 158, 0.16) 1.4px, transparent 1.4px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, rgba(196, 184, 158, 0.1) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    rgb(247, 243, 223);
+  border: 1.8px dashed #d4c4a8;
   border-radius: 20px;
   font-size: var(--font-sm, 14px);
   font-weight: 500;
@@ -154,5 +228,10 @@
 @media (max-width: 1500px) {
   .item-reference-list:not([hidden]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-reference-row:not([hidden]) {
+    transition: none;
   }
 }

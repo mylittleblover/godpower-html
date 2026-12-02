@@ -91,3 +91,199 @@
 .effect-bomb {
   animation-duration: 0.55s;
 }
+
+/* Dual-mode dock item draw popover (#dockItemDrawPopover) */
+.dock-item-popover:not([hidden]) {
+  position: fixed;
+  z-index: 290000;
+  width: 268px;
+  max-width: calc(100vw - 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  background: rgb(247, 243, 223);
+  border: 2px solid var(--animal-border-color-strong, #c4b89e);
+  box-shadow: var(--animal-shadow-lg, 0 8px 24px rgba(61, 52, 40, 0.14));
+  font-family: var(--animal-font-family);
+  transform-origin: bottom center;
+  animation: dockItemPopoverIn 170ms var(--ease-out) both;
+}
+
+@keyframes dockItemPopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dock-item-popover-btn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--animal-bg-color-input, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 130ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+}
+
+/* Authentic Animal Island dashed-brown divider between 全局抽取 and 单组抽取 */
+.dock-item-popover-btn + .dock-item-popover-btn::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: -9px;
+  height: 2px;
+  background: linear-gradient(
+      to right,
+      var(--animal-border-color-strong, #c4b89e) 50%,
+      transparent 50%
+    )
+    center / 12px 2px repeat-x;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-item-popover-btn:hover {
+    background: var(--animal-primary-color-bg, #e6f9f6);
+    border-color: var(--animal-primary-color, #19c8b9);
+    box-shadow: var(--animal-shadow-sm, 0 2px 4px rgba(61, 52, 40, 0.06));
+  }
+}
+
+.dock-item-popover-btn:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.dock-item-popover-btn:focus-visible {
+  outline: 2px solid var(--animal-primary-color, #19c8b9);
+  outline-offset: 2px;
+}
+
+.dock-item-popover-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--animal-bg-color-content, rgb(247, 243, 223));
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+}
+
+.dock-item-popover-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dock-item-popover-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dock-item-popover-copy strong {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--animal-text-color, #794f27);
+}
+
+.dock-item-popover-copy small {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  white-space: normal;
+}
+
+html[data-theme="marx"] .dock-item-popover,
+body.theme-marx .dock-item-popover {
+  background: var(--animal-bg-color-content, #f6edd8);
+  border-color: var(--animal-border-color-strong, #c9b09c);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="marx"] .dock-item-popover-btn:hover,
+  body.theme-marx .dock-item-popover-btn:hover {
+    background: var(--animal-primary-color-bg, #fdecec);
+    border-color: var(--animal-primary-color, #c93b42);
+  }
+}
+
+/* Single-group spotlight mask & glowing battle card hover ring */
+.item-select-shade .hand-flow-hint {
+  border-color: var(--animal-primary-color, #19c8b9);
+}
+
+body[data-item-select-flow="SELECT_GROUP"] #groupList > .group-row-card {
+  cursor: pointer;
+  box-shadow:
+    0 0 0 2px
+      color-mix(in srgb, var(--animal-primary-color, #19c8b9) 46%, transparent),
+    0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+body[data-item-select-flow="SELECT_GROUP"] #groupList > .group-row-card * {
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body[data-item-select-flow="SELECT_GROUP"]
+    #groupList
+    > .group-row-card:hover {
+    border-color: var(--animal-primary-color, #19c8b9);
+    box-shadow:
+      0 0 0 4px
+        color-mix(
+          in srgb,
+          var(--animal-primary-color, #19c8b9) 44%,
+          transparent
+        ),
+      0 10px 24px rgba(0, 0, 0, 0.28);
+    transform: translateY(-2px);
+    outline: none;
+  }
+}
+
+body[data-item-select-flow="SELECT_GROUP"]
+  #groupList
+  > .group-row-card:focus-visible {
+  border-color: var(--animal-primary-color, #19c8b9);
+  box-shadow:
+    0 0 0 4px
+      color-mix(in srgb, var(--animal-primary-color, #19c8b9) 44%, transparent),
+    0 10px 24px rgba(0, 0, 0, 0.28);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-item-popover:not([hidden]) {
+    animation: none;
+  }
+  .dock-item-popover-btn {
+    transition: none;
+  }
+}

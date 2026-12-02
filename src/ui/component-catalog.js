@@ -214,6 +214,10 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
+      name: "dockItemPopoverIn",
+      sources: ["src/styles/items/draw-flow.css"],
+    },
+    {
       name: "goldShimmer",
       sources: ["src/styles/battle/group-cards.css"],
     },
@@ -368,6 +372,22 @@ const GodPowerComponentCatalog = {
     {
       name: "itemUseBanner",
       sources: ["src/styles/base/desktop-foundation.css"],
+    },
+    {
+      name: "lessonHonorBackdropIn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lessonHonorCardIn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lessonHonorFadeOnly",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lessonHonorShellIn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "pcFadeIn",
@@ -627,6 +647,7 @@ const GodPowerComponentCatalog = {
         "src/styles/dialogs/score-and-member-search.css",
         "src/styles/dialogs/settlement-and-core.css",
         "src/styles/dialogs/theme-confirmation.css",
+        "src/styles/feedback/lesson-honor.css",
         "src/styles/classroom/student-picker-hand.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/settings/tabs-and-confirmation.css",
@@ -761,6 +782,14 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/battle/group-cards.css"],
     },
     {
+      name: "animal-divider-squiggle",
+      sources: ["src/styles/components/unified-primitives.css"],
+    },
+    {
+      name: "animal-divider-wave",
+      sources: ["src/styles/components/unified-primitives.css"],
+    },
+    {
       name: "animal-island",
       sources: ["src/styles/base/reset-and-header.css"],
     },
@@ -771,6 +800,10 @@ const GodPowerComponentCatalog = {
         "src/styles/components/application-surfaces.css",
         "src/styles/dialogs/settlement-and-core.css",
       ],
+    },
+    {
+      name: "animal-ribbon",
+      sources: ["src/styles/components/unified-primitives.css"],
     },
     {
       name: "animal-svg-defs",
@@ -1131,8 +1164,13 @@ const GodPowerComponentCatalog = {
         "src/styles/components/readability-and-layers.css",
         "src/styles/dialogs/score-and-member-search.css",
         "src/styles/feedback/classroom-effects.css",
+        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/settings/clear-items.css",
       ],
+    },
+    {
+      name: "btn-dashed",
+      sources: ["src/styles/components/unified-primitives.css"],
     },
     {
       name: "btn-primary",
@@ -1692,8 +1730,32 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/shell/dock-and-buttons.css"],
     },
     {
+      name: "dock-end-class-btn",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
       name: "dock-humor-tip",
       sources: ["src/styles/shell/dock-tooltips.css"],
+    },
+    {
+      name: "dock-item-popover",
+      sources: ["src/styles/items/draw-flow.css"],
+    },
+    {
+      name: "dock-item-popover-btn",
+      sources: ["src/styles/items/draw-flow.css"],
+    },
+    {
+      name: "dock-item-popover-copy",
+      sources: ["src/styles/items/draw-flow.css"],
+    },
+    {
+      name: "dock-item-popover-icon",
+      sources: ["src/styles/items/draw-flow.css"],
+    },
+    {
+      name: "dock-judge-btn",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
     },
     {
       name: "dock-left",
@@ -1705,6 +1767,18 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/shell/dock-and-buttons.css",
       ],
+    },
+    {
+      name: "dock-transport",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
+      name: "dock-transport-btn",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
+      name: "dock-transport-svg",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
     },
     {
       name: "done",
@@ -2877,7 +2951,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "hand-flow-hint",
-      sources: ["src/styles/classroom/hand-flow.css"],
+      sources: [
+        "src/styles/classroom/hand-flow.css",
+        "src/styles/items/draw-flow.css",
+      ],
     },
     {
       name: "hand-flow-identity",
@@ -3443,6 +3520,10 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "is-icon-only",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
       name: "is-locked",
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
@@ -3451,8 +3532,28 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/classroom/gameplay-page.css"],
     },
     {
+      name: "is-menu-open",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
+      name: "is-next",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
+      name: "is-play",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
+      name: "is-preclass",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
       name: "is-primary",
       sources: ["src/styles/classroom/gameplay-page.css"],
+    },
+    {
+      name: "is-ready",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
     },
     {
       name: "is-secondary",
@@ -3461,6 +3562,14 @@ const GodPowerComponentCatalog = {
     {
       name: "is-selected",
       sources: ["src/styles/settings/item-modules.css"],
+    },
+    {
+      name: "is-stop",
+      sources: ["src/styles/shell/dock-and-buttons.css"],
+    },
+    {
+      name: "is-tied",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "is-unlocked",
@@ -3755,6 +3864,10 @@ const GodPowerComponentCatalog = {
       ],
     },
     {
+      name: "item-select-shade",
+      sources: ["src/styles/items/draw-flow.css"],
+    },
+    {
       name: "item-settings-pane",
       sources: ["src/styles/items/inventory-and-roulette.css"],
     },
@@ -3928,6 +4041,190 @@ const GodPowerComponentCatalog = {
         "src/styles/items/catalog-and-management.css",
         "src/styles/settings/tabs-and-confirmation.css",
       ],
+    },
+    {
+      name: "lesson-banner-actions",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-banner-dismiss-btn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-banner-dot",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-banner-lead",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-banner-play-svg",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-banner-start-btn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-banner-text",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-avatar",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-avatar-wrap",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-badge",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-card",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-card-body",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-card-head",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-card-heading",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-card-title",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-chip",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-confetti",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-confirm-btn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-crest",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-detail",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-divider",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-emblem",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-empty",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-empty-mark",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-empty-text",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-footer",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-grid",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-header",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-icon-svg",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-meta",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-overflow",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-overlay",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-resume-btn",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon-back-left",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon-back-right",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon-fold-left",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon-fold-right",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon-front",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-ribbon-text",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-shell",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-tie-pill",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-value",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-winner-names",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-honor-winners",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "lesson-status-banner",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "locked",
@@ -4108,6 +4405,22 @@ const GodPowerComponentCatalog = {
         "src/styles/battle/score-and-state.css",
         "src/styles/items/catalog-and-card-compat.css",
       ],
+    },
+    {
+      name: "pattern-app-orange",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "pattern-app-pink",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "pattern-app-teal",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "pattern-app-yellow",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "persistent-aura",
@@ -4658,6 +4971,10 @@ const GodPowerComponentCatalog = {
     {
       name: "ready",
       sources: ["src/styles/home/welcome.css"],
+    },
+    {
+      name: "reduce-motion",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "resizer-handle",
@@ -5245,6 +5562,10 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/shell/navigation-and-welcome.css"],
     },
     {
+      name: "squiggle",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
       name: "start",
       sources: [
         "src/styles/dialogs/settlement-and-core.css",
@@ -5336,11 +5657,26 @@ const GodPowerComponentCatalog = {
       name: "theme-marx",
       sources: [
         "src/styles/themes/tokens-and-presets.css",
+        "src/styles/base/reset-and-header.css",
         "src/styles/base/desktop-foundation.css",
         "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/components/application-surfaces.css",
         "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/home/welcome.css",
+        "src/styles/home/dashboard-layout.css",
         "src/styles/feedback/item-score-cinematics.css",
+        "src/styles/feedback/lesson-honor.css",
+        "src/styles/classroom/roster-workspace.css",
+        "src/styles/classroom/gameplay-page.css",
+        "src/styles/classroom/ai-chat.css",
+        "src/styles/items/encyclopedia-layout.css",
+        "src/styles/items/draw-flow.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+        "src/styles/settings/item-draw-settings.css",
+        "src/styles/settings/item-modules.css",
+        "src/styles/settings/save-workspace.css",
         "src/styles/components/sandbox-mode.css",
       ],
     },
@@ -5495,7 +5831,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-dock-answers",
-      sources: ["src/styles/components/application-surfaces.css"],
+      sources: [
+        "src/styles/components/application-surfaces.css",
+        "src/styles/shell/dock-and-buttons.css",
+      ],
     },
     {
       name: "ui-dock-menu",
@@ -5660,7 +5999,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-rule-card",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-rule-copy",
@@ -5679,7 +6021,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-body",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-category",
@@ -5691,7 +6036,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-disclosure",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-eyebrow",
@@ -5699,11 +6047,17 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-group",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-header",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-host",
@@ -5717,15 +6071,22 @@ const GodPowerComponentCatalog = {
       sources: [
         "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
       name: "ui-settings-nav-count",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-nav-group",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-nav-label",
@@ -5748,7 +6109,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-search",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-search-clear",
@@ -5768,11 +6132,17 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-sidebar",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-sidebar-footer",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-sidebar-top",
@@ -5792,7 +6162,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "ui-settings-title",
-      sources: ["src/styles/components/desktop-shell.css"],
+      sources: [
+        "src/styles/components/desktop-shell.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-settings-zoom-badge",
@@ -5854,20 +6227,28 @@ const GodPowerComponentCatalog = {
       name: "ui-toggle",
       sources: [
         "src/styles/base/desktop-foundation.css",
+        "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/items/feature-visibility.css",
+        "src/styles/settings/tabs-and-confirmation.css",
         "src/styles/settings/item-modules.css",
       ],
     },
     {
       name: "ui-toggle-knob",
-      sources: ["src/styles/items/feature-visibility.css"],
+      sources: [
+        "src/styles/components/unified-primitives.css",
+        "src/styles/items/feature-visibility.css",
+        "src/styles/settings/tabs-and-confirmation.css",
+      ],
     },
     {
       name: "ui-toggle-track",
       sources: [
+        "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
         "src/styles/items/feature-visibility.css",
+        "src/styles/settings/tabs-and-confirmation.css",
       ],
     },
     {
@@ -6079,6 +6460,26 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/base/reset-and-header.css"],
     },
     {
+      name: "--animal-divider-squiggle",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-divider-wave-yellow",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-dot-primary",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-dot-secondary",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-dots-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
       name: "--animal-error-color",
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
@@ -6132,6 +6533,10 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--animal-height-sm",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-input-fill",
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
@@ -6199,6 +6604,22 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
+      name: "--animal-ribbon-back",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-ribbon-fold",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-ribbon-front",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-ribbon-text",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
       name: "--animal-shadow-base",
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
@@ -6260,6 +6681,22 @@ const GodPowerComponentCatalog = {
     },
     {
       name: "--animal-success-color-hover",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-tab-active-bg",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-tab-active-shadow",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-tab-leaf",
+      sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--animal-tab-leaf-border",
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
@@ -6373,6 +6810,26 @@ const GodPowerComponentCatalog = {
     {
       name: "--c-warning",
       sources: ["src/styles/themes/tokens-and-presets.css"],
+    },
+    {
+      name: "--card-accent",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--card-badge-bg",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--card-badge-ink",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--card-border",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--card-ink",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "--cf-accent",
@@ -6517,6 +6974,10 @@ const GodPowerComponentCatalog = {
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
     {
+      name: "--honor-delay",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
       name: "--honor-glow",
       sources: ["src/styles/themes/tokens-and-presets.css"],
     },
@@ -6643,6 +7104,22 @@ const GodPowerComponentCatalog = {
     {
       name: "--rank-ink",
       sources: ["src/styles/components/application-surfaces.css"],
+    },
+    {
+      name: "--rb",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--rf",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--rk",
+      sources: ["src/styles/feedback/lesson-honor.css"],
+    },
+    {
+      name: "--rt",
+      sources: ["src/styles/feedback/lesson-honor.css"],
     },
     {
       name: "--shadow-card",

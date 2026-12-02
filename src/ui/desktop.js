@@ -175,6 +175,8 @@ const DesktopUI = (() => {
     });
     $(".ui-dock-menu")?.removeAttribute("open");
     $(".dock-humor-tip")?.classList.remove("show");
+    globalThis.ItemDrawMenu?.close?.();
+    if (name !== "battle") globalThis.ItemDrawMenu?.closeSinglePicker?.();
     cancelAnimations();
     historyEntryPending = name === "history";
     archiveEntryPending = name === "archives";
@@ -1365,10 +1367,12 @@ const DesktopUI = (() => {
     const menu = details.lastElementChild;
     for (const b of [...right.children]) {
       const action = b.getAttribute("onclick") || "";
-      const keep = /globalItemDraw|openHandRaise|openPickerModal|undoLast/.test(
-        action,
-      );
-      const label = /globalItemDraw/.test(action)
+      const isItemDraw =
+        b.id === "btnDockItemDraw" ||
+        /globalItemDraw|ItemDrawMenu/.test(action);
+      const keep =
+        isItemDraw || /openHandRaise|openPickerModal|undoLast/.test(action);
+      const label = isItemDraw
         ? "道具"
         : /openHandRaise/.test(action)
           ? "举手"
@@ -1388,7 +1392,7 @@ const DesktopUI = (() => {
         b.style.padding = "0 8px";
         b.innerHTML =
           icon(
-            /globalItemDraw/.test(action)
+            isItemDraw
               ? "gift"
               : /openHandRaise/.test(action)
                 ? "hand"

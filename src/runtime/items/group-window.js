@@ -171,7 +171,7 @@ function renderItemWindow() {
     <div class="item-inventory-grid queue-inventory-grid">${cards}</div>
     ${g.score < 0 ? '<div class="queue-negative-note">负分保护生效：禁止使用或受到任何道具影响。</div>' : ""}`;
 
-    if (!state.isLocked) {
+    if (!state.isLocked && state.showUnlockedGroupItemPicker !== false) {
       const admin = document.createElement("div");
       admin.className = "god-item-tools queue-admin-tools";
       admin.innerHTML = `<b>${uiIcon("lock_open")}<span>上帝模式 · 现实编辑器</span></b>

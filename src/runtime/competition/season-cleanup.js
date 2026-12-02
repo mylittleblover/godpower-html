@@ -36,6 +36,8 @@ function resetCompetitionDataAfterSettlement() {
   delete state.correctAnswer;
   state.hasStartedOnce = false;
   state.lastRoundAllIn = null;
+  state.lessonSession = null;
+  if (typeof window !== "undefined") window.__lessonRestoredFromSave = false;
   if ("roundNo" in state) state.roundNo = 0;
 
   /* 3. 道具全局状态。

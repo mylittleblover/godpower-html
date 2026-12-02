@@ -1,9 +1,172 @@
 function handleMainAction() {
-  if (!state.roundActive && !state.evaluated) {
-    startRound();
-  } else if (state.roundActive && !state.evaluated) {
-    judgeRound();
+  if (
+    typeof LessonSession !== "undefined" &&
+    !LessonSession.isActive(state)
+  ) {
+    return startClassSession();
   }
+  if (!state.roundActive && !state.evaluated) {
+    return startRound();
+  }
+  if (state.roundActive && !state.evaluated) {
+    return judgeRound();
+  }
+  return false;
+}
+
+async function startClassSession() {
+  if (isStartingRound || isSwitchingRound) return false;
+  if (
+    typeof LessonSession !== "undefined" &&
+    !LessonSession.isActive(state)
+  ) {
+    if (typeof runClassroomCommand === "function") {
+      const accepted = runClassroomCommand(
+        "开始上课",
+        () => {
+          state.lessonSession = LessonSession.start(state);
+          return true;
+        },
+        { recordHistory: false },
+      );
+      if (!accepted) return false;
+      if (
+        typeof classroomCommands !== "undefined" &&
+        classroomCommands?.whenIdle
+      ) {
+        const result = await classroomCommands.whenIdle();
+        if (!result?.ok) return false;
+      }
+    } else {
+      state.lessonSession = LessonSession.start(state);
+    }
+    if (typeof window !== "undefined") {
+      window.__lessonRestoredFromSave = false;
+      if (
+        typeof CustomEvent === "function" &&
+        typeof window.dispatchEvent === "function"
+      ) {
+        window.dispatchEvent(new CustomEvent("godpower:lesson-changed"));
+      }
+    }
+  }
+  return startRound();
+}
+
+async function handleTransportPlayStop() {
+  if (
+    typeof LessonSession !== "undefined" &&
+    !LessonSession.isActive(state)
+  ) {
+    return startClassSession();
+  }
+  if (state.roundActive && !state.evaluated) {
+    return forceEndRound();
+  }
+  if (!state.roundActive && !state.evaluated) {
+    return startRound();
+  }
+  if (state.evaluated) {
+    showToast("本题已结算，请点击右侧 ⏭ 切入下一题");
+    return false;
+  }
+  return false;
+}
+
+async function handleTransportNextRound() {
+  if (
+    typeof LessonSession !== "undefined" &&
+    !LessonSession.isActive(state)
+  ) {
+    showToast("请先点击 ▶ 开始上课");
+    return false;
+  }
+  if (!state.roundActive && !state.evaluated) {
+    return startRound();
+  }
+  return nextRound();
+}
+
+async function endClassSession() {
+  if (
+    typeof LessonSession === "undefined" ||
+    !LessonSession.isActive(state)
+  ) {
+    showToast("当前尚未开始上课");
+    return false;
+  }
+  if (isStartingRound || isSwitchingRound) return false;
+  const wasRoundActive = !!(state.roundActive && !state.evaluated);
+  if (typeof bgmStopAll === "function") {
+    try {
+      bgmStopAll();
+    } catch (e) {}
+  }
+  const itemNames = {};
+  if (typeof ITEM_DEFS !== "undefined" && ITEM_DEFS) {
+    for (const [key, def] of Object.entries(ITEM_DEFS)) {
+      if (def?.name) itemNames[key] = def.name;
+    }
+  }
+  const summary = LessonSession.summarize(state, { itemNames });
+  const finalizeEndClass = async () => {
+    const applyReset = () => {
+      state.lessonSession = null;
+      state.roundActive = false;
+      state.evaluated = false;
+      state.correctAns = "";
+      state.groups.forEach((g) => {
+        g.selectedOpt = "";
+        g.resultText = "";
+        g.animState = "";
+      });
+      return true;
+    };
+    if (typeof runClassroomCommand === "function") {
+      const accepted = runClassroomCommand("下课结算", applyReset, {
+        recordHistory: false,
+      });
+      if (!accepted) return false;
+      if (
+        typeof classroomCommands !== "undefined" &&
+        classroomCommands?.whenIdle
+      ) {
+        const result = await classroomCommands.whenIdle();
+        if (!result?.ok) return false;
+      }
+    } else {
+      applyReset();
+    }
+    if (typeof window !== "undefined") {
+      window.__lessonRestoredFromSave = false;
+      if (
+        typeof CustomEvent === "function" &&
+        typeof window.dispatchEvent === "function"
+      ) {
+        window.dispatchEvent(new CustomEvent("godpower:lesson-changed"));
+      }
+    }
+    if (typeof renderAll === "function") renderAll();
+    showToast("本节课已下课，已回到课前准备状态");
+    return true;
+  };
+  const onCancelResume = () => {
+    if (typeof renderAll === "function") renderAll();
+    if (wasRoundActive) {
+      showToast("已返回课堂，当前题目继续进行");
+    }
+  };
+  if (
+    typeof LessonHonorModal !== "undefined" &&
+    typeof LessonHonorModal.show === "function"
+  ) {
+    LessonHonorModal.show(summary, {
+      onConfirmEnd: finalizeEndClass,
+      onCancelResume,
+    });
+    return true;
+  }
+  return finalizeEndClass();
 }
 
 async function preloadInitialAudio() {

@@ -1,4 +1,4 @@
-/* Animal Island confirmation and alert dialog (compact blob silhouette). */
+/* Animal Island confirmation and alert dialog (compact organic blob silhouette). */
 .theme-dialog {
   position: fixed;
   inset: 0;
@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--animal-mask-bg, rgba(42, 33, 24, 0.42));
+  background: var(--animal-mask-bg, rgba(61, 52, 40, 0.38));
   box-sizing: border-box;
   user-select: none;
 }
@@ -19,13 +19,18 @@
   max-height: min(82vh, 640px);
   overflow: auto;
   box-sizing: border-box;
-  background: var(--animal-bg-color-content, #f7f3df);
+  background:
+    radial-gradient(circle, rgba(196, 184, 158, 0.16) 1.4px, transparent 1.4px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, rgba(196, 184, 158, 0.1) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    var(--animal-bg-color-content, rgb(247, 243, 223));
   color: var(--animal-text-color-body, #725d42);
   clip-path: url(#animal-modal-clip);
   border: none;
   border-radius: 0;
   box-shadow: none;
-  padding: 44px 48px 36px;
+  padding: 44px 48px 34px;
   font-family: var(
     --animal-font-family,
     Nunito,
@@ -36,13 +41,22 @@
     "Microsoft YaHei",
     sans-serif
   );
-  animation: themeDialogIn 0.25s
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  animation: themeDialogIn 220ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
+
+html[data-theme="marx"] .theme-dialog-card {
+  background:
+    radial-gradient(circle, rgba(201, 176, 156, 0.18) 1.4px, transparent 1.4px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, rgba(201, 176, 156, 0.11) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    var(--animal-bg-color-content, #f6edd8);
+}
+
 @keyframes themeDialogIn {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
@@ -56,25 +70,34 @@
   margin-bottom: 14px;
 }
 .theme-dialog-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
   font-size: 20px;
-  background: var(--animal-primary-color-bg, #e6f9f6);
-  color: var(--animal-primary-text, #0d7a71);
+  background:
+    radial-gradient(circle, rgba(130, 213, 187, 0.24) 1.2px, transparent 1.2px)
+      0 0 / 12px 12px,
+    var(--animal-primary-color-bg, #e6f9f6);
+  color: var(--animal-primary-color-active, #11a89b);
   border: 2px solid var(--animal-primary-color, #19c8b9);
 }
 .theme-dialog[data-ui-notice="confirm"] .theme-dialog-icon {
-  background: #fdf3c4;
+  background:
+    radial-gradient(circle, rgba(247, 205, 103, 0.26) 1.2px, transparent 1.2px)
+      0 0 / 12px 12px,
+    #fff8e0;
   color: #8c6207;
   border-color: var(--animal-warning-color, #f5c31c);
 }
 .theme-dialog[data-ui-notice="danger"] .theme-dialog-icon {
-  background: #fbe0e0;
+  background:
+    radial-gradient(circle, rgba(252, 115, 109, 0.22) 1.2px, transparent 1.2px)
+      0 0 / 12px 12px,
+    #ffe8e8;
   color: var(--animal-error-color-active, #c94444);
   border-color: var(--animal-error-color, #e05a5a);
 }
@@ -94,11 +117,14 @@
   padding: 4px 2px 2px;
   user-select: text;
 }
+.theme-dialog-card .theme-dialog-actions,
 .theme-dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 22px;
+  padding-top: 16px;
+  margin-top: 20px;
+  border-top: 2px dashed var(--animal-border-color-strong, #d4c4a8);
   flex-wrap: wrap;
 }
 .theme-dialog-btn {
@@ -113,12 +139,11 @@
   letter-spacing: 0.02em;
   cursor: pointer;
   transition:
-    transform 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    background-color 0.2s
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    border-color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    box-shadow 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transform 130ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-color 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    color 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 .theme-dialog-btn.secondary {
   background: var(--animal-bg-color-card, #fffdf7);
@@ -126,26 +151,15 @@
   border-color: var(--animal-border-color, #c4b89e);
   box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
 }
-.theme-dialog-btn.secondary:hover:not(:disabled) {
-  border-color: var(--animal-primary-color, #19c8b9);
-  color: var(--animal-primary-text, #0d7a71);
-  box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
-  transform: translateY(-1px);
-}
 .theme-dialog-btn.secondary:active:not(:disabled) {
-  transform: translateY(0);
-  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+  transform: scale(0.97);
+  box-shadow: none;
 }
 .theme-dialog-btn.primary {
   background: var(--animal-focus-yellow, #ffcc00);
   color: #5a3b14;
   border-color: var(--animal-focus-yellow-dark, #e0b800);
   box-shadow: 0 5px 0 0 var(--animal-focus-yellow-dark, #e0b800);
-}
-.theme-dialog-btn.primary:hover:not(:disabled) {
-  background: #ffd633;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 0 0 var(--animal-focus-yellow-dark, #e0b800);
 }
 .theme-dialog-btn.primary:active:not(:disabled) {
   transform: translateY(2px);
@@ -157,19 +171,34 @@
   border-color: #9e2d2d;
   box-shadow: 0 5px 0 0 #9e2d2d;
 }
-.theme-dialog-btn.danger:hover:not(:disabled) {
-  background: var(--animal-error-color, #e05a5a);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 0 0 #9e2d2d;
-}
 .theme-dialog-btn.danger:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 1px 0 0 #9e2d2d;
 }
 .theme-dialog-btn:focus-visible {
-  outline: 2px solid var(--animal-primary-color, #19c8b9);
+  outline: 2.5px solid var(--animal-focus-yellow, #ffcc00);
   outline-offset: 2px;
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-dialog-btn.secondary:hover:not(:disabled) {
+    border-color: var(--animal-primary-color, #19c8b9);
+    color: var(--animal-primary-color-active, #11a89b);
+    box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+    transform: translateY(-1px);
+  }
+  .theme-dialog-btn.primary:hover:not(:disabled) {
+    background: #ffd633;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 0 var(--animal-focus-yellow-dark, #e0b800);
+  }
+  .theme-dialog-btn.danger:hover:not(:disabled) {
+    background: var(--animal-error-color, #e05a5a);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 0 #9e2d2d;
+  }
+}
+
 @media (max-width: 600px) {
   .theme-dialog-card {
     padding: 36px 32px 28px;
@@ -184,5 +213,8 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-dialog-card {
     animation: none;
+  }
+  .theme-dialog-btn {
+    transition-duration: 0.01ms;
   }
 }

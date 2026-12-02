@@ -23,23 +23,23 @@
 .persistent-aura.aura-invincible {
   border-color: #ff5c7c;
   box-shadow:
-    0 0 12px rgba(255, 92, 124, 0.72),
-    0 0 22px rgba(245, 195, 28, 0.45);
+    0 0 12px rgba(255, 92, 124, 0.68),
+    0 0 22px rgba(247, 205, 103, 0.48);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 .persistent-aura.aura-mega {
   border-color: #f0883e;
   box-shadow:
-    0 0 12px rgba(240, 136, 62, 0.72),
-    0 0 22px rgba(229, 146, 102, 0.52);
+    0 0 12px rgba(240, 136, 62, 0.68),
+    0 0 22px rgba(229, 146, 102, 0.5);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 .persistent-aura.aura-power {
   border-color: #f5c31c;
   box-shadow:
-    0 0 12px rgba(245, 195, 28, 0.72),
+    0 0 12px rgba(245, 195, 28, 0.68),
     0 0 22px rgba(247, 205, 103, 0.52);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
@@ -47,7 +47,7 @@
 .persistent-aura.aura-ice {
   border-color: #38bdf8;
   box-shadow:
-    0 0 12px rgba(56, 189, 248, 0.72),
+    0 0 12px rgba(56, 189, 248, 0.68),
     0 0 22px rgba(130, 213, 187, 0.48);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
@@ -55,50 +55,50 @@
 .persistent-aura.aura-burn {
   border-color: #e05a5a;
   box-shadow:
-    0 0 12px rgba(224, 90, 90, 0.72),
-    0 0 22px rgba(232, 120, 120, 0.52);
+    0 0 12px rgba(224, 90, 90, 0.68),
+    0 0 22px rgba(252, 115, 109, 0.48);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 .persistent-aura.aura-freeze {
   border-color: #19c8b9;
   box-shadow:
-    0 0 12px rgba(25, 200, 185, 0.72),
-    0 0 22px rgba(61, 212, 198, 0.52);
+    0 0 12px rgba(25, 200, 185, 0.68),
+    0 0 22px rgba(130, 213, 187, 0.52);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 .persistent-aura.aura-paralysis {
   border-color: #a374e8;
   box-shadow:
-    0 0 12px rgba(163, 116, 232, 0.72),
-    0 0 22px rgba(183, 125, 238, 0.52);
+    0 0 12px rgba(163, 116, 232, 0.68),
+    0 0 22px rgba(183, 125, 238, 0.5);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 .persistent-aura.aura-poison {
   border-color: #6fba2c;
   box-shadow:
-    0 0 12px rgba(111, 186, 44, 0.72),
-    0 0 22px rgba(138, 198, 138, 0.52);
+    0 0 12px rgba(111, 186, 44, 0.68),
+    0 0 22px rgba(138, 198, 138, 0.5);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 .persistent-aura.aura-dizziness {
   border-color: #e377c2;
   box-shadow:
-    0 0 12px rgba(227, 119, 194, 0.72),
-    0 0 22px rgba(248, 166, 178, 0.52);
+    0 0 12px rgba(227, 119, 194, 0.68),
+    0 0 22px rgba(248, 166, 178, 0.5);
   animation: auraBreath 2.8s ease-in-out infinite;
 }
 
 @keyframes auraBreath {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.48;
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.92;
   }
 }
 
@@ -128,8 +128,8 @@
   border: 3px solid var(--bm-color);
   transform: translate(-50%, -50%) scale(0.2);
   opacity: 0;
-  animation: bmWaveOut 1.15s
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+  animation: bmWaveOut 1.15s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))
+    both;
   z-index: -1;
 }
 
@@ -164,7 +164,7 @@
   opacity: 0;
   transform: rotate(var(--a)) translateY(0) scale(0.4);
   animation: bmShardFly var(--d, 0.8s)
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+    var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
   animation-delay: 0.08s;
 }
 
@@ -195,8 +195,7 @@
     var(--bm-color) 52%,
     transparent 88%
   );
-  animation: bmSweep 1.1s
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+  animation: bmSweep 1.1s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
   filter: saturate(1.25) contrast(1.06);
 }
 
@@ -208,8 +207,7 @@
     #82d5bb 22px 24px,
     transparent 25px 40px
   );
-  animation: bmFrost 1.25s
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)) both;
+  animation: bmFrost 1.25s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 @keyframes bmFrost {
@@ -259,7 +257,7 @@
   align-items: center;
   padding: 4px 12px;
   border-radius: 50px;
-  border: 2px solid var(--animal-border-color-light, #e8e2d6);
+  border: 2px solid color-mix(in srgb, var(--bm-color) 42%, #e8e2d6);
   font-family: var(
     --animal-font-family,
     "Nunito",
@@ -270,7 +268,7 @@
     sans-serif
   );
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--animal-text-color, #794f27);
   background: rgba(255, 253, 247, 0.96);
   box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
@@ -307,8 +305,9 @@
 .cf-sound-category {
   margin: 10px 0;
   border: 2px solid var(--animal-border-color-light, #e8e2d6);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--animal-bg-color-content, #f7f3df);
+  box-shadow: none;
   padding: 12px;
 }
 
@@ -333,8 +332,7 @@ body[data-item-fx="off"] .persistent-aura {
 
 #groupList .card-header-row,
 #groupList .card-action-row {
-  transition: opacity 0.35s
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition: opacity 240ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 
 /* Distinct silhouettes retain each item's identity in warm Animal Island hues. */
@@ -353,7 +351,7 @@ body[data-item-fx="off"] .persistent-aura {
     var(--bm-color) 25%,
     transparent 65%
   );
-  animation: bmFlame 1.1s ease-out both;
+  animation: bmFlame 1.1s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="bomb"]::before {
@@ -363,7 +361,7 @@ body[data-item-fx="off"] .persistent-aura {
     #e59266 14%,
     transparent 46%
   );
-  animation: bmBurst 1.1s ease-out both;
+  animation: bmBurst 1.1s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="horn"]::before {
@@ -373,17 +371,17 @@ body[data-item-fx="off"] .persistent-aura {
     var(--bm-color) 15px 17px,
     transparent 18px 27px
   );
-  animation: bmBurst 1.1s ease-out both;
+  animation: bmBurst 1.1s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="ink"]::before {
   background: radial-gradient(ellipse, #5b4636 8%, transparent 68%);
-  animation: bmMist 1.2s ease-out both;
+  animation: bmMist 1.2s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="ghost"]::before {
   background: radial-gradient(ellipse, #dfd0f7, transparent 65%);
-  animation: bmMist 1.2s ease-out both;
+  animation: bmMist 1.2s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="boomerang"]::before {
@@ -393,8 +391,7 @@ body[data-item-fx="off"] .persistent-aura {
   border-bottom-color: transparent;
   border-radius: 50%;
   background: none;
-  animation: bmTurn 1.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1))
-    both;
+  animation: bmTurn 1.2s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="banana"]::before {
@@ -412,7 +409,7 @@ body[data-item-fx="off"] .persistent-aura {
     #9a835a 41% 60%,
     transparent 61%
   );
-  animation: bmStrike 1.1s ease-out both;
+  animation: bmStrike 1.1s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="bullet"]::before {
@@ -447,7 +444,7 @@ body[data-item-fx="off"] .persistent-aura {
       #a374e8 54%,
       transparent 60%
     );
-  animation: bmSpell 1.15s ease-out both;
+  animation: bmSpell 1.15s var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
 
 .bm-layer[data-family="box"]::before {

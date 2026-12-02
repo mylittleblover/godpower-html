@@ -6,25 +6,38 @@
   width: max-content;
   max-width: min(330px, calc(100vw - 24px));
   padding: 10px 14px;
-  border: 2px solid var(--animal-border-color-strong);
+  border: 2px solid var(--animal-border-color-strong, #c4b89e);
   border-radius: 16px;
-  background: var(--animal-bg-color-content);
-  color: var(--animal-text-color-body);
+  background: var(--animal-bg-color-content, rgb(247, 243, 223));
+  color: var(--animal-text-color-body, #725d42);
   box-shadow: var(--animal-shadow-base);
   font-family: var(--animal-font-family);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.5;
   opacity: 0;
-  transform: translateY(4px);
+  transform: translateY(4px) scale(0.96);
+  transform-origin: bottom center;
   transition:
-    opacity var(--animal-motion-duration-fast) var(--animal-motion-ease),
-    transform var(--animal-motion-duration-fast) var(--animal-motion-ease);
+    opacity 125ms var(--ease-out),
+    transform 125ms var(--ease-out);
+}
+
+.dock-humor-tip[data-placement="bottom"] {
+  transform-origin: top center;
 }
 
 .dock-humor-tip.show {
   opacity: 1;
-  transform: none;
+  transform: translateY(0) scale(1);
+}
+
+.dock-humor-tip[data-instant="true"] {
+  transition-duration: 0ms;
+}
+
+html[data-tooltips-disabled="1"] .dock-humor-tip {
+  display: none;
 }
 
 .dock-humor-tip b {
@@ -37,4 +50,11 @@
 
 .dock-humor-tip span {
   color: var(--animal-text-color-muted-aa);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-humor-tip {
+    transition: none;
+    transform: none;
+  }
 }

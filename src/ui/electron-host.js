@@ -137,8 +137,15 @@
       (typeof handItemDrawTimer !== "undefined" && handItemDrawTimer)
         ? 1
         : 0;
+    const lessonActive =
+      globalThis.LessonSession?.isActive?.(state) &&
+      !globalThis.ClassroomSandbox?.isActive?.()
+        ? 1
+        : 0;
+    const tooltipsEnabled =
+      window.GodpowerTooltips?.isEnabled?.() !== false ? 1 : 0;
     return (
-      `${theme}#${state?.isLocked ? 1 : 0}#${window.classroomUnsavedChanges ? 1 : 0}#${itemsEnabled}:${drawBusy}` +
+      `${theme}#${state?.isLocked ? 1 : 0}#${window.classroomUnsavedChanges ? 1 : 0}#${itemsEnabled}:${drawBusy}:${lessonActive}:${tooltipsEnabled}` +
       `#${saveCtx?.saveId || ""}:${saveCtx?.generation || ""}:${saveStatus?.revision || ""}` +
       `#${picker.mode || ""}:${picker.antiRepeat ? 1 : 0}:${preSig}` +
       `#${spinning}:${settling}:${chosenSig}` +
@@ -158,6 +165,11 @@
       : null;
     const payload = {
       ...snapshot,
+      lessonActive: Boolean(
+        globalThis.LessonSession?.isActive?.(state) &&
+          !globalThis.ClassroomSandbox?.isActive?.(),
+      ),
+      tooltipsEnabled: window.GodpowerTooltips?.isEnabled?.() !== false,
       saveContext: globalThis.SaveManager?.context?.() || null,
       hand: handSnapshot
         ? {
@@ -298,6 +310,8 @@
   window.addEventListener("godpower:save-status", schedulePublish);
   window.addEventListener("godpower:theme", schedulePublish);
   window.addEventListener("godpower:sandbox-changed", publish);
+  window.addEventListener("godpower:lesson-changed", schedulePublish);
+  window.addEventListener("godpower:tooltips-changed", schedulePublish);
   document.addEventListener("godpower:visual", schedulePublish);
   window.addEventListener(
     "DOMContentLoaded",

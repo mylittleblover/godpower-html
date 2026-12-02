@@ -1,14 +1,19 @@
-/* Danger action row for clearing classroom item data. */
+/* Danger action row for clearing classroom item data (pattern-app-red stationery + 3D danger-primary pill). */
 
 .clear-items-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 16px 18px;
-  border: 1.5px solid #f5c6be;
+  padding: 16px 20px;
+  border: 1.8px solid #fc736d;
   border-radius: 20px;
-  background: #fff5f2;
+  background:
+    radial-gradient(circle, rgba(252, 115, 109, 0.2) 1.4px, transparent 1.4px) 0
+      0 / 28px 28px,
+    radial-gradient(circle, rgba(255, 160, 155, 0.14) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    #ffe8e8;
   box-shadow: none;
 }
 .clear-items-copy {
@@ -18,7 +23,7 @@
   gap: 4px;
 }
 .clear-items-copy b {
-  color: var(--animal-error-color-active, #c94444);
+  color: #9e252c;
   font-size: 14px;
   font-weight: 800;
 }
@@ -31,6 +36,31 @@
 .clear-items-row .btn-danger {
   flex: none;
   white-space: nowrap;
+  border-radius: 50px;
+  background: #e05a5a;
+  border: 2px solid #e05a5a;
+  color: #fffdf7;
+  font-weight: 800;
+  box-shadow: 0 5px 0 0 #c94444;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .clear-items-row .btn-danger:hover:not(:disabled) {
+    background: #e87878;
+    border-color: #e87878;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 0 #c94444;
+  }
+}
+.clear-items-row .btn-danger:active:not(:disabled) {
+  background: #c94444;
+  border-color: #c94444;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #c94444;
 }
 @media (max-width: 640px) {
   .clear-items-row {
@@ -39,5 +69,10 @@
   }
   .clear-items-row .btn-danger {
     width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clear-items-row .btn-danger {
+    transition: none;
   }
 }

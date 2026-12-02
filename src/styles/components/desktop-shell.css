@@ -224,16 +224,21 @@
   cursor: pointer;
   box-shadow: var(--animal-shadow-sm);
   transition:
-    border-color var(--animal-motion-duration-fast) var(--animal-motion-ease),
-    background-color var(--animal-motion-duration-fast)
-      var(--animal-motion-ease),
-    transform var(--animal-motion-duration-fast) var(--animal-motion-ease);
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 130ms var(--ease-out);
 }
 
-.ui-scroll-buttons button:not(:disabled):hover {
-  border-color: var(--animal-primary-color);
-  background: var(--animal-primary-color-bg);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .ui-scroll-buttons button:not(:disabled):hover {
+    border-color: var(--animal-primary-color);
+    background: var(--animal-primary-color-bg);
+    transform: translateY(-1px);
+  }
+}
+
+.ui-scroll-buttons button:not(:disabled):active {
+  transform: scale(0.95);
 }
 
 .ui-scroll-buttons button:disabled {
@@ -271,13 +276,15 @@
   box-shadow: none;
   cursor: pointer;
   transition:
-    border-color var(--animal-motion-duration-base) var(--animal-motion-ease),
-    transform var(--animal-motion-duration-base) var(--animal-motion-ease);
+    border-color 180ms ease,
+    transform 180ms var(--ease-out);
 }
 
-:is(.ui-group-card, .ui-group-repeat):hover {
-  border-color: var(--group-color, var(--animal-primary-color));
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  :is(.ui-group-card, .ui-group-repeat):hover {
+    border-color: var(--group-color, var(--animal-primary-color));
+    transform: translateY(-2px);
+  }
 }
 
 :is(.ui-group-card, .ui-group-repeat) .ui-group-title {
@@ -338,12 +345,13 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  transition: transform var(--animal-motion-duration-base)
-    var(--animal-motion-ease);
+  transition: transform 180ms var(--ease-out);
 }
 
-.ui-daily-grid .ui-panel:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .ui-daily-grid .ui-panel:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .ui-daily-grid h3 {
@@ -403,8 +411,10 @@
       var(--animal-motion-ease);
 }
 
-.ui-quiz-options button:hover {
-  border-color: var(--animal-primary-color);
+@media (hover: hover) and (pointer: fine) {
+  .ui-quiz-options button:hover {
+    border-color: var(--animal-primary-color);
+  }
 }
 
 .ui-quiz-options button[aria-pressed="true"] {
@@ -480,8 +490,10 @@
     var(--animal-motion-ease);
 }
 
-.ui-history:hover {
-  border-color: var(--animal-primary-color);
+@media (hover: hover) and (pointer: fine) {
+  .ui-history:hover {
+    border-color: var(--animal-primary-color);
+  }
 }
 
 .ui-history[data-kind="score"] {
@@ -777,24 +789,27 @@ body[data-current-view="settings"] {
   min-width: 0;
   height: 36px;
   padding: 0 32px 0 36px;
-  border: 2px solid var(--animal-border-color-light);
+  border: 2px solid var(--animal-border-color-strong, #c4b89e);
   border-radius: var(--animal-border-radius-pill);
-  background: var(--animal-bg-color-input);
+  background: var(--animal-input-fill, #fffbe7);
   color: var(--animal-text-color);
   font-family: var(--animal-font-family);
   font-size: 13px;
   font-weight: 600;
   box-sizing: border-box;
   transition:
-    border-color var(--animal-motion-duration-fast) var(--animal-motion-ease),
-    background-color var(--animal-motion-duration-fast)
-      var(--animal-motion-ease);
+    border-color 160ms ease,
+    box-shadow 160ms var(--ease-out),
+    background-color 160ms ease;
 }
 
 .ui-settings-search input:focus {
   outline: none;
-  border-color: var(--animal-primary-color);
-  background: #fffdf7;
+  border-color: var(--animal-focus-yellow);
+  box-shadow:
+    0 2px 0 0 var(--animal-focus-yellow-dark),
+    0 0 0 3px rgba(255, 204, 0, 0.22);
+  background: var(--animal-input-fill, #fffbe7);
 }
 
 .ui-settings-search-clear {
@@ -1096,19 +1111,27 @@ body[data-current-view="settings"] {
   border: 2.5px solid #c4b89e;
   border-radius: 50px;
   background: #d4c9b4;
-  box-shadow: inset 0 2px 4px rgba(114, 93, 66, 0.15);
+  box-shadow: inset 0 2px 4px rgba(114, 93, 66, 0.16);
   cursor: pointer;
   transition:
-    background-color var(--animal-motion-duration-base)
-      var(--animal-motion-ease),
-    border-color var(--animal-motion-duration-base) var(--animal-motion-ease),
-    box-shadow var(--animal-motion-duration-base) var(--animal-motion-ease);
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
-:is(#view-settings, .ui-settings-row)
-  input[type="checkbox"]:not(.ui-toggle input):hover:not(:disabled),
-#chkAntiRepeat:hover:not(:disabled) {
-  border-color: #a89878;
+@media (hover: hover) and (pointer: fine) {
+  :is(#view-settings, .ui-settings-row)
+    input[type="checkbox"]:not(.ui-toggle input):hover:not(:disabled),
+  #chkAntiRepeat:hover:not(:disabled) {
+    border-color: #a89878;
+  }
+
+  :is(#view-settings, .ui-settings-row)
+    input[type="checkbox"]:not(.ui-toggle input):checked:hover:not(:disabled),
+  #chkAntiRepeat:checked:hover:not(:disabled) {
+    background: #7ccc70;
+    border-color: #5a9e1e;
+  }
 }
 
 :is(#view-settings, .ui-settings-row)
@@ -1124,11 +1147,11 @@ body[data-current-view="settings"] {
   height: 21px;
   border: 2.5px solid #c4b89e;
   border-radius: 50%;
-  background: #f7f3df;
+  background: rgb(247, 243, 223);
   box-shadow: none;
   transition:
-    transform var(--animal-motion-duration-base) var(--animal-motion-ease),
-    border-color var(--animal-motion-duration-base) var(--animal-motion-ease);
+    transform 220ms var(--ease-out),
+    border-color 200ms ease;
 }
 
 :is(#view-settings, .ui-settings-row)
@@ -1136,14 +1159,7 @@ body[data-current-view="settings"] {
 #chkAntiRepeat:checked {
   background: #86d67a;
   border-color: #6fba2c;
-  box-shadow: inset 0 2px 4px rgba(90, 158, 30, 0.2);
-}
-
-:is(#view-settings, .ui-settings-row)
-  input[type="checkbox"]:not(.ui-toggle input):checked:hover:not(:disabled),
-#chkAntiRepeat:checked:hover:not(:disabled) {
-  background: #7ccc70;
-  border-color: #5a9e1e;
+  box-shadow: inset 0 2px 4px rgba(90, 158, 30, 0.22);
 }
 
 :is(#view-settings, .ui-settings-row)
@@ -1339,8 +1355,10 @@ body[data-current-view="settings"] {
   content: "−";
 }
 
-.ui-settings-disclosure > summary:hover {
-  background: var(--animal-bg-color-input);
+@media (hover: hover) and (pointer: fine) {
+  .ui-settings-disclosure > summary:hover {
+    background: var(--animal-bg-color-input);
+  }
 }
 
 .ui-settings-disclosure > summary:focus-visible {
@@ -1864,12 +1882,25 @@ body[data-current-view="settings"] {
 
 #view-settings [data-category-panel="about"] .gameplay-about-tabs {
   display: inline-flex;
-  padding: 5px;
+  padding: 4px;
   border-radius: var(--animal-border-radius-pill);
-  background: var(--animal-bg-color);
-  border: 2px solid var(--animal-border-color-light);
+  background: rgb(247, 243, 223);
+  border: 2px solid #ded2ba;
+  box-shadow: inset 0 1px 3px rgba(114, 93, 66, 0.08);
   gap: 4px;
   margin-bottom: 16px;
+}
+
+html[data-theme="marx"]
+  #view-settings
+  [data-category-panel="about"]
+  .gameplay-about-tabs,
+body.theme-marx
+  #view-settings
+  [data-category-panel="about"]
+  .gameplay-about-tabs {
+  background: var(--animal-bg-color-content);
+  border-color: var(--animal-border-color-strong);
 }
 
 #view-settings [data-category-panel="about"] .gameplay-about-tabs .btn {
@@ -1881,18 +1912,26 @@ body[data-current-view="settings"] {
 }
 
 #view-settings [data-category-panel="about"] .gameplay-about-tabs .btn.active {
-  background: #0cc0b5;
-  border-color: #0cc0b5;
+  background: var(--animal-tab-active-bg, #0cc0b5);
+  border-color: var(--animal-tab-active-bg, #0cc0b5);
   color: #fff9e3;
+  box-shadow: 0 3px 0 0
+    var(--animal-tab-active-shadow, rgba(14, 148, 138, 0.38));
 }
 
+html[data-theme="marx"]
+  #view-settings
+  [data-category-panel="about"]
+  .gameplay-about-tabs
+  .btn.active,
 body.theme-marx
   #view-settings
   [data-category-panel="about"]
   .gameplay-about-tabs
   .btn.active {
-  background: var(--animal-primary-color);
-  border-color: var(--animal-primary-color);
+  background: var(--animal-tab-active-bg, #c93b42);
+  border-color: var(--animal-tab-active-bg, #c93b42);
+  box-shadow: 0 3px 0 0 var(--animal-tab-active-shadow, rgba(142, 30, 36, 0.38));
 }
 
 #view-settings [data-category-panel="about"] #aboutMain {
@@ -2046,14 +2085,15 @@ body.theme-marx
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  background: var(--animal-bg-color-content);
-  border: 2px solid var(--animal-border-color-strong);
+  background: var(--animal-bg-color-content, rgb(247, 243, 223));
+  border: 2px solid var(--animal-border-color-strong, #c4b89e);
   border-radius: 20px;
   box-shadow: var(--animal-shadow-lg);
   padding: 14px;
   z-index: 1000;
   max-height: 65vh;
   overflow: auto;
+  transform-origin: bottom right;
 }
 
 .ui-dock-menu:not([open]) .ui-dock-menu-body {
@@ -2096,10 +2136,12 @@ body.theme-marx
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity var(--animal-motion-duration-base) var(--animal-motion-ease),
-    transform var(--animal-motion-duration-base) var(--animal-motion-ease);
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
 }
 
+html[data-theme="marx"] #toast.ui-toast,
+html[data-theme="marx"] .ui-toast,
 body.theme-marx #toast.ui-toast,
 body.theme-marx .ui-toast {
   background: var(--animal-primary-color-bg);

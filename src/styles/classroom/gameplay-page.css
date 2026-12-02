@@ -20,35 +20,55 @@
   box-shadow: none;
 }
 .gameplay-page-heading {
+  position: relative;
+  overflow: hidden;
   align-items: center;
   margin-bottom: 0;
+  padding-bottom: 26px;
+  border-radius: 22px;
   background:
-    radial-gradient(
-        circle,
-        color-mix(in srgb, var(--animal-primary-color) 18%, transparent) 1.4px,
-        transparent 1.4px
-      )
+    radial-gradient(circle, rgba(130, 213, 187, 0.24) 1.5px, transparent 1.5px)
       0 0 / 28px 28px,
-    radial-gradient(
-        circle,
-        color-mix(in srgb, var(--animal-primary-color) 12%, transparent) 1px,
-        transparent 1px
-      )
-      7px 7px / 14px 14px,
-    color-mix(in srgb, var(--animal-primary-color) 11%, #fffdf7);
-  border: 2px solid
-    color-mix(
-      in srgb,
-      var(--animal-primary-color) 42%,
-      var(--animal-border-color-light)
-    );
-  color: var(--animal-text-color);
+    radial-gradient(circle, rgba(170, 235, 210, 0.16) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    #e8faf5;
+  border: 2px solid #82d5bb;
+  box-shadow: none;
+  color: var(--animal-text-color, #794f27);
+}
+html[data-theme="marx"] .gameplay-page-heading,
+body.theme-marx .gameplay-page-heading {
+  background:
+    radial-gradient(circle, rgba(201, 59, 66, 0.16) 1.5px, transparent 1.5px) 0
+      0 / 28px 28px,
+    radial-gradient(circle, rgba(245, 195, 28, 0.2) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    #fdf1e6;
+  border-color: #e39a8e;
+}
+.gameplay-page-heading::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 8px;
+  height: 8px;
+  pointer-events: none;
+  opacity: 0.74;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%2319c8b9' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 96px 8px;
+  background-position: center;
+}
+html[data-theme="marx"] .gameplay-page-heading::after,
+body.theme-marx .gameplay-page-heading::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cpath d='M0 2.5 C 30 2.5, 30 7.5, 60 7.5 C 90 7.5, 90 2.5, 120 2.5' fill='none' stroke='%23c93b42' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 .gameplay-page-heading h2 {
-  color: var(--animal-text-color);
+  color: var(--animal-text-color, #794f27);
 }
 .gameplay-page-heading .ui-collection-sub {
-  color: var(--animal-text-color-muted-aa);
+  color: var(--animal-text-color-muted-aa, #6e5a42);
 }
 .gameplay-overview {
   display: flex;
@@ -57,12 +77,29 @@
   gap: 8px;
 }
 .gameplay-overview .ui-chip {
-  color: var(--animal-text-color);
+  color: var(--animal-text-color, #794f27);
   background: #fffdf7;
-  border: 1.5px solid var(--animal-border-color-light);
+  border: 1.8px solid #82d5bb;
   border-radius: 50px;
-  padding: 5px 12px;
-  font-weight: 700;
+  padding: 5px 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.gameplay-overview .ui-chip:nth-child(2) {
+  border-color: #f7cd67;
+  background: #fffdf2;
+}
+.gameplay-overview .ui-chip:nth-child(3) {
+  border-color: #e59266;
+  background: #fff9f5;
+}
+.gameplay-overview .ui-chip:nth-child(4) {
+  border-color: #f8a6b2;
+  background: #fff6f8;
+}
+html[data-theme="marx"] .gameplay-overview .ui-chip:first-child,
+body.theme-marx .gameplay-overview .ui-chip:first-child {
+  border-color: #e39a8e;
 }
 .gameplay-toolbar {
   display: flex;
@@ -72,15 +109,21 @@
   gap: var(--grid-gap, 14px);
   margin-bottom: 0;
 }
+/* Authentic Animal Island Tabs capsule tray */
 .gameplay-tabs {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
   padding: 5px;
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  background: rgb(247, 243, 223);
+  border: 1.8px solid #dfd3b8;
   border-radius: 50px;
+}
+html[data-theme="marx"] .gameplay-tabs,
+body.theme-marx .gameplay-tabs {
+  background: var(--animal-bg-color-content, #f6edd8);
+  border-color: #dfc9b6;
 }
 .gameplay-tabs .btn {
   border-radius: 50px;
@@ -88,34 +131,69 @@
   background: transparent;
   color: var(--animal-text-color, #794f27);
   box-shadow: none;
-  font-weight: 600;
+  font-weight: 700;
   padding: 7px 16px;
   transition:
-    background-color 0.25s
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    color 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    box-shadow 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.gameplay-tabs .btn:hover:not(.btn-primary):not([aria-current="true"]) {
-  background: rgba(25, 200, 185, 0.12);
-  color: var(--animal-text-color, #794f27);
-  border-color: transparent;
-  box-shadow: none;
-  transform: none;
+@media (hover: hover) and (pointer: fine) {
+  .gameplay-tabs .btn:hover:not(.btn-primary):not([aria-current="true"]) {
+    background: rgba(25, 200, 185, 0.14);
+    color: var(--animal-text-color, #794f27);
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+  html[data-theme="marx"]
+    .gameplay-tabs
+    .btn:hover:not(.btn-primary):not([aria-current="true"]),
+  body.theme-marx
+    .gameplay-tabs
+    .btn:hover:not(.btn-primary):not([aria-current="true"]) {
+    background: rgba(201, 59, 66, 0.12);
+  }
+}
+.gameplay-tabs .btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .gameplay-tabs .btn.btn-primary,
 .gameplay-tabs .btn[aria-current="true"] {
   background: #0cc0b5;
   color: #fff9e3;
   border-color: #0cc0b5;
-  font-weight: 700;
-  box-shadow: 0 3px 0 0 rgba(61, 52, 40, 0.1);
+  font-weight: 800;
+  box-shadow: 0 3px 0 0 rgba(14, 148, 138, 0.35);
 }
-.gameplay-tabs .btn.btn-primary:hover,
-.gameplay-tabs .btn[aria-current="true"]:hover {
-  background: #14b6a8;
+html[data-theme="marx"] .gameplay-tabs .btn.btn-primary,
+html[data-theme="marx"] .gameplay-tabs .btn[aria-current="true"],
+body.theme-marx .gameplay-tabs .btn.btn-primary,
+body.theme-marx .gameplay-tabs .btn[aria-current="true"] {
+  background: #c93b42;
+  border-color: #c93b42;
   color: #fff9e3;
-  transform: none;
+  box-shadow: 0 3px 0 0 rgba(158, 37, 44, 0.35);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gameplay-tabs .btn.btn-primary:hover,
+  .gameplay-tabs .btn[aria-current="true"]:hover {
+    background: #14b6a8;
+    border-color: #14b6a8;
+    color: #fff9e3;
+    transform: none;
+    box-shadow: 0 3px 0 0 rgba(14, 148, 138, 0.35);
+  }
+  html[data-theme="marx"] .gameplay-tabs .btn.btn-primary:hover,
+  html[data-theme="marx"] .gameplay-tabs .btn[aria-current="true"]:hover,
+  body.theme-marx .gameplay-tabs .btn.btn-primary:hover,
+  body.theme-marx .gameplay-tabs .btn[aria-current="true"]:hover {
+    background: #dc535a;
+    border-color: #dc535a;
+    box-shadow: 0 3px 0 0 rgba(158, 37, 44, 0.35);
+  }
 }
 .gameplay-toolbar label {
   display: flex;
@@ -130,31 +208,32 @@
   height: 42px;
   box-sizing: border-box;
   padding: 0 18px;
-  border: 2.5px solid var(--animal-border-color, #c4b89e);
+  border: 2.5px solid #c4b89e;
   border-radius: 50px;
   color: var(--animal-text-color, #794f27);
-  background: var(--animal-bg-color-input, #fffbe7);
+  background: #fffbe7;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   outline: none;
   transition:
-    border-color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    background-color 0.2s
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    box-shadow 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .gameplay-toolbar input::placeholder {
   color: var(--animal-text-color-disabled, #c4b89e);
   font-weight: 400;
 }
-.gameplay-toolbar input:hover:not(:disabled) {
-  border-color: var(--animal-border-color-hover, #a89878);
+@media (hover: hover) and (pointer: fine) {
+  .gameplay-toolbar input:hover:not(:disabled) {
+    border-color: var(--animal-border-color-hover, #a89878);
+  }
 }
 .gameplay-toolbar input:focus {
-  border-color: var(--animal-focus-yellow-dark, #e0b800);
-  background: var(--animal-bg-color-card, #fffdf7);
-  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.28);
+  border-color: #ffcc00;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.3);
 }
 .gameplay-toolbar input:disabled {
   background: var(--animal-bg-color-disabled, #f0ece2);
@@ -164,11 +243,16 @@
 .gameplay-rules {
   color: var(--animal-text-color-body, #725d42);
   line-height: 1.8;
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  background: rgb(247, 243, 223);
+  border: 1.8px solid #dfd3b8;
   border-radius: 20px;
   padding: 22px 24px;
   box-shadow: none;
+}
+html[data-theme="marx"] .gameplay-rules,
+body.theme-marx .gameplay-rules {
+  background: var(--animal-bg-color-content, #f6edd8);
+  border-color: #dfc9b6;
 }
 .gameplay-about-tabs {
   display: flex;
@@ -352,24 +436,75 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.gameplay-demo-play,
+/* Authentic Animal Island 3D primary "播放道具演示" CTA */
+.gameplay-demo-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 50px;
+  border: 2px solid #19c8b9;
+  background: #19c8b9;
+  color: #fffdf7;
+  font-weight: 800;
+  box-shadow: 0 5px 0 0 #0f8f84;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+html[data-theme="marx"] .gameplay-demo-play,
+body.theme-marx .gameplay-demo-play {
+  border-color: #c93b42;
+  background: #c93b42;
+  box-shadow: 0 5px 0 0 #9e252c;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gameplay-demo-play:hover:not(:disabled) {
+    background: #2bd6c7;
+    border-color: #2bd6c7;
+    color: #fffdf7;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 0 #0f8f84;
+  }
+  html[data-theme="marx"] .gameplay-demo-play:hover:not(:disabled),
+  body.theme-marx .gameplay-demo-play:hover:not(:disabled) {
+    background: #dc535a;
+    border-color: #dc535a;
+    box-shadow: 0 6px 0 0 #9e252c;
+  }
+}
+.gameplay-demo-play:active:not(:disabled) {
+  background: #11a89b;
+  border-color: #11a89b;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #0f8f84;
+}
+html[data-theme="marx"] .gameplay-demo-play:active:not(:disabled),
+body.theme-marx .gameplay-demo-play:active:not(:disabled) {
+  background: #a82830;
+  border-color: #a82830;
+  box-shadow: 0 1px 0 0 #9e252c;
+}
 .gameplay-demo-secondary {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  border-radius: 50px;
+  border: 2px solid #c4b89e;
+  background: #fffdf7;
+  color: var(--animal-text-color, #794f27);
+  box-shadow: 0 2px 4px 0 rgba(61, 52, 40, 0.06);
   transition:
-    transform var(--animal-motion-duration-fast, 0.15s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    background-color var(--animal-motion-duration-fast, 0.15s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    border-color var(--animal-motion-duration-fast, 0.15s)
-      var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.gameplay-demo-play:active,
-.gameplay-demo-secondary:active,
-.gameplay-demo-scenario-btn:active,
-.gameplay-demo-followup-btn:active {
-  transform: translateY(1px);
+.gameplay-demo-secondary:active:not(:disabled),
+.gameplay-demo-scenario-btn:active:not(:disabled),
+.gameplay-demo-followup-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .gameplay-demo-btn-icon,
 .gameplay-demo-inline-icon {
@@ -398,20 +533,34 @@
 }
 .gameplay-demo-scenario-btn {
   border-radius: 50px;
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
-  background: var(--animal-bg-color-input, #fffdf7);
+  border: 1.8px solid #dfd3b8;
+  background: #fffdf7;
   color: var(--animal-text-color-body, #725d42);
   font-weight: 700;
-  padding: 5px 13px;
+  padding: 5px 14px;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.gameplay-demo-scenario-btn:hover {
-  border-color: var(--animal-primary-color, #19c8b9);
-  color: var(--animal-text-color, #794f27);
+@media (hover: hover) and (pointer: fine) {
+  .gameplay-demo-scenario-btn:hover {
+    border-color: var(--animal-primary-color, #19c8b9);
+    color: var(--animal-text-color, #794f27);
+  }
 }
 .gameplay-demo-scenario-btn.is-active {
-  background: var(--animal-primary-color, #19c8b9);
-  border-color: var(--animal-primary-color, #19c8b9);
-  color: #fffdf7;
+  background: #0cc0b5;
+  border-color: #0cc0b5;
+  color: #fff9e3;
+  box-shadow: 0 3px 0 0 rgba(14, 148, 138, 0.32);
+}
+html[data-theme="marx"] .gameplay-demo-scenario-btn.is-active,
+body.theme-marx .gameplay-demo-scenario-btn.is-active {
+  background: #c93b42;
+  border-color: #c93b42;
+  box-shadow: 0 3px 0 0 rgba(158, 37, 44, 0.32);
 }
 .gameplay-demo-scenario-note {
   margin: 0;
@@ -506,15 +655,36 @@
   font-size: 11.5px;
   font-weight: 800;
 }
+/* Cozy Animal Island polka-dot sandbox board for 6-group live demos */
 .gameplay-demo-arena {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  padding: 6px 4px;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1.8px dashed #d4c4a8;
+  background:
+    radial-gradient(circle, rgba(196, 184, 158, 0.2) 1.4px, transparent 1.4px) 0
+      0 / 28px 28px,
+    radial-gradient(circle, rgba(196, 184, 158, 0.13) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    rgb(247, 243, 223);
+}
+html[data-theme="marx"] .gameplay-demo-arena,
+body.theme-marx .gameplay-demo-arena {
+  border-color: #d6bca8;
+  background:
+    radial-gradient(circle, rgba(196, 154, 128, 0.18) 1.4px, transparent 1.4px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, rgba(196, 154, 128, 0.12) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    var(--animal-bg-color-content, #f6edd8);
 }
 .gameplay-demo-arena.is-blooper-masked {
-  padding: 10px;
-  border-radius: 18px;
+  padding: 12px;
+  border-radius: 20px;
+  border-style: solid;
+  border-color: #5b4636;
   background:
     radial-gradient(
       circle at 18% 22%,
@@ -533,14 +703,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   min-height: 0;
   overflow: visible;
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  border: 1.8px solid #e2d6bd;
   border-left: 5px solid var(--group-color, #19c8b9);
   border-radius: 18px;
-  background: var(--animal-bg-color-input, #fffdf7);
+  background: #fffdf7;
   box-shadow: none;
+  transition:
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .gameplay-demo-card.is-caster {
   border-color: color-mix(
@@ -870,23 +1043,31 @@ body[data-motion="off"] .gameplay-demo-delta {
 /* 28-item cards, 7 status cards, 16 random event cards, and 60 achievement cards. */
 #gameplayContent .item-reference-row:not([hidden]) {
   align-items: stretch;
-  background: var(--animal-bg-color-card, #fffdf7);
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  background: #fffdf7;
+  border: 1.8px solid #e2d6bd;
   border-radius: 20px;
   box-shadow: none;
   transition:
-    border-color 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    transform 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    border-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-#gameplayContent .item-reference-row:not([hidden]):hover {
-  border-color: var(--animal-primary-color, #19c8b9);
-  box-shadow: none;
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  #gameplayContent .item-reference-row:not([hidden]):hover {
+    border-color: #82d5bb;
+    box-shadow: none;
+    transform: translateY(-2px);
+  }
+  html[data-theme="marx"]
+    #gameplayContent
+    .item-reference-row:not([hidden]):hover,
+  body.theme-marx #gameplayContent .item-reference-row:not([hidden]):hover {
+    border-color: #e39a8e;
+  }
 }
 #gameplayContent .item-reference-icon {
   border-radius: 16px;
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 1.5px solid var(--animal-border-color-light, #e2d6bd);
+  background: rgb(247, 243, 223);
+  border: 1.8px solid #e2d6bd;
 }
 #gameplayContent .item-reference-copy {
   display: flex;
@@ -897,29 +1078,35 @@ body[data-motion="off"] .gameplay-demo-delta {
   color: var(--animal-text-color, #794f27);
 }
 #gameplayContent .item-reference-tag {
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
+  border: 1.5px solid transparent;
   font-weight: 700;
 }
 .item-reference-tag[data-item-category="attack"] {
   color: #9e252c;
   background: #fde8e8;
+  border-color: #f6c0be;
 }
 .item-reference-tag[data-item-category="defense"] {
   color: #2f5d0f;
   background: #e8f5d6;
+  border-color: #bfe0a8;
 }
 .item-reference-tag[data-item-category="boost"] {
   color: #794f27;
   background: #fdf3c4;
+  border-color: #f2d57c;
 }
 .item-reference-tag[data-item-category="team"] {
   color: #0d7a71;
   background: #e6f9f6;
+  border-color: #82d5bb;
 }
 .item-reference-tag[data-item-category="special"] {
   color: #6a2896;
   background: #f3e5f5;
+  border-color: #d6b2eb;
 }
 #gameplayContent .item-reference-tip {
   margin-bottom: 16px;
@@ -927,16 +1114,43 @@ body[data-motion="off"] .gameplay-demo-delta {
 #gameplayContent .item-reference-open {
   margin-top: auto;
   align-self: flex-start;
+  border-radius: 50px;
+  border: 2px solid #c4b89e;
+  background: #fffdf7;
+  color: var(--animal-text-color, #794f27);
+  font-weight: 700;
+  box-shadow: 0 2px 4px 0 rgba(61, 52, 40, 0.06);
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  #gameplayContent .item-reference-open:hover {
+    border-color: var(--animal-primary-color, #19c8b9);
+    background: var(--animal-primary-color-bg, #e6f9f6);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px 0 rgba(61, 52, 40, 0.1);
+  }
+}
+#gameplayContent .item-reference-open:active {
+  transform: scale(0.97);
 }
 
 /* Random events & achievements playbook overview and 13-color island badges. */
 .gameplay-mech-overview {
   margin-bottom: 16px;
   padding: 20px 22px;
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  background: rgb(247, 243, 223);
+  border: 1.8px solid #dfd3b8;
   border-radius: 20px;
   box-shadow: none;
+}
+html[data-theme="marx"] .gameplay-mech-overview,
+body.theme-marx .gameplay-mech-overview {
+  background: var(--animal-bg-color-content, #f6edd8);
+  border-color: #dfc9b6;
 }
 .gameplay-mech-overview h3 {
   display: flex;
@@ -1300,16 +1514,18 @@ body[data-motion="off"] .gameplay-demo-delta {
   gap: 10px;
   padding: 12px 14px;
   border-radius: 16px;
-  border: 1.5px solid var(--animal-border-color-light, #e2d6bd);
-  background: var(--animal-bg-color-card, #fffdf7);
+  border: 1.8px solid #e2d6bd;
+  background: #fffdf7;
   cursor: pointer;
   transition:
-    border-color 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    transform 0.2s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.re-event-check:hover {
-  border-color: var(--animal-primary-color, #19c8b9);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .re-event-check:hover {
+    border-color: var(--animal-primary-color, #19c8b9);
+    transform: translateY(-1px);
+  }
 }
 .re-event-check strong {
   display: block;
@@ -1332,10 +1548,15 @@ body[data-motion="off"] .gameplay-demo-delta {
   gap: 4px;
 }
 .ach-view-switch.gp-tabs {
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  background: rgb(247, 243, 223);
+  border: 1.8px solid #dfd3b8;
   border-radius: 50px;
   padding: 4px;
+}
+html[data-theme="marx"] .ach-view-switch.gp-tabs,
+body.theme-marx .ach-view-switch.gp-tabs {
+  background: var(--animal-bg-color-content, #f6edd8);
+  border-color: #dfc9b6;
 }
 .ach-hall {
   display: flex;
@@ -1371,18 +1592,22 @@ body[data-motion="off"] .gameplay-demo-delta {
   min-height: 38px;
   padding: 6px 14px;
   border-radius: 50px;
-  border: 2px solid var(--animal-border-color, #c4b89e);
-  background: var(--animal-bg-color-input, #fffbe7);
+  border: 2.5px solid #c4b89e;
+  background: #fffbe7;
   color: var(--animal-text-color, #794f27);
   font-family: inherit;
   font-weight: 500;
   outline: none;
+  transition:
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .ach-filter-right select:focus,
 .ach-filter-right input[type="search"]:focus {
-  border-color: var(--animal-focus-yellow-dark, #e0b800);
-  background: var(--animal-bg-color-card, #fffdf7);
-  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.28);
+  border-color: #ffcc00;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.3);
 }
 .ach-reveal-toggle {
   display: inline-flex;
@@ -1403,25 +1628,31 @@ body[data-motion="off"] .gameplay-demo-delta {
   flex-direction: column;
   gap: 10px;
   padding: 16px 18px;
-  background: var(--animal-bg-color-card, #fffdf7);
-  border: 2px solid var(--animal-border-color-light, #e2d6bd);
+  background: #fffdf7;
+  border: 1.8px solid #e2d6bd;
   border-radius: 20px;
   box-shadow: none;
   content-visibility: auto;
   contain-intrinsic-size: auto 168px;
   contain: layout style paint;
   transition:
-    transform 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1)),
-    border-color 0.25s var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.ach-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--animal-primary-color, #19c8b9);
+@media (hover: hover) and (pointer: fine) {
+  .ach-card:hover {
+    transform: translateY(-2px);
+    border-color: #82d5bb;
+  }
+  html[data-theme="marx"] .ach-card:hover,
+  body.theme-marx .ach-card:hover {
+    border-color: #e39a8e;
+  }
 }
 .ach-card.is-locked {
-  opacity: 0.78;
-  background: var(--animal-bg-color-disabled, #f0ece2);
-  border-color: var(--animal-border-color-light, #e2d6bd);
+  opacity: 0.84;
+  background: rgb(250, 248, 242);
+  border: 2px dashed #d4c4a8;
   box-shadow: none;
 }
 .ach-card.is-locked .ach-emblem {
@@ -1439,7 +1670,7 @@ body[data-motion="off"] .gameplay-demo-delta {
 }
 .ach-card.is-unlocked {
   border-color: var(--animal-primary-color, #19c8b9);
-  background: var(--animal-bg-color-card, #fffdf7);
+  background: #fffdf7;
   box-shadow: none;
 }
 .ach-card-head {
@@ -1789,11 +2020,16 @@ body[data-motion="off"] .gameplay-demo-delta {
   background: rgba(248, 248, 240, 0.7);
 }
 .gameplay-mkw-table tbody tr {
-  transition: background-color 0.2s
-    var(--animal-motion-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.gameplay-mkw-table tbody tr:hover {
-  background: #d6f0ea;
+@media (hover: hover) and (pointer: fine) {
+  .gameplay-mkw-table tbody tr:hover {
+    background: #d6f0ea;
+  }
+  html[data-theme="marx"] .gameplay-mkw-table tbody tr:hover,
+  body.theme-marx .gameplay-mkw-table tbody tr:hover {
+    background: #fdecec;
+  }
 }
 .gameplay-mkw-table tr:last-child td {
   border-bottom: 0;
@@ -1812,19 +2048,23 @@ body[data-motion="off"] .gameplay-demo-delta {
 .gameplay-mkw-lookup input[type="number"] {
   min-height: 36px;
   padding: 4px 14px;
-  border: 2px solid var(--animal-border-color, #c4b89e);
+  border: 2.5px solid #c4b89e;
   border-radius: 50px;
-  background: var(--animal-bg-color-input, #fffbe7);
+  background: #fffbe7;
   color: var(--animal-text-color, #794f27);
   font-family: inherit;
   font-weight: 600;
   outline: none;
+  transition:
+    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .gameplay-mkw-lookup select:focus,
 .gameplay-mkw-lookup input[type="number"]:focus {
-  border-color: var(--animal-focus-yellow-dark, #e0b800);
-  background: var(--animal-bg-color-card, #fffdf7);
-  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.28);
+  border-color: #ffcc00;
+  background: #fffdf7;
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.3);
 }
 .gameplay-mkw-pills {
   display: flex;
@@ -1837,9 +2077,21 @@ body[data-motion="off"] .gameplay-demo-delta {
   gap: 6px;
   padding: 5px 12px;
   border-radius: 50px;
-  border: 1.5px solid var(--animal-border-color-light, #e2d6bd);
-  background: var(--animal-bg-color-card, #fffdf7);
+  border: 1.5px solid #e2d6bd;
+  background: #fffdf7;
   color: var(--animal-text-color-body, #725d42);
   font-size: 12px;
   font-weight: 600;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gameplay-tabs .btn,
+  .gameplay-demo-play,
+  .gameplay-demo-secondary,
+  .gameplay-demo-scenario-btn,
+  #gameplayContent .item-reference-row,
+  #gameplayContent .item-reference-open,
+  .re-event-check,
+  .ach-card {
+    transition: none;
+  }
 }

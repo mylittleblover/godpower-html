@@ -1,4 +1,4 @@
-/* Item catalog layout, god-mode item grid scrolling, landscape modal fits, and items-disabled visibility. */
+/* Item catalog layout, god-mode workshop pills, landscape modal fits, and items-disabled visibility. */
 
 .encyclopedia-item img {
   width: 28px;
@@ -20,6 +20,13 @@
 #itemEncyclopediaList .ency-card {
   min-width: 0;
   height: auto;
+  border-radius: 20px;
+  border: 2px solid var(--animal-border-color-light, #e8e2d6);
+  background: var(--animal-bg-color-input, #fffdf7);
+  box-shadow: none;
+  transition:
+    transform 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-color 180ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 #itemEncyclopediaList .ency-icon img {
   max-width: 58px;
@@ -46,6 +53,45 @@
   width: 100%;
   min-width: 0;
   white-space: normal;
+  border-radius: 50px;
+  border: 2px solid #e5d5a3;
+  background: var(--animal-bg-color-input, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  font-weight: 700;
+  box-shadow: var(--animal-shadow-sm, 0 2px 4px 0 rgba(61, 52, 40, 0.06));
+  transition:
+    transform 120ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    border-color 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    box-shadow 150ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+.god-item-grid .btn:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+.god-item-grid .btn:focus-visible {
+  outline: 2px solid var(--animal-focus-yellow, #ffcc00);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #itemEncyclopediaList .ency-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--animal-primary-color, #19c8b9);
+  }
+  .god-item-grid .btn:hover:not(:disabled) {
+    background: #fff8e0;
+    border-color: #f5c31c;
+    transform: translateY(-1px);
+    box-shadow: var(--animal-shadow-base, 0 3px 10px 0 rgba(61, 52, 40, 0.1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #itemEncyclopediaList .ency-card,
+  .god-item-grid .btn {
+    transition-duration: 0.01ms;
+  }
 }
 
 @media (orientation: landscape) and (max-height: 650px) {

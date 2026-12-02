@@ -70,6 +70,13 @@ const ActionSounds = (() => {
       text = button.textContent.trim();
     let key;
     if (button.matches(".nav-tab")) key = "nav";
+    else if (button.id === "btnDockItemDraw") return "ui_click";
+    else if (button.id === "btnTransportPlayStop")
+      key =
+        button.classList?.contains("is-stop") || button.matches?.(".is-stop")
+          ? "danger"
+          : "start";
+    else if (button.id === "btnEndClass") key = "confirm";
     else if (button.id === "btnMainAction")
       key = /判定|结算/.test(text) ? "judge" : "start";
     else if (button.id === "btnSlotTrigger")

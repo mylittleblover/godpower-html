@@ -10,7 +10,9 @@ const chartRowCacheByWrapper = new WeakMap();
 function updateQuickBatchBar() {
   const bar = document.getElementById("quickBatchBar");
   if (!bar) return;
-  const nextActive = !!(state.roundActive && !state.evaluated);
+  const inClass =
+    typeof LessonSession === "undefined" || LessonSession.isActive(state);
+  const nextActive = !!(inClass && state.roundActive && !state.evaluated);
   if (
     lastQuickBatchActive === nextActive &&
     bar.classList.contains("active") === nextActive
@@ -277,56 +279,151 @@ function renderLockStatus() {
   if (typeof DesktopUI !== "undefined") DesktopUI.refreshLockControl(btn);
 }
 
+const DOCK_PLAY_SVG =
+  '<svg class="dock-transport-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 5.4 C7.5 4.5 8.5 4 9.3 4.5 L19.2 10.9 C19.9 11.4 19.9 12.6 19.2 13.1 L9.3 19.5 C8.5 20 7.5 19.5 7.5 18.6 Z"/></svg>';
+const DOCK_STOP_SVG =
+  '<svg class="dock-transport-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>';
+const DOCK_NEXT_SVG =
+  '<svg class="dock-transport-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon fill="currentColor" points="5.5,5.5 14.7,12 5.5,18.5"/><rect x="16" y="5.5" width="2.5" height="13" rx="1" fill="currentColor"/></svg>';
+
 function renderControls() {
-  const ctrlSig = `${state.roundActive ? 1 : 0}|${state.evaluated ? 1 : 0}|${state.correctAns || ""}`;
+  const hasLessonSession = typeof LessonSession !== "undefined";
+  const inClass = !hasLessonSession || LessonSession.isActive(state);
+  const restored =
+    typeof window !== "undefined" && !!window.__lessonRestoredFromSave;
+  const ctrlSig = `${inClass ? 1 : 0}|${restored ? 1 : 0}|${state.roundActive ? 1 : 0}|${state.evaluated ? 1 : 0}|${state.correctAns || ""}`;
   if (ctrlSig === lastRenderControlsSig) {
     updateQuickBatchBar();
+    globalThis.LessonHonorUI?.syncBanner?.();
     return;
   }
   lastRenderControlsSig = ctrlSig;
 
   const statusBadge = document.getElementById("roundStatusBadge");
+  const playStopBtn = document.getElementById("btnTransportPlayStop");
   const mainActionBtn = document.getElementById("btnMainAction");
   const nextBtn = document.getElementById("btnNextRound");
   const forceBtn = document.getElementById("btnForceEnd");
+  const endClassBtn = document.getElementById("btnEndClass");
+  const dockAnswers = document.querySelector(".ui-dock-answers");
 
-  if (!state.roundActive && !state.evaluated) {
-    statusBadge.textContent = "答题未开始";
-    statusBadge.className = "status-badge";
+  if (statusBadge) {
+    if (!inClass) {
+      statusBadge.textContent = "课前准备";
+      statusBadge.className = "status-badge is-preclass";
+    } else if (!state.roundActive && !state.evaluated) {
+      statusBadge.textContent = "待开始答题";
+      statusBadge.className = "status-badge";
+    } else if (state.roundActive && !state.evaluated) {
+      statusBadge.textContent = "答题进行中...";
+      statusBadge.className = "status-badge active";
+    } else {
+      statusBadge.textContent = "本题已结算";
+      statusBadge.className = "status-badge done";
+    }
+  }
 
-    mainActionBtn.textContent = "开始答题";
-    mainActionBtn.className = "btn btn-primary";
-    mainActionBtn.classList.remove("locked-disabled");
+  if (playStopBtn) {
+    if (!inClass) {
+      playStopBtn.dataset.mode = "play-class";
+      playStopBtn.className = "btn dock-transport-btn is-play";
+      playStopBtn.innerHTML = `${DOCK_PLAY_SVG}<span class="dock-transport-label">上课</span>`;
+      playStopBtn.setAttribute("aria-label", "开始上课并进入答题");
+      playStopBtn.setAttribute("aria-disabled", "false");
+      playStopBtn.title = "开始上课并进入答题";
+    } else if (!state.roundActive && !state.evaluated) {
+      playStopBtn.dataset.mode = "play-round";
+      playStopBtn.className = "btn dock-transport-btn is-play";
+      playStopBtn.innerHTML = `${DOCK_PLAY_SVG}<span class="dock-transport-label">开始</span>`;
+      playStopBtn.setAttribute("aria-label", "开始本题答题");
+      playStopBtn.setAttribute("aria-disabled", "false");
+      playStopBtn.title = "开始本题答题";
+    } else if (state.roundActive && !state.evaluated) {
+      playStopBtn.dataset.mode = "stop";
+      playStopBtn.className = "btn dock-transport-btn is-stop";
+      playStopBtn.innerHTML = DOCK_STOP_SVG;
+      playStopBtn.setAttribute("aria-label", "强制停止本题");
+      playStopBtn.setAttribute("aria-disabled", "false");
+      playStopBtn.title = "强制停止本题";
+    } else {
+      playStopBtn.dataset.mode = "stop-idle";
+      playStopBtn.className = "btn dock-transport-btn is-stop locked-disabled";
+      playStopBtn.innerHTML = DOCK_STOP_SVG;
+      playStopBtn.setAttribute("aria-label", "本题已结算");
+      playStopBtn.setAttribute("aria-disabled", "true");
+      playStopBtn.title = "本题已结算，请点击右侧切入下一题";
+    }
+  }
 
-    nextBtn.classList.add("locked-disabled");
-    forceBtn.classList.add("locked-disabled");
-  } else if (state.roundActive && !state.evaluated) {
-    statusBadge.textContent = "答题进行中...";
-    statusBadge.className = "status-badge active";
+  if (nextBtn) {
+    if (nextBtn.dataset.transportIcon !== "next") {
+      nextBtn.innerHTML = DOCK_NEXT_SVG;
+      nextBtn.dataset.transportIcon = "next";
+    }
+    const canNext = inClass && (state.evaluated || !state.roundActive);
+    nextBtn.classList.toggle("locked-disabled", !canNext);
+    nextBtn.setAttribute("aria-disabled", canNext ? "false" : "true");
+    nextBtn.setAttribute(
+      "aria-label",
+      !inClass
+        ? "请先开始上课"
+        : !state.roundActive && !state.evaluated
+          ? "开始本题答题"
+          : "进入下一题",
+    );
+  }
 
-    mainActionBtn.textContent = "判定结算";
-    mainActionBtn.className = "btn btn-primary";
-    mainActionBtn.classList.remove("locked-disabled");
+  if (mainActionBtn) {
+    if (playStopBtn) {
+      const canJudge = inClass && state.roundActive && !state.evaluated;
+      const readyToJudge = canJudge && !!state.correctAns;
+      mainActionBtn.textContent = "判定结算";
+      mainActionBtn.className =
+        "btn btn-primary" +
+        (readyToJudge ? " is-ready" : "") +
+        (canJudge ? "" : " locked-disabled");
+      mainActionBtn.setAttribute("aria-disabled", canJudge ? "false" : "true");
+    } else if (!inClass) {
+      mainActionBtn.textContent = "开始上课";
+      mainActionBtn.className = "btn btn-primary";
+      mainActionBtn.setAttribute("aria-disabled", "false");
+    } else if (!state.roundActive && !state.evaluated) {
+      mainActionBtn.textContent = "开始答题";
+      mainActionBtn.className = "btn btn-primary";
+      mainActionBtn.setAttribute("aria-disabled", "false");
+    } else if (state.roundActive && !state.evaluated) {
+      mainActionBtn.textContent = "判定结算";
+      mainActionBtn.className =
+        "btn btn-primary" + (state.correctAns ? " is-ready" : "");
+      mainActionBtn.setAttribute("aria-disabled", "false");
+    } else {
+      mainActionBtn.textContent = "判定结算";
+      mainActionBtn.className = "btn btn-primary locked-disabled";
+      mainActionBtn.setAttribute("aria-disabled", "true");
+    }
+  }
 
-    nextBtn.classList.add("locked-disabled");
-    forceBtn.classList.remove("locked-disabled");
-  } else {
-    statusBadge.textContent = "答题已结束";
-    statusBadge.className = "status-badge done";
+  if (forceBtn) {
+    const canForceEnd = inClass && state.roundActive && !state.evaluated;
+    forceBtn.classList.toggle("locked-disabled", !canForceEnd);
+    forceBtn.setAttribute("aria-disabled", canForceEnd ? "false" : "true");
+  }
 
-    mainActionBtn.textContent = "判定结算";
-    mainActionBtn.className = "btn btn-primary";
-    mainActionBtn.classList.add("locked-disabled");
+  if (endClassBtn) {
+    endClassBtn.classList.toggle("locked-disabled", !inClass);
+    endClassBtn.setAttribute("aria-disabled", inClass ? "false" : "true");
+  }
 
-    nextBtn.classList.remove("locked-disabled");
-    forceBtn.classList.add("locked-disabled");
+  if (dockAnswers) {
+    dockAnswers.classList.toggle("is-preclass", !inClass);
   }
 
   const btns = document.querySelectorAll(".ans-btn");
   btns.forEach((btn) => {
-    if (btn.textContent.trim() === state.correctAns)
+    if (inClass && btn.textContent.trim() === state.correctAns)
       btn.classList.add("selected");
     else btn.classList.remove("selected");
   });
   updateQuickBatchBar();
+  globalThis.LessonHonorUI?.syncBanner?.();
 }

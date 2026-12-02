@@ -8,8 +8,25 @@ function menuBufferSignature() {
     audioCtx?.sampleRate,
   ]);
 }
+function isIntroBlockingBgm() {
+  if (typeof window === "undefined") return false;
+  if (window.__gpIntroUnlocked === false) return true;
+  if (
+    typeof document !== "undefined" &&
+    document?.body?.classList?.contains?.("gp-intro-active")
+  )
+    return true;
+  const intro =
+    typeof document !== "undefined"
+      ? document?.getElementById?.("gpIntro")
+      : null;
+  return Boolean(
+    intro && !intro.hidden && !intro.classList?.contains?.("departing"),
+  );
+}
 function isMenuPlaybackSuppressed() {
   return (
+    isIntroBlockingBgm() ||
     (typeof currentView !== "undefined" && currentView === "battle") ||
     (typeof bgmEngine !== "undefined" &&
       bgmEngine &&
@@ -46,8 +63,7 @@ async function menuLoadBuffer(key, { allowInBattle = false } = {}) {
     return null;
   };
   const p = (async () => {
-    let buf = null,
-      uploaded = false;
+    let buf = null;
     if (db) {
       try {
         const ab = await new Promise((res) => {
@@ -62,29 +78,22 @@ async function menuLoadBuffer(key, { allowInBattle = false } = {}) {
             key,
             await context.decodeAudioData(ab.slice(0)),
           );
-          uploaded = true;
         }
       } catch (error) {
-        console.warn("自定义菜单音乐读取失败，将使用默认音乐", key, error);
-      }
-    }
-    if (!current()) return superseded();
-    if (!buf) {
-      try {
-        buf = await makeSynthMenuBuffer(key, current);
-      } catch (error) {
-        console.warn("默认菜单音乐合成失败", key, error);
-        return null;
+        console.warn("自定义菜单音乐读取失败，保持静音", key, error);
       }
     }
     if (!current()) return superseded();
     if (buf) {
       menuBgm.buffers[key] = buf;
       menuBufferOwners[key] = signature;
-      if (uploaded) menuBgm.uploadedKeys.add(key);
-      else menuBgm.uploadedKeys.delete(key);
+      menuBgm.uploadedKeys.add(key);
+      return buf;
     }
-    return buf;
+    menuBgm.uploadedKeys.delete(key);
+    delete menuBgm.buffers[key];
+    delete menuBufferOwners[key];
+    return null;
   })();
   owner.promise = p;
   try {
@@ -221,17 +230,27 @@ function menuSwitchNow(key, buf) {
 }
 
 function menuStartOrSwitch(key) {
-  if (!menuCfg.enabled || !key) return;
+  if (!menuCfg.enabled || !key || isIntroBlockingBgm()) return;
   menuBgm.pendingKey = key;
   const token = ++menuBgm.opToken;
   ensureAudioUnlocked().then(async () => {
     try {
       if (token !== menuBgm.opToken) return;
-      if (bgmEngine.state !== "IDLE" || currentView === "battle") return;
+      if (
+        isIntroBlockingBgm() ||
+        bgmEngine.state !== "IDLE" ||
+        currentView === "battle"
+      )
+        return;
       if (!menuEnsureGraph()) return;
       const buf = await menuLoadBuffer(key);
       if (!buf || token !== menuBgm.opToken) return;
-      if (bgmEngine.state !== "IDLE" || currentView === "battle") return;
+      if (
+        isIntroBlockingBgm() ||
+        bgmEngine.state !== "IDLE" ||
+        currentView === "battle"
+      )
+        return;
       menuSwitchNow(key, buf);
     } catch (e) {}
   });

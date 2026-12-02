@@ -1,4 +1,4 @@
-/* Quick batch bar docked below #groupList (Animal Island UI). */
+/* Quick batch bar docked below #groupList (Animal Island dashed stationery tray). */
 
 .quick-batch-bar-bottom {
   margin-top: 10px;
@@ -6,10 +6,25 @@
   width: 100%;
   flex: 0 0 auto;
   padding: 10px 18px;
-  background: var(--animal-bg-color-content, #f7f3df);
-  border: 2px solid #e2d6bd;
+  background: #faf8f2;
+  border: 2px dashed #d8cbb4;
   border-radius: 20px;
   box-shadow: none;
+}
+
+html[data-theme="marx"] .quick-batch-bar-bottom {
+  background: #fbf4e4;
+  border-color: #d6bfa9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quick-batch-bar-bottom:hover {
+    border-color: #c4b89e;
+  }
+
+  html[data-theme="marx"] .quick-batch-bar-bottom:hover {
+    border-color: #b8987e;
+  }
 }
 
 @media (min-width: 701px) {

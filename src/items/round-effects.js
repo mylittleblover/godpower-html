@@ -70,6 +70,7 @@ const RoundItemEffects = (() => {
       ) {
         defensiveBeforeById.set(group.id, { ...group.itemEffect });
       }
+      const scoreBeforeEffect = Number(group.score) || 0;
       const result = CompetitionEffects.answer(
         group,
         answer.scoreBefore,
@@ -88,6 +89,14 @@ const RoundItemEffects = (() => {
       }
       group.score = result.score;
       group.displayScore = group.score;
+      const effectDelta = (Number(group.score) || 0) - scoreBeforeEffect;
+      if (effectDelta !== 0) {
+        globalThis.LessonSession?.recordItemScoreDelta(
+          state,
+          group,
+          effectDelta,
+        );
+      }
       if (!powerIds.length) runOvertakePunish(group.id);
     });
     const before =
@@ -115,11 +124,22 @@ const RoundItemEffects = (() => {
     });
     for (const update of updates) {
       const group = state.groups.find((g) => g.id === update.id);
+      if (!group) continue;
+      const scoreBeforePower = Number(group.score) || 0;
       group.score = group.displayScore = update.score;
+      const powerDelta = (Number(group.score) || 0) - scoreBeforePower;
+      if (powerDelta !== 0) {
+        globalThis.LessonSession?.recordItemScoreDelta(
+          state,
+          group,
+          powerDelta,
+        );
+      }
     }
     if (powerIds.length)
       for (const answer of answersBefore)
         if (answer.answered) runOvertakePunish(answer.id);
+    globalThis.LessonSession?.recordRoundCompleted(state);
     return true;
   }
   function expire({ answersBefore }) {

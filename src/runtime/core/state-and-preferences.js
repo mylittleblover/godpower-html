@@ -192,6 +192,10 @@ let state = {
   resizerHeight: parseInt(STORAGE.get("politics_resizer_height", "120"), 10),
   columnMode: STORAGE.get("politics_column_mode", "double"),
   saveAllIn: STORAGE.getJSON("politics_save_allin", true),
+  showUnlockedGroupItemPicker:
+    STORAGE.getJSON("politics_show_unlocked_group_item_picker", true) !== false,
+  tooltipsEnabled:
+    STORAGE.getJSON("politics_tooltips_enabled", true) !== false,
   bpm: 130,
   beatsPerBar: 4,
   correctAns: "",
@@ -389,8 +393,29 @@ function initSessionState() {
     g.resultText = "";
     g.animState = "";
   });
+  if (typeof state.tooltipsEnabled !== "boolean") {
+    state.tooltipsEnabled =
+      STORAGE.getJSON("politics_tooltips_enabled", true) !== false;
+  }
+  globalThis.GodpowerTooltips?.setEnabled?.(state.tooltipsEnabled !== false);
 }
 initSessionState();
+if (typeof document !== "undefined") {
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof state.tooltipsEnabled !== "boolean") {
+      state.tooltipsEnabled = true;
+    }
+    globalThis.GodpowerTooltips?.setEnabled?.(state.tooltipsEnabled !== false);
+  });
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("godpower:active-save-changed", () => {
+    if (typeof state.tooltipsEnabled !== "boolean") {
+      state.tooltipsEnabled = true;
+    }
+    globalThis.GodpowerTooltips?.setEnabled?.(state.tooltipsEnabled !== false);
+  });
+}
 // Startup must not overwrite existing classroom data before all adapters are ready.
 
 const MAX_HISTORY = 40;
@@ -428,6 +453,72 @@ function checkAllInRatio() {
   if (total === 0) return false;
   const count = state.groups.filter((g) => g.allIn).length;
   return count / total >= 1 / 3;
+}
+
+function toggleShowUnlockedGroupItemPicker(val) {
+  state.showUnlockedGroupItemPicker = !!val;
+  const inSandbox = !!globalThis.ClassroomSandbox?.isActive?.();
+  if (!inSandbox) {
+    STORAGE.setJSON(
+      "politics_show_unlocked_group_item_picker",
+      state.showUnlockedGroupItemPicker,
+    );
+  }
+  if (typeof saveState === "function") {
+    saveState();
+  }
+  if (
+    !inSandbox &&
+    globalThis.SaveManager?.enabled?.() &&
+    typeof SaveManager.savePreferences === "function"
+  ) {
+    SaveManager.savePreferences({
+      showUnlockedGroupItemPicker: state.showUnlockedGroupItemPicker,
+    });
+  }
+  if (
+    typeof renderItemWindow === "function" &&
+    (document.getElementById("itemModalBackdrop")?.classList.contains("active") ||
+      document.getElementById("itemWindow")?.classList.contains("active"))
+  ) {
+    renderItemWindow();
+  }
+  if (typeof showToast === "function") {
+    showToast(
+      state.showUnlockedGroupItemPicker
+        ? "已显示小组信息页解锁后的道具选择"
+        : "已持续隐藏小组信息页解锁后的道具选择",
+    );
+  }
+}
+
+function toggleTooltipsEnabled(val) {
+  state.tooltipsEnabled = Boolean(val);
+  const inSandbox = !!globalThis.ClassroomSandbox?.isActive?.();
+  if (!inSandbox) {
+    STORAGE.setJSON("politics_tooltips_enabled", state.tooltipsEnabled);
+  }
+  if (typeof saveState === "function") {
+    saveState();
+  }
+  if (
+    !inSandbox &&
+    globalThis.SaveManager?.enabled?.() &&
+    typeof SaveManager.savePreferences === "function"
+  ) {
+    SaveManager.savePreferences({
+      tooltipsEnabled: state.tooltipsEnabled,
+    });
+  }
+  window.GodpowerTooltips?.setEnabled?.(state.tooltipsEnabled);
+  globalThis.DockTooltip?.hide?.();
+  const toggleEl = document.getElementById("cfgTooltipsEnabled");
+  if (toggleEl) toggleEl.checked = state.tooltipsEnabled;
+  if (typeof showToast === "function") {
+    showToast(
+      state.tooltipsEnabled ? "已开启全局悬浮提示" : "已关闭全局悬浮提示",
+    );
+  }
 }
 
 // ===== 最终结算与档案处核心逻辑 =====

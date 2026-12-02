@@ -7,21 +7,33 @@ const DOCK_HUMOR_COPY = {
     name: "标准答案投票站",
     copy: "A、B、C、D 四选一。请谨慎决定，毕竟按错以后最先怀疑人生的通常不是学生，是老师。",
   },
+  btnTransportPlayStop: {
+    name: "上课 / 强制停止",
+    copy: "点一下播放正式开课答题；进行中再点方块即可当场叫停，像遥控器一样干脆利落。",
+  },
   btnMainAction: {
-    name: "主线推进器",
-    copy: "开始、判定之类的大事都归它管。一个按钮承担了比很多项目经理还多的职责。",
+    name: "判定结算",
+    copy: "选好标准答案后一键批改全班。对的加分，All In 的听天由命，绝不手软。",
   },
   btnNextRound: {
-    name: "翻篇",
-    copy: "这一题的恩怨到此为止。下一题会带来新的知识，也可能带来新的红龟壳。",
+    name: "下一题",
+    copy: "这一题的恩怨到此为止。点一下切入下一题，新的知识与新的红龟壳已在路上。",
   },
   btnForceEnd: {
     name: "到此为止",
     copy: "当场面已经不值得继续等下去时使用。教育工作偶尔也需要一个“别磨蹭了”的按钮。",
   },
+  btnEndClass: {
+    name: "下课 · 单节荣誉",
+    copy: "展示本节课积分榜与单节之星，保留所有积分与道具，方便下节课接着开战。",
+  },
   btnFinalSettlement: {
     name: "封神榜",
     copy: "把整场比赛正式结算。有人登顶，有人陪跑，还有人终于发现刚才那个 All In 真的不该按。",
+  },
+  dockItemDraw: {
+    name: "道具抽取 · 全局 / 单组",
+    copy: "点开可选择全员同时转盘，或聚光灯点名指定小组单独抽取。命运批发与定向空投自由切换。",
   },
   globalItemDraw: {
     name: "命运批发部",
@@ -74,6 +86,12 @@ const DOCK_HUMOR_COPY = {
 };
 
 let dockHumorTip = null;
+let dockHumorShowTimer = null;
+let dockHumorLastHideAt = 0;
+let dockHumorVisible = false;
+const DOCK_TIP_DELAY_MS = 200;
+const DOCK_TIP_INSTANT_MS = 380;
+
 function ensureDockHumorTip() {
   if (dockHumorTip) return dockHumorTip;
   const el = document.createElement("div");
@@ -82,32 +100,89 @@ function ensureDockHumorTip() {
   dockHumorTip = el;
   return el;
 }
+
+function hideDockHumorTip(resetInstant = false) {
+  if (dockHumorShowTimer !== null) {
+    clearTimeout(dockHumorShowTimer);
+    dockHumorShowTimer = null;
+  }
+  if (dockHumorVisible) {
+    dockHumorLastHideAt = resetInstant ? 0 : Date.now();
+    dockHumorVisible = false;
+  } else if (resetInstant) {
+    dockHumorLastHideAt = 0;
+  }
+  if (dockHumorTip) {
+    dockHumorTip.classList.remove("show");
+    delete dockHumorTip.dataset.instant;
+  }
+}
+
+function showDockHumorTip(el, key, d, instant) {
+  if (window.GodpowerTooltips?.isEnabled?.() === false) {
+    hideDockHumorTip(true);
+    return;
+  }
+  const r = el.getBoundingClientRect();
+  const tip = ensureDockHumorTip();
+  if (tip.dataset.humorKey !== key) {
+    tip.dataset.humorKey = key;
+    tip.innerHTML = `<b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.copy)}</span>`;
+  }
+  if (instant) tip.dataset.instant = "true";
+  else delete tip.dataset.instant;
+  const tipWidth = tip.offsetWidth || tip.getBoundingClientRect().width;
+  const tipHeight = tip.offsetHeight || tip.getBoundingClientRect().height;
+  let left = r.left + r.width / 2 - tipWidth / 2;
+  left = Math.max(8, Math.min(innerWidth - tipWidth - 8, left));
+  let top = r.top - tipHeight - 9;
+  const flipped = top < 8;
+  if (flipped) top = r.bottom + 9;
+  tip.dataset.placement = flipped ? "bottom" : "top";
+  tip.style.left = `${left}px`;
+  tip.style.top = `${top}px`;
+  tip.classList.add("show");
+  dockHumorVisible = true;
+}
+
 function bindDockHumor(el, key) {
   const d = DOCK_HUMOR_COPY[key];
   if (!el || !d || el.dataset.humorBound) return;
   el.dataset.humorBound = "1";
   el.removeAttribute("title");
   el.addEventListener("mouseenter", () => {
-    const r = el.getBoundingClientRect();
-    const tip = ensureDockHumorTip();
-    if (tip.dataset.humorKey !== key) {
-      tip.dataset.humorKey = key;
-      tip.innerHTML = `<b>${escapeHtml(d.name)}</b><span>${escapeHtml(d.copy)}</span>`;
+    if (dockHumorShowTimer !== null) {
+      clearTimeout(dockHumorShowTimer);
+      dockHumorShowTimer = null;
     }
-    tip.style.left = "0px";
-    tip.style.top = "0px";
-    tip.classList.add("show");
-    const tr = tip.getBoundingClientRect();
-    let left = r.left + r.width / 2 - tr.width / 2;
-    left = Math.max(8, Math.min(innerWidth - tr.width - 8, left));
-    let top = r.top - tr.height - 9;
-    if (top < 8) top = r.bottom + 9;
-    tip.style.left = `${left}px`;
-    tip.style.top = `${top}px`;
+    if (window.GodpowerTooltips?.isEnabled?.() === false) {
+      hideDockHumorTip(true);
+      return;
+    }
+    const isInstant =
+      dockHumorVisible ||
+      (dockHumorLastHideAt > 0 &&
+        Date.now() - dockHumorLastHideAt < DOCK_TIP_INSTANT_MS);
+    if (isInstant) {
+      showDockHumorTip(el, key, d, true);
+    } else {
+      dockHumorShowTimer = setTimeout(() => {
+        dockHumorShowTimer = null;
+        showDockHumorTip(el, key, d, false);
+      }, DOCK_TIP_DELAY_MS);
+    }
   });
-  el.addEventListener("mouseleave", () =>
-    ensureDockHumorTip().classList.remove("show"),
-  );
+  el.addEventListener("mouseleave", () => hideDockHumorTip(false));
+  el.addEventListener("click", () => hideDockHumorTip(true));
+}
+
+if (typeof window !== "undefined") {
+  window.DockTooltip = Object.freeze({
+    hide: () => hideDockHumorTip(true),
+  });
+  window.addEventListener("godpower:tooltips-changed", (event) => {
+    if (event?.detail?.enabled === false) hideDockHumorTip(true);
+  });
 }
 
 function applyDockHumor() {
@@ -124,26 +199,23 @@ function applyDockHumor() {
   );
   if (ansWrap) {
     bindDockHumor(ansWrap, "correctAnswer");
-    const label = ansWrap.querySelector("span");
+    const label =
+      ansWrap.querySelector(".dock-answer-label") ||
+      ansWrap.querySelector(":scope > span");
     if (label) label.textContent = "标准答案:";
     ansWrap
       .querySelectorAll(".ans-btn")
       .forEach((btn) => btn.removeAttribute("title"));
   }
 
+  bindDockHumor(
+    document.getElementById("btnTransportPlayStop"),
+    "btnTransportPlayStop",
+  );
   bindDockHumor(document.getElementById("btnMainAction"), "btnMainAction");
-
-  const next = document.getElementById("btnNextRound");
-  if (next) {
-    if (next.textContent !== "翻篇") next.textContent = "翻篇";
-    bindDockHumor(next, "btnNextRound");
-  }
-
-  const force = document.getElementById("btnForceEnd");
-  if (force) {
-    if (force.textContent !== "到此为止") force.textContent = "到此为止";
-    bindDockHumor(force, "btnForceEnd");
-  }
+  bindDockHumor(document.getElementById("btnNextRound"), "btnNextRound");
+  bindDockHumor(document.getElementById("btnForceEnd"), "btnForceEnd");
+  bindDockHumor(document.getElementById("btnEndClass"), "btnEndClass");
 
   const finalBtn = document.getElementById("btnFinalSettlement");
   if (finalBtn) {
@@ -161,7 +233,12 @@ function applyDockHumor() {
     [...dock.querySelectorAll("button")].find((b) =>
       (b.getAttribute("onclick") || "").includes(needle),
     );
-  bindDockHumor(byOnclick("globalItemDraw"), "globalItemDraw");
+  bindDockHumor(
+    document.getElementById("btnDockItemDraw") ||
+      byOnclick("ItemDrawMenu") ||
+      byOnclick("globalItemDraw"),
+    "dockItemDraw",
+  );
   bindDockHumor(byOnclick("openHandRaise"), "handRaise");
   bindDockHumor(byOnclick("openPickerModal"), "picker");
   bindDockHumor(byOnclick("openAbout"), "about");

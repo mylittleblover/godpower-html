@@ -89,7 +89,7 @@ function renderBgmEngineConsole() {
     '<div class="trim-grid">' +
     trimRows +
     "</div>" +
-    '<div style="margin-top:10px; font-size:12px; color:var(--animal-text-color-muted-aa, #725d42);">提示：请在「选择要维护的音乐套数」中选择「菜单配乐套」上传 9 首配乐（欢迎 6 轨 + 历史/档案/设置 3 轨，须严格同 BPM、同拍号）；页面切换与最高分位数跃迁时做 0.5s 同拍交叉淡化，所有轨共享同一音乐时间原点；进入比赛页时记录断点，返回后从断点续播。建议上传 OGG 或 WAV：MP3 编码会在首尾补静音，循环接缝处会出现小空拍。未上传的轨由内置合成器自动兜底，全静音状态下教学功能照常运行。</div>';
+    '<div style="margin-top:10px; font-size:12px; color:var(--animal-text-color-muted-aa, #725d42);">提示：请在「选择要维护的音乐套数」中选择「菜单配乐套」上传 9 首配乐（欢迎 6 轨 + 历史/档案/设置 3 轨，须严格同 BPM、同拍号）；页面切换与最高分位数跃迁时做 0.5s 同拍交叉淡化，所有轨共享同一音乐时间原点；进入比赛页时记录断点，返回后从断点续播。建议上传 OGG 或 WAV：MP3 编码会在首尾补静音，循环接缝处会出现小空拍。未上传的轨保持静音（无内置占位音乐），全静音状态下教学功能照常运行；开屏滑动解锁划到最右边松手后开始播放已上传配乐。</div>';
 }
 
 function menuEnabledChange(v) {
