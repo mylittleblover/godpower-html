@@ -128,6 +128,7 @@ function renderItemWindow() {
           <p>${escapeHtml((g.members || []).join(' · ') || '暂无成员')}</p>
           <button type="button" class="btn" ${disabled} onclick="closeItemWindow();switchView('settings');DesktopUI.selectSettings('students');SaveWorkspace.openMembers('${escapeHtml(g.groupUid)}')">从学生名单选择成员</button>
         </section>
+        ${typeof GroupPassport !== "undefined" && GroupPassport.renderPassportSection ? GroupPassport.renderPassportSection(g, disabled) : ""}
         <section class="group-detail-section"><h4>当前状态</h4><div>${escapeHtml(status)}</div></section>
         <div class="group-detail-actions"><button type="button" class="btn" onclick="renderItemWindow()" ${disabled}>放弃未保存修改</button><button type="button" class="btn btn-primary" onclick="saveItemGroupDetail(${g.id})" ${disabled}>保存更改</button></div>
         <section class="group-detail-section group-detail-danger"><h4>${uiIcon("warning")}<span>红色按钮区</span></h4><p>点下去以后，这组的积分、成员和道具会一起退场。系统不会替你假装刚才没看见。</p><button type="button" class="btn btn-danger" onclick="deleteItemDetailGroup(${g.id})" ${disabled}>删除小组</button></section>

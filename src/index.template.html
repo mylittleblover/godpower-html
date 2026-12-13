@@ -6,6 +6,7 @@
 <title>上帝的力量 V@@VERSION@@</title>
 <script>@@SOURCE:domain/competition/effects.js@@</script>
 <script>@@SOURCE:domain/competition/lesson-session.js@@</script>
+<script>@@SOURCE:domain/competition/settlement-honors.js@@</script>
 <script>@@SOURCE:ui/contribution-registry.js@@</script>
 <script>@@SOURCE:ui/disposable-scope.js@@</script>
 <script>@@SOURCE:ui/themes.js@@</script>
@@ -39,6 +40,8 @@
 <style id="classroom-feedback-style">@@SOURCE:styles/feedback/classroom-effects.css@@</style>
 <style>@@SOURCE:styles/feedback/item-score-cinematics.css@@</style>
 <style id="lesson-honor-style">@@SOURCE:styles/feedback/lesson-honor.css@@</style>
+<style id="grand-settlement-style">@@SOURCE:styles/feedback/grand-settlement.css@@</style>
+<style id="group-passport-style">@@SOURCE:styles/classroom/group-passport.css@@</style>
 <style>@@SOURCE:styles/classroom/group-palette.css@@</style>
 <style>@@SOURCE:styles/classroom/student-picker-hand.css@@</style>
 <style>@@SOURCE:styles/classroom/roster-workspace.css@@</style>
@@ -285,17 +288,36 @@
   </div>
 </div>
 
-<!-- 最终结算盛大全屏表彰卡 -->
+<!-- 最终结算盛大全屏表彰卡（两段式：冠军王座领奖台 → 全员荣誉封神册） -->
 <div id="grandModalOverlay" class="grand-modal-overlay">
   <canvas id="confettiCanvas"></canvas>
-  <div class="grand-card ui-function-surface">
-    <div class="ui-eyebrow">完整归档已保存 · 课堂竞技荣誉</div>
-    <div class="grand-trophy"><span data-md3-icon="trophy"></span></div>
-    <div class="grand-title" id="grandModalTitle">封神榜正式开奖</div>
-    <p class="grand-subtitle" id="grandModalSubTitle">完整档案与最终排名已封存，当前课堂已按原规则初始化。新一届的荣誉，等待下一次登场。</p>
-    <div class="podium-deck" id="grandPodiumDeck"></div>
-    <div class="grand-actions">
-      <button class="btn btn-primary" onclick="switchView('archives'); closeGrandSettlementModal();">查看完整档案 · 去档案馆翻案</button>
+  <div class="grand-ceremony-shell grand-card ui-function-surface">
+    <div class="grand-ceremony-topbar">
+      <div class="ui-eyebrow">完整归档已封存 · 封神榜授勋盛典</div>
+      <div class="grand-stage-stepper" role="tablist" aria-label="封神榜阶段">
+        <button type="button" id="grandStepChampion" class="grand-step-pill is-active" role="tab" aria-selected="true" onclick="GrandSettlementUI.showStage('champion')">第 1 幕 · 冠军领奖台</button>
+        <button type="button" id="grandStepHonors" class="grand-step-pill" role="tab" aria-selected="false" onclick="GrandSettlementUI.showStage('honors')">第 2 幕 · 全员荣誉称号</button>
+      </div>
+    </div>
+    <div class="grand-ceremony-head">
+      <div class="grand-title" id="grandModalTitle">封神榜正式开奖</div>
+      <p class="grand-subtitle" id="grandModalSubTitle">完整档案与全员荣誉称号已封存，当前课堂已按规则初始化。</p>
+    </div>
+    <div class="grand-stage-viewport" id="grandStageViewport">
+      <section id="grandStageChampion" class="grand-stage-panel" aria-label="冠军与领奖台">
+        <div id="grandChampionHero" class="grand-champion-hero"></div>
+        <div class="grand-podium-grid" id="grandPodiumDeck"></div>
+      </section>
+      <section id="grandStageHonors" class="grand-stage-panel" aria-label="全员荣誉称号墙" hidden>
+        <div id="grandHonorsBanner" class="grand-honors-banner"></div>
+        <div id="grandHonorGrid" class="grand-honors-grid"></div>
+      </section>
+    </div>
+    <div class="grand-ceremony-footer">
+      <button type="button" id="grandBtnBackChampion" class="btn" hidden onclick="GrandSettlementUI.showStage('champion')">← 返回冠军领奖台</button>
+      <button type="button" id="grandBtnToHonors" class="btn btn-primary" onclick="GrandSettlementUI.showStage('honors')">揭晓全员荣誉称号 →</button>
+      <button type="button" class="btn" onclick="GrandSettlementUI.goArchives()">查看封神档案</button>
+      <button type="button" class="btn" onclick="GrandSettlementUI.finish()">开启新赛季</button>
     </div>
   </div>
   <button class="btn ui-cinematic-skip" onclick="closeGrandSettlementModal()">跳过庆祝，返回课堂</button>
@@ -948,6 +970,10 @@
 <script>@@SOURCE:ui/desktop.js@@</script>
 <script>@@SOURCE:ui/sandbox-ui.js@@</script>
 <script>@@SOURCE:ui/lesson-honor-modal.js@@</script>
+<script>@@SOURCE:ui/grand-settlement-ui.js@@</script>
+<script>@@SOURCE:ui/island-fx-canvas.js@@</script>
+<script>@@SOURCE:ui/group-passport.js@@</script>
+<script>@@SOURCE:ui/battle-quick-flow.js@@</script>
 <script>@@SOURCE:ui/item-draw-menu.js@@</script>
 <script>@@SOURCE:ui/migration.js@@</script>
 <script>@@SOURCE:ui/welcome-dashboard.js@@</script>

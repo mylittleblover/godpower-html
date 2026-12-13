@@ -222,6 +222,30 @@ async function performFinalSettlement() {
   const top2 = sorted[1];
   const top3 = sorted[2];
   const archiveEvaluation = evaluateSeasonArchiveAchievements(sorted);
+  const honorReport =
+    typeof SettlementHonors !== "undefined" &&
+    typeof SettlementHonors.assign === "function"
+      ? SettlementHonors.assign({
+          sortedGroups: sorted,
+          ledger: archiveEvaluation.ledger,
+          itemGlobal: state.itemGlobal,
+          historyStack,
+        })
+      : { assignments: [], byGroupKey: {} };
+
+  const archivedGroups = clone(sorted).map((g, idx) => {
+    const honor = honorReport.assignments[idx];
+    if (!honor) return g;
+    return {
+      ...g,
+      honorTitle: honor.title,
+      honorSubtitle: honor.subtitle,
+      honorReason: honor.reason,
+      honorCategory: honor.categoryLabel,
+      honorIcon: honor.icon,
+      honorTone: honor.tone,
+    };
+  });
 
   const record = {
     id: Date.now(),
@@ -230,16 +254,18 @@ async function performFinalSettlement() {
     date: new Date().toLocaleDateString(),
     time: new Date().toLocaleString(),
     champion: top1 ? top1.name : "无",
+    championHonor: honorReport.assignments[0]?.title || "",
     totalGroups: state.groups.length,
     totalScore: state.groups.reduce(
       (sum, g) => sum + (Number(g.score) || 0),
       0,
     ),
-    groups: clone(sorted),
+    groups: archivedGroups,
+    honors: honorReport.assignments,
     achievementLedger: archiveEvaluation.ledger,
   };
   if (globalThis.SaveManager?.enabled())
-    record.clearedData = buildSettlementClearedData();
+    record.clearedData = buildSettlementClearedData(honorReport.byGroupKey);
   const archiveResult = globalThis.SaveManager?.enabled()
     ? await SaveManager.archive(record)
     : saveSettlementRecord(record);
@@ -266,32 +292,18 @@ async function performFinalSettlement() {
   state.roundActive = false;
   state.evaluated = true;
   renderControls();
-  playSound("big_win");
-  setTimeout(() => playSound("roll_win"), 450);
+  playSound("settlement_fanfare");
 
-  const grandTitle = document.getElementById("grandModalTitle");
-  if (grandTitle) grandTitle.innerText = title;
-  const grandPodium = document.getElementById("grandPodiumDeck");
-  if (grandPodium) {
-    grandPodium.innerHTML = `
-      <div class="podium-col rank-2">
-        <span class="podium-badge" style="color: var(--animal-text-color-muted-aa, #725d42);">第 2 名</span>
-        <span class="podium-name">${top2 ? escapeHtml(top2.name) : "-"}</span>
-        <span class="podium-score" style="color: ${top2 ? top2.color : "var(--animal-text-color-muted-aa, #725d42)"};">${top2 ? top2.score : 0}分</span>
-      </div>
-      <div class="podium-col rank-1">
-        <span class="podium-badge" style="color: #f5c31c;">第 1 名</span>
-        <span class="podium-name">${top1 ? escapeHtml(top1.name) : "-"}</span>
-        <span class="podium-score" style="color: ${top1 ? top1.color : "#f5c31c"}; font-size:20px;">${top1 ? top1.score : 0}分</span>
-      </div>
-      <div class="podium-col rank-3">
-        <span class="podium-badge" style="color: #e59266;">第 3 名</span>
-        <span class="podium-name">${top3 ? escapeHtml(top3.name) : "-"}</span>
-        <span class="podium-score" style="color: ${top3 ? top3.color : "var(--animal-text-color-muted-aa, #725d42)"};">${top3 ? top3.score : 0}分</span>
-      </div>
-    `;
+  if (typeof GrandSettlementUI !== "undefined" && GrandSettlementUI.open) {
+    GrandSettlementUI.open({
+      title,
+      record,
+      sortedGroups: sorted,
+      honors: honorReport.assignments,
+    });
+  } else {
+    showClassroomWindow(document.getElementById("grandModalOverlay"));
   }
-  showClassroomWindow(document.getElementById("grandModalOverlay"));
   initConfetti();
 
   resetCompetitionDataAfterSettlement();
@@ -310,9 +322,11 @@ async function performFinalSettlement() {
     return resetResult;
   }
   renderAll();
-  showToast(
-    `封神榜已归档，本轮课堂数据已全部归零 · 第 1 名：${record.champion}`,
-  );
+  if (typeof GrandSettlementUI === "undefined") {
+    showToast(
+      `封神榜已归档，本轮课堂数据已全部归零 · 第 1 名：${record.champion}`,
+    );
+  }
   return { ok: true };
 }
 
@@ -365,6 +379,9 @@ function initConfetti() {
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
       ctx.restore();
     }
+    if (typeof GrandSettlementUI !== "undefined") {
+      GrandSettlementUI.drawExtraBursts?.(ctx);
+    }
     confettiAnimationId = requestAnimationFrame(loop);
   }
   if (!confettiVisibilityBound && typeof document !== "undefined") {
@@ -392,6 +409,9 @@ function stopConfetti() {
 function closeGrandSettlementModal() {
   hideClassroomWindow(document.getElementById("grandModalOverlay"));
   stopConfetti();
+  if (typeof GrandSettlementUI !== "undefined") {
+    GrandSettlementUI.resetBursts?.();
+  }
 }
 
 function renderSettlementHistoryList() {

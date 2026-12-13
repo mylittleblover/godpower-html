@@ -10,6 +10,8 @@ if (!Number.isFinite(Number(state.sfxVolume))) {
 state.sfxVolume = Math.max(0, Math.min(1, Number(state.sfxVolume) || 0));
 
 let fxGainNode = null;
+let fxWarmFilterNode = null;
+let fxLimiterNode = null;
 
 function getFxOutput() {
   if (!audioCtx || !masterGainNode) return masterGainNode;
@@ -17,7 +19,32 @@ function getFxOutput() {
   if (!fxGainNode) {
     fxGainNode = audioCtx.createGain();
     fxGainNode.gain.setValueAtTime(state.sfxVolume, audioCtx.currentTime);
-    fxGainNode.connect(masterGainNode);
+    try {
+      if (
+        typeof audioCtx.createBiquadFilter === "function" &&
+        typeof audioCtx.createDynamicsCompressor === "function"
+      ) {
+        fxWarmFilterNode = audioCtx.createBiquadFilter();
+        fxWarmFilterNode.type = "lowpass";
+        fxWarmFilterNode.frequency.setValueAtTime(6400, audioCtx.currentTime);
+        fxWarmFilterNode.Q.setValueAtTime(0.55, audioCtx.currentTime);
+
+        fxLimiterNode = audioCtx.createDynamicsCompressor();
+        fxLimiterNode.threshold.setValueAtTime(-14, audioCtx.currentTime);
+        fxLimiterNode.knee.setValueAtTime(18, audioCtx.currentTime);
+        fxLimiterNode.ratio.setValueAtTime(5, audioCtx.currentTime);
+        fxLimiterNode.attack.setValueAtTime(0.004, audioCtx.currentTime);
+        fxLimiterNode.release.setValueAtTime(0.14, audioCtx.currentTime);
+
+        fxGainNode.connect(fxWarmFilterNode);
+        fxWarmFilterNode.connect(fxLimiterNode);
+        fxLimiterNode.connect(masterGainNode);
+      } else {
+        fxGainNode.connect(masterGainNode);
+      }
+    } catch (_) {
+      fxGainNode.connect(masterGainNode);
+    }
   }
   return fxGainNode;
 }

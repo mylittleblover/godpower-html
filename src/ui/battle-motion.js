@@ -140,8 +140,23 @@ const BattleMotion = (() => {
       .finally(release);
     return release;
   }
+  let lastCasterId = null;
+  let lastCasterAt = 0;
   function show(kind, gid, key, label) {
     if (!enabled()) return;
+    if (kind === "use") {
+      lastCasterId = gid;
+      lastCasterAt = performance.now();
+    } else if (
+      (kind === "hit" || kind === "defend") &&
+      lastCasterId != null &&
+      String(lastCasterId) !== String(gid) &&
+      performance.now() - lastCasterAt < 2400 &&
+      typeof IslandFx !== "undefined"
+    ) {
+      const fx = styleFor(key, kind);
+      IslandFx.projectile(lastCasterId, gid, { color: fx.color, kind });
+    }
     const id = String(gid) + ":" + kind,
       prior = sessions.get(id);
     if (prior) clearTimeout(prior.timer);

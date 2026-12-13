@@ -55,52 +55,64 @@ function itemFallbackTone(
 
 function playItemFallbackSound(slotId) {
   if (!audioCtx || !masterGainNode) return;
-  const now = audioCtx.currentTime + 0.005;
+  const now = audioCtx.currentTime + 0.004;
+  const S = globalThis.IslandSynth;
+  if (!S) return;
 
   switch (slotId) {
     case "item_draw_start":
-      itemFallbackTone(330, now, 0.12, "square", 0.1, 660);
-      itemFallbackTone(660, now + 0.11, 0.16, "square", 0.09, 990);
+      S.bubble(340, 660, now, 0.11, 0.14);
+      S.marimba(523.25, now + 0.06, 0.14, 0.12, { humanize: false });
+      S.bell(783.99, now + 0.12, 0.2, 0.11, 2.0);
       break;
 
     case "item_draw_tick":
-      itemFallbackTone(1250, now, 0.035, "square", 0.045, 1550);
+      S.marimba(840 * S.jitter(0.07), now, 0.04, 0.08);
       break;
 
     case "item_draw_reveal":
-      [523.25, 659.25, 783.99].forEach((f, i) =>
-        itemFallbackTone(f, now + i * 0.055, 0.28, "triangle", 0.09),
-      );
+      S.bubble(480, 960, now, 0.085, 0.13);
+      S.chord([523.25, 659.25, 783.99, 1046.5], now + 0.04, 0.05, 0.34, 0.13, "bell");
       break;
 
     case "item_use":
-      itemFallbackTone(220, now, 0.18, "sawtooth", 0.08, 880);
+      S.bubble(420, 840, now, 0.12, 0.13);
+      S.marimba(659.25, now + 0.04, 0.15, 0.11);
       break;
 
     case "item_attack":
-      itemFallbackTone(180, now, 0.15, "sawtooth", 0.13, 70);
-      itemFallbackTone(95, now + 0.035, 0.2, "square", 0.08, 55);
+      S.noise(now, 0.11, 0.07, {
+        filterType: "bandpass",
+        freq: 1800,
+        endFreq: 520,
+        q: 1.5,
+      });
+      S.thump(210, 85, now + 0.03, 0.18, 0.17);
       break;
 
     case "item_defend":
-      itemFallbackTone(880, now, 0.16, "triangle", 0.1, 1320);
-      itemFallbackTone(1320, now + 0.08, 0.2, "triangle", 0.08, 1760);
+      S.bell(880, now, 0.24, 0.13, 2.5);
+      S.bell(1318.51, now + 0.065, 0.32, 0.14, 2.0);
+      S.bell(1760, now + 0.13, 0.36, 0.1, 2.0);
       break;
 
     case "item_buff":
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
-        itemFallbackTone(f, now + i * 0.045, 0.22, "sine", 0.075),
-      );
+      S.chord([523.25, 659.25, 783.99, 1046.5], now, 0.048, 0.26, 0.12, "bell");
       break;
 
     case "item_status":
-      itemFallbackTone(440, now, 0.34, "triangle", 0.075, 880);
-      itemFallbackTone(660, now + 0.07, 0.34, "sine", 0.055, 1320);
+      S.tone(440, now, 0.28, {
+        type: "sine",
+        gain: 0.11,
+        endFreq: 740,
+        attack: 0.015,
+      });
+      S.bell(987.77, now + 0.08, 0.3, 0.09, 2.5);
       break;
 
     case "item_steal":
-      itemFallbackTone(900, now, 0.16, "triangle", 0.075, 360);
-      itemFallbackTone(420, now + 0.13, 0.18, "square", 0.06, 720);
+      S.bubble(820, 420, now, 0.12, 0.12);
+      S.bubble(460, 760, now + 0.11, 0.14, 0.12);
       break;
   }
 }

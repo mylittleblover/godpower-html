@@ -29,10 +29,22 @@ const GodPowerBattleCardView = Object.freeze({
     const rawScore = g.displayScore !== undefined ? g.displayScore : g.score;
     const editCls = state.isLocked ? "" : "editable";
     const negAttr = Number(rawScore) < 0 ? ' data-negative="true"' : "";
+    const quickMinus =
+      !state.isLocked && state.editingScoreId !== g.id
+        ? `<button type="button" class="battle-quick-nudge is-minus" onclick="event.stopPropagation();BattleQuickFlow.quickScore(${g.id},-1)" title="快捷 -1 分" aria-label="减 1 分">−</button>`
+        : "";
+    const quickPlus =
+      !state.isLocked && state.editingScoreId !== g.id
+        ? `<button type="button" class="battle-quick-nudge is-plus" onclick="event.stopPropagation();BattleQuickFlow.quickScore(${g.id},1)" title="快捷 +1 分" aria-label="加 1 分">＋</button>`
+        : "";
     const scoreHtml =
       state.editingScoreId === g.id
         ? `<input type="number" class="score-input" id="input-score-${g.id}" value="${g.score}" onblur="finishDirectScoreEdit(${g.id})" onkeydown="handleScoreInputKey(event,${g.id})">`
-        : `<span class="row-score score-capsule ${editCls}" id="score-val-${g.id}"${negAttr} style="--score-capsule-bg:${scorePalette.background || g.color}" onclick="startDirectScoreEdit(${g.id})">${rawScore}分</span>`;
+        : `${quickMinus}<span class="row-score score-capsule ${editCls}" id="score-val-${g.id}"${negAttr} style="--score-capsule-bg:${scorePalette.background || g.color}" onclick="startDirectScoreEdit(${g.id})">${rawScore}分</span>${quickPlus}`;
+    const passportExtras =
+      typeof GroupPassport !== "undefined" && GroupPassport.cardHeadingExtras
+        ? GroupPassport.cardHeadingExtras(g)
+        : { emblemHtml: "", badgeHtml: "" };
     const allInClass = g.allIn ? "allin-toggle-btn active" : "allin-toggle-btn";
     const allInIcon =
       typeof GodpowerTheme !== "undefined" &&
@@ -56,7 +68,7 @@ const GodPowerBattleCardView = Object.freeze({
       <div class="milestone-banner-overlay">分数位数增加！</div>
       <div class="card-header-row">
         <div class="battle-group-number" title="小组编号">${groupNumber(g)}</div>
-        <div class="battle-group-heading"><div class="battle-group-name" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}</div></div>
+        <div class="battle-group-heading"><div class="battle-group-name" title="${escapeHtml(g.name)}">${passportExtras.emblemHtml}${escapeHtml(g.name)}</div>${passportExtras.badgeHtml}</div>
         <div class="item-slots">${slotsHtml}</div>
         <div class="battle-score-container">${scoreHtml}</div>
         <button type="button" class="more-btn" onclick="event.stopPropagation();openItemWindow(${g.id},'detail')" title="打开小组详情">···</button>

@@ -301,6 +301,83 @@
   desktop.onUnlockRequest(() => {
     if (state.isLocked) openPwdModal();
   });
+  desktop.onMainVisibility?.((info) => {
+    const silent = Boolean(info?.autostartSilent);
+    window.__gpAutostartSilent = silent;
+    if (silent) {
+      if (typeof menuStop === "function") menuStop();
+      if (typeof bgmStopAll === "function") bgmStopAll();
+    } else if (
+      typeof currentView !== "undefined" &&
+      currentView !== "battle" &&
+      typeof syncMenuBgm === "function"
+    ) {
+      syncMenuBgm();
+    }
+  });
+
+  function mountAutostartSetting() {
+    if (typeof desktop.getAutostart !== "function") return;
+    const host =
+      document.getElementById("uiSettingsRules") ||
+      document.querySelector('[data-settings-section="rules"]');
+    if (!host || document.getElementById("gpAutostartSettingRow")) return;
+    const body = host.lastElementChild || host;
+    const row = document.createElement("div");
+    row.id = "gpAutostartSettingRow";
+    row.className = "ui-row";
+    row.innerHTML = `
+      <div>
+        <b>开机自动启动（静默悬浮球）</b>
+        <span class="ui-muted" id="gpAutostartHint">开机后静默驻留托盘并亮出点名悬浮球，不遮挡一体机桌面且自动静音背景乐。</span>
+      </div>
+      <label class="ui-switch" aria-label="开机自动启动">
+        <input type="checkbox" id="gpAutostartToggle" />
+        <span class="ui-switch-track"></span>
+      </label>
+    `;
+    body.append(row);
+    const toggle = row.querySelector("#gpAutostartToggle");
+    const hint = row.querySelector("#gpAutostartHint");
+    const applyState = (info) => {
+      if (!toggle || !hint) return;
+      toggle.checked = Boolean(info?.enabled);
+      toggle.disabled = info?.supported === false;
+      if (info?.supported === false) {
+        hint.textContent = "当前系统不支持自动配置开机启动。";
+      } else if (info?.error) {
+        hint.textContent = info.error;
+      } else if (info?.enabled) {
+        hint.textContent = info.portable
+          ? "已开启（便携版路径自动同步）：开机后静默驻留托盘并显示悬浮点名球。"
+          : "已开启：开机后静默驻留托盘并显示悬浮点名球，首次打开主窗前自动静音背景乐。";
+      } else {
+        hint.textContent =
+          "开机后静默驻留托盘并亮出点名悬浮球，不遮挡一体机桌面且自动静音背景乐。";
+      }
+    };
+    desktop.getAutostart().then(applyState).catch(() => {});
+    desktop.onAutostartState?.(applyState);
+    toggle?.addEventListener("change", async () => {
+      const want = Boolean(toggle.checked);
+      toggle.disabled = true;
+      try {
+        const res = await desktop.setAutostart(want);
+        applyState(res);
+        if (res?.ok) {
+          showToast(
+            res.enabled
+              ? "已开启开机静默自启（托盘 + 悬浮球）"
+              : "已关闭开机自动启动",
+          );
+        } else if (res?.error) {
+          showToast(res.error);
+        }
+      } finally {
+        toggle.disabled = false;
+      }
+    });
+  }
   hand.subscribe(publish);
   window.addEventListener("godpower:active-save-changed", () => {
     hand.invalidate();
@@ -322,6 +399,7 @@
       button.textContent = "独立点名悬浮窗";
       button.addEventListener("click", () => desktop.openPicker());
       document.querySelector("#pickerModal .picker-left")?.append(button);
+      setTimeout(mountAutostartSetting, 120);
       const pollPublish = () => {
         if (typeof slotEngine !== "undefined" && slotEngine.isSpinning) {
           publish();

@@ -1,0 +1,301 @@
+/* Animal Island Group Passport ("岛民护照") & Battle Quick Efficiency Flow styles. */
+
+.gp-passport-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gp-passport-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gp-passport-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+}
+
+.gp-passport-row-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gp-emblem-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gp-emblem-btn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 2px solid var(--animal-border-color, #dcd8d1);
+  background: var(--animal-bg-color-input, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  cursor: pointer;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+.gp-emblem-btn.is-selected {
+  border-color: var(--animal-primary-color, #19c8b9);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  color: #0e7c72;
+}
+
+.gp-emblem-btn:active {
+  transform: scale(0.95);
+}
+
+.gp-emblem-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.gp-emblem-glyph svg {
+  width: 20px;
+  height: 20px;
+}
+
+.gp-emblem-btn small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gp-passport-spark-wrap {
+  padding: 10px 12px 8px;
+  border-radius: 16px;
+  background: var(--animal-bg-color-input, #fffdf7);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+}
+
+.gp-passport-spark {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+.gp-passport-spark-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--animal-text-color-muted, #8a7b66);
+  margin-top: 4px;
+}
+
+.gp-passport-spark-empty {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(240, 232, 216, 0.45);
+  font-size: 12px;
+  color: var(--animal-text-color-muted, #8a7b66);
+}
+
+.gp-member-role-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 8px;
+}
+
+.gp-member-role-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  background: var(--animal-bg-color-input, #fffdf7);
+  border: 1.5px solid var(--animal-border-color-light, #e8e2d6);
+}
+
+.gp-member-role-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--animal-text-color, #794f27);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gp-member-role-meta {
+  font-size: 11px;
+  color: var(--animal-text-color-muted, #8a7b66);
+  flex-shrink: 0;
+}
+
+.gp-role-pill {
+  appearance: none;
+  border: 1.5px solid var(--animal-border-color, #dcd8d1);
+  background: var(--animal-bg-color-secondary, #f0e8d8);
+  color: var(--animal-text-color-body, #725d42);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.gp-role-pill.is-assigned {
+  border-color: var(--animal-primary-color, #19c8b9);
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  color: #0e7c72;
+}
+
+.gp-sticker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.gp-sticker-chip {
+  appearance: none;
+  border: 1.5px dashed var(--animal-border-color-strong, #c4b89e);
+  background: var(--animal-bg-color-input, #fffdf7);
+  color: var(--animal-text-color-body, #725d42);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.gp-sticker-chip.is-active {
+  border-style: solid;
+  border-color: #e6be4c;
+  background: #fdf6d9;
+  color: #7c5207;
+}
+
+.gp-sticker-chip:active {
+  transform: scale(0.95);
+}
+
+/* Main Battle Card Subtle Emblem & Honor Tag */
+.battle-group-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 7px;
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  color: var(--group-color, #19c8b9);
+  margin-right: 5px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.battle-group-emblem svg {
+  width: 14px;
+  height: 14px;
+}
+
+.battle-honor-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  margin-left: 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #fdf6d9;
+  border: 1px solid #e6c15a;
+  color: #7c5207;
+  white-space: nowrap;
+}
+
+/* Quick Micro Score +/- Buttons on Hover */
+.battle-score-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.battle-quick-nudge {
+  appearance: none;
+  border: 1.5px solid var(--animal-border-color, #dcd8d1);
+  background: var(--animal-bg-color-input, #fffdf7);
+  color: var(--animal-text-color, #794f27);
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    opacity 150ms ease,
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease;
+}
+
+.battle-quick-nudge.is-plus {
+  color: #4b8818;
+  border-color: #a9d67c;
+}
+
+.battle-quick-nudge.is-minus {
+  color: #b84040;
+  border-color: #e6aaaa;
+}
+
+@media (hover: hover) {
+  .group-row-card:hover .battle-quick-nudge,
+  .battle-score-container:focus-within .battle-quick-nudge {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.battle-quick-nudge:active {
+  transform: scale(0.92);
+}
+
+/* Drag-to-Cast Highlight on Target Card */
+.group-row-card.is-cast-drop-target {
+  outline: 3px dashed var(--animal-primary-color, #19c8b9);
+  outline-offset: 3px;
+  transform: scale(1.015);
+}
+
+html[data-theme="marx"] .gp-emblem-btn.is-selected,
+html[data-theme="marx"] .gp-role-pill.is-assigned {
+  border-color: #c93b42;
+  background: #fdecec;
+  color: #9e242b;
+}
+
+@media (max-width: 640px) {
+  .gp-passport-row-two {
+    grid-template-columns: 1fr;
+  }
+}

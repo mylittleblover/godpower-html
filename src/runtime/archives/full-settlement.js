@@ -1,6 +1,9 @@
 /* ===== ：封神榜把清零前的数据全部装进档案 ===== */
 
-function snapshotGroupForSettlement(g) {
+function snapshotGroupForSettlement(g, honorMap = null) {
+  const honor =
+    honorMap &&
+    ((g.groupUid && honorMap[String(g.groupUid)]) || honorMap[String(g.id)]);
   return {
     id: g.id,
     groupUid: g.groupUid || "",
@@ -22,6 +25,10 @@ function snapshotGroupForSettlement(g) {
     roundItemContinuationKey: g.roundItemContinuationKey || "",
     spinyHornDecisionPending: !!g.__spinyHornDecisionPending,
     spinyHornDeclined: !!g.__spinyHornDeclined,
+    honorTitle: honor?.title || g.honorTitle || "",
+    honorSubtitle: honor?.subtitle || g.honorSubtitle || "",
+    honorReason: honor?.reason || g.honorReason || "",
+    honorCategory: honor?.categoryLabel || g.honorCategory || "",
   };
 }
 
@@ -42,13 +49,13 @@ function compactUndoHistory() {
   }));
 }
 
-function buildSettlementClearedData() {
+function buildSettlementClearedData(honorMap = null) {
   const ig = state.itemGlobal || {};
   return {
     seasonId: state.seasonId,
     archivedAt: new Date().toLocaleString(),
 
-    groups: state.groups.map(snapshotGroupForSettlement),
+    groups: state.groups.map((g) => snapshotGroupForSettlement(g, honorMap)),
 
     round: {
       roundActive: !!state.roundActive,
@@ -216,6 +223,8 @@ function exportSingleSettlementCSV(index) {
       "排名",
       "小组名称",
       "最终得分",
+      "荣誉称号",
+      "授勋理由",
       "组员名单",
       "答对次数",
       "答错次数",
@@ -234,15 +243,30 @@ function exportSingleSettlementCSV(index) {
       .join(","),
   );
 
+  const honorsByKey = new Map();
+  if (Array.isArray(record.honors)) {
+    for (const h of record.honors) {
+      if (h?.groupUid) honorsByKey.set(String(h.groupUid), h);
+      if (h?.groupId != null) honorsByKey.set(String(h.groupId), h);
+    }
+  }
   const ranked = [...groups].sort(
     (a, b) => (Number(b.score) || 0) - (Number(a.score) || 0),
   );
   ranked.forEach((g, r) => {
+    const honorEntry =
+      (g.groupUid && honorsByKey.get(String(g.groupUid))) ||
+      honorsByKey.get(String(g.id)) ||
+      null;
+    const honorTitle = g.honorTitle || honorEntry?.title || "";
+    const honorReason = g.honorReason || honorEntry?.reason || "";
     lines.push(
       [
         r + 1,
         g.name,
         Number(g.score) || 0,
+        honorTitle,
+        honorReason,
         (g.members || []).join(" / "),
         Number(g.itemStats?.correct) || 0,
         Number(g.itemStats?.wrong) || 0,

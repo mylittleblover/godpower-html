@@ -35,6 +35,7 @@ function buildBattleCardFastKey(g, badge, globalCardKey, editingThisCard) {
     g.itemUsedThisRound ? 1 : 0,
     g.roundItemInstanceId || "",
     g.avatarResourceId || "",
+    g.profile ? `${g.profile.emblem || ""}:${g.profile.badgeTitle || ""}:${g.profile.motto || ""}` : "",
     inv,
     itemFx,
     compFx,
@@ -325,10 +326,23 @@ function renderBattleGridCards() {
   return changedGroups.length;
 }
 
+let lastBattleLeaderId = null;
 function decorateBattleRanks(forceRefresh = true) {
   const grid = document.getElementById("groupList");
   if (!grid) return;
   const rankedList = ranking();
+  const nextLeader = rankedList[0];
+  const nextLeaderId =
+    nextLeader && (Number(nextLeader.score) || 0) > 0 ? nextLeader.id : null;
+  if (
+    lastBattleLeaderId != null &&
+    nextLeaderId != null &&
+    lastBattleLeaderId !== nextLeaderId &&
+    typeof IslandFx !== "undefined"
+  ) {
+    IslandFx.crownTransfer(lastBattleLeaderId, nextLeaderId);
+  }
+  lastBattleLeaderId = nextLeaderId;
   const nextSubText = `当前按${currentCardSortLabel()}排列`;
   let rankSig = nextSubText + "|" + grid.children.length + "|";
   const ranks = new Map();

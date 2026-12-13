@@ -802,15 +802,42 @@ const DesktopUI = (() => {
       ? list
           .map(({ r, index }) => {
             const groups = Array.isArray(r.groups) ? r.groups : [];
-            return `<article class="ui-panel ui-archive-card"><details><summary class="ui-archive-summary"><span class="ui-archive-emblem" aria-hidden="true">${icon("archive")}</span><div><span class="ui-muted">${E(r.time || "时间未记录")}</span><h3>${E(r.title || "未命名比赛")}</h3><span class="ui-muted">${groups.length} 个归档小组 · 冠军 ${E(r.champion || groups[0]?.name || "未记录")}</span></div><span class="ui-chip">查看完整档案</span></summary><div class="ui-podium">${groups
+            const honorLookup = new Map();
+            if (Array.isArray(r.honors)) {
+              for (const h of r.honors) {
+                if (h?.groupUid) honorLookup.set(String(h.groupUid), h);
+                if (h?.groupId != null) honorLookup.set(String(h.groupId), h);
+              }
+            }
+            const honorFor = (g) => {
+              const entry =
+                (g?.groupUid && honorLookup.get(String(g.groupUid))) ||
+                (g?.id != null && honorLookup.get(String(g.id))) ||
+                null;
+              return {
+                title: g?.honorTitle || entry?.title || "",
+                reason: g?.honorReason || entry?.reason || "",
+              };
+            };
+            const champHonor =
+              r.championHonor || honorFor(groups[0]).title || "";
+            return `<article class="ui-panel ui-archive-card"><details><summary class="ui-archive-summary"><span class="ui-archive-emblem" aria-hidden="true">${icon("archive")}</span><div><span class="ui-muted">${E(r.time || "时间未记录")}</span><h3>${E(r.title || "未命名比赛")}</h3><span class="ui-muted">${groups.length} 个归档小组 · 冠军 ${E(r.champion || groups[0]?.name || "未记录")}${champHonor ? `（${E(champHonor)}）` : ""}</span></div><span class="ui-chip">查看完整档案</span></summary><div class="ui-podium">${groups
               .slice(0, 3)
-              .map(
-                (g, i) =>
-                  `<div><span class="ui-chip">第 ${i + 1} 名${i === 0 ? " · 冠军" : ""}</span><strong>${E(g.name || "未记录名称")}</strong><span>${E(g.score ?? "未记录")} 分</span></div>`,
-              )
+              .map((g, i) => {
+                const h = honorFor(g);
+                return `<div><span class="ui-chip">第 ${i + 1} 名${i === 0 ? " · 冠军" : ""}</span><strong>${E(g.name || "未记录名称")}</strong><span>${E(g.score ?? "未记录")} 分</span>${h.title ? `<span class="archive-honor-pill">${E(h.title)}</span>` : ""}</div>`;
+              })
               .join(
                 "",
-              )}</div><div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>原档案名次</th><th>小组</th><th>最终积分</th><th>成员</th><th>道具与答题统计</th></tr></thead><tbody>${groups.map((g, i) => `<tr><td>${i + 1}</td><td>${E(g.name || "未记录")}</td><td>${E(g.score ?? "未记录")}</td><td>${E((g.members || []).join("、") || "未记录")}</td><td>${E(formatArchiveStats(g.itemStats))}</td></tr>`).join("")}</tbody></table></div><p class="ui-muted">名次沿用归档顺序；同分保留原始次序。缺少的旧档案字段不作推测。</p><details data-archive-raw="${index}"><summary>完整原始归档数据</summary><pre data-archive-raw-pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto"></pre></details><div class="ui-archive-actions"><button class="btn btn-primary" data-csv="${index}">${icon("download")}<span>导出完整 CSV</span></button><button class="btn" data-json="${index}">${icon("download")}<span>导出原始 JSON</span></button><button class="btn btn-danger" data-delete="${index}">${icon("delete")}<span>删除档案</span></button></div></details></article>`;
+              )}</div><div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>原档案名次</th><th>小组</th><th>荣誉称号</th><th>最终积分</th><th>成员</th><th>道具与答题统计</th></tr></thead><tbody>${groups
+              .map((g, i) => {
+                const h = honorFor(g);
+                const honorCell = h.title
+                  ? `<span class="archive-honor-pill" title="${E(h.reason || h.title)}">${E(h.title)}</span>${h.reason ? `<span class="archive-honor-reason">${E(h.reason)}</span>` : ""}`
+                  : "—";
+                return `<tr><td>${i + 1}</td><td>${E(g.name || "未记录")}</td><td>${honorCell}</td><td>${E(g.score ?? "未记录")}</td><td>${E((g.members || []).join("、") || "未记录")}</td><td>${E(formatArchiveStats(g.itemStats))}</td></tr>`;
+              })
+              .join("")}</tbody></table></div><p class="ui-muted">名次沿用归档顺序；同分保留原始次序。缺少的旧档案字段不作推测。</p><details data-archive-raw="${index}"><summary>完整原始归档数据</summary><pre data-archive-raw-pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto"></pre></details><div class="ui-archive-actions"><button class="btn btn-primary" data-csv="${index}">${icon("download")}<span>导出完整 CSV</span></button><button class="btn" data-json="${index}">${icon("download")}<span>导出原始 JSON</span></button><button class="btn btn-danger" data-delete="${index}">${icon("delete")}<span>删除档案</span></button></div></details></article>`;
           })
           .join("")
       : empty(
@@ -1667,7 +1694,7 @@ const DesktopUI = (() => {
           const layer = String(++modalLayer);
           const dialog =
             el.firstElementChild?.tagName === "CANVAS"
-              ? el.querySelector(".grand-card")
+              ? el.querySelector(".grand-ceremony-shell, .grand-card")
               : el.firstElementChild;
           let travel = 0;
           if (dialog && id !== "grandModalOverlay" && preferences.pageMotion) {

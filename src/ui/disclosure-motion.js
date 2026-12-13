@@ -1,15 +1,24 @@
-/* Interruptible disclosure motion. Native details behavior is retained when motion is disabled. */
+/* Interruptible compositor-only disclosure motion (zero per-frame height reflow). */
 const GodPowerDisclosureMotion = Object.freeze({
   create({ animate, canAnimate, getPreferences }) {
     let installed = false;
     let scope = null;
     const disclosureMotions = new Map();
+    function collectContent(details) {
+      if (!details?.children || typeof details.children[Symbol.iterator] !== "function") {
+        return [details];
+      }
+      const nodes = [];
+      for (const child of details.children) {
+        if (child.tagName !== "SUMMARY") nodes.push(child);
+      }
+      return nodes.length ? nodes : [details];
+    }
     function settleDisclosure(details) {
       const entry = disclosureMotions.get(details);
       if (!entry) return;
       disclosureMotions.delete(details);
-      entry.animation?.cancel();
-      details.style.overflow = entry.overflow;
+      for (const anim of entry.animations) anim?.cancel?.();
       details.open = entry.open;
     }
     function settleDisclosures() {
@@ -34,36 +43,40 @@ const GodPowerDisclosureMotion = Object.freeze({
         const preferences = getPreferences();
         const existing = disclosureMotions.get(details);
         const nextOpen = !(existing ? existing.open : details.open);
-        const from = details.getBoundingClientRect().height;
         if (existing) settleDisclosure(details);
-        const overflow = details.style.overflow;
-        let to;
-        if (nextOpen) {
-          details.open = true;
-          to = details.getBoundingClientRect().height;
-        } else {
-          details.open = false;
-          to = details.getBoundingClientRect().height;
-          details.open = true;
+        const duration =
+          (preferences.motion === "simple" ? 130 : 210) /
+          Math.max(0.25, preferences.speed || 1);
+        const easing = "cubic-bezier(0.23, 1, 0.32, 1)";
+        details.open = true;
+        const targets = collectContent(details);
+        if (!targets.length) {
+          details.open = nextOpen;
+          return;
         }
-        details.style.overflow = "clip";
-        const entry = { open: nextOpen, overflow, animation: null };
+        const frames = nextOpen
+          ? [
+              { opacity: 0, transform: "translateY(-6px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ]
+          : [
+              { opacity: 1, transform: "translateY(0)" },
+              { opacity: 0, transform: "translateY(-4px)" },
+            ];
+        const animations = targets
+          .map((node) => animate(node, frames, { duration, easing }))
+          .filter(Boolean);
+        const entry = { open: nextOpen, animations };
         disclosureMotions.set(details, entry);
-        entry.animation = animate(
-          details,
-          [{ height: from + "px" }, { height: to + "px" }],
-          {
-            duration:
-              (preferences.motion === "simple" ? 140 : 280) / preferences.speed,
-            easing: "cubic-bezier(.16,1,.3,1)",
-          },
-        );
         const finish = () => {
           if (disclosureMotions.get(details) === entry)
             settleDisclosure(details);
         };
-        if (entry.animation) entry.animation.finished.then(finish, finish);
-        else finish();
+        if (animations.length) {
+          Promise.all(animations.map((a) => a.finished)).then(finish, finish);
+        } else {
+          finish();
+        }
       });
     }
     return Object.freeze({

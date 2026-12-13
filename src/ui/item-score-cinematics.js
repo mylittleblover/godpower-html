@@ -415,6 +415,9 @@ globalThis.ScoreCardMotion = (() => {
       }
     for (const update of updates) {
       const g = state.groups.find((g) => g.id === update.groupId);
+      if (typeof IslandFx !== "undefined" && update.target !== update.start) {
+        IslandFx.scorePopup(update.groupId, update.target - update.start);
+      }
       if (!g || !enabled() || update.start === update.target) {
         if (g) {
           const prior = sessions.get(String(g.id));

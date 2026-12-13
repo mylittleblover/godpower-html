@@ -1,0 +1,683 @@
+/* Completely redesigned 2-stage Animal Island Grand Settlement Hall of Fame ceremony.
+   Stage 1: Champion spotlight hero + 2nd/3rd podium.
+   Stage 2: Full-class unique honor title award wall. */
+
+.grand-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 24%,
+      rgba(245, 195, 28, 0.2),
+      rgba(36, 28, 20, 0.9) 62%
+    ),
+    rgba(28, 22, 16, 0.92);
+  z-index: 99999;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.grand-modal-overlay.active {
+  display: flex;
+}
+
+html[data-theme="marx"] .grand-modal-overlay {
+  background:
+    radial-gradient(
+      circle at 50% 24%,
+      rgba(214, 173, 88, 0.24),
+      rgba(48, 16, 18, 0.92) 64%
+    ),
+    rgba(34, 12, 14, 0.94);
+}
+
+#confettiCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.grand-ceremony-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: min(1140px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  border-radius: 30px;
+  border: 3px solid #e2c26e;
+  background:
+    radial-gradient(circle, rgba(247, 205, 103, 0.16) 1.5px, transparent 1.5px)
+      0 0 / 28px 28px,
+    radial-gradient(circle, rgba(196, 184, 158, 0.13) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    var(--animal-bg-color-content, #f7f3df);
+  color: var(--animal-text-color-body, #725d42);
+  box-shadow: 0 24px 64px -18px rgba(24, 18, 12, 0.48);
+  padding: 20px 28px 18px;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--animal-font-family, "Nunito", "Noto Sans SC", sans-serif);
+  animation: grandStageEnter 360ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+html[data-theme="marx"] .grand-ceremony-shell {
+  border-color: #d9a452;
+  background:
+    radial-gradient(circle, rgba(201, 59, 66, 0.12) 1.5px, transparent 1.5px) 0
+      0 / 28px 28px,
+    radial-gradient(circle, rgba(247, 205, 103, 0.14) 1px, transparent 1px) 7px
+      7px / 14px 14px,
+    var(--animal-bg-color-content, #f6edd8);
+}
+
+@keyframes grandStageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.grand-ceremony-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-right: 46px;
+  margin-bottom: 10px;
+}
+
+.grand-stage-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 253, 247, 0.85);
+  border: 2px solid var(--animal-border-color, #dcd8d1);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.grand-step-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--animal-text-color-muted, #8a7b66);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.grand-step-pill.is-active {
+  background: var(--animal-primary-color, #19c8b9);
+  color: #fffdf7;
+}
+
+.grand-step-pill:active {
+  transform: scale(0.97);
+}
+
+html[data-theme="marx"] .grand-step-pill.is-active {
+  background: #c93b42;
+  color: #fff8e6;
+}
+
+.grand-ceremony-head {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.grand-ceremony-head .grand-title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+  margin: 0 0 4px;
+  letter-spacing: 0.02em;
+}
+
+.grand-ceremony-head .grand-subtitle {
+  margin: 0 auto;
+  max-width: 680px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+}
+
+.grand-ceremony-head .grand-subtitle::after {
+  display: none;
+}
+
+.grand-stage-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 4px 8px;
+}
+
+.grand-stage-panel[hidden] {
+  display: none !important;
+}
+
+.grand-stage-panel {
+  animation: grandPanelSwap 340ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes grandPanelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Stage 1: Champion Spotlight + Podium ---------- */
+.grand-champion-hero {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 14px;
+  padding: 18px 24px 16px;
+  border-radius: 24px;
+  border: 2.5px solid #e6be4c;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 224, 114, 0.36),
+      rgba(255, 253, 247, 0.94) 68%
+    ),
+    #fffdf7;
+  text-align: center;
+  overflow: hidden;
+  animation: grandChampionRise 480ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+html[data-theme="marx"] .grand-champion-hero {
+  border-color: #d6ad58;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(214, 173, 88, 0.32),
+      rgba(255, 250, 238, 0.96) 68%
+    ),
+    #fffaf0;
+}
+
+@keyframes grandChampionRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.grand-champion-crown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fdf2c6;
+  border: 2px solid #e6be4c;
+  color: #825607;
+  font-weight: 900;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.grand-champion-crown svg {
+  width: 18px;
+  height: 18px;
+}
+
+.grand-champion-identity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.grand-champion-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 22px;
+  border: 3px solid var(--champ-color, #f5c31c);
+  background: #fff8e0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+  flex-shrink: 0;
+}
+
+.grand-champion-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.grand-champion-name {
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+  line-height: 1.15;
+}
+
+.grand-champion-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--champ-color, #f5c31c);
+  color: #fffdf7;
+  font-size: 22px;
+  font-weight: 900;
+  text-shadow: 0 1px 2px rgba(42, 33, 24, 0.25);
+}
+
+.grand-champion-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px auto 6px;
+  padding: 7px 18px;
+  border-radius: 16px;
+  background: #fff6d6;
+  border: 2px dashed #dfb13c;
+  color: #7c4f0a;
+  font-weight: 900;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.grand-champion-seal svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.grand-champion-reason {
+  margin: 4px auto 10px;
+  font-size: 14px;
+  color: var(--animal-text-color-body, #725d42);
+  max-width: 560px;
+}
+
+.grand-champion-members {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grand-member-chip {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(240, 232, 216, 0.85);
+  border: 1.5px solid var(--animal-border-color, #dcd8d1);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--animal-text-color-body, #725d42);
+}
+
+/* Redesigned Podium Deck (2nd · 1st · 3rd) */
+.grand-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.grand-podium-step {
+  border-radius: 22px;
+  padding: 16px 14px 14px;
+  border: 2px solid var(--animal-border-color, #dcd8d1);
+  background: #fffdf7;
+  text-align: center;
+  animation: grandPodiumPop 440ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--step-delay, 0ms);
+}
+
+.grand-podium-step.rank-one {
+  border-color: #e6be4c;
+  background: linear-gradient(180deg, #fff8de 0%, #fffdf7 100%);
+  padding-top: 22px;
+  padding-bottom: 18px;
+}
+
+.grand-podium-step.rank-two {
+  border-color: #b7c6d4;
+  background: linear-gradient(180deg, #f3f7fa 0%, #fffdf7 100%);
+}
+
+.grand-podium-step.rank-three {
+  border-color: #dfb08e;
+  background: linear-gradient(180deg, #fcf2ea 0%, #fffdf7 100%);
+}
+
+@keyframes grandPodiumPop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.grand-podium-rank {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  background: rgba(121, 79, 39, 0.08);
+  color: var(--animal-text-color, #794f27);
+}
+
+.grand-podium-step.rank-one .grand-podium-rank {
+  background: #f5c31c;
+  color: #5b3b00;
+}
+
+.grand-podium-name {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grand-podium-score {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.grand-podium-honor {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--animal-primary-color-bg, #e6f9f6);
+  color: #0e7c72;
+}
+
+/* ---------- Stage 2: All-Groups Honor Wall ---------- */
+.grand-honors-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.88);
+  border: 2px solid var(--animal-border-color-light, #e8e2d6);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--animal-text-color-body, #725d42);
+}
+
+.grand-honors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 12px;
+}
+
+.grand-honor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 15px 13px;
+  border-radius: 20px;
+  background: #fffdf7;
+  border: 2px solid var(--honor-border, #dcd8d1);
+  text-align: left;
+  animation: grandHonorCardIn 360ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+.grand-honor-card[data-tone="gold"] {
+  --honor-border: #e6c15a;
+  --honor-tint: #fff8de;
+  --honor-ink: #845808;
+}
+
+.grand-honor-card[data-tone="teal"] {
+  --honor-border: #6ad3c8;
+  --honor-tint: #e6f9f6;
+  --honor-ink: #0f766e;
+}
+
+.grand-honor-card[data-tone="green"] {
+  --honor-border: #9bd06c;
+  --honor-tint: #f1fae6;
+  --honor-ink: #3f7314;
+}
+
+.grand-honor-card[data-tone="orange"] {
+  --honor-border: #ebaa7b;
+  --honor-tint: #fef2e8;
+  --honor-ink: #9c4a1a;
+}
+
+.grand-honor-card[data-tone="pink"] {
+  --honor-border: #efb0bd;
+  --honor-tint: #fdf0f3;
+  --honor-ink: #9f3550;
+}
+
+.grand-honor-card[data-tone="purple"] {
+  --honor-border: #c5a1ef;
+  --honor-tint: #f5effe;
+  --honor-ink: #64369c;
+}
+
+.grand-honor-card[data-tone="blue"] {
+  --honor-border: #a3b6f2;
+  --honor-tint: #eef2fe;
+  --honor-ink: #344d9c;
+}
+
+@keyframes grandHonorCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.grand-honor-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.grand-honor-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.grand-honor-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--group-dot, #19c8b9);
+  color: #fffdf7;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.grand-honor-gname {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--animal-text-color, #794f27);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grand-honor-score {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--animal-text-color-muted-aa, #6e5a42);
+  flex-shrink: 0;
+}
+
+.grand-honor-seal-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--honor-tint, #f7f3df);
+  color: var(--honor-ink, #794f27);
+}
+
+.grand-honor-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.grand-honor-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.grand-honor-title-wrap {
+  min-width: 0;
+}
+
+.grand-honor-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.grand-honor-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.grand-honor-reason {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--animal-text-color-body, #725d42);
+}
+
+/* ---------- Footer Controls ---------- */
+.grand-ceremony-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--animal-border-color-light, #e8e2d6);
+}
+
+/* Archive Honor Badge Pill */
+.archive-honor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--animal-warning-color-bg, #fdf6d9);
+  border: 1.5px solid #e6c15a;
+  color: #7c5207;
+  white-space: nowrap;
+}
+
+.archive-honor-reason {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--animal-text-color-muted, #8a7b66);
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .grand-ceremony-shell {
+    padding: 18px 16px 16px;
+  }
+  .grand-podium-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grand-ceremony-shell,
+  .grand-stage-panel,
+  .grand-champion-hero,
+  .grand-podium-step,
+  .grand-honor-card {
+    animation: none !important;
+  }
+}

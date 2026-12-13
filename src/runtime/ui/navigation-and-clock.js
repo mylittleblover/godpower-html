@@ -292,18 +292,14 @@ function updateWelcomeClock() {
 function renderWelcomePage() {
   const now = new Date();
   scheduleBlooperExpiryRefresh(now.getTime());
-  if (typeof currentView === "string" && currentView === "welcome") {
-    const sig = welcomeStateFingerprint(now);
-    if (sig !== null) lastWelcomeRenderSig = sig;
+  if (typeof currentView === "string" && currentView !== "welcome") {
+    return;
   }
+  const welcomeSig = welcomeStateFingerprint(now);
+  if (welcomeSig !== null) lastWelcomeRenderSig = welcomeSig;
   if (typeof DesktopUI !== "undefined") DesktopUI.renderWelcome();
   const wrap = document.getElementById("welcomePodiumDeck");
-  if (
-    !wrap ||
-    wrap.closest?.("[hidden]") ||
-    (typeof currentView === "string" && currentView !== "welcome")
-  )
-    return;
+  if (!wrap || wrap.closest?.("[hidden]")) return;
   const sorted = [...state.groups].sort(
     (a, b) => (Number(b.score) || 0) - (Number(a.score) || 0),
   );

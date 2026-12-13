@@ -10,6 +10,7 @@ function menuBufferSignature() {
 }
 function isIntroBlockingBgm() {
   if (typeof window === "undefined") return false;
+  if (window.__gpAutostartSilent === true) return true;
   if (window.__gpIntroUnlocked === false) return true;
   if (
     typeof document !== "undefined" &&
