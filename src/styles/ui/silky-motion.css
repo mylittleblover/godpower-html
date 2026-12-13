@@ -1,0 +1,336 @@
+/* Animal Island Global Silky Motion System
+   Built strictly on GPU-composited transform & opacity properties:
+   - Zero transition: all
+   - Zero scale(0) entrances
+   - Zero ease-in UI entrances
+   - Touch-safe @media (hover: hover) and (pointer: fine) hover gating
+   - Full prefers-reduced-motion & body[data-motion] tier compliance */
+
+:root {
+  --gp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gp-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --gp-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --gp-ease-spring-soft: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --gp-dur-press: 130ms;
+  --gp-dur-micro: 175ms;
+  --gp-dur-ui: 230ms;
+  --gp-dur-stage: 290ms;
+}
+
+/* ---------- 1. Shared Sliding Glider Indicator (Top Nav & Sub-tabs) ---------- */
+.nav-tabs {
+  position: relative;
+}
+
+.gp-sliding-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: var(--animal-tab-active-bg, #0cc0b5);
+  box-shadow: 0 3px 10px -2px var(--animal-tab-active-shadow, rgba(14, 148, 138, 0.36));
+  transform-origin: left top;
+  transition:
+    transform 250ms var(--gp-ease-out),
+    opacity 160ms ease;
+}
+
+html[data-theme="marx"] .gp-sliding-glider {
+  background: #c93b42;
+  box-shadow: 0 3px 10px -2px rgba(201, 59, 66, 0.36);
+}
+
+.gp-sliding-glider.is-ready {
+  opacity: 1;
+}
+
+.nav-tabs.has-glider .nav-tab {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-tabs.has-glider .nav-tab.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Settings sidebar vertical active indicator */
+.ui-settings-nav {
+  position: relative;
+}
+
+.gp-sidebar-glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: var(--animal-tab-active-bg, #0cc0b5);
+  box-shadow: 0 3px 10px -2px var(--animal-tab-active-shadow, rgba(14, 148, 138, 0.34));
+  transition:
+    transform 230ms var(--gp-ease-out),
+    opacity 150ms ease;
+}
+
+html[data-theme="marx"] .gp-sidebar-glider {
+  background: #c93b42;
+  box-shadow: 0 3px 10px -2px rgba(201, 59, 66, 0.34);
+}
+
+.gp-sidebar-glider.is-ready {
+  opacity: 1;
+}
+
+.ui-settings-nav.has-glider button[data-category] {
+  position: relative;
+  z-index: 1;
+}
+
+.ui-settings-nav.has-glider button[data-category][aria-current="true"],
+.ui-settings-nav.has-glider button[data-category].active {
+  background: transparent !important;
+}
+
+/* ---------- 2. Universal Tactile Press & Fine-Pointer Hover ---------- */
+.btn,
+.nav-tab,
+.opt-btn,
+.allin-toggle-btn,
+.ui-chip,
+.item-slot,
+.more-btn,
+.ui-settings-nav button[data-category],
+.gameplay-tab-btn,
+.archive-tab-btn,
+.ai-session-item {
+  transition:
+    transform var(--gp-dur-press) var(--gp-ease-out),
+    background-color var(--gp-dur-micro) ease,
+    border-color var(--gp-dur-micro) ease,
+    color var(--gp-dur-micro) ease,
+    opacity var(--gp-dur-micro) ease;
+}
+
+.btn:active:not(:disabled),
+.nav-tab:active,
+.opt-btn:active:not(:disabled),
+.allin-toggle-btn:active:not(:disabled),
+.more-btn:active,
+.ui-settings-nav button[data-category]:active,
+.gameplay-tab-btn:active,
+.archive-tab-btn:active,
+.item-slot:active {
+  transform: scale(0.965);
+}
+
+/* Tactile card lift strictly gated for fine pointers (no stuck touch hover) */
+@media (hover: hover) and (pointer: fine) {
+  .group-row-card.battle-card,
+  .ui-archive-card,
+  .gameplay-item-card,
+  .gameplay-event-card,
+  .gameplay-mode-card,
+  .ach-card,
+  .grand-honor-card,
+  .history-entry-card,
+  .gp-home-card {
+    transition:
+      transform 200ms var(--gp-ease-out),
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .group-row-card.battle-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .ui-archive-card:hover,
+  .gameplay-item-card:hover,
+  .gameplay-event-card:hover,
+  .gameplay-mode-card:hover,
+  .grand-honor-card:hover,
+  .gp-home-card:hover {
+    transform: translateY(-2.5px);
+  }
+
+  .ach-card:not(.is-locked):hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-tab:not(.active):hover {
+    transform: translateY(-1px);
+  }
+
+  .item-slot:not(.empty):hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+}
+
+/* ---------- 3. Living Micro-Feedback on Interactive Controls ---------- */
+.opt-btn.active {
+  animation: gpMicroPop 220ms var(--gp-ease-spring-soft) both;
+}
+
+.allin-toggle-btn.active {
+  animation: gpMicroPop 240ms var(--gp-ease-spring-soft) both;
+}
+
+@keyframes gpMicroPop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Score capsule change pulse (triggered by MotionOrchestrator) */
+.score-capsule.gp-score-bump {
+  animation: gpScoreBump 320ms var(--gp-ease-spring-soft) both;
+}
+
+@keyframes gpScoreBump {
+  0% {
+    transform: scale(0.94);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Origin-aware dock popovers & floating menus (rise from trigger edge) */
+.ui-dock-menu[open] > .ui-dock-popover,
+.ui-dock-menu[open] > .dock-menu-panel,
+.item-draw-popover.is-open,
+.dock-humor-tip.show {
+  transform-origin: bottom center;
+  animation: gpPopoverRise 190ms var(--gp-ease-out) both;
+}
+
+@keyframes gpPopoverRise {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* AI chat message bubbles: origin-aware side entrance */
+.ai-msg-row.is-user {
+  transform-origin: bottom right;
+  animation: gpChatBubbleUser 220ms var(--gp-ease-out) both;
+}
+
+.ai-msg-row.is-assistant {
+  transform-origin: bottom left;
+  animation: gpChatBubbleAssistant 240ms var(--gp-ease-out) both;
+}
+
+@keyframes gpChatBubbleUser {
+  from {
+    opacity: 0;
+    transform: translate3d(8px, 6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gpChatBubbleAssistant {
+  from {
+    opacity: 0;
+    transform: translate3d(-8px, 6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Smooth focus ring pulse for inputs & selects */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    transform 150ms var(--gp-ease-out);
+}
+
+/* Switch thumb springiness */
+.ui-switch-track::after,
+.switch-slider::before {
+  transition:
+    transform 210ms var(--gp-ease-spring-soft),
+    background-color 160ms ease;
+}
+
+/* ---------- 4. Motion Tier & Reduced Motion Compliance ---------- */
+body[data-motion="simple"] .gp-sliding-glider,
+body[data-motion="simple"] .gp-sidebar-glider {
+  transition-duration: 140ms;
+}
+
+body[data-motion="simple"] .opt-btn.active,
+body[data-motion="simple"] .allin-toggle-btn.active,
+body[data-motion="simple"] .score-capsule.gp-score-bump {
+  animation-duration: 130ms;
+}
+
+body[data-motion="off"] *,
+body[data-motion="off"] *::before,
+body[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-sliding-glider,
+  .gp-sidebar-glider {
+    transition: opacity 120ms ease !important;
+  }
+
+  .opt-btn.active,
+  .allin-toggle-btn.active,
+  .score-capsule.gp-score-bump,
+  .ui-dock-menu[open] > .ui-dock-popover,
+  .ai-msg-row.is-user,
+  .ai-msg-row.is-assistant {
+    animation: gpFadeOnly 140ms ease both !important;
+  }
+
+  .group-row-card.battle-card:hover,
+  .ui-archive-card:hover,
+  .gameplay-item-card:hover,
+  .gameplay-event-card:hover,
+  .gameplay-mode-card:hover,
+  .ach-card:hover,
+  .grand-honor-card:hover,
+  .gp-home-card:hover {
+    transform: none !important;
+  }
+}
+
+@keyframes gpFadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

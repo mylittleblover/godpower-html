@@ -117,7 +117,7 @@
             </div>
             <div>
               <div class="grand-champion-name">${esc(topOne.name)}</div>
-              <div class="grand-champion-score">${esc(topOne.score)} 分</div>
+              <div class="grand-champion-score" id="grandChampionScoreNum">0 分</div>
             </div>
           </div>
           ${
@@ -135,6 +135,17 @@
               : ""
           }
         `;
+        const scoreEl = document.getElementById("grandChampionScoreNum");
+        if (scoreEl) {
+          if (typeof MotionOrchestrator !== "undefined" && MotionOrchestrator.rollNumber) {
+            MotionOrchestrator.rollNumber(scoreEl, Number(topOne.score) || 0, {
+              suffix: " 分",
+              duration: 520,
+            });
+          } else {
+            scoreEl.textContent = `${topOne.score} 分`;
+          }
+        }
       } else {
         hero.innerHTML = `<div class="grand-champion-name">暂无小组数据</div>`;
       }

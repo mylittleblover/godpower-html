@@ -328,6 +328,42 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "gpChatBubbleAssistant",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "gpChatBubbleUser",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "gpFadeOnly",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "gpMicroPop",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "gpPopoverRise",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "gpScoreBump",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "grandChampionRise",
       "sources": [
         "src/styles/feedback/grand-settlement.css"
@@ -746,6 +782,7 @@ const GodPowerComponentCatalog = {
     {
       "name": "ach-card",
       "sources": [
+        "src/styles/ui/silky-motion.css",
         "src/styles/classroom/gameplay-page.css"
       ]
     },
@@ -957,6 +994,7 @@ const GodPowerComponentCatalog = {
         "src/styles/dialogs/theme-confirmation.css",
         "src/styles/feedback/lesson-honor.css",
         "src/styles/feedback/grand-settlement.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/classroom/student-picker-hand.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/settings/tabs-and-confirmation.css",
@@ -1057,6 +1095,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "ai-msg-row",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "ai-page-shell",
       "sources": [
         "src/styles/classroom/ai-chat.css"
@@ -1078,6 +1122,12 @@ const GodPowerComponentCatalog = {
       "name": "ai-session",
       "sources": [
         "src/styles/classroom/ai-chat.css"
+      ]
+    },
+    {
+      "name": "ai-session-item",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -1125,6 +1175,7 @@ const GodPowerComponentCatalog = {
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
         "src/styles/battle/round-item-locks.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/catalog-and-card-compat.css"
       ]
     },
@@ -1230,6 +1281,12 @@ const GodPowerComponentCatalog = {
       "name": "archive-stats-head",
       "sources": [
         "src/styles/components/application-surfaces.css"
+      ]
+    },
+    {
+      "name": "archive-tab-btn",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -1383,6 +1440,7 @@ const GodPowerComponentCatalog = {
       "name": "battle-card",
       "sources": [
         "src/styles/components/application-surfaces.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/items/catalog-and-card-compat.css",
         "src/styles/items/draw-flow.css"
@@ -1621,6 +1679,7 @@ const GodPowerComponentCatalog = {
         "src/styles/home/welcome.css",
         "src/styles/dialogs/score-and-member-search.css",
         "src/styles/feedback/classroom-effects.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/classroom/gameplay-page.css",
         "src/styles/classroom/ai-chat.css",
         "src/styles/items/inventory-and-roulette.css",
@@ -2310,7 +2369,8 @@ const GodPowerComponentCatalog = {
     {
       "name": "dock-humor-tip",
       "sources": [
-        "src/styles/shell/dock-tooltips.css"
+        "src/styles/shell/dock-tooltips.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -2347,6 +2407,12 @@ const GodPowerComponentCatalog = {
       "name": "dock-left",
       "sources": [
         "src/styles/shell/dock-and-buttons.css"
+      ]
+    },
+    {
+      "name": "dock-menu-panel",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -2445,6 +2511,7 @@ const GodPowerComponentCatalog = {
         "src/styles/components/application-surfaces.css",
         "src/styles/shell/navigation-and-welcome.css",
         "src/styles/battle/group-cards.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/inventory-and-roulette.css"
       ]
     },
@@ -2798,6 +2865,18 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "gameplay-event-card",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "gameplay-item-card",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "gameplay-item-category-chip",
       "sources": [
         "src/styles/classroom/gameplay-page.css"
@@ -2954,6 +3033,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "gameplay-mode-card",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "gameplay-overview",
       "sources": [
         "src/styles/components/desktop-shell.css",
@@ -2984,6 +3069,12 @@ const GodPowerComponentCatalog = {
       "name": "gameplay-section-heading",
       "sources": [
         "src/styles/items/encyclopedia-layout.css"
+      ]
+    },
+    {
+      "name": "gameplay-tab-btn",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -3260,6 +3351,12 @@ const GodPowerComponentCatalog = {
       "sources": [
         "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css"
+      ]
+    },
+    {
+      "name": "gp-home-card",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -3582,6 +3679,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "gp-score-bump",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "gp-second",
       "sources": [
         "src/styles/home/welcome.css"
@@ -3615,6 +3718,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "gp-sidebar-glider",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "gp-slider",
       "sources": [
         "src/styles/home/welcome.css"
@@ -3636,6 +3745,12 @@ const GodPowerComponentCatalog = {
       "name": "gp-slider-knob",
       "sources": [
         "src/styles/home/welcome.css"
+      ]
+    },
+    {
+      "name": "gp-sliding-glider",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -3841,7 +3956,8 @@ const GodPowerComponentCatalog = {
     {
       "name": "grand-honor-card",
       "sources": [
-        "src/styles/feedback/grand-settlement.css"
+        "src/styles/feedback/grand-settlement.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -4175,6 +4291,7 @@ const GodPowerComponentCatalog = {
         "src/styles/battle/score-and-state.css",
         "src/styles/battle/round-item-locks.css",
         "src/styles/classroom/group-passport.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/roulette-result-and-flowers.css",
         "src/styles/items/catalog-and-management.css",
@@ -4402,6 +4519,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "has-glider",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "header-banner",
       "sources": [
         "src/styles/base/reset-and-header.css",
@@ -4472,6 +4595,12 @@ const GodPowerComponentCatalog = {
       "name": "hist-node",
       "sources": [
         "src/styles/shell/navigation-and-welcome.css"
+      ]
+    },
+    {
+      "name": "history-entry-card",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -5041,6 +5170,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "is-assistant",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "is-blooper-masked",
       "sources": [
         "src/styles/classroom/gameplay-page.css"
@@ -5080,6 +5215,7 @@ const GodPowerComponentCatalog = {
     {
       "name": "is-locked",
       "sources": [
+        "src/styles/ui/silky-motion.css",
         "src/styles/classroom/gameplay-page.css"
       ]
     },
@@ -5105,6 +5241,12 @@ const GodPowerComponentCatalog = {
       "name": "is-next",
       "sources": [
         "src/styles/shell/dock-and-buttons.css"
+      ]
+    },
+    {
+      "name": "is-open",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -5134,7 +5276,8 @@ const GodPowerComponentCatalog = {
     {
       "name": "is-ready",
       "sources": [
-        "src/styles/shell/dock-and-buttons.css"
+        "src/styles/shell/dock-and-buttons.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -5166,6 +5309,12 @@ const GodPowerComponentCatalog = {
       "name": "is-unlocked",
       "sources": [
         "src/styles/classroom/gameplay-page.css"
+      ]
+    },
+    {
+      "name": "is-user",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -5286,6 +5435,12 @@ const GodPowerComponentCatalog = {
       "name": "item-draw-cinematic",
       "sources": [
         "src/styles/feedback/item-score-cinematics.css"
+      ]
+    },
+    {
+      "name": "item-draw-popover",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -5540,6 +5695,7 @@ const GodPowerComponentCatalog = {
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
         "src/styles/battle/round-item-locks.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/catalog-and-management.css",
         "src/styles/items/queue-and-image-constraints.css",
@@ -6128,6 +6284,7 @@ const GodPowerComponentCatalog = {
         "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/catalog-and-card-compat.css"
       ]
     },
@@ -6135,13 +6292,15 @@ const GodPowerComponentCatalog = {
       "name": "nav-tab",
       "sources": [
         "src/styles/components/unified-primitives.css",
-        "src/styles/shell/navigation-and-welcome.css"
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
       "name": "nav-tabs",
       "sources": [
-        "src/styles/shell/navigation-and-welcome.css"
+        "src/styles/shell/navigation-and-welcome.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -6170,6 +6329,7 @@ const GodPowerComponentCatalog = {
         "src/styles/components/application-surfaces.css",
         "src/styles/battle/group-cards.css",
         "src/styles/battle/score-and-state.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/items/catalog-and-card-compat.css"
       ]
     },
@@ -7230,7 +7390,8 @@ const GodPowerComponentCatalog = {
     {
       "name": "score-capsule",
       "sources": [
-        "src/styles/components/application-surfaces.css"
+        "src/styles/components/application-surfaces.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -7528,7 +7689,8 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/shell/dock-tooltips.css",
         "src/styles/battle/group-cards.css",
-        "src/styles/dialogs/settlement-and-core.css"
+        "src/styles/dialogs/settlement-and-core.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -7703,6 +7865,12 @@ const GodPowerComponentCatalog = {
       ]
     },
     {
+      "name": "switch-slider",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
       "name": "theme-dialog",
       "sources": [
         "src/styles/components/application-surfaces.css",
@@ -7865,7 +8033,8 @@ const GodPowerComponentCatalog = {
     {
       "name": "ui-archive-card",
       "sources": [
-        "src/styles/components/application-surfaces.css"
+        "src/styles/components/application-surfaces.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -7919,6 +8088,7 @@ const GodPowerComponentCatalog = {
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css",
         "src/styles/home/welcome.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/classroom/gameplay-page.css"
       ]
     },
@@ -7979,7 +8149,8 @@ const GodPowerComponentCatalog = {
       "name": "ui-dock-menu",
       "sources": [
         "src/styles/components/desktop-shell.css",
-        "src/styles/components/application-surfaces.css"
+        "src/styles/components/application-surfaces.css",
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -7987,6 +8158,12 @@ const GodPowerComponentCatalog = {
       "sources": [
         "src/styles/components/desktop-shell.css",
         "src/styles/components/application-surfaces.css"
+      ]
+    },
+    {
+      "name": "ui-dock-popover",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -8230,6 +8407,7 @@ const GodPowerComponentCatalog = {
       "sources": [
         "src/styles/components/unified-primitives.css",
         "src/styles/components/desktop-shell.css",
+        "src/styles/ui/silky-motion.css",
         "src/styles/settings/tabs-and-confirmation.css"
       ]
     },
@@ -8391,6 +8569,12 @@ const GodPowerComponentCatalog = {
       "sources": [
         "src/styles/components/desktop-shell.css",
         "src/styles/home/welcome.css"
+      ]
+    },
+    {
+      "name": "ui-switch-track",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {
@@ -9470,6 +9654,54 @@ const GodPowerComponentCatalog = {
       "sources": [
         "src/styles/items/inventory-and-roulette.css",
         "src/styles/items/roulette-result-and-flowers.css"
+      ]
+    },
+    {
+      "name": "--gp-dur-micro",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-dur-press",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-dur-stage",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-dur-ui",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-ease-drawer",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-ease-in-out",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-ease-out",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
+      ]
+    },
+    {
+      "name": "--gp-ease-spring-soft",
+      "sources": [
+        "src/styles/ui/silky-motion.css"
       ]
     },
     {

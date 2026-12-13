@@ -224,6 +224,7 @@ const DesktopUI = (() => {
     if (name === "welcome") renderWelcome();
     if (name === "archives") globalThis.AchievementArchiveUI?.flush?.();
     if (name === "settings") selectSettings(activeSettings, true);
+    globalThis.MotionOrchestrator?.onViewChange?.(name);
   }
   function renderWelcome() {
     if (!ready) return;
@@ -1363,6 +1364,9 @@ const DesktopUI = (() => {
     if (settingsView) settingsView.scrollTop = 0;
     const body = $(".ui-settings-body");
     if (body) body.scrollTop = 0;
+    globalThis.MotionOrchestrator?.onSettingsCategoryChange?.(activeSettings, {
+      silent: Boolean(entering),
+    });
     // Category entry owns refresh; compatibility navigation delegates here once.
     if (activeSettings === "sound") {
       renderBgmSlotList();
